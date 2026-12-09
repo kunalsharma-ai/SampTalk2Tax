@@ -49,6 +49,9 @@ import { FinancialLandscapeService } from './financial-visuals/financial-landsca
 import { RevenueGlobeService } from './financial-visuals/revenue-globe.service';
 import { DemoOrganisationsService } from './demo-organisations/demo-organisations.service';
 import { ModulesController } from './modules/modules.controller';
+import { ReminderSequencesController } from './reminder-sequences/reminder-sequences.controller';
+import { ReminderSequencesRunnerService } from './reminder-sequences/reminder-sequences-runner.service';
+import { ReminderSequencesService } from './reminder-sequences/reminder-sequences.service';
 import { ModulesService } from './modules/modules.service';
 import { DemoOrganisationsController, DemoOrganisationSummaryController } from './demo-organisations/demo-organisations.controller';
 import { FinancialTimelineService } from './financial-visuals/financial-timeline.service';
@@ -523,6 +526,7 @@ export class AppModule {
         DemoOrganisationsController,
         DemoOrganisationSummaryController,
         ModulesController,
+        ReminderSequencesController,
         RoleDashboardsController,
         RiskMonitorController,
         BankFeedsController,
@@ -735,6 +739,8 @@ export class AppModule {
         RevenueGlobeService,
         DemoOrganisationsService,
         ModulesService,
+        ReminderSequencesService,
+        ReminderSequencesRunnerService,
         RoleDashboardsService,
         RiskMonitorService,
         DocumentsService,

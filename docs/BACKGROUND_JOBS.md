@@ -20,6 +20,7 @@ part-way has to be either finished later or left undone, never half done.
 | Scheduled reports | `REPORT_SCHEDULE_RUNNER_INTERVAL_SECONDS` | Each run has a unique key, so a second server's attempt is refused; missed runs are not sent one by one | Yes |
 | Month-end close start | `CLOSE_RUNNER_INTERVAL_SECONDS` | Starts the close in a transaction after checking none exists for the period | No |
 | CRM webhooks | `CRM_WEBHOOK_RUNNER_INTERVAL_SECONDS` | Lease per webhook; deliveries are retried as the same delivery | No |
+| Payment reminders | `REMINDER_SEQUENCE_RUNNER_INTERVAL_SECONDS` | Sending takes a lease per organisation; each stage is recorded per invoice once sent, so a later run finds it covered | Yes |
 | Data retention | `RETENTION_RUNNER_INTERVAL_SECONDS` | Deleting what is past its period again deletes nothing more | No |
 | Security monitor | `SECURITY_MONITOR_INTERVAL_SECONDS` | Alerts are unique by rule and key. **Fixed in this change**: a second server opening the same alert at the same moment made its whole pass fail; it now leaves the alert to the first server. | Yes |
 | Bill reading | `BILL_READER_RUNNER_INTERVAL_SECONDS` | Each reading is taken with a lease in one conditional write; an expired lease is taken again; three tries, then FAILED (see below) | Yes |

@@ -39,6 +39,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { href: '/sales/collection-priorities', label: 'Collection priorities', perm: 'reports.read' },
       { href: '/sales/collection-forecast', label: 'Collection forecast', perm: 'reports.read' },
       { href: '/sales/payment-plans', label: 'Payment plans', perm: 'sales.read' },
+      { href: '/sales/payment-reminders', label: 'Payment reminders', perm: 'collections.manage' },
       { href: '/sales/revenue-forecast', label: 'Revenue forecast', perm: 'reports.read' },
       { href: '/sales/revenue-recognition', label: 'Revenue recognition' },
       { href: '/sales/unbilled-revenue', label: 'Unbilled revenue' }, { href: '/sales/contract-matching', label: 'Contract matching' },
