@@ -14,6 +14,7 @@ import { fiscalYearForDate } from './periods';
 
 export const DEMO_PROFILE_KEYS = ['IN_CONSULTING', 'US_SERVICES', 'UK_TRADING', 'AE_SUBSIDIARY', 'GLOBAL_MANUFACTURING', 'MARKET_RESEARCH'] as const;
 export type DemoProfileKey = (typeof DEMO_PROFILE_KEYS)[number];
+export type DemoSubsidiaryKey = 'GLOBAL_MANUFACTURING_US';
 
 /** How many demonstration organisations one person may create. */
 export const DEMO_ORGS_PER_PERSON = 3;
@@ -56,8 +57,20 @@ export interface DemoStaff {
   woman?: boolean;
 }
 
+/** A company owned by a demonstration group, built as its own organisation and consolidated (DEMO-006). */
+export interface DemoSubsidiary {
+  profile: DemoProfile;
+  ownershipPercent: string;
+  /** Translation rates, in the parent's currency per one unit of the subsidiary's (closing, average for the month, historical for equity). */
+  rates: { closing: string; average: string; historical: string };
+  /** What the parent charges the subsidiary each month (intercompany), in the parent's currency, whole units. */
+  supplies: { description: string; min: number; max: number };
+  /** Days after a charge the subsidiary pays it. */
+  settleAfterDays: number;
+}
+
 export interface DemoProfile {
-  key: DemoProfileKey;
+  key: DemoProfileKey | DemoSubsidiaryKey;
   title: string;
   summary: string;
   orgName: string;
@@ -89,9 +102,52 @@ export interface DemoProfile {
   overheads: { account: string; department: string; memo: string; min: number; max: number }[];
   /** Indian profiles run payroll (payslips, statutory dues); elsewhere salaries are journals. */
   payroll: boolean;
+  /** A group: its name for the consolidation, and the companies it owns. */
+  group?: { name: string; subsidiaries: DemoSubsidiary[] };
 }
 
 const LEGAL = 'Synthetic demonstration company — not a real business';
+
+
+const BRENNHOLZ_US: DemoProfile = {
+  key: 'GLOBAL_MANUFACTURING_US',
+  title: 'US sales subsidiary',
+  summary: 'The made-up group\'s Michigan subsidiary: it buys finished parts from its German parent (intercompany) and sells them to US machine builders in dollars, with a warehouse and freight. No sales tax is charged on these sales for resale.',
+  orgName: 'Brennholz Precision Inc. (SYNTHETIC DATA)',
+  legalName: LEGAL,
+  countryCode: 'US',
+  currency: 'USD',
+  fiscalYearStartMonth: 1,
+  timeZone: 'America/Detroit',
+  taxRate: null,
+  zeroRate: null,
+  revenueAccount: '4100',
+  capital: 400000,
+  customers: [
+    { name: 'Lakeshore Automation LLC (synthetic)', terms: 30 },
+    { name: 'Ohio Valley Fabrication (synthetic)', terms: 45, slowPayer: true },
+    { name: 'Prairie Robotics Corp. (synthetic)', terms: 30, occasional: true },
+  ],
+  vendors: [
+    { name: 'Motor City Logistics Park (synthetic)', terms: 0, account: '6200', description: 'Warehouse lease', min: 7800, max: 7800, taxed: false },
+    { name: 'Great Plains Freight (synthetic)', terms: 15, account: '5000', description: 'Outbound freight', min: 2500, max: 6000, taxed: false },
+  ],
+  offering: [{ description: 'Precision shafts and housings, resold', quantity: [100, 250], price: [150, 210] }],
+  projects: [{ code: 'LSA-CELL', name: 'Lakeshore robot cell parts (synthetic)', customer: 0 }],
+  departments: [
+    { code: 'SLS', name: 'Sales (synthetic)' },
+    { code: 'WHS', name: 'Warehouse (synthetic)' },
+  ],
+  staff: [
+    { name: 'Dana Whitfield (synthetic)', department: 'SLS', monthly: 9800 },
+    { name: 'Marcus Lee (synthetic)', department: 'WHS', monthly: 5400 },
+  ],
+  overheads: [
+    { account: '6700', department: 'SLS', memo: 'Customer visits', min: 800, max: 2600 },
+    { account: '6900', department: 'SLS', memo: 'Bank fees', min: 40, max: 110 },
+  ],
+  payroll: false,
+};
 
 export const DEMO_PROFILES: readonly DemoProfile[] = [
   {
@@ -351,8 +407,8 @@ export const DEMO_PROFILES: readonly DemoProfile[] = [
       { name: 'Gewerbepark Leasing (synthetic)', terms: 0, account: '6200', description: 'Plant lease', min: 28000, max: 28000, taxed: true },
     ],
     offering: [
-      { description: 'Precision shafts', quantity: [400, 1200], price: [95, 140] },
-      { description: 'Machined housings', quantity: [150, 500], price: [210, 320] },
+      { description: 'Precision shafts', quantity: [200, 600], price: [95, 140] },
+      { description: 'Machined housings', quantity: [80, 250], price: [210, 320] },
     ],
     projects: [
       { code: 'RW-LINE', name: 'Rheinwerk line retrofit (synthetic)', customer: 0 },
@@ -377,6 +433,10 @@ export const DEMO_PROFILES: readonly DemoProfile[] = [
       { account: '6900', department: 'ADM', memo: 'Bank and FX charges', min: 120, max: 450 },
     ],
     payroll: false,
+    group: {
+      name: 'Brennholz Group (synthetic)',
+      subsidiaries: [{ profile: BRENNHOLZ_US, ownershipPercent: '100', rates: { closing: '0.9200', average: '0.9200', historical: '0.9300' }, supplies: { description: 'Precision parts supplied to the US subsidiary (synthetic)', min: 38000, max: 62000 }, settleAfterDays: 45 }],
+    },
   },
   {
     key: 'MARKET_RESEARCH',
@@ -481,6 +541,16 @@ export function demoProfile(key: string): DemoProfile | null {
   return DEMO_PROFILES.find((p) => p.key === key) ?? null;
 }
 
+/** A profile or a group's subsidiary, by key, with the group profile it belongs to. */
+export function demoProfileOrSubsidiary(key: string): { profile: DemoProfile; parent: DemoProfile | null } | null {
+  for (const p of DEMO_PROFILES) {
+    if (p.key === key) return { profile: p, parent: null };
+    const sub = p.group?.subsidiaries.find((s) => s.profile.key === key);
+    if (sub) return { profile: sub.profile, parent: p };
+  }
+  return null;
+}
+
 // ------------------------------------------------------------------ the synthetic label (DEMO-020, DEMO-021)
 
 const SYNTHETIC = /\(synthetic\b[^)]*\)/i;
@@ -506,6 +576,13 @@ export function demoLabelIssues(p: DemoProfile): string[] {
   for (const [kind, name] of named) if (!SYNTHETIC.test(name)) issues.push(`${kind} "${name}" must say (synthetic)`);
   for (const c of [...p.customers, ...p.vendors]) if (c.pan && !c.pan.startsWith('ZZZ')) issues.push(`"${c.name}" must use a made-up PAN starting ZZZ`);
   for (const s of p.staff) if (s.pan && !s.pan.startsWith('ZZZ')) issues.push(`"${s.name}" must use a made-up PAN starting ZZZ`);
+  if (p.group) {
+    if (!SYNTHETIC.test(p.group.name)) issues.push(`Group "${p.group.name}" must say (synthetic)`);
+    for (const sub of p.group.subsidiaries) {
+      issues.push(...demoLabelIssues(sub.profile));
+      if (!SYNTHETIC.test(sub.supplies.description)) issues.push(`Intercompany "${sub.supplies.description}" must say (synthetic)`);
+    }
+  }
   return issues;
 }
 
@@ -544,7 +621,7 @@ export interface DemoJournalPlan {
 }
 
 export interface DemoPlan {
-  profile: DemoProfileKey;
+  profile: DemoProfileKey | DemoSubsidiaryKey;
   /** The months covered, oldest first, ending with today's month. */
   months: string[];
   /** Fiscal years the books need, oldest first. */
@@ -644,7 +721,10 @@ export function demoPlan(p: DemoProfile, opts: { today: string; months?: number;
     invoices.push(...monthInvoices);
     if (p.cogsShare) {
       const sold = monthInvoices.reduce((s, i) => s.plus(i.lines.reduce((t, l) => t.plus(new D(l.quantity).times(l.unitPrice)), new D(0))), new D(0));
-      const cost = sold.times(p.cogsShare).toDecimalPlaces(2);
+      // Never more than the stock bought so far, so inventory does not go below zero.
+      const bought = bills.filter((b) => b.account === '1300').reduce((s, b) => s.plus(b.amount), new D(0));
+      const costed = journals.filter((j) => j.memo.startsWith('Cost of goods sold')).reduce((s, j) => s.plus(j.lines[0]!.debit!), new D(0));
+      const cost = D.min(sold.times(p.cogsShare).toDecimalPlaces(2), bought.minus(costed));
       if (cost.gt(0))
         journals.push({
           date: day(ym, 27),
@@ -694,4 +774,30 @@ function demoBudget(p: DemoProfile, months: string[], invoices: DemoInvoicePlan[
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([account, total]) => ({ account, annual: total.dividedBy(months.length).times(12).times(growth).dividedBy(1000).toDecimalPlaces(0).times(1000).toFixed(2) }));
   return { fiscalYear, growth: '8', lines };
+}
+
+// ------------------------------------------------------------------ the group (DEMO-006)
+
+export interface DemoIntercompanyPlan {
+  /** Each month the parent charges the subsidiary for parts: in the parent's currency, and the subsidiary's at the month's average rate. */
+  charges: { month: string; date: string; description: string; amount: string; toAmount: string; settleOn: string | null }[];
+  /** Translation rates for each month end that has passed, and for today's month. */
+  rates: { periodEnd: string; closing: string; average: string; historical: string }[];
+}
+
+const monthEnd = (ym: string) => new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7), 0)).toISOString().slice(0, 10);
+
+/** The intercompany charges, settlements and translation rates between a group parent and one subsidiary. */
+export function demoIntercompanyPlan(sub: DemoSubsidiary, opts: { today: string; months?: number; seed?: number }): DemoIntercompanyPlan {
+  const months = monthsBack(opts.today, opts.months ?? DEMO_MONTHS);
+  const rand = seededRandom((opts.seed ?? 20261128) + 7);
+  const charges = months.map((ym) => {
+    const date = [`${ym}-15`, opts.today].sort()[0]!;
+    const amount = new D(Math.round(sub.supplies.min + rand() * (sub.supplies.max - sub.supplies.min))).toFixed(2); // not money: a whole-unit draw, made decimal here
+    const toAmount = new D(amount).dividedBy(sub.rates.average).toDecimalPlaces(2).toFixed(2);
+    const due = addDays(date, sub.settleAfterDays);
+    return { month: ym, date, description: sub.supplies.description, amount, toAmount, settleOn: due <= opts.today ? due : null };
+  });
+  const rates = months.map((ym) => ({ periodEnd: monthEnd(ym), ...sub.rates }));
+  return { charges, rates };
 }

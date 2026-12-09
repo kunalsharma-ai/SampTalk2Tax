@@ -76,3 +76,35 @@ test('a new person explores a synthetic UK trading business', async () => {
   await page.getByRole('heading', { name: 'Demonstration organisation', exact: true }).waitFor();
   assert.deepEqual(consoleErrors, []);
 });
+
+test('a new person explores the synthetic manufacturing group and its consolidated statements (DEMO-006)', async () => {
+  consoleErrors = [];
+  await page.context().clearCookies();
+  await page.goto(`${WEB}/register`);
+  await page.getByLabel('Full name').fill('Gita Group');
+  await page.getByLabel('Email').fill(`e2e-demo-group-${randomUUID()}@example.test`);
+  await page.getByLabel('Password').fill('e2e-very-long-password');
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.waitForURL(/\/onboarding$/);
+  await page.goto(`${WEB}/onboarding/demo`);
+  const gm = page.getByTestId('demo-GLOBAL_MANUFACTURING');
+  await gm.getByText('Group of 2', { exact: true }).waitFor();
+  await gm.getByText(/Also builds Brennholz Precision Inc\. \(SYNTHETIC DATA\) \(USD\) and consolidates the group/).waitFor();
+  await gm.getByRole('button', { name: 'Create the Global manufacturing group demonstration' }).click();
+  await page.waitForURL(/\/orgs\/[0-9a-f-]{36}\/demo$/, { timeout: 300_000 });
+  await page.getByText('Ready', { exact: true }).waitFor();
+  const holds = page.getByRole('region', { name: 'What the demo holds' });
+  const rows = (await holds.locator('tbody tr').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim());
+  for (const label of ['Companies in the group 2', 'Intercompany charges 6']) assert.ok(rows.includes(label), `${label} in ${rows.join(' | ')}`);
+  const group = page.getByRole('region', { name: 'The demonstration group' });
+  await group.getByRole('cell', { name: 'Brennholz Precision Inc. (SYNTHETIC DATA)', exact: true }).waitFor();
+  await group.getByRole('cell', { name: '100%', exact: true }).waitFor();
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/demo-group.png`, fullPage: true });
+
+  await group.getByRole('link', { name: "Open the group's consolidated statements" }).click();
+  await page.waitForURL(/\/consolidation\/[0-9a-f-]{36}\?to=\d{4}-\d{2}-\d{2}$/);
+  await page.getByRole('heading', { name: 'Brennholz Group (synthetic)', exact: true }).waitFor();
+  await page.getByText('✓ Balanced', { exact: true }).first().waitFor({ timeout: 30_000 });
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/demo-group-consolidation.png`, fullPage: true });
+  assert.deepEqual(consoleErrors, []);
+});

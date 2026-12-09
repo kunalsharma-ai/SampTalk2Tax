@@ -35721,7 +35721,7 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/demo-profiles.ts",
         "packages/accounting-engine/test/demo-profiles.test.ts",
@@ -35730,9 +35730,10 @@
         "apps/web/src/app/onboarding/demo/page.tsx",
         "apps/web/src/app/orgs/[orgId]/demo/page.tsx",
         "apps/web/e2e/demo-organisations-flow.test.mjs",
-        "docs/DEMO_ORGANISATIONS.md"
+        "docs/DEMO_ORGANISATIONS.md",
+        "apps/web/src/app/orgs/[orgId]/consolidation/[groupId]/page.tsx"
       ],
-      "notes": "Brennholz Precision Group GmbH: one German manufacturer with export customers; no group consolidation is built."
+      "notes": "Brennholz Precision Group GmbH (EUR) with a wholly owned US subsidiary built as its own demo organisation, a consolidation group, intercompany accounts, monthly intercompany charges and settlements, and translation rates; the consolidated statements are balanced with both eliminations agreeing."
     },
     {
       "id": "DEMO-007",

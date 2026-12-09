@@ -11,7 +11,7 @@ months of synthetic books, to try Talk2Tax before (or alongside) their own books
 | US professional services company (Juniper Ridge Consulting LLC) | United States, USD | Hourly consulting fees, subcontractors as cost of sales, no sales tax charged on professional services |
 | UK trading business (Harbourside Trading Ltd) | United Kingdom, GBP | Stock bought into inventory, sales with 20% VAT, an EU customer zero-rated, cost of sales moved from inventory, VAT return settings |
 | UAE multinational subsidiary (Falconcrest Gulf FZ-LLC) | United Arab Emirates, AED | Services with 5% VAT, a monthly management fee from its made-up UK parent, an Omani customer zero-rated, VAT 201 settings (Dubai) |
-| Global manufacturing group (Brennholz Precision Group GmbH) | Germany, EUR | Steel and components into inventory, sales at 19% USt at home and 0% to customers in the US, France and Japan, three departments |
+| Global manufacturing group (Brennholz Precision Group GmbH) | Germany, EUR, with a US subsidiary in USD | Steel and components into inventory, sales at 19% USt at home and 0% to customers in the US, France and Japan, three departments; a wholly owned US sales subsidiary (Brennholz Precision Inc.) and the group's consolidated statements |
 | Market research agency (Lumen Insights Research) | India, INR | Research studies per project, respondent incentives and field partners as cost of sales, payroll |
 
 ## What is posted
@@ -42,6 +42,30 @@ the API), in date order:
   recommendations, worked out deterministically from these books, and links to the full assessment.
   The checks run once, so Alerts has something to show.
 
+## The group (DEMO-006)
+
+The manufacturing group builds two organisations, both owned by the person and both flagged as
+demonstrations, and counts as one of their three:
+
+- **Brennholz Precision Inc. (SYNTHETIC DATA)**, a Michigan sales subsidiary in USD, gets its own six
+  months of books from its own profile (customers, freight, warehouse lease, salary journals, bank
+  statement, budget, KPIs). Its demonstration page says which group it belongs to.
+- The parent gets a **consolidation group**, "Brennholz Group (synthetic)", in EUR, with the subsidiary
+  100% owned. Both companies get intercompany accounts (1260 Due from group companies, 2160 Due to group
+  companies, 4150 Intercompany sales, 5150 Intercompany purchases), set as the group's intercompany accounts.
+- Each month the parent charges the subsidiary for parts through the **intercompany ledger** (both sides
+  posted together, the USD amount at the month's average rate), and the subsidiary settles 45 days later
+  when that date has come.
+- Made-up **translation rates** (EUR per USD: closing and average 0.92, historical 0.93) are set for each
+  month end and for the day of the build, so the statements open on that day. Because the closing and
+  average rates are the same, both eliminations agree; the translation reserve comes from the historical
+  rate on share capital.
+- The demonstration page lists the companies and links to the consolidated statements; the
+  intercompany sales, purchases and balances are eliminated there.
+
+Engine: `demoIntercompanyPlan` and `demoProfileOrSubsidiary` in `demo-profiles.ts`. The consolidation page
+accepts `?to=YYYY-MM-DD` to open on a given date.
+
 ## Labelled synthetic (DEMO-020, DEMO-021)
 
 - The organisation is flagged `isDemo` (shown as **Synthetic demo data** on every page, linking to the
@@ -69,6 +93,7 @@ the API), in date order:
 - Tax set-up is for demonstration only and needs adviser review before anyone relies on it: the
   SAC codes, the non-GST rate for an unregistered freelancer, zero-rating of exports and the UAE
   parent's management fee left untaxed (reverse charge is not modelled) are simplifications.
-- No group consolidation is built for the manufacturing group: it is one German company with
-  export customers. Foreign customers are invoiced in the home currency.
+- Foreign customers are invoiced in the home currency. The group has one subsidiary, wholly owned, so
+  there is no non-controlling interest to show; transfer pricing of the parts is not modelled.
+- Cost of goods sold is capped at the stock bought so far, so inventory never goes below zero.
 - If a build stops part-way, what was posted is kept and the demonstration page says why.

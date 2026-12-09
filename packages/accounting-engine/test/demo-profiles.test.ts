@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEMO_PROFILE_KEYS, DEMO_PROFILES, demoLabelIssues, demoPlan, demoProfile, isSyntheticName } from '../src/demo-profiles';
+import { DEMO_PROFILE_KEYS, DEMO_PROFILES, demoIntercompanyPlan, demoLabelIssues, demoPlan, demoProfile, demoProfileOrSubsidiary, isSyntheticName } from '../src/demo-profiles';
 import { D } from '../src/money';
 
 const TODAY = '2026-11-28';
@@ -121,5 +121,49 @@ describe('demonstration plan', () => {
     expect(pay.annual).toBe(new D(367000).times(12).times('1.08').dividedBy(1000).toDecimalPlaces(0).times(1000).toFixed(2));
     expect(plan.budget.lines.every((l) => /^[456]/.test(l.account))).toBe(true);
     expect(plan.budget.lines.some((l) => l.account === '4200')).toBe(true);
+  });
+});
+
+describe('demonstration group (DEMO-006)', () => {
+  it('owns a labelled US subsidiary, found by its key with its parent', () => {
+    const group = demoProfile('GLOBAL_MANUFACTURING')!.group!;
+    expect(group.name).toBe('Brennholz Group (synthetic)');
+    const us = group.subsidiaries[0]!;
+    expect(us.profile).toMatchObject({ key: 'GLOBAL_MANUFACTURING_US', countryCode: 'US', currency: 'USD', orgName: 'Brennholz Precision Inc. (SYNTHETIC DATA)' });
+    expect(demoLabelIssues(us.profile)).toEqual([]);
+    expect(demoProfileOrSubsidiary('GLOBAL_MANUFACTURING_US')).toEqual({ profile: us.profile, parent: demoProfile('GLOBAL_MANUFACTURING') });
+    expect(demoProfileOrSubsidiary('UK_TRADING')?.parent).toBeNull();
+    expect(demoProfile('GLOBAL_MANUFACTURING_US')).toBeNull();
+    const bad = { ...demoProfile('GLOBAL_MANUFACTURING')!, group: { ...group, subsidiaries: [{ ...us, profile: { ...us.profile, orgName: 'Brennholz Precision Inc.' } }] } };
+    expect(demoLabelIssues(bad)).toContain('Organisation "Brennholz Precision Inc." must end with (SYNTHETIC DATA)');
+  });
+
+  it('charges the subsidiary monthly at the average rate, settles after 45 days and gives each month end its rates', () => {
+    const us = demoProfile('GLOBAL_MANUFACTURING')!.group!.subsidiaries[0]!;
+    const plan = demoIntercompanyPlan(us, { today: TODAY });
+    expect(plan.charges.map((c) => c.date)).toEqual(['2026-06-15', '2026-07-15', '2026-08-15', '2026-09-15', '2026-10-15', '2026-11-15']);
+    for (const c of plan.charges) {
+      expect(new D(c.amount).gte(38000) && new D(c.amount).lte(62000)).toBe(true);
+      expect(c.toAmount).toBe(new D(c.amount).dividedBy('0.9200').toDecimalPlaces(2).toFixed(2));
+    }
+    expect(plan.charges.map((c) => c.settleOn)).toEqual(['2026-07-30', '2026-08-29', '2026-09-29', '2026-10-30', null, null]);
+    expect(plan.rates.map((r) => r.periodEnd)).toEqual(['2026-06-30', '2026-07-31', '2026-08-31', '2026-09-30', '2026-10-31', '2026-11-30']);
+    expect(plan.rates[0]).toMatchObject({ closing: '0.9200', average: '0.9200', historical: '0.9300' });
+    expect(demoIntercompanyPlan(us, { today: TODAY })).toEqual(plan);
+  });
+});
+
+describe('stock in the demonstrations', () => {
+  it.each(DEMO_PROFILES.filter((p) => p.cogsShare).map((p) => p.key))('never costs more goods than %s has bought', (key) => {
+    const plan = demoPlan(demoProfile(key)!, { today: TODAY });
+    let stock = new D(0);
+    const events = [
+      ...plan.bills.filter((b) => b.account === '1300').map((b) => ({ date: b.date, order: 0, amount: new D(b.amount) })),
+      ...plan.journals.filter((j) => j.memo.startsWith('Cost of goods sold')).map((j) => ({ date: j.date, order: 1, amount: new D(j.lines[0]!.debit!).negated() })),
+    ].sort((a, b) => a.date.localeCompare(b.date) || a.order - b.order);
+    for (const e of events) {
+      stock = stock.plus(e.amount);
+      expect(stock.gte(0)).toBe(true);
+    }
   });
 });

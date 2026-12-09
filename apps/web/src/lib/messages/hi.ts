@@ -247,6 +247,7 @@ export const hi: Record<string, string> = {
   '+ New organisation…': '+ नया संगठन…',
   'Synthetic demo data': 'कृत्रिम डेमो डेटा',
   '+ Demonstration organisation…': '+ डेमो संगठन…',
+  'The demonstration group': 'डेमो समूह',
   'What the demo holds': 'डेमो में क्या है',
   'Reports to start with': 'शुरुआत के लिए रिपोर्ट',
   'What the books suggest': 'बहियाँ क्या सुझाती हैं',
