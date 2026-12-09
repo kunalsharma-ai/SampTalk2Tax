@@ -23,6 +23,21 @@ export function useOrgFlags(orgId: string | undefined) {
   return useQuery({ queryKey: ['org-flags', orgId], queryFn: () => api<Record<string, boolean>>(`/v1/orgs/${orgId}/flags`), enabled: !!orgId, staleTime: 60_000 });
 }
 
+export interface ModuleChoice {
+  countryCode: string;
+  canManage: boolean;
+  modules: { key: string; label: string; description: string; required: boolean; on: boolean }[];
+  hidden: string[];
+  suggestions: { key: string; reason: string }[];
+  profileSet: boolean;
+  updatedAt: string | null;
+}
+
+/** The modules the organisation turned off (NAV-048), for the menu. */
+export function useOrgModules(orgId: string | undefined) {
+  return useQuery({ queryKey: ['org-modules', orgId], queryFn: () => api<ModuleChoice>(`/v1/orgs/${orgId}/modules`), enabled: !!orgId, staleTime: 60_000 });
+}
+
 export interface Runner { name: string; intervalSeconds: number; runs: number; failures: number; skipped: number; lastStartedAt: string | null; lastFinishedAt: string | null; lastMs: number | null; lastError: string | null; running: boolean; state: 'OFF' | 'WAITING' | 'OK' | 'FAILING' | 'LATE' }
 export interface RouteStat { route?: string; requests: number; clientErrors: number; serverErrors: number; p50Ms: number | null; p95Ms: number | null }
 export interface SystemHealth {

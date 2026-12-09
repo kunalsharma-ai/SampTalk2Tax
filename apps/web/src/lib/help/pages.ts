@@ -1221,6 +1221,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Owners and admins choose Keep or Delete after a number of days for each kind of working data. Anything older is deleted each day; Apply now runs it straight away.',
     where: 'Governance. Each run that deleted something is listed, and every change is in the audit trail.',
   },
+  'settings/modules': {
+    what: 'The parts of Talk2Tax this organisation uses: Sales, Purchases, Banking, Expenses, Payroll (India), Tax and Planning can each be turned off, so the menu shows only what the business needs. Overview, Accounting, Reports and Governance are always on.',
+    how: 'An owner or admin unticks a module and saves. It leaves the menu and the command palette for everyone in the organisation; its records stay, and links to its pages still work, so turning it back on loses nothing. With a business profile in organisation setup, the page suggests what a business like yours often leaves off.',
+    where: 'Governance. Each change is in the audit trail.',
+  },
   'settings/communication': {
     what: 'What Talk2Tax may email to your customers and vendors: whether automations may email them at all, and every contact who opted out of email.',
     how: 'Owners and admins choose whether automations may email contacts. Record an opt-out, or that a contact wants email again, on the customer\'s or vendor\'s page, with the reason. A contact who opted out is never emailed, and an AI-drafted reminder goes only after a person approves it.',

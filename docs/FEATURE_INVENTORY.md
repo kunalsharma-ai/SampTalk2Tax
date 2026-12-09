@@ -1585,7 +1585,7 @@ Part 45 · M1 · priority P1 · depends on: DS
 | NAV-045 |  | capability | Super Admin | Not started |
 | NAV-046 |  | rule | Use nested navigation and progressive disclosure | Implemented |
 | NAV-047 |  | rule | Do not overwhelm users by showing all modules simultaneously | Implemented |
-| NAV-048 |  | rule | Allow organizations to enable only the modules relevant to them | Not started |
+| NAV-048 |  | rule | Allow organizations to enable only the modules relevant to them | Tested |
 
 ## Design system
 

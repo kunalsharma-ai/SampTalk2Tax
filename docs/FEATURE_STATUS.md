@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 471 |
+| Not started | 470 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 22 |
-| Tested | 797 |
+| Tested | 798 |
 | Integration pending | 14 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -64,7 +64,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Testing and quality assurance | M1 | 31 | 0 | 31 |
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
-| Navigation structure | M1 | 48 | 32 | 16 |
+| Navigation structure | M1 | 48 | 31 | 17 |
 | Design system | M1 | 36 | 33 | 3 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
@@ -11595,6 +11595,22 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Notes: Sidebar only shows modules that exist today.
 - Evidence:
   - apps/web/src
+
+### NAV-048 — Allow organizations to enable only the modules relevant to them
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Owners and admins turn Sales, Purchases, Banking, Expenses, Payroll (India), Tax or Planning off; the menu and command palette drop them for everyone. Overview, Accounting, Reports and Governance are always on. Records and links stay. Suggestions from the setup profile; changes audited.
+- Evidence:
+  - packages/accounting-engine/src/modules.ts
+  - packages/accounting-engine/test/modules.test.ts
+  - apps/api/src/modules/modules.service.ts
+  - apps/api/test/modules.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/settings/modules/page.tsx
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+  - apps/web/e2e/modules-flow.test.mjs
+  - docs/MODULES.md
 
 ### DS-003 — Command palette
 
