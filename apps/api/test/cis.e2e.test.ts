@@ -117,6 +117,8 @@ describe('Construction Industry Scheme', () => {
   it('takes deductions from bills on the amount less materials, moving them to CIS deductions payable', async () => {
     const month = (await ctx.http().get(`${C}/month?month=${M.key}`).set(owner.auth).expect(200)).body;
     expect(month.month).toMatchObject({ key: M.key, from: M.from, to: M.to });
+    expect((await ctx.http().get(`${C}/month?month=${M.key}&month=${M.key}`).set(owner.auth)).status).toBeGreaterThanOrEqual(400);
+    expect((await ctx.http().get(`${C}/month?month=2026-13`).set(owner.auth)).status).toBeGreaterThanOrEqual(400);
     expect(month.waiting.map((w: { name: string; deductionWithoutMaterials: string }) => [w.name, w.deductionWithoutMaterials]).sort()).toEqual([
       ['Amp Electrical', '60.00'],
       ['Bricks and Mortar Ltd', '200.00'],

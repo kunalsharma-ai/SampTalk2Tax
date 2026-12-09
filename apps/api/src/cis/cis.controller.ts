@@ -16,8 +16,10 @@ const SubcontractorBody = z
 const DeductBody = z.object({ materials: money.default('0'), date }).strict();
 const FileBody = z.object({ filedOn: date, reference: z.string().max(100).default('') }).strict();
 
-function monthKey(v: string | undefined) {
+function monthKey(v: unknown): string | undefined {
   if (v === undefined) return undefined;
+  // A query string can arrive as an array (?month=a&month=b): only a plain string is a month.
+  if (typeof v !== 'string' || Array.isArray(v)) throw new DomainError('VALIDATION_FAILED', 'A tax month is YYYY-MM, the month it ends in');
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(v)) throw new DomainError('VALIDATION_FAILED', 'A tax month is YYYY-MM, the month it ends in');
   return v;
 }
