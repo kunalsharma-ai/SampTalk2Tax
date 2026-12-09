@@ -13,7 +13,7 @@ import { CommandPalette } from './command-palette';
 import { can } from '@/lib/types';
 import type { DataRegion, SubscriptionAccess } from '@/lib/types';
 import { useAnnouncements, useMeWithRole } from '@/lib/admin';
-import { useOrgFlags } from '@/lib/operations';
+import { useOrgFlags, useOrgModules } from '@/lib/operations';
 import { MaintenanceBanner } from './maintenance-banner';
 import { PageHelp } from './help';
 import { TwoStepSignInCard } from './two-step-sign-in';
@@ -28,12 +28,13 @@ export function Shell({ children }: { children: ReactNode }) {
   const me = useMeWithRole();
   const announcements = useAnnouncements();
   const flags = useOrgFlags(org ? orgId : undefined);
+  const modules = useOrgModules(org && org.role !== 'EMPLOYEE' ? orgId : undefined);
   const base = `/orgs/${orgId}`;
   // Moments are shown in the organisation's time zone unless the person chose their own.
   setOrganisationTimeZone(org?.timeZone ?? null);
 
   const elsewhere = org && org.dataRegion && !org.dataRegion.here ? org.dataRegion : null;
-  const navGroups = navFor(org, flags.data);
+  const navGroups = navFor(org, flags.data, modules.data?.hidden);
   const role = org?.role;
   const paletteAllowed = useCallback((perm: string) => can(role, perm), [role]);
   const longer = navGroups.flatMap((g) => g.items.map((i) => i.href)).filter(Boolean);
