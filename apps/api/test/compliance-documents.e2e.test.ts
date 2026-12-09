@@ -34,34 +34,35 @@ beforeAll(async () => {
   org = await createOrg(ctx, owner, { name: 'Compliance Docs Pvt Ltd' });
   await ctx.http().post(`${org.base}/members`).set(owner.auth).send({ email: viewer.email, role: 'VIEWER' }).expect(201);
   await ctx.http().post(`${org.base}/members`).set(owner.auth).send({ email: employee.email, role: 'EMPLOYEE' }).expect(201);
-  for (const m of [3, 2, 1].map(monthOf)) await ctx.http().post(`${org.base}/periods/fiscal-years`).set(owner.auth).send({ fiscalYear: fiscalYearForDate(`${m}-01`, 4) });
-  await ctx.http().put(`${org.base}/gst/registration`).set(owner.auth).send({ gstin: synthetic('29', 'ZZZCD0001Z'), legalName: 'Compliance Docs Pvt Ltd', effectiveFrom: `${monthOf(3)}-01` }).expect(200);
-  for (const back of [2, 1]) await ctx.http().post(`${org.base}/compliance/filings`).set(owner.auth).send({ key: `GSTR1:${monthOf(back)}`, filedOn: `${monthOf(back - 1)}-10`, reference: `ARN${back}` }).expect(201);
+  for (const m of [4, 3, 2].map(monthOf)) await ctx.http().post(`${org.base}/periods/fiscal-years`).set(owner.auth).send({ fiscalYear: fiscalYearForDate(`${m}-01`, 4) });
+  await ctx.http().put(`${org.base}/gst/registration`).set(owner.auth).send({ gstin: synthetic('29', 'ZZZCD0001Z'), legalName: 'Compliance Docs Pvt Ltd', effectiveFrom: `${monthOf(4)}-01` }).expect(200);
+  // Filed returns are a month or more old, so their filing dates have always passed.
+  for (const back of [3, 2]) await ctx.http().post(`${org.base}/compliance/filings`).set(owner.auth).send({ key: `GSTR1:${monthOf(back)}`, filedOn: `${monthOf(back - 1)}-10`, reference: `ARN${back}` }).expect(201);
 });
 afterAll(async () => ctx?.app.close());
 
 describe('compliance documents', () => {
   it('keeps acknowledgements against returns and finds the filed returns missing theirs', async () => {
     const obligations = (await ctx.http().get(`${org.base}/compliance/documents/obligations`).set(owner.auth).expect(200)).body as { key: string; expects: string; status: string }[];
-    expect(obligations.find((o) => o.key === `GSTR1:${monthOf(2)}`)).toMatchObject({ expects: 'ACKNOWLEDGEMENT', status: 'DONE' });
+    expect(obligations.find((o) => o.key === `GSTR1:${monthOf(3)}`)).toMatchObject({ expects: 'ACKNOWLEDGEMENT', status: 'DONE' });
 
-    const ack = await add({ kind: 'ACKNOWLEDGEMENT', obligationKey: `GSTR1:${monthOf(2)}`, title: 'GSTR-1 acknowledgement', reference: 'AA2911260000001' });
-    expect(ack).toMatchObject({ reference: 'CD-001', obligation: { key: `GSTR1:${monthOf(2)}`, name: expect.stringContaining('GSTR-1') }, status: 'ACTIVE', canManage: true });
-    const fyEnd = Number(monthOf(2).slice(5, 7)) >= 4 ? Number(monthOf(2).slice(0, 4)) + 1 : Number(monthOf(2).slice(0, 4));
+    const ack = await add({ kind: 'ACKNOWLEDGEMENT', obligationKey: `GSTR1:${monthOf(3)}`, title: 'GSTR-1 acknowledgement', reference: 'AA2911260000001' });
+    expect(ack).toMatchObject({ reference: 'CD-001', obligation: { key: `GSTR1:${monthOf(3)}`, name: expect.stringContaining('GSTR-1') }, status: 'ACTIVE', canManage: true });
+    const fyEnd = Number(monthOf(3).slice(5, 7)) >= 4 ? Number(monthOf(3).slice(0, 4)) + 1 : Number(monthOf(3).slice(0, 4));
     expect(ack.retainUntil).toBe(`${fyEnd + 8}-03-31`);
     await upload(owner, ack.id, 'ack.pdf').expect(201);
-    const empty = await add({ kind: 'ACKNOWLEDGEMENT', obligationKey: `GSTR1:${monthOf(1)}`, title: 'GSTR-1 acknowledgement (to scan)' });
+    const empty = await add({ kind: 'ACKNOWLEDGEMENT', obligationKey: `GSTR1:${monthOf(2)}`, title: 'GSTR-1 acknowledgement (to scan)' });
     const cert = await add({ kind: 'REGISTRATION', title: 'GST registration certificate (REG-06)' });
     expect(cert).toMatchObject({ obligation: null, retainUntil: null });
 
     const gaps = (await ctx.http().get(`${org.base}/compliance/documents/gaps`).set(viewer.auth).expect(200)).body as { done: number; complete: number; items: Gap[] };
-    expect(gaps.items.find((g) => g.key === `GSTR1:${monthOf(2)}`)).toBeUndefined();
-    expect(gaps.items.find((g) => g.key === `GSTR1:${monthOf(1)}`)).toMatchObject({ needs: 'ACKNOWLEDGEMENT', needsLabel: 'Acknowledgement', emptyRecord: true });
+    expect(gaps.items.find((g) => g.key === `GSTR1:${monthOf(3)}`)).toBeUndefined();
+    expect(gaps.items.find((g) => g.key === `GSTR1:${monthOf(2)}`)).toMatchObject({ needs: 'ACKNOWLEDGEMENT', needsLabel: 'Acknowledgement', emptyRecord: true });
     expect(gaps.done - gaps.complete).toBe(gaps.items.length);
 
     await upload(owner, empty.id, 'ack-2.pdf').expect(201);
     const after = (await ctx.http().get(`${org.base}/compliance/documents/gaps`).set(owner.auth).expect(200)).body as { items: Gap[] };
-    expect(after.items.find((g) => g.key === `GSTR1:${monthOf(1)}`)).toBeUndefined();
+    expect(after.items.find((g) => g.key === `GSTR1:${monthOf(2)}`)).toBeUndefined();
 
     const list = (await ctx.http().get(`${org.base}/compliance/documents`).set(viewer.auth).expect(200)).body as { canManage: boolean; items: Doc[] };
     expect(list.canManage).toBe(false);
@@ -69,7 +70,7 @@ describe('compliance documents', () => {
     expect(list.items.find((d) => d.id === ack.id)!.files.map((f) => f.fileName)).toEqual(['ack.pdf']);
     const byKind = (await ctx.http().get(`${org.base}/compliance/documents`).query({ kind: 'REGISTRATION' }).set(owner.auth).expect(200)).body as { items: Doc[] };
     expect(byKind.items.map((d) => d.id)).toEqual([cert.id]);
-    const byKey = (await ctx.http().get(`${org.base}/compliance/documents`).query({ key: `GSTR1:${monthOf(2)}` }).set(owner.auth).expect(200)).body as { items: Doc[] };
+    const byKey = (await ctx.http().get(`${org.base}/compliance/documents`).query({ key: `GSTR1:${monthOf(3)}` }).set(owner.auth).expect(200)).body as { items: Doc[] };
     expect(byKey.items.map((d) => d.id)).toEqual([ack.id]);
   });
 
@@ -86,7 +87,7 @@ describe('compliance documents', () => {
   });
 
   it('checks the link, permissions and country', async () => {
-    expect((await ctx.http().post(`${org.base}/compliance/documents`).set(owner.auth).send({ kind: 'REGISTRATION', obligationKey: `GSTR1:${monthOf(2)}`, title: 'X' }).expect(422)).body.error).toBe('REGISTRATION_NOT_LINKED');
+    expect((await ctx.http().post(`${org.base}/compliance/documents`).set(owner.auth).send({ kind: 'REGISTRATION', obligationKey: `GSTR1:${monthOf(3)}`, title: 'X' }).expect(422)).body.error).toBe('REGISTRATION_NOT_LINKED');
     expect((await ctx.http().post(`${org.base}/compliance/documents`).set(owner.auth).send({ kind: 'ACKNOWLEDGEMENT', obligationKey: 'GSTR1:2001-01', title: 'X' }).expect(422)).body.error).toBe('UNKNOWN_OBLIGATION');
     await ctx.http().post(`${org.base}/compliance/documents`).set(owner.auth).send({ kind: 'NOPE', title: 'X' }).expect(400);
     await ctx.http().post(`${org.base}/compliance/documents`).set(viewer.auth).send({ kind: 'OTHER', title: 'X' }).expect(403);
