@@ -48,6 +48,8 @@ import { CashFlowNetworkService } from './financial-visuals/cash-flow-network.se
 import { FinancialLandscapeService } from './financial-visuals/financial-landscape.service';
 import { RevenueGlobeService } from './financial-visuals/revenue-globe.service';
 import { DemoOrganisationsService } from './demo-organisations/demo-organisations.service';
+import { ModulesController } from './modules/modules.controller';
+import { ModulesService } from './modules/modules.service';
 import { DemoOrganisationsController, DemoOrganisationSummaryController } from './demo-organisations/demo-organisations.controller';
 import { FinancialTimelineService } from './financial-visuals/financial-timeline.service';
 import { RiskMonitorService } from './financial-visuals/risk-monitor.service';
@@ -520,6 +522,7 @@ export class AppModule {
         RevenueGlobeController,
         DemoOrganisationsController,
         DemoOrganisationSummaryController,
+        ModulesController,
         RoleDashboardsController,
         RiskMonitorController,
         BankFeedsController,
@@ -731,6 +734,7 @@ export class AppModule {
         FinancialLandscapeService,
         RevenueGlobeService,
         DemoOrganisationsService,
+        ModulesService,
         RoleDashboardsService,
         RiskMonitorService,
         DocumentsService,

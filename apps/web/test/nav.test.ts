@@ -37,3 +37,17 @@ describe('feature flags in the menu', () => {
     expect(items).toContain('/planning/budgets');
   });
 });
+
+describe('modules the organisation turned off (NAV-048)', () => {
+  const groups = (hidden?: string[]) => navFor({ role: 'OWNER', countryCode: 'IN' }, undefined, hidden).map((g) => g.group);
+  it('leave the menu, and nothing else does', () => {
+    expect(groups()).toContain('Payroll');
+    const without = groups(['Payroll', 'Planning']);
+    expect(without).not.toContain('Payroll');
+    expect(without).not.toContain('Planning');
+    expect(without).toEqual(groups().filter((g) => g !== 'Payroll' && g !== 'Planning'));
+  });
+  it('always lists the Modules page itself', () => {
+    expect(navFor({ role: 'VIEWER', countryCode: 'GB' }).flatMap((g) => g.items.map((i) => i.href))).toContain('/settings/modules');
+  });
+});
