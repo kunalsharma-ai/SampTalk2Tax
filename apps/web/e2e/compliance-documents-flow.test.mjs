@@ -63,23 +63,24 @@ test('Compliance documents lists missing acknowledgements and files one', async 
   await page.waitForURL(/\/orgs\/[0-9a-f-]{36}$/);
   const base = page.url();
   const B = `/v1/orgs/${base.split('/orgs/')[1]}`;
-  for (const fy of new Set([3, 2, 1].map((b) => fiscalYear(monthOf(b))))) await call(`${B}/periods/fiscal-years`, { fiscalYear: fy });
-  await must(call(`${B}/gst/registration`, { gstin: gstin('29ZZZCD9001Z1Z'), legalName: 'E2E Compliance Documents Co', effectiveFrom: `${monthOf(3)}-01` }, 'PUT'));
-  for (const back of [2, 1]) await must(call(`${B}/compliance/filings`, { key: `GSTR1:${monthOf(back)}`, filedOn: `${monthOf(back - 1)}-10`, reference: `ARN${back}` }));
+  for (const fy of new Set([4, 3, 2].map((b) => fiscalYear(monthOf(b))))) await call(`${B}/periods/fiscal-years`, { fiscalYear: fy });
+  await must(call(`${B}/gst/registration`, { gstin: gstin('29ZZZCD9001Z1Z'), legalName: 'E2E Compliance Documents Co', effectiveFrom: `${monthOf(4)}-01` }, 'PUT'));
+  // Filed returns are a month or more old, so no filing date falls after today early in the month.
+  for (const back of [3, 2]) await must(call(`${B}/compliance/filings`, { key: `GSTR1:${monthOf(back)}`, filedOn: `${monthOf(back - 1)}-10`, reference: `ARN${back}` }));
   consoleErrors.length = 0;
 
   await page.goto(`${base}/tax/compliance-documents`);
   await page.getByRole('heading', { name: 'Compliance documents' }).waitFor();
   const missing = page.getByRole('table', { name: 'Missing documents' });
-  const row = missing.getByRole('row').filter({ hasText: 'GSTR-1' }).filter({ hasText: label(monthOf(1)) });
+  const row = missing.getByRole('row').filter({ hasText: 'GSTR-1' }).filter({ hasText: label(monthOf(2)) });
   assert.match(await row.innerText(), /Acknowledgement/);
-  await missing.getByRole('row').filter({ hasText: 'GSTR-1' }).filter({ hasText: label(monthOf(2)) }).waitFor();
+  await missing.getByRole('row').filter({ hasText: 'GSTR-1' }).filter({ hasText: label(monthOf(3)) }).waitFor();
   await page.getByText('0 of 2 returns filed and payments made in the last year have their acknowledgement or challan on file.').waitFor();
 
   await row.getByRole('button', { name: 'Add acknowledgement' }).click();
   const form = page.getByRole('region', { name: 'Add a compliance document' });
   assert.equal(await form.getByLabel('Kind of document').inputValue(), 'ACKNOWLEDGEMENT');
-  assert.match(await form.getByLabel('Title').inputValue(), new RegExp(`GSTR-1.*${label(monthOf(1))}: acknowledgement`));
+  assert.match(await form.getByLabel('Title').inputValue(), new RegExp(`GSTR-1.*${label(monthOf(2))}: acknowledgement`));
   await form.getByLabel('Reference').fill('AA2911260012345');
   await form.getByRole('button', { name: 'Add document' }).click();
   await page.waitForURL(/\/tax\/compliance-documents\/[0-9a-f-]{36}$/);
@@ -89,7 +90,7 @@ test('Compliance documents lists missing acknowledgements and files one', async 
 
   await page.getByRole('link', { name: 'All documents' }).click();
   await page.getByText('1 of 2 returns filed and payments made in the last year have their acknowledgement or challan on file.').waitFor();
-  assert.equal(await missing.getByRole('row').filter({ hasText: label(monthOf(1)) }).count(), 0);
+  assert.equal(await missing.getByRole('row').filter({ hasText: label(monthOf(2)) }).count(), 0);
   const onFile = page.getByRole('table', { name: 'Documents on file' });
   assert.match(await onFile.innerText(), /CD-001[\s\S]*AA2911260012345[\s\S]*Acknowledgement[\s\S]*gstr1-ack\.pdf/);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/compliance-documents.png`, fullPage: true });
