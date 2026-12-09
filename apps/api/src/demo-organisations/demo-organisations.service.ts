@@ -1,7 +1,8 @@
 import { HttpStatus, Injectable, Logger } from '@nestjs/common';
-import { D, DEMO_ORGS_PER_PERSON, DEMO_PROFILES, demoLabelIssues, demoPlan, demoProfile, fiscalYearForDate, spreadEvenly, type DemoProfile } from '@talk2tax/accounting-engine';
+import { D, DEMO_ORGS_PER_PERSON, DEMO_PROFILE_KEYS, DEMO_PROFILES, demoIntercompanyPlan, demoLabelIssues, demoPlan, demoProfile, demoProfileOrSubsidiary, fiscalYearForDate, spreadEvenly, type DemoProfile } from '@talk2tax/accounting-engine';
 import { hasPermission } from '@talk2tax/security';
 import { gstinCheckCharacter, vatJurisdiction } from '@talk2tax/tax-engine';
+import { AccountsService } from '../accounts/accounts.service';
 import { AlertsService } from '../alerts/alerts.service';
 import { AuditService } from '../audit/audit.service';
 import type { AuthUser, OrgContext } from '../auth/decorators';
@@ -14,6 +15,8 @@ import { DomainError } from '../common/errors';
 import { PrismaService } from '../common/prisma.service';
 import { runAsSystem, runInOrg } from '../common/tenant-context';
 import { ComplianceService } from '../compliance/compliance.service';
+import { ConsolidationService } from '../consolidation/consolidation.service';
+import { IntercompanyService } from '../consolidation/intercompany.service';
 import { ContactsService } from '../contacts/contacts.service';
 import { CountryModulesService } from '../country-modules/country-modules.service';
 import { demoOrganisations } from '../db/collections/demo-organisations';
@@ -44,6 +47,7 @@ function describe(p: DemoProfile) {
     staff: p.staff.length,
     payroll: p.payroll,
     salesTax: p.taxRate?.name ?? null,
+    group: p.group ? { name: p.group.name, companies: p.group.subsidiaries.map((x) => ({ orgName: x.profile.orgName, countryCode: x.profile.countryCode, currency: x.profile.currency, ownershipPercent: x.ownershipPercent })) } : null,
   };
 }
 
@@ -108,15 +112,19 @@ export class DemoOrganisationsService {
     private readonly kpis: KpisService,
     private readonly alerts: AlertsService,
     private readonly cfo: CfoService,
+    private readonly accounts: AccountsService,
+    private readonly consolidation: ConsolidationService,
+    private readonly intercompany: IntercompanyService,
   ) {}
 
   profiles() {
     return { profiles: DEMO_PROFILES.map(describe), perPerson: DEMO_ORGS_PER_PERSON };
   }
 
-  /** The demonstration organisations this person asked for (their own rows only). */
-  private mine(userId: string) {
-    return runAsSystem(() => this.store.collection(demoOrganisations).find({ createdById: userId }));
+  /** The demonstration organisations this person asked for (their own rows only; a group's subsidiaries come with it and do not count). */
+  private async mine(userId: string) {
+    const rows = await runAsSystem(() => this.store.collection(demoOrganisations).find({ createdById: userId }));
+    return rows.filter((r) => (DEMO_PROFILE_KEYS as readonly string[]).includes(r.profile));
   }
 
   async create(user: AuthUser, profileKey: string) {
@@ -126,6 +134,12 @@ export class DemoOrganisationsService {
     if (issues.length) throw new DomainError('DEMO_NOT_LABELLED', issues[0]!, HttpStatus.INTERNAL_SERVER_ERROR);
     const already = await this.mine(user.id);
     if (already.length >= DEMO_ORGS_PER_PERSON) throw new DomainError('DEMO_LIMIT', `You already have ${DEMO_ORGS_PER_PERSON} demonstration organisations`, HttpStatus.CONFLICT);
+    const made = await this.buildOne(user, profile, profile.group ? (orgId, counts) => this.buildGroup(orgId, user, profile, counts) : undefined);
+    return runInOrg(made.orgId, () => this.summaryFor(made.orgId, null));
+  }
+
+  /** Makes one demonstration organisation and its books; `after` adds what depends on the books being there (a group). */
+  private async buildOne(user: AuthUser, profile: DemoProfile, after?: (orgId: string, counts: Record<string, number>) => Promise<void>): Promise<{ orgId: string; failure: string | null }> {
     const org = await this.orgs.create(user.id, {
       name: profile.orgName,
       legalName: profile.legalName,
@@ -135,12 +149,14 @@ export class DemoOrganisationsService {
       chartTemplate: 'GENERIC_SMB',
       isDemo: true,
     });
-    return runInOrg(org.id, async () => {
+    let failure: string | null = null;
+    await runInOrg(org.id, async () => {
       const record = await this.store
         .collection(demoOrganisations)
         .insertOne({ profile: profile.key, status: 'BUILDING', counts: {}, failure: null, createdById: user.id, createdAt: new Date(), finishedAt: null });
       try {
         const counts = await this.build(org.id, user, profile);
+        if (after) await after(org.id, counts);
         await this.store.collection(demoOrganisations).updateOne({ id: record.id }, { $set: { status: 'READY', counts, finishedAt: new Date() } });
         await this.prisma.$transaction((tx) =>
           this.audit.append(tx, {
@@ -154,11 +170,73 @@ export class DemoOrganisationsService {
         );
       } catch (e) {
         const message = (e as Error).message?.slice(0, 500) || 'The build stopped';
+        failure = message;
         this.log.error(`Demonstration organisation ${org.id} (${profile.key}) stopped: ${message}`);
         await this.store.collection(demoOrganisations).updateOne({ id: record.id }, { $set: { status: 'FAILED', failure: message, finishedAt: new Date() } });
       }
-      return this.summaryFor(org.id, null);
     });
+    return { orgId: org.id, failure };
+  }
+
+  /**
+   * A group (DEMO-006): each subsidiary is built as its own demonstration organisation, then the parent
+   * gets a consolidation group with intercompany accounts in every company, the subsidiaries' ownership
+   * and made-up translation rates, and a month of intercompany parts charges each month, settled after
+   * the agreed days. The consolidation then eliminates them like any other group's.
+   */
+  private async buildGroup(parentId: string, user: AuthUser, p: DemoProfile, counts: Record<string, number>) {
+    const actor = { id: user.id };
+    const today = todayIso();
+    const parent: OrgContext = { id: parentId, role: 'OWNER', functionalCurrency: p.currency, fiscalYearStartMonth: p.fiscalYearStartMonth };
+    const group = await this.consolidation.create(parent, actor, { name: p.group!.name, currency: p.currency });
+    const ic = { receivable: '1260', payable: '2160', revenue: '4150', expense: '5150' };
+    const addIcAccounts = (orgId: string) =>
+      runInOrg(orgId, async () => {
+        const parents = Object.fromEntries((await this.prisma.account.findMany({ where: { orgId, code: { in: ['1100', '2000', '4000'] } } })).map((x) => [x.code, x.id]));
+        for (const [code, name, type, parentCode] of [
+          [ic.receivable, 'Due from group companies', 'ASSET', '1100'],
+          [ic.payable, 'Due to group companies', 'LIABILITY', '2000'],
+          [ic.revenue, 'Intercompany sales', 'REVENUE', '4000'],
+          [ic.expense, 'Intercompany purchases', 'EXPENSE', null],
+        ] as const)
+          await this.accounts.create(orgId, user.id, { code, name, type, parentId: parentCode ? (parents[parentCode] ?? null) : null, isPostable: true });
+      });
+    await addIcAccounts(parentId);
+    await this.consolidation.setIntercompanyAccounts(parent, actor, group.id, parentId, ic);
+    counts.groupCompanies = 1;
+    counts.intercompanyCharges = 0;
+    counts.intercompanySettlements = 0;
+    for (const sub of p.group!.subsidiaries) {
+      const made = await this.buildOne(user, sub.profile);
+      if (made.failure) throw new Error(`${sub.profile.orgName}: ${made.failure}`);
+      const subId = made.orgId;
+      await addIcAccounts(subId);
+      await this.consolidation.addMember(parent, actor, group.id, subId);
+      await this.consolidation.setOwnership(parent, actor, group.id, subId, sub.ownershipPercent);
+      await this.consolidation.setIntercompanyAccounts(parent, actor, group.id, subId, ic);
+      counts.groupCompanies++;
+      const plan = demoIntercompanyPlan(sub, { today });
+      // A rate for each month end, and for today, so the statements open on today's date as well.
+      for (const r of [...plan.rates, { ...sub.rates, periodEnd: today }]) await this.consolidation.setRate(parent, actor, group.id, { memberOrgId: subId, ...r });
+      for (const c of plan.charges) {
+        await this.intercompany.create(parent, actor, group.id, { kind: 'CHARGE', fromOrgId: parentId, toOrgId: subId, date: c.date, description: c.description, amount: c.amount, toAmount: c.toAmount });
+        counts.intercompanyCharges++;
+        if (c.settleOn) {
+          await this.intercompany.create(parent, actor, group.id, {
+            kind: 'SETTLEMENT',
+            fromOrgId: parentId,
+            toOrgId: subId,
+            date: c.settleOn,
+            description: `Settlement of ${c.month} parts (synthetic)`,
+            amount: c.amount,
+            toAmount: c.toAmount,
+            fromBankCode: '1120',
+            toBankCode: '1120',
+          });
+          counts.intercompanySettlements++;
+        }
+      }
+    }
   }
 
   /** What was made in a demonstration organisation, and the CFO's recommendations from its books. */
@@ -170,7 +248,9 @@ export class DemoOrganisationsService {
     const row = await this.store.collection(demoOrganisations).findOne({});
     const o = await this.prisma.organization.findUniqueOrThrow({ where: { id: orgId }, select: { id: true, name: true, isDemo: true, functionalCurrency: true, fiscalYearStartMonth: true } });
     if (!o.isDemo || !row) throw new DomainError('NOT_DEMO', 'This organisation is not a demonstration organisation', HttpStatus.NOT_FOUND);
-    const profile = demoProfile(row.profile);
+    const found = demoProfileOrSubsidiary(row.profile);
+    // A group's consolidation lives in the parent; a subsidiary names its parent's group instead.
+    const groupRow = await this.prisma.consolidationGroup.findFirst({ where: { orgId }, select: { id: true, name: true } });
     let recommendations: { text: string; why: string; path: string | null; priority: string }[] | null = null;
     let headline: string | null = null;
     if (org && row.status === 'READY' && hasPermission(org.role, 'reports.read')) {
@@ -184,7 +264,9 @@ export class DemoOrganisationsService {
     }
     return {
       organisation: { id: o.id, name: o.name, isDemo: true },
-      profile: profile ? describe(profile) : null,
+      profile: found ? describe(found.profile) : null,
+      partOf: found?.parent?.group ? { name: found.parent.group.name, parent: found.parent.orgName } : null,
+      group: groupRow ? { id: groupRow.id, name: groupRow.name, statementsTo: await this.latestRateDate(groupRow.id) } : null,
       status: row.status,
       failure: row.failure,
       counts: row.counts,
@@ -194,6 +276,14 @@ export class DemoOrganisationsService {
       headline,
       recommendations,
     };
+  }
+
+  /** The latest date up to today with translation rates, so the group's statements open on a date they can be drawn for. */
+  private async latestRateDate(groupId: string): Promise<string | null> {
+    const today = todayIso();
+    const rates = await this.prisma.consolidationRate.findMany({ where: { groupId }, select: { periodEnd: true } });
+    const dates = rates.map((r) => r.periodEnd.toISOString().slice(0, 10)).filter((d) => d <= today);
+    return dates.sort().at(-1) ?? null;
   }
 
   // ------------------------------------------------------------------ the build

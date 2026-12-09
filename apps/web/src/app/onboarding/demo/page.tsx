@@ -21,6 +21,7 @@ interface DemoProfileRow {
   staff: number;
   payroll: boolean;
   salesTax: string | null;
+  group: { name: string; companies: { orgName: string; currency: string }[] } | null;
 }
 interface DemoBuilt {
   organisation: { id: string; name: string };
@@ -73,11 +74,17 @@ export default function DemoOrganisationsPage() {
                 <Badge>{p.currency}</Badge>
                 {p.salesTax ? <Badge>{p.salesTax}</Badge> : null}
                 {p.payroll ? <Badge tone="violet">Payroll</Badge> : null}
+                {p.group ? <Badge tone="violet">Group of {p.group.companies.length + 1}</Badge> : null}
               </p>
               <p className="mt-3 flex-1 text-sm text-fg-muted">{p.summary}</p>
               <p className="mt-3 text-xs text-fg-faint">
                 {p.customers} customers, {p.vendors} vendors, {p.projects} projects, {p.staff} staff
               </p>
+              {p.group ? (
+                <p className="mt-1 text-xs text-fg-faint">
+                  Also builds {p.group.companies.map((c) => `${c.orgName} (${c.currency})`).join(', ')} and consolidates the group. Counts as one of your three.
+                </p>
+              ) : null}
               <Button
                 className="mt-4 self-start"
                 loading={create.isPending && create.variables === p.key}

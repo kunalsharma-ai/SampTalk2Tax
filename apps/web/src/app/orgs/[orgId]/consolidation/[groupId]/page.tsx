@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { D } from '@talk2tax/accounting-engine';
 import { Alert, Badge, Button, Card, CardHeader, EmptyState, Field, Input, Select, Stat, Table, Td, Th, Tr } from '@talk2tax/ui';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { AdjustmentsTab } from '@/components/consolidation/adjustments';
@@ -27,6 +27,7 @@ const TABS: [Tab, string][] = [
   ['adjustments', 'Adjustments'],
   ['setup', 'Companies, rates and rules'],
 ];
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const KIND_NOTE: Record<RowKind, string | null> = {
   ACCOUNT: null,
   EARNINGS_BROUGHT_FORWARD: 'Profit of earlier periods not yet closed to retained earnings',
@@ -38,8 +39,11 @@ export default function ConsolidationGroupPage() {
   const { org, orgId } = useOrg();
   const { groupId } = useParams<{ groupId: string }>();
   const [tab, setTab] = useState<Tab>('worksheet');
-  const [to, setTo] = useState(today());
-  const [from, setFrom] = useState(() => fyStartFor(today(), org?.fiscalYearStartMonth ?? 4));
+  // A link may open the statements on a given date (?to=YYYY-MM-DD), such as the last date with rates.
+  const asked = useSearchParams().get('to');
+  const start = asked && ISO_DATE.test(asked) ? asked : today();
+  const [to, setTo] = useState(start);
+  const [from, setFrom] = useState(() => fyStartFor(start, org?.fiscalYearStartMonth ?? 4));
   const base = `/v1/orgs/${orgId}/consolidation/groups/${groupId}`;
   const g = useQuery({ queryKey: ['consolidation-group', orgId, groupId], queryFn: () => api<GroupDetail>(base) });
   const r = useQuery({ queryKey: ['consolidation-report', orgId, groupId, from, to], queryFn: () => api<ConsolidationReport>(`${base}/report?from=${from}&to=${to}`), retry: false });

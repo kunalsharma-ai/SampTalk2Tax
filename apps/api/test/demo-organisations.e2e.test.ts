@@ -186,7 +186,7 @@ describe('building demonstration organisations', () => {
     expect(refused.error).toBe('DEMO_LIMIT');
   }, 180_000);
 
-  it.each(['AE_SUBSIDIARY', 'GLOBAL_MANUFACTURING', 'MARKET_RESEARCH'])(
+  it.each(['AE_SUBSIDIARY', 'MARKET_RESEARCH'])(
     'builds %s with balanced books',
     async (profile) => {
       const someone = await registerUser(ctx, `Demo ${profile}`);
@@ -200,6 +200,67 @@ describe('building demonstration organisations', () => {
     },
     180_000,
   );
+});
+
+describe('the demonstration group (DEMO-006)', () => {
+  let group: TestUser;
+  let parentId: string;
+  let subId: string;
+  let groupId: string;
+
+  it('builds the German parent and its US subsidiary as two organisations, counted as one', async () => {
+    group = await registerUser(ctx, 'Demo Group Explorer');
+    const r = await create(group, 'GLOBAL_MANUFACTURING');
+    expect(r.failure).toBeNull();
+    expect(r.status).toBe('READY');
+    expect(r.counts).toMatchObject({ groupCompanies: 2 });
+    expect(r.counts.intercompanyCharges).toBe(6);
+    expect(r.counts.intercompanySettlements).toBeGreaterThanOrEqual(4);
+    expect(r.profile.group).toEqual({ name: 'Brennholz Group (synthetic)', companies: [{ orgName: 'Brennholz Precision Inc. (SYNTHETIC DATA)', countryCode: 'US', currency: 'USD', ownershipPercent: '100' }] });
+    expect(r.group.name).toBe('Brennholz Group (synthetic)');
+    parentId = r.organisation.id;
+    groupId = r.group.id;
+    const orgs = (await ctx.http().get('/v1/orgs').set(group.auth).expect(200)).body as { id: string; name: string; isDemo: boolean; functionalCurrency: string }[];
+    const sub = orgs.find((o) => o.name === 'Brennholz Precision Inc. (SYNTHETIC DATA)')!;
+    expect(sub).toMatchObject({ isDemo: true, functionalCurrency: 'USD' });
+    subId = sub.id;
+    const s = (await ctx.http().get(`/v1/orgs/${subId}/demo-organisation`).set(group.auth).expect(200)).body;
+    expect(s.status).toBe('READY');
+    expect(s.profile).toMatchObject({ key: 'GLOBAL_MANUFACTURING_US', countryCode: 'US' });
+    expect(s.partOf).toEqual({ name: 'Brennholz Group (synthetic)', parent: 'Brennholz Precision Group GmbH (SYNTHETIC DATA)' });
+    expect(s.group).toBeNull();
+    for (const id of [parentId, subId]) {
+      const tb = (await ctx.http().get(`/v1/orgs/${id}/reports/trial-balance?asOf=${T}`).set(group.auth).expect(200)).body;
+      expect(tb.balanced).toBe(true);
+    }
+    // The subsidiary came with the group: two more top-level profiles are still allowed, not one.
+    expect((await create(group, 'AE_SUBSIDIARY')).status).toBe('READY');
+    expect((await create(group, 'MARKET_RESEARCH')).status).toBe('READY');
+    expect((await create(group, 'UK_TRADING', 409)).error).toBe('DEMO_LIMIT');
+  }, 360_000);
+
+  it('consolidates the group with intercompany trade eliminated', async () => {
+    const G = `/v1/orgs/${parentId}/consolidation/groups/${groupId}`;
+    const detail = (await ctx.http().get(G).set(group.auth).expect(200)).body;
+    expect(detail.members.map((m: { name: string }) => m.name).sort()).toEqual(['Brennholz Precision Group GmbH (SYNTHETIC DATA)', 'Brennholz Precision Inc. (SYNTHETIC DATA)']);
+    const ic = (await ctx.http().get(`${G}/intercompany`).set(group.auth).expect(200)).body;
+    const items = (Array.isArray(ic) ? ic : ic.items) as { kind: string; description: string; from: { currency: string }; to: { currency: string } }[];
+    expect(items.filter((x) => x.kind === 'CHARGE')).toHaveLength(6);
+    expect(items.every((x) => x.description.includes('(synthetic)') && x.from.currency === 'EUR' && x.to.currency === 'USD')).toBe(true);
+    const from = `${T.slice(0, 4)}-01-01`;
+    const r = (await ctx.http().get(`${G}/report?from=${from}&to=${T}`).set(group.auth).expect(200)).body;
+    expect(r.balanced).toBe(true);
+    expect(r.balanceSheet.balanced).toBe(true);
+    const ledger = r.eliminations.filter((e: { source: string }) => e.source === 'LEDGER');
+    expect(ledger.length).toBe(2);
+    expect(ledger.every((e: { matched: boolean }) => e.matched)).toBe(true);
+    const row = (code: string) => r.rows.find((x: { code: string }) => x.code === code);
+    expect(row('1260').consolidated).toBe('0.00');
+    expect(row('4150').consolidated).toBe('0.00');
+    // The other person cannot see either company.
+    await ctx.http().get(G).set(outsider.auth).expect(404);
+    await ctx.http().get(`/v1/orgs/${subId}/demo-organisation`).set(outsider.auth).expect(404);
+  }, 120_000);
 });
 
 describe('isolation', () => {

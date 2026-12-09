@@ -1490,7 +1490,7 @@ Part 43 · M1 · priority P1 · depends on: GL
 | DEMO-003 |  | capability | US professional services company | Tested |
 | DEMO-004 |  | capability | UK trading business | Tested |
 | DEMO-005 |  | capability | UAE multinational subsidiary | Tested |
-| DEMO-006 |  | capability | Global manufacturing group | Implementing |
+| DEMO-006 |  | capability | Global manufacturing group | Tested |
 | DEMO-007 |  | capability | Market research agency | Tested |
 | DEMO-008 |  | capability | Customers | Tested |
 | DEMO-009 |  | capability | Vendors | Tested |

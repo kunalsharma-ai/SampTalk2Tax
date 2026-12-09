@@ -10,7 +10,16 @@ import { useOrg } from '@/lib/org';
 
 interface DemoSummary {
   organisation: { id: string; name: string };
-  profile: { key: string; title: string; summary: string; countryCode: string; currency: string } | null;
+  profile: {
+    key: string;
+    title: string;
+    summary: string;
+    countryCode: string;
+    currency: string;
+    group: { name: string; companies: { orgName: string; countryCode: string; currency: string; ownershipPercent: string }[] } | null;
+  } | null;
+  partOf: { name: string; parent: string } | null;
+  group: { id: string; name: string; statementsTo: string | null } | null;
   status: 'BUILDING' | 'READY' | 'FAILED';
   failure: string | null;
   counts: Record<string, number>;
@@ -42,6 +51,9 @@ const KINDS: { key: string; label: string; path: string }[] = [
   { key: 'budgets', label: 'Budgets', path: '/planning/budgets' },
   { key: 'kpiTargets', label: 'KPI targets', path: '/reports/kpis' },
   { key: 'alerts', label: 'Alerts raised by the checks', path: '/alerts' },
+  { key: 'groupCompanies', label: 'Companies in the group', path: '/consolidation' },
+  { key: 'intercompanyCharges', label: 'Intercompany charges', path: '/consolidation' },
+  { key: 'intercompanySettlements', label: 'Intercompany settlements', path: '/consolidation' },
 ];
 
 const REPORTS: [string, string][] = [
@@ -110,6 +122,37 @@ export default function DemoSummaryPage() {
               </tbody>
             </Table>
           </Card>
+          {d.group ? (
+            <Card role="region" aria-label="The demonstration group">
+              <CardHeader title="The demonstration group" description="This company owns the others in its made-up group. Each is its own organisation; the group's statements combine them." />
+              <div className="grid gap-3 px-5 py-4 text-sm">
+                <Table aria-label="Companies in the demonstration group">
+                  <thead>
+                    <Tr>
+                      <Th>Company</Th>
+                      <Th>Currency</Th>
+                      <Th className="text-right">Owned</Th>
+                    </Tr>
+                  </thead>
+                  <tbody>
+                    {(d.profile?.group?.companies ?? []).map((c) => (
+                      <Tr key={c.orgName}>
+                        <Td>{c.orgName}</Td>
+                        <Td>{c.currency}</Td>
+                        <Td className="text-right font-mono tabular-nums">{c.ownershipPercent}%</Td>
+                      </Tr>
+                    ))}
+                  </tbody>
+                </Table>
+                <p className="text-fg-muted">The parent sells parts to its subsidiaries every month and is paid after the agreed days. Those charges are eliminated in the group's statements, and the subsidiaries&apos; books are translated at made-up rates.</p>
+                <Link className="text-accent hover:underline" href={`/orgs/${orgId}/consolidation/${d.group.id}${d.group.statementsTo ? `?to=${d.group.statementsTo}` : ''}`}>
+                  Open the group&apos;s consolidated statements
+                </Link>
+              </div>
+            </Card>
+          ) : d.partOf ? (
+            <Alert title={`Part of ${d.partOf.name}`}>{`This company is owned by ${d.partOf.parent}. Open that organisation to see the group's consolidated statements.`}</Alert>
+          ) : null}
           <Card role="region" aria-label="Reports to start with">
             <CardHeader title="Reports to start with" description="The books are ordinary books, so every report reads them." />
             <ul className="grid gap-2 px-5 py-4 text-sm sm:grid-cols-2 lg:grid-cols-3">

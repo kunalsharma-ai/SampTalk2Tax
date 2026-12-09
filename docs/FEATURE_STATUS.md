@@ -10,9 +10,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 |---|---|
 | Not started | 471 |
 | Designed | 0 |
-| Implementing | 40 |
+| Implementing | 39 |
 | Implemented | 22 |
-| Tested | 796 |
+| Tested | 797 |
 | Integration pending | 14 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -10919,8 +10919,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### DEMO-006 — Global manufacturing group
 
 - Module: Demonstration data
-- Status: **Implementing**
-- Notes: Brennholz Precision Group GmbH: one German manufacturer with export customers; no group consolidation is built.
+- Status: **Tested**
+- Notes: Brennholz Precision Group GmbH (EUR) with a wholly owned US subsidiary built as its own demo organisation, a consolidation group, intercompany accounts, monthly intercompany charges and settlements, and translation rates; the consolidated statements are balanced with both eliminations agreeing.
 - Evidence:
   - packages/accounting-engine/src/demo-profiles.ts
   - packages/accounting-engine/test/demo-profiles.test.ts
@@ -10930,6 +10930,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/demo/page.tsx
   - apps/web/e2e/demo-organisations-flow.test.mjs
   - docs/DEMO_ORGANISATIONS.md
+  - apps/web/src/app/orgs/[orgId]/consolidation/[groupId]/page.tsx
 
 ### DEMO-007 — Market research agency
 
