@@ -150,18 +150,23 @@ export const COUNTRY_MODULES: readonly CountryModule[] = Object.freeze([
     taxIdName: 'VAT number',
     summary: 'Accounting, a UK VAT invoice layout, starter VAT rates and the VAT return prepared from the books. Nothing is submitted to HMRC from here.',
     capabilities: starterCaps('VAT', [{ key: 'INVOICE_PRESET', status: 'SUPPORTED', note: 'VAT invoice layout with VAT number.' }]).map((c) =>
-      c.key === 'SALES_TAX_RETURNS' ? { key: c.key, status: 'PARTLY' as const, note: 'The nine-box VAT return on the invoice basis, monthly or quarterly, with corrections of earlier returns; you submit it through Making Tax Digital software or HMRC and record the submission here.' } : c,
+      c.key === 'SALES_TAX_RETURNS'
+        ? { key: c.key, status: 'PARTLY' as const, note: 'The nine-box VAT return on the invoice basis, monthly or quarterly, with corrections of earlier returns; you submit it through Making Tax Digital software or HMRC and record the submission here.' }
+        : c.key === 'WITHHOLDING'
+          ? { key: c.key, status: 'PARTLY' as const, note: 'Construction Industry Scheme: subcontractor verification status, deductions from bills (labour less materials), the monthly return and deduction statements; you file the return with HMRC and record it here.' }
+          : c,
     ),
     starterRates: [
       { name: 'VAT 20% (standard)', rate: '20', note: 'Standard rate.' },
       { name: 'VAT 5% (reduced)', rate: '5', note: 'Reduced rate for some goods and services; which ones qualify is not checked.' },
       { name: 'VAT 0% (zero-rated)', rate: '0', note: 'Zero-rated goods and services; which ones qualify is not checked.' },
     ],
-    limitations: ['The VAT return is not submitted to HMRC: Making Tax Digital submission is not connected.', 'No flat-rate, cash, annual accounting or margin schemes, no domestic reverse charge, postponed import VAT or partial exemption, and no Northern Ireland EU trade (boxes 2, 8 and 9).', 'No PAYE payroll.'],
+    limitations: ['The VAT return is not submitted to HMRC: Making Tax Digital submission is not connected.', 'No flat-rate, cash, annual accounting or margin schemes, no domestic reverse charge, postponed import VAT or partial exemption, and no Northern Ireland EU trade (boxes 2, 8 and 9).', 'No PAYE payroll.', 'The CIS monthly return is not submitted to HMRC, subcontractors are not verified with HMRC from here, and the VAT domestic reverse charge for construction is not applied.'],
     sources: [
       { title: 'GOV.UK: VAT rates', url: 'https://www.gov.uk/vat-rates' },
       { title: 'HMRC: VAT Notice 700/12, how to fill in and submit your VAT return', url: 'https://www.gov.uk/guidance/how-to-fill-in-and-submit-your-vat-return-vat-notice-70012' },
       { title: 'HMRC: VAT Notice 700/45, how to correct VAT errors', url: 'https://www.gov.uk/guidance/how-to-correct-vat-errors-and-make-adjustments-or-claims-vat-notice-70045' },
+      { title: 'HMRC: Construction Industry Scheme guide for contractors and subcontractors (CIS 340)', url: 'https://www.gov.uk/government/publications/construction-industry-scheme-cis-340' },
     ],
     reviewedOn: '2026-11-23',
   },

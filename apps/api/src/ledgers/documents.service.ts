@@ -398,7 +398,12 @@ export class DocumentsService {
 
   /** Apply a posted credit note / vendor credit against a posted invoice / bill of the same contact. */
   async applyCredit(org: LedgerOrg, actor: Actor, ledger: Ledger, targetId: string, input: { creditDocumentId: string; amount: string }) {
-    return this.prisma.$transaction(async (tx) => {
+    return this.prisma.$transaction((tx) => this.applyCreditInTx(tx, org, actor, ledger, targetId, input));
+  }
+
+  /** Applies a posted credit to a posted charge inside the caller's transaction (also used for CIS deductions). */
+  async applyCreditInTx(tx: Tx, org: LedgerOrg, actor: Actor, ledger: Ledger, targetId: string, input: { creditDocumentId: string; amount: string }) {
+    {
       const [first, second] = [targetId, input.creditDocumentId].sort();
       const a = await this.lockDocument(tx, org.id, ledger, first);
       const b = await this.lockDocument(tx, org.id, ledger, second);
@@ -417,7 +422,7 @@ export class DocumentsService {
       const al = await this.moved.create<Allocation>(tx, ALLOCATIONS, org.id, newAllocation({ targetId: target.id, creditDocumentId: credit.id, amount: amount.toFixed(), date: toDbDate(date), createdById: actor.id, ...fx }));
       await this.audit.append(tx, { orgId: org.id, actorId: actor.id, action: 'allocation.created', entityType: 'allocation', entityId: al.id, data: { targetId: target.id, creditDocumentId: credit.id, amount: amount.toFixed(), ...(fx.fxJournalEntryId ? { fxGain: fx.fxGain, fxJournalEntryId: fx.fxJournalEntryId } : {}) } });
       return this.serializeDoc(org, await tx.document.findUniqueOrThrow({ where: { id: target.id }, include: DOC_INCLUDE }));
-    });
+    }
   }
 
   // ------------------------------------------------------------------ payments
@@ -564,7 +569,7 @@ export class DocumentsService {
     }
   }
 
-  private async postInTx(tx: Tx, org: LedgerOrg, actor: Actor, id: string, overrideCreditLimit: boolean) {
+  async postInTx(tx: Tx, org: LedgerOrg, actor: Actor, id: string, overrideCreditLimit: boolean) {
     const doc = await tx.document.findUniqueOrThrow({ where: { id }, include: { lines: { orderBy: { lineNo: 'asc' } }, contact: true } });
     if (doc.status !== 'DRAFT') throw new DomainError('ALREADY_POSTED', 'Document is already posted', HttpStatus.CONFLICT);
     const ledger = ledgerOf(doc.kind);

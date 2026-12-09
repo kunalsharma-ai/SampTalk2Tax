@@ -2492,7 +2492,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 - Module: Global taxation engine
 - Status: **Implementing**
-- Notes: India GST is the first jurisdiction module. The UK VAT return (TAX-030) is the second jurisdiction module; other countries are not started.
+- Notes: India GST is the first jurisdiction module; VAT/GST returns for the UK, Singapore, Australia, Canada, the UAE and Germany sit behind a common return layer (TAX-041), US sales tax and information returns (TAX-028/029) have their own modules, and withholding covers India TDS/TCS and the UK Construction Industry Scheme (TAX-037). Each country's capabilities are listed in the country module.
 - Evidence:
   - packages/tax-engine (pure rules, no framework)
   - TaxRate.kind SIMPLE | GST; TaxSplitter hook in packages/accounting-engine computeDocument
@@ -2936,10 +2936,15 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 - Module: Global taxation engine
 - Status: **Implementing**
-- Notes: The engine supports one withholding (deduct or collect) per document with its own payable account; India TDS/TCS is the only jurisdiction configured.
+- Notes: The engine supports one withholding (deduct or collect) per document with its own payable account. Jurisdictions: India TDS/TCS (sections, thresholds, PAN rules, deposits, certificates data) and the UK Construction Industry Scheme (subcontractor verification status 0/20/30%, deductions on bills without VAT less materials posted as a vendor credit to CIS deductions payable, tax months 6th to 5th, the monthly return and subcontractor statements; nothing sent to HMRC; rules need adviser review). Other countries' withholding (US backup withholding, other contractor schemes) is not built.
 - Evidence:
   - packages/tax-engine/src/india/withholding.ts
   - packages/accounting-engine/src/documents.ts
+  - packages/tax-engine/src/uk/cis.ts
+  - packages/tax-engine/test/uk-cis.test.ts
+  - apps/api/test/cis.e2e.test.ts
+  - apps/web/e2e/cis-flow.test.mjs
+  - docs/UK_CIS.md
 
 ### TAX-038 — Cross-border tax reporting
 
