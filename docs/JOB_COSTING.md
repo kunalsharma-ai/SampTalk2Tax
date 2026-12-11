@@ -1,0 +1,57 @@
+# Job, service, project and contract costing (INV-017 to INV-020)
+
+A **cost sheet** belongs to a project (a PROJECT value under Accounting > Departments and
+projects) and says how its costs are judged. Actual costs and revenue are never typed in: they are
+the posted journal lines tagged with the project, whatever posted them (bills, expense claims,
+payroll, manual journals, stock issued to the job, contract revenue recognition). MongoDB only.
+
+## Cost categories
+
+Each expense account posted to the project counts in one category: **materials** (cost of sales
+accounts), **labour** (payroll expense accounts) or **overhead** (any other expense), unless the
+sheet puts the account in another category (for example professional fees as **subcontractors**).
+A fifth category, **other**, is for anything you put there yourself.
+
+## The four kinds of costing
+
+| Kind | What it adds |
+| --- | --- |
+| Job (INV-017) | Budget against actual by category, what is left, overruns, revenue and margin |
+| Service (INV-018) | Units delivered (hours, visits, interviews) and the cost per unit, against the budgeted cost per planned unit |
+| Project (INV-019) | As a job, for longer pieces of work |
+| Contract (INV-020) | Revenue earned by stage of completion, posted against billing |
+
+## Stock issued to a job
+
+On a stock item, an **issue** or **write-off** can be charged to a job or project. Its cost line
+(Dr cost of sales or the chosen expense) carries the project, so it appears on the sheet under the
+account's category, and the sheet lists every movement issued to it.
+
+## Contract costing
+
+- **Stage of completion** = cost incurred to date ÷ estimated total cost (the budget, unless a
+  revised estimate is entered), capped at 100%.
+- **Revenue earned** = contract value × stage of completion.
+- **Recognise revenue** posts the difference between revenue earned and the revenue already posted
+  to the project (bills to the customer and earlier recognitions):
+  - revenue earned but not yet billed is a **contract asset** (Dr contract asset, Cr revenue);
+  - amounts billed before they are earned are a **contract liability** (Dr revenue, Cr contract
+    liability).
+  Each recognition moves the net position between the two accounts, so only one of them carries a
+  balance; every line is tagged with the project.
+- If the estimated total cost is more than the contract value, the sheet shows the **expected
+  loss**, which should be provided for at once. It is not posted automatically.
+
+## Where it lives
+
+- Rules: `packages/accounting-engine/src/job-costing.ts` (jobCostSheet, jobSheetIssues,
+  contractRecognition, defaultCostCategory).
+- API: `apps/api/src/job-costing` at `/v1/orgs/:orgId/job-costing` (sheets, units, recognise).
+  Stock issues take `projectId` on `POST /inventory/items/:id/movements`.
+- Collection `job_cost_sheets` (migration 20270407100000), one per project.
+- Screens: Accounting > Job and project costing; the Job or project field on a stock issue.
+
+The contract treatment follows the input (cost-to-cost) method of Ind AS 115 / IFRS 15 and the
+onerous-contract rule of Ind AS 37, written from general knowledge. An accountant should confirm it
+fits each contract (for example whether uninstalled materials should be left out of cost to date)
+before it is relied on for statutory accounts.

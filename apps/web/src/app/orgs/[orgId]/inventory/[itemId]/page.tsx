@@ -38,6 +38,7 @@ import {
   type StockMovementKind,
 } from "@/lib/inventory";
 import { today } from "@/lib/loans";
+import { lineChoices, useDimensions } from "@/lib/dimensions";
 import { useOrg } from "@/lib/org";
 
 const maxDate = (a: string | null, b: string) => (a && a > b ? a : b);
@@ -176,6 +177,8 @@ function Record({
       api<InventoryAccounts>(`/v1/orgs/${orgId}/inventory/accounts`),
   });
   const [kind, setKind] = useState<StockMovementKind>("RECEIPT");
+  // Jobs and projects (INV-017/019): an issue or write-off can be charged to one.
+  const activeProjects = lineChoices(useDimensions().data?.values, "PROJECT");
   const wh = useWarehouses(orgId);
   const activeWarehouses = (wh.data?.warehouses ?? []).filter(
     (w) => w.status === "ACTIVE",
@@ -189,6 +192,7 @@ function Record({
     reference: "",
     note: "",
     batch: "",
+    projectId: "",
   });
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) =>
     setF((x) => ({ ...x, [k]: e.target.value }));
@@ -242,6 +246,7 @@ function Record({
             note: f.note || null,
             warehouseId: f.warehouseId || null,
             batch: batchField ? batchChoice.trim() || null : null,
+            projectId: takesOut ? f.projectId || null : null,
           },
         },
       ),
@@ -406,6 +411,20 @@ function Record({
             </Select>
           )}
         </Field>
+        {takesOut && activeProjects.length ? (
+          <Field label="Job or project" hint="Its cost counts on the job's cost sheet">
+            {(p) => (
+              <Select {...p} value={f.projectId} onChange={set("projectId")}>
+                <option value="">None</option>
+                {activeProjects.map((x) => (
+                  <option key={x.id} value={x.id}>
+                    {x.code} {x.name}
+                  </option>
+                ))}
+              </Select>
+            )}
+          </Field>
+        ) : null}
         {activeWarehouses.length ? (
           <Field
             label="Warehouse"

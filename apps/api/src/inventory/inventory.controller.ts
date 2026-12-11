@@ -89,6 +89,7 @@ const MovementBody = z
     note: text(500),
     warehouseId: z.string().uuid("Choose a warehouse").nullish(),
     batch: text(40),
+    projectId: z.string().uuid("Choose the job or project").nullish(),
   })
   .strict();
 const StandardBody = z

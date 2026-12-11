@@ -47,7 +47,7 @@ Audit actions: `stock_item.created`, `stock_item.updated`, `stock_movement.poste
 
 ## Not yet
 
-Bills and invoices do not move stock yet (receipts and issues are recorded on the item). Manufacturing (INV-014/015/016) is described in docs/MANUFACTURING.md; job, service, project and contract costing (INV-017 to INV-020) are not built.
+Bills and invoices do not move stock yet (receipts and issues are recorded on the item). Manufacturing (INV-014/015/016) is described in docs/MANUFACTURING.md; job, service, project and contract costing (INV-017 to INV-020) in docs/JOB_COSTING.md. An issue or write-off can be charged to a job or project.
 
 ## Warehouses (INV-004)
 

@@ -126,6 +126,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { href: '/deferrals', label: 'Prepaid and deferred' },
       { href: '/accruals', label: 'Accruals' },
       { href: '/dimensions', label: 'Departments and projects' },
+      { href: '/job-costing', label: 'Job and project costing', perm: 'journals.read' },
       { href: '/financial-tags', label: 'Locations and tags', perm: 'accounts.read' },
       { href: '/account-reconciliations', label: 'Account reconciliations', perm: 'reports.read' },
       { href: '/cost-allocations', label: 'Cost allocation', perm: 'reports.read' },

@@ -12336,6 +12336,59 @@
         "apps/web/src/app/orgs/[orgId]/inventory/boms/[bomId]/page.tsx"
       ],
       "notes": "Bills of materials: components with scrap allowance and labour/overhead per batch, versioned per item, cost rolled up from current component costs for any quantity; single level."
+    },
+    "INV-017": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "packages/accounting-engine/test/job-costing.test.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/page.tsx",
+        "docs/JOB_COSTING.md",
+        "apps/api/src/inventory/inventory.service.ts"
+      ],
+      "notes": "Job costing: a cost sheet per project with a budget by category (materials, labour, subcontractors, overhead, other) against the costs posted to the project (any journal line tagged with it, stock issued to the job included), overruns, revenue and margin."
+    },
+    "INV-018": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "packages/accounting-engine/test/job-costing.test.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Service costing: units delivered (hour, visit, interview) recorded on the sheet, cost per unit against the budgeted cost per planned unit."
+    },
+    "INV-019": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "packages/accounting-engine/test/job-costing.test.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Project costing: the same cost sheet for longer projects; every account posted to the project with its category; stock issued listed."
+    },
+    "INV-020": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "packages/accounting-engine/test/job-costing.test.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Contract costing: revenue by stage of completion (cost to date / estimated total cost) posted against billing through contract asset and contract liability accounts, tagged with the project; expected loss flagged. Needs accountant review (Ind AS 115 input method)."
     }
   }
 }

@@ -118,6 +118,8 @@ export interface StockMovementDoc {
   revaluation?: { from: string; to: string; reason: string } | null;
   /** INV-014/015: the production order this issue (materials) or receipt (finished goods) belongs to. */
   productionOrderId?: string | null;
+  /** INV-017/019: the job or project (PROJECT dimension value) an issue or write-off was charged to. */
+  projectId?: string | null;
   /** The other side of the entry: source of a receipt, cost of sales, write-off or count difference. */
   counterAccountId: string;
   reference: string | null;

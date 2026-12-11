@@ -57,6 +57,8 @@ import { IndustryConfigurationController } from './industry-configuration/indust
 import { IndustryConfigurationService } from './industry-configuration/industry-configuration.service';
 import { ManufacturingController } from './manufacturing/manufacturing.controller';
 import { ManufacturingService } from './manufacturing/manufacturing.service';
+import { JobCostingController } from './job-costing/job-costing.controller';
+import { JobCostingService } from './job-costing/job-costing.service';
 import { ReminderSequencesController } from './reminder-sequences/reminder-sequences.controller';
 import { ReminderSequencesRunnerService } from './reminder-sequences/reminder-sequences-runner.service';
 import { ReminderSequencesService } from './reminder-sequences/reminder-sequences.service';
@@ -550,6 +552,7 @@ export class AppModule {
         ModulesController,
         IndustryConfigurationController,
         ManufacturingController,
+        JobCostingController,
         ReminderSequencesController,
         CisController,
         RoleDashboardsController,
@@ -777,6 +780,7 @@ export class AppModule {
         ModulesService,
         IndustryConfigurationService,
         ManufacturingService,
+        JobCostingService,
         ReminderSequencesService,
         CisService,
         ReminderSequencesRunnerService,
