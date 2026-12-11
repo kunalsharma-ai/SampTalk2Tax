@@ -8,7 +8,8 @@ import { Money } from '@/components/money';
 import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
 import { date, today } from '@/lib/format';
-import { useOrg } from '@/lib/org';
+import { useGstRegistration, useOrg } from '@/lib/org';
+import { GstNotSetUp } from '@/components/gst/gst-not-set-up';
 
 interface Totals {
   taxable: string;
@@ -54,8 +55,10 @@ const monthLabel = (p: string) => new Date(`${p}-01T00:00:00Z`).toLocaleDateStri
 export default function ReverseChargePage() {
   const { org, orgId } = useOrg();
   const [period, setPeriod] = useState(() => today().slice(0, 7));
+  const reg = useGstRegistration();
+  const registered = reg.data?.registered === true;
   const valid = /^\d{4}-(0[1-9]|1[0-2])$/.test(period);
-  const q = useQuery({ queryKey: ['reverse-charge', orgId, period], queryFn: () => api<Register>(`/v1/orgs/${orgId}/gst/reverse-charge?period=${period}`), enabled: valid });
+  const q = useQuery({ queryKey: ['reverse-charge', orgId, period], queryFn: () => api<Register>(`/v1/orgs/${orgId}/gst/reverse-charge?period=${period}`), enabled: valid && registered });
   if (!org) return null;
   const r = q.data;
   const billHref = (id: string) => `/orgs/${orgId}/purchases/bills/${id}`;
@@ -66,6 +69,7 @@ export default function ReverseChargePage() {
         description="Bills and vendor credits where you pay the GST instead of the supplier: notified goods and services (CGST Act s.9(3)) and services from abroad (IGST Act s.5(3)). The tax is paid in cash and taken back as input tax credit. Self-invoices are issued here for suppliers who are not registered."
         actions={<div className="w-44"><Input type="month" aria-label="Month" value={period} max={today().slice(0, 7)} onChange={(e) => setPeriod(e.target.value)} /></div>}
       />
+      {reg.data && !registered ? <GstNotSetUp orgId={orgId}>Add your GSTIN to see reverse-charge bills and issue self-invoices.</GstNotSetUp> : null}
       <ErrorAlert title="Could not load reverse charge" error={q.error} />
       {r ? (
         <>
