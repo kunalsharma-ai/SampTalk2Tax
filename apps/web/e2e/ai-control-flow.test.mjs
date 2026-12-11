@@ -70,6 +70,14 @@ test('an owner governs the AI agents and uses the emergency stop', async () => {
   await collections.getByText('2,100', { exact: true }).waitFor();
   await page.getByLabel('Finance copilot: On').getByText('Level 0: Read-only analysis').waitFor();
   await collections.getByText(/0 accepted, 0 rejected, 1 waiting for a person/).waitFor();
+  // Agents and people (DS-033): the drafted reminder waits with a person, and work in hand flows along the lane.
+  const lanes = page.getByRole('region', { name: 'Agents and people' });
+  const lane = lanes.getByRole('listitem', { name: 'Collections agent: Drafts reminders 1 (1 proposal), then Waiting for a person 1 (0 rejected), then Sent to customers 0 (As proposed)' });
+  await lane.waitFor();
+  assert.equal(await lane.getAttribute('data-moving'), 'true');
+  assert.deepEqual(await lane.locator('.t2t-handoff').evaluateAll((els) => els.map((e) => e.getAnimations().length > 0)), [true, true]);
+  await lanes.getByRole('listitem', { name: /^Finance copilot: Answers and proposes \(On request\), then A person reviews/ }).waitFor();
+  assert.equal(await lanes.getByRole('listitem', { name: /^Bank reconciliation agent:/ }).getAttribute('data-moving'), null);
 
   await collections.getByRole('button', { name: 'Set limits…' }).click();
   await collections.getByLabel('Monthly token budget').fill('500');

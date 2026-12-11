@@ -63,7 +63,7 @@ export default function ErrorGroupPage() {
                   <Td className="text-right">{e.stack ? <Button variant="ghost" size="sm" onClick={() => setOpen(open === e.id ? null : e.id)}>{open === e.id ? 'Hide stack' : 'Stack'}</Button> : null}</Td>
                 </Tr>
                 {open === e.id ? (
-                  <tr><td colSpan={6} className="bg-surface-hover px-5 py-3"><pre className="max-h-80 overflow-auto whitespace-pre-wrap font-mono text-[11px] leading-relaxed">{e.stack}</pre></td></tr>
+                  <tr><td colSpan={6} className="bg-surface-hover px-5 py-3"><pre className="max-h-80 overflow-auto whitespace-pre-wrap font-mono text-caption leading-relaxed">{e.stack}</pre></td></tr>
                 ) : null}
               </Fragment>
             ))}

@@ -40,11 +40,13 @@ import { lockName } from '../db/locks';
 import { BankingService } from '../banking/banking.service';
 import { DocumentStoreService } from '../common/document-store.service';
 import { BankActivityService } from '../bank-activity/bank-activity.service';
+import { VendorContractsService } from '../vendor-contracts/vendor-contracts.service';
 import { ExpenseRiskService } from '../expense-risk/expense-risk.service';
 import { journalEntries } from '../db/collections/ledger';
 import { approvalRequests } from '../db/collections/sales';
 import { journalApprovals } from '../db/collections/journal-approvals';
 import { runInOrg } from '../common/tenant-context';
+import type { OrgContext } from '../auth/decorators';
 
 type Actor = { id: string };
 
@@ -129,6 +131,7 @@ export class AlertsService {
     private readonly store: DocumentStoreService,
     private readonly bankActivity: BankActivityService,
     private readonly expenseRisk: ExpenseRiskService,
+    private readonly vendorContracts: VendorContractsService,
   ) {}
 
   // ------------------------------------------------------------------ notifications
@@ -637,6 +640,34 @@ export class AlertsService {
                   ...serious.map((x) => ({ label: x.label, value: x.detail })),
                 ],
                 links: [{ kind: 'PAGE' as const, path: '/expenses/risk', label: 'Open unusual expenses' }, { kind: 'PAGE' as const, path: `/expenses/${i.claim.id}`, label: `Open ${i.claim.number}` }],
+              },
+            };
+          });
+      }
+      case 'CONTRACT_RENEWAL': {
+        const r = await runInOrg(orgId, () => this.vendorContracts.renewals({ id: orgId } as OrgContext, today, p.days.toNumber()));
+        return r.items
+          .filter((i) => i.renewal.state === 'DUE' || i.renewal.state === 'LAPSED')
+          .map((i) => {
+            const lapsed = i.renewal.state === 'LAPSED';
+            const days = Math.abs(i.renewal.daysLeft); // not money
+            return {
+              rule: def.key,
+              fingerprint: i.id,
+              severity: lapsed ? ('CRITICAL' as const) : ('WARNING' as const),
+              title: lapsed ? `Contract ended without renewal: ${i.reference} with ${i.vendor.name}` : `Contract ends in ${days} ${days === 1 ? 'day' : 'days'}: ${i.reference} with ${i.vendor.name}`,
+              summary: lapsed
+                ? `${i.title} ended on ${dateLabel(i.endDate)} and nothing renews it, so bills from ${i.vendor.name} are no longer checked against agreed prices. Renew it, or record that it will not be renewed.`
+                : `${i.title} ends on ${dateLabel(i.endDate)}. Agree the renewal with ${i.vendor.name} in time, or record that it will not be renewed.`,
+              amount: null,
+              evidence: {
+                facts: [
+                  { label: 'Contract', value: `${i.reference} · ${i.title}` },
+                  { label: 'Vendor', value: i.vendor.name },
+                  { label: 'Ends', value: dateLabel(i.endDate) },
+                  { label: 'Priced items', value: String(i.prices) },
+                ],
+                links: [{ kind: 'PAGE' as const, path: '/purchases/vendor-contracts/renewals', label: 'Open contract renewals' }, { kind: 'PAGE' as const, path: `/purchases/vendor-contracts/${i.id}`, label: `Open ${i.reference}` }],
               },
             };
           });

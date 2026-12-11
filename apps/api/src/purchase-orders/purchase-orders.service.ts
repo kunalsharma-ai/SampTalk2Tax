@@ -138,7 +138,7 @@ export class PurchaseOrdersService {
   // ------------------------------------------------------------------ reads
 
   private async progressOf(orders: WithLines[]) {
-    if (!orders.length) return { received: new Map<string, Dec>(), billed: new Map<string, Dec>(), posted: new Map<string, Dec>() };
+    if (!orders.length) return { received: new Map<string, Dec>(), billed: new Map<string, Dec>(), posted: new Map<string, Dec>(), returned: new Map<string, Dec>() };
     return lineProgress(this.prisma, orders[0]!.orgId, orders.flatMap((o) => o.lines.map((l) => l.id)));
   }
 
@@ -152,6 +152,8 @@ export class PurchaseOrdersService {
           ...this.sales.lineOut(org, l, n),
           id: l.id,
           received: prog.received,
+          /** Sent back to the vendor (PROC-012); already left out of received. */
+          returned: (p.returned.get(l.id) ?? new D(0)).toFixed(),
           /** On posted bills; drafts still count in toBill so the same quantity is not drafted twice. */
           billed: (p.posted.get(l.id) ?? new D(0)).toFixed(),
           inDraftBills: new D(prog.billed).minus(p.posted.get(l.id) ?? new D(0)).toFixed(),
@@ -282,12 +284,22 @@ export class PurchaseOrdersService {
 
   // ------------------------------------------------------------------ orders
 
-  private async lock(tx: Tx, orgId: string, id: string) {
+  /** Locks an order for a change and reads its lines with what was received, returned and billed. */
+  async lock(tx: Tx, orgId: string, id: string) {
     await lockRow(tx, 'purchase_orders', id, orgId);
     const o = (await tx.purchaseOrder.findFirst({ where: { id, orgId }, include: { lines: { orderBy: { lineNo: 'asc' } } } })) as WithLines | null;
     if (!o) throw new NotFoundException({ error: 'NOT_FOUND', message: 'Purchase order not found' });
     const p = await lineProgress(tx, orgId, o.lines.map((l) => l.id));
-    const lines = o.lines.map((l) => ({ id: l.id, lineNo: l.lineNo, quantity: l.quantity.toString(), received: (p.received.get(l.id) ?? new D(0)).toFixed(), billed: (p.billed.get(l.id) ?? new D(0)).toFixed(), line: l }));
+    const lines = o.lines.map((l) => ({
+      id: l.id,
+      lineNo: l.lineNo,
+      quantity: l.quantity.toString(),
+      received: (p.received.get(l.id) ?? new D(0)).toFixed(),
+      billed: (p.billed.get(l.id) ?? new D(0)).toFixed(),
+      returned: (p.returned.get(l.id) ?? new D(0)).toFixed(),
+      posted: (p.posted.get(l.id) ?? new D(0)).toFixed(),
+      line: l,
+    }));
     return { o, lines, state: purchaseOrderState(o.status, o.matchMode, lines.map((l) => ({ ...l, billed: (p.posted.get(l.id) ?? new D(0)).toFixed() }))) };
   }
 
@@ -400,6 +412,10 @@ export class PurchaseOrdersService {
       if (!r) throw new NotFoundException({ error: 'NOT_FOUND', message: 'Goods receipt not found' });
       if (r.status === 'CANCELLED') this.invalid('This goods receipt is already cancelled', 'RECEIPT_CANCELLED');
       if (o.status === 'CLOSED' || o.status === 'CANCELLED') this.invalid('The order is closed; its receipts stay as they are', 'PURCHASE_ORDER_STATE');
+      for (const rl of r.lines) {
+        const l = lines.find((x) => x.id === rl.orderLineId)!;
+        if (new D(l.received).minus(rl.quantity.toString()).lt(0)) this.invalid(`Line ${l.lineNo}: goods from this receipt were returned to the vendor; cancel the return first`, 'RECEIPT_RETURNED');
+      }
       if (o.matchMode === 'THREE_WAY') {
         for (const rl of r.lines) {
           const l = lines.find((x) => x.id === rl.orderLineId)!;
