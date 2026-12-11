@@ -42,7 +42,7 @@ test('a UK organisation sees its country module and adds the starter VAT rates',
   const nav = page.getByRole('navigation', { name: 'Main' });
   await nav.getByRole('link', { name: 'Country module', exact: true }).waitFor();
   await nav.getByRole('link', { name: 'Tax rates', exact: true }).waitFor();
-  await page.locator('header select option', { hasText: 'E2E Country UK Ltd' }).waitFor({ state: 'attached' });
+  await page.getByRole('button', { name: /^Organisation: E2E Country UK Ltd/ }).waitFor();
   for (const name of ['GST returns', 'E-invoices', 'E-way bills', 'TDS and TCS', 'Pay runs', 'Compliance calendar']) {
     assert.equal(await nav.getByRole('link', { name, exact: true }).count(), 0, name);
   }
