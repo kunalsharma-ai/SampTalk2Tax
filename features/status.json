@@ -10911,6 +10911,277 @@
         "docs/BANK_CONNECTIONS.md"
       ],
       "notes": "Banking → Bank connections: the organisation's own GoCardless Bank Account Data keys (checked with the provider, sealed, rotatable), bank picker by country, consent link (90 days; details, balances, transactions), back from the bank the connection is checked, each account at the bank (last 4 digits only) feeds one of the organisation's bank accounts in the same currency, Get transactions pulls booked transactions into the account as unmatched lines with the bank-feed checks (never twice, nothing on or before the last reconciliation). Tested end to end against a local stand-in for the provider's API; waiting on real provider keys for a live check."
+    },
+    "NAV-003": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/role-dashboards-admin-flow.test.mjs"
+      ],
+      "notes": "Overview → Dashboard and Reports → Role dashboards (executive and board views) and Executive report. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-007": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Sales group: invoices, receipts, ageing, collections, disputes, payment links, predictions and the rest of receivables. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-008": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Purchases group: bills, payments, ageing, schedules, batches, vendor checks and the rest of payables. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-009": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Banking group: bank accounts, feeds, bank connections, unusual activity, reconciliation exceptions, cash forecast, treasury, loans, fixed deposits. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-011": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Tax group, filtered by the organisation's country (GST/TDS for India; VAT and CIS for the UK; GST/BAS/HST/VAT 201/UStVA/US sales tax for their countries). Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-012": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Payroll group (pay runs, employees, leave, bonus, settings) for countries whose payroll module exists (India today). Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-013": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Expenses group: claims, reports, trips, company cards, receipts, categories, risk, forecasts, budgets, reconciliation, routing, evidence; employees see their own items. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-015": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Banking → Treasury (cash by currency), Loans and Fixed deposits. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-016": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Planning group: Virtual CFO, budgets, forecasts, digital twin, recovery, disasters, impact, opportunities, decision memory. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-017": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Planning → Budgets and Budget vs actual. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-018": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Planning → Cash-flow forecast and Forecast lab; Sales → Revenue forecast; Expenses → Expense forecast; Tax → Tax forecast. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-019": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/twin-flow.test.mjs"
+      ],
+      "notes": "Planning → Digital twin (scenarios, surface). Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-020": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/war-room-flow.test.mjs"
+      ],
+      "notes": "The war room opens from each digital twin scenario (Planning → Digital twin → scenario). Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-023": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Sales → Customers, Customer onboarding, insights and behaviour. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-024": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Purchases → Vendors, Vendor onboarding, performance, risk, tax checks, contracts. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-027": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/consolidation-flow.test.mjs"
+      ],
+      "notes": "Organisation switcher in the header for people in several organisations, and Reports → Group consolidation. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-028": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/consolidation-flow.test.mjs"
+      ],
+      "notes": "Reports → Group consolidation. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-030": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Reports group: reporting studio, dashboards, role dashboards, financial visuals, timeline, landscape, revenue globe, KPIs, report designer, scheduled reports. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-031": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Reports → Risk monitor; Purchases → Payment fraud checks, Vendor risk, Unusual bills; Banking → Unusual bank activity; Expenses → Unusual expenses. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-032": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Tax → Compliance calendar, Compliance documents, Deadline risk, Regulatory changes; Governance → controls, internal audit and audit evidence. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-037": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/recovery-flow.test.mjs"
+      ],
+      "notes": "Planning → Recovery planner. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-038": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/benchmarking-flow.test.mjs"
+      ],
+      "notes": "Planning → Benchmarking, shown once the benchmarking flag is on for the organisation. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-040": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Governance → Subscription and Usage. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-041": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Governance → Organisation setup, Team and roles, Modules, Integrations, Payment gateways, Approval rules, Data retention, Communication policy, Single sign-on, Access rules. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-043": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/platform-admin-flow.test.mjs"
+      ],
+      "notes": "Security for an organisation: Governance → Single sign-on, Access rules, AI control center, Segregation of duties, Audit trail; two-step sign-in in the account. Platform side: Admin → Security alerts, Encryption keys, File scanning, Backups. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-045": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/platform-admin-flow.test.mjs",
+        "apps/web/e2e/platform-dashboard-flow.test.mjs"
+      ],
+      "notes": "Platform admin (header link for platform staff): organisations, people, plans, subscriptions, invoices, payments, coupons, contracts, flags, announcements, maintenance, support, security, backups, system health. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
+    },
+    "NAV-014": {
+      "status": "Implemented",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Procurement pages live in Purchases: purchase orders, vendor onboarding, supplier negotiation, vendor contracts, bill exceptions. No separate Procurement section; requisitions, RFQs and the other PROC features are not built yet."
+    },
+    "NAV-021": {
+      "status": "Implemented",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Accounting → Departments and projects (dimensions on lines) and Reports → Profit by department / Department performance. No project workspace with budgets, billing or profitability yet."
+    },
+    "NAV-035": {
+      "status": "Implemented",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Governance → AI control center, AI activity and AI performance cover the assistant and background AI work. No workforce of separately managed agents yet (most AGENT features not started)."
     }
   }
 }
