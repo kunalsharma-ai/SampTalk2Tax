@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 469 |
+| Not started | 468 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 22 |
-| Tested | 798 |
+| Tested | 799 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -65,7 +65,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
 | Navigation structure | M1 | 48 | 31 | 17 |
-| Design system | M1 | 36 | 33 | 3 |
+| Design system | M1 | 36 | 32 | 4 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
 ## Features with progress and evidence
@@ -11646,6 +11646,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/lib/palette.ts
   - apps/web/test/palette.test.ts
   - apps/web/e2e/command-palette-flow.test.mjs
+
+### DS-010 — Financial calculators
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Planning → Financial calculators: loan instalments (EMI) with the full repayment schedule, tax on a price (inclusive or exclusive), margin and markup (from a price or a wanted margin), and break-even units. Exact decimals rounded to the organisation's currency; impossible figures show a reason instead of a result. Nothing is written to the books.
+- Evidence:
+  - packages/accounting-engine/src/calculators.ts
+  - packages/accounting-engine/test/calculators.test.ts
+  - apps/web/src/app/orgs/[orgId]/planning/calculators/page.tsx
+  - apps/web/e2e/financial-calculators-flow.test.mjs
+  - docs/FINANCIAL_CALCULATORS.md
 
 ### DS-012 — Currency selectors
 

@@ -531,4 +531,6 @@ export const hi: Record<string, string> = {
   'Fixed asset': 'स्थायी संपत्ति',
   Alert: 'अलर्ट संदेश',
   'Find pages and records': 'पेज और रिकॉर्ड ढूँढें',
+  // Financial calculators (DS-010)
+  'Financial calculators': 'वित्तीय कैलकुलेटर',
 };

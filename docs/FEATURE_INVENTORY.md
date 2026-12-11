@@ -1602,7 +1602,7 @@ Part 46 · M1 · priority P1 · depends on: none
 | DS-007 |  | capability | Data tables | Not started |
 | DS-008 |  | capability | Advanced filters | Not started |
 | DS-009 |  | capability | Charts | Not started |
-| DS-010 |  | capability | Financial calculators | Not started |
+| DS-010 |  | capability | Financial calculators | Tested |
 | DS-011 |  | capability | Date selectors | Not started |
 | DS-012 |  | capability | Currency selectors | Tested |
 | DS-013 |  | capability | Multi-company selectors | Not started |
