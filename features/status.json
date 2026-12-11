@@ -11434,6 +11434,93 @@
         "docs/ORG_SWITCHER.md"
       ],
       "notes": "Searchable organisation switcher in the header: country, currency, role, data region, and what would stop the person working there for each organisation; real before demonstrations; keyboard combobox; switching keeps the section but never a record or period."
+    },
+    "NAV-025": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/lib/nav.ts",
+        "packages/accounting-engine/src/modules.ts",
+        "apps/web/src/app/orgs/[orgId]/inventory/page.tsx",
+        "packages/accounting-engine/src/inventory.ts",
+        "packages/accounting-engine/test/inventory.test.ts",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/api/test/inventory.e2e.test.ts",
+        "apps/web/e2e/inventory-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Inventory section in the menu (its own module, suggested off for services/software/education): Stock items and Stock valuation. Perpetual stock at weighted average cost posting to the ledger."
+    },
+    "INV-001": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/inventory.ts",
+        "packages/accounting-engine/test/inventory.test.ts",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/api/test/inventory.e2e.test.ts",
+        "apps/web/e2e/inventory-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Stock valuation at any date by item and inventory account, against each account's ledger balance (GET inventory/valuation, page inventory/valuation)."
+    },
+    "INV-002": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/inventory.ts",
+        "packages/accounting-engine/test/inventory.test.ts",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/api/test/inventory.e2e.test.ts",
+        "apps/web/e2e/inventory-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Stock movements (receipt, issue, write-off, count) numbered SM-, each posting its value; kept in date order; latest reversible."
+    },
+    "INV-003": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/inventory.ts",
+        "packages/accounting-engine/test/inventory.test.ts",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/api/test/inventory.e2e.test.ts",
+        "apps/web/e2e/inventory-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Stock counts adjust to the counted quantity at average cost against a chosen expense (or at a given cost when nothing is on hand)."
+    },
+    "INV-005": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/inventory.ts",
+        "packages/accounting-engine/test/inventory.test.ts",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/api/test/inventory.e2e.test.ts",
+        "apps/web/e2e/inventory-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Issues post Dr cost of sales, Cr inventory at weighted average cost. Bills and invoices do not move stock yet."
+    },
+    "INV-008": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/inventory.ts",
+        "packages/accounting-engine/test/inventory.test.ts",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/api/test/inventory.e2e.test.ts",
+        "apps/web/e2e/inventory-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Write-offs post Dr the chosen expense, Cr inventory at average cost."
+    },
+    "INV-012": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/inventory.ts",
+        "packages/accounting-engine/test/inventory.test.ts",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/api/test/inventory.e2e.test.ts",
+        "apps/web/e2e/inventory-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Weighted average costing in the engine (applyStockMovement): last unit out takes all remaining value."
     }
   }
 }

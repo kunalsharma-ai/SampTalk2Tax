@@ -702,18 +702,18 @@ Part 20 · M6 · priority P3 · depends on: GL, PROC
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| INV-001 |  | capability | Inventory valuation | Not started |
-| INV-002 |  | capability | Stock movements | Not started |
-| INV-003 |  | capability | Inventory adjustments | Not started |
+| INV-001 |  | capability | Inventory valuation | Tested |
+| INV-002 |  | capability | Stock movements | Tested |
+| INV-003 |  | capability | Inventory adjustments | Tested |
 | INV-004 |  | capability | Warehouse accounting | Not started |
-| INV-005 |  | capability | Cost of goods sold | Not started |
+| INV-005 |  | capability | Cost of goods sold | Tested |
 | INV-006 |  | capability | Purchase returns | Not started |
 | INV-007 |  | capability | Sales returns | Not started |
-| INV-008 |  | capability | Inventory write-offs | Not started |
+| INV-008 |  | capability | Inventory write-offs | Tested |
 | INV-009 |  | capability | Landed costs | Not started |
 | INV-010 |  | capability | Batch costing | Not started |
 | INV-011 |  | capability | Standard costing | Not started |
-| INV-012 |  | capability | Weighted average costing | Not started |
+| INV-012 |  | capability | Weighted average costing | Tested |
 | INV-013 |  | capability | FIFO where supported | Not started |
 | INV-014 |  | capability | Manufacturing cost accounting | Not started |
 | INV-015 |  | capability | Work-in-progress accounting | Not started |
@@ -1562,7 +1562,7 @@ Part 45 · M1 · priority P1 · depends on: DS
 | NAV-022 |  | capability | Contracts | Tested |
 | NAV-023 |  | capability | Customers | Tested |
 | NAV-024 |  | capability | Vendors | Tested |
-| NAV-025 |  | capability | Inventory Finance | Not started |
+| NAV-025 |  | capability | Inventory Finance | Tested |
 | NAV-026 |  | capability | Fixed Assets | Implemented |
 | NAV-027 |  | capability | Multi-Entity Finance | Tested |
 | NAV-028 |  | capability | Financial Consolidation | Tested |

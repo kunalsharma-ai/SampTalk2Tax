@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 418 |
+| Not started | 411 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 25 |
-| Tested | 846 |
+| Tested | 853 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -39,7 +39,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
-| Inventory, manufacturing and service finance | M6 | 21 | 21 | 0 |
+| Inventory, manufacturing and service finance | M6 | 21 | 15 | 6 |
 | Project financial management | M6 | 33 | 33 | 0 |
 | CRM and finance integration | M6 | 13 | 2 | 11 |
 | Financial fraud and risk intelligence | M4 | 19 | 14 | 5 |
@@ -64,7 +64,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Testing and quality assurance | M1 | 31 | 0 | 31 |
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
-| Navigation structure | M1 | 48 | 1 | 47 |
+| Navigation structure | M1 | 48 | 0 | 48 |
 | Design system | M1 | 36 | 12 | 24 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
@@ -5525,6 +5525,84 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/reports/statutory/page.tsx
   - apps/web/e2e/statutory-statements-flow.test.mjs
   - docs/LOCAL_FINANCIAL_REPORTING.md
+
+### INV-001 — Inventory valuation
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Stock valuation at any date by item and inventory account, against each account's ledger balance (GET inventory/valuation, page inventory/valuation).
+- Evidence:
+  - packages/accounting-engine/src/inventory.ts
+  - packages/accounting-engine/test/inventory.test.ts
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/api/test/inventory.e2e.test.ts
+  - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
+
+### INV-002 — Stock movements
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Stock movements (receipt, issue, write-off, count) numbered SM-, each posting its value; kept in date order; latest reversible.
+- Evidence:
+  - packages/accounting-engine/src/inventory.ts
+  - packages/accounting-engine/test/inventory.test.ts
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/api/test/inventory.e2e.test.ts
+  - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
+
+### INV-003 — Inventory adjustments
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Stock counts adjust to the counted quantity at average cost against a chosen expense (or at a given cost when nothing is on hand).
+- Evidence:
+  - packages/accounting-engine/src/inventory.ts
+  - packages/accounting-engine/test/inventory.test.ts
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/api/test/inventory.e2e.test.ts
+  - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
+
+### INV-005 — Cost of goods sold
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Issues post Dr cost of sales, Cr inventory at weighted average cost. Bills and invoices do not move stock yet.
+- Evidence:
+  - packages/accounting-engine/src/inventory.ts
+  - packages/accounting-engine/test/inventory.test.ts
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/api/test/inventory.e2e.test.ts
+  - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
+
+### INV-008 — Inventory write-offs
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Write-offs post Dr the chosen expense, Cr inventory at average cost.
+- Evidence:
+  - packages/accounting-engine/src/inventory.ts
+  - packages/accounting-engine/test/inventory.test.ts
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/api/test/inventory.e2e.test.ts
+  - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
+
+### INV-012 — Weighted average costing
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Weighted average costing in the engine (applyStockMovement): last unit out takes all remaining value.
+- Evidence:
+  - packages/accounting-engine/src/inventory.ts
+  - packages/accounting-engine/test/inventory.test.ts
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/api/test/inventory.e2e.test.ts
+  - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
 
 ### CRM-001 — Provide native lightweight CRM functionality and integration APIs for external CRM systems
 
@@ -11707,6 +11785,22 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/navigation-sweep.test.mjs
   - apps/web/src/lib/nav.ts
   - apps/web/test/nav.test.ts
+
+### NAV-025 — Inventory Finance
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Inventory section in the menu (its own module, suggested off for services/software/education): Stock items and Stock valuation. Perpetual stock at weighted average cost posting to the ledger.
+- Evidence:
+  - apps/web/src/lib/nav.ts
+  - packages/accounting-engine/src/modules.ts
+  - apps/web/src/app/orgs/[orgId]/inventory/page.tsx
+  - packages/accounting-engine/src/inventory.ts
+  - packages/accounting-engine/test/inventory.test.ts
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/api/test/inventory.e2e.test.ts
+  - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
 
 ### NAV-026 — Fixed Assets
 
