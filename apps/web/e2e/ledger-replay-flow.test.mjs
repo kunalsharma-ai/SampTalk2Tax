@@ -62,7 +62,7 @@ test('the books are replayed as recorded at a past moment, with the entries post
 
   await page.goto(`${orgUrl}/ledger-replay`);
   await page.getByLabel('As recorded at').fill(moment);
-  await page.getByRole('button', { name: 'Replay' }).click();
+  await page.getByRole('button', { name: 'Replay', exact: true }).click();
   const balances = page.getByRole('table', { name: 'Balances then and now' });
   await balances.waitFor();
   const rows = await balances.locator('tbody tr').allInnerTexts();

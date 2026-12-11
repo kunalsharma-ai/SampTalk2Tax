@@ -10,6 +10,7 @@ import { CLOSE_STATUS, type ClosePeriodRow } from '@/lib/close';
 import { dateTime } from '@/lib/collections';
 import { date } from '@/lib/format';
 import { useOrg } from '@/lib/org';
+import { AgentStatusChip } from '@/components/agent-status';
 
 export default function CloseListPage() {
   const { org, orgId } = useOrg();
@@ -21,6 +22,7 @@ export default function CloseListPage() {
       <PageHeader
         title="Month-end close"
         description="Close each month in order: work through the checklist worked out from the books, have the AI review the month and propose adjusting entries for a person to post or reject, then an owner or admin closes it. Closing locks the month and records a certification of what was true; reopening needs a reason."
+        actions={<AgentStatusChip agent="CLOSE" />}
       />
       <ErrorAlert title="Could not load months" error={q.error} />
       <AutoStart orgId={orgId} />

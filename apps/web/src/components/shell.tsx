@@ -43,7 +43,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <nav aria-label={t('Main')} className="flex flex-col gap-6">
       {navGroups.map((g) => (
         <div key={g.group}>
-          <p className="px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-fg-faint">{t(g.group)}</p>
+          <p className="px-3 text-micro font-semibold uppercase tracking-[0.18em] text-fg-faint">{t(g.group)}</p>
           <ul className="mt-2 flex flex-col gap-0.5">
             {g.items.map((i) => {
               const href = `${base}${i.href}`;
@@ -61,7 +61,7 @@ export function Shell({ children }: { children: ReactNode }) {
                     )}
                   >
                     {t(i.label)}
-                    {i.locked ? <span className="ml-auto rounded-full border border-accent/40 px-1.5 text-[10px] font-medium text-accent">{t('Upgrade')}</span> : null}
+                    {i.locked ? <span className="ml-auto rounded-full border border-accent/40 px-1.5 text-micro font-medium text-accent">{t('Upgrade')}</span> : null}
                   </Link>
                 </li>
               );
@@ -163,7 +163,7 @@ function TwoStepRequired({ name }: { name: string }) {
   const t = useT();
   return (
     <section aria-label={t('Two-step sign-in required')} className="mx-auto max-w-3xl">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-fg-faint">{t('Two-step sign-in required')}</p>
+      <p className="text-micro font-semibold uppercase tracking-[0.18em] text-fg-faint">{t('Two-step sign-in required')}</p>
       <h1 className="mt-2 text-xl font-semibold text-fg">{name}</h1>
       <p className="mb-6 mt-3 text-sm text-fg-muted">{t('{name} asks everyone who opens its books to use two-step sign-in. Turn it on below; the organisation opens as soon as it is on.', { name })}</p>
       <TwoStepSignInCard />
@@ -176,7 +176,7 @@ function AccessRefused({ name, reason }: { name: string; reason: string }) {
   const t = useT();
   return (
     <section aria-label={t('Not available from here')} className="mx-auto max-w-xl rounded-[var(--t2t-radius-lg)] border border-line bg-surface p-6">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-fg-faint">{t('Not available from here')}</p>
+      <p className="text-micro font-semibold uppercase tracking-[0.18em] text-fg-faint">{t('Not available from here')}</p>
       <h1 className="mt-2 text-xl font-semibold text-fg">{name}</h1>
       <p className="mt-3 text-sm text-fg-muted">{reason}</p>
       <p className="mt-3 text-sm text-fg-muted">{t('Open it again from an allowed network or time, or ask an owner or admin to change the rule.')}</p>
@@ -189,13 +189,13 @@ function RegionElsewhere({ orgId, name, region }: { orgId: string; name: string;
   const t = useT();
   return (
     <section aria-label={t('Kept in another region')} className="mx-auto max-w-xl rounded-[var(--t2t-radius-lg)] border border-line bg-surface p-6">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-fg-faint">{t('Kept in another region')}</p>
+      <p className="text-micro font-semibold uppercase tracking-[0.18em] text-fg-faint">{t('Kept in another region')}</p>
       <h1 className="mt-2 text-xl font-semibold text-fg">{name}</h1>
       <p className="mt-3 text-sm text-fg-muted">
         {t('This organisation’s data is kept in {region}, so it is opened there and not on this server. Nothing about it is read or changed here.', { region: region.name })}
       </p>
       {region.appUrl ? (
-        <a className="mt-5 inline-flex h-10 items-center rounded-[var(--t2t-radius-md)] bg-[image:var(--t2t-gradient-action)] px-4 text-sm font-semibold text-[#050a18] hover:brightness-110" href={`${region.appUrl.replace(/\/$/, '')}/orgs/${orgId}`}>
+        <a className="mt-5 inline-flex h-10 items-center rounded-[var(--t2t-radius-md)] bg-[image:var(--t2t-gradient-action)] px-4 text-sm font-semibold text-[var(--t2t-on-accent)] hover:brightness-110" href={`${region.appUrl.replace(/\/$/, '')}/orgs/${orgId}`}>
           {t('Open it in {region}', { region: region.name })}
         </a>
       ) : (

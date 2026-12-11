@@ -11,6 +11,7 @@ import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
 import { date } from '@/lib/format';
 import { useOrg } from '@/lib/org';
+import { MovingMoney } from '@/components/moving-money';
 
 interface Recurring {
   narration: string;
@@ -97,9 +98,9 @@ export default function CashMovementsPage() {
       {a ? (
         <>
           <div className="mb-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Stat label="Balance in the books" value={<Money value={a.startBalance} currency={a.account.currency} />} sub={`${a.account.name}, today`} />
-            <Stat label="Expected at the end" value={<Money value={a.endBalance} currency={a.account.currency} />} sub={`After ${a.days} days`} />
-            <Stat label="Lowest expected" value={<Money value={a.lowest.balance} currency={a.account.currency} />} tone={a.lowest.balance.startsWith('-') ? 'negative' : 'positive'} sub={`Week to ${date(a.lowest.weekTo)}`} />
+            <Stat label="Balance in the books" value={<MovingMoney value={a.startBalance} currency={a.account.currency} />} sub={`${a.account.name}, today`} />
+            <Stat label="Expected at the end" value={<MovingMoney value={a.endBalance} currency={a.account.currency} />} sub={`After ${a.days} days`} />
+            <Stat label="Lowest expected" value={<MovingMoney value={a.lowest.balance} currency={a.account.currency} />} tone={a.lowest.balance.startsWith('-') ? 'negative' : 'positive'} sub={`Week to ${date(a.lowest.weekTo)}`} />
             <Stat label="Repeating movements" value={a.recurring.filter((r) => r.running).length} sub={`From ${a.basis.lines} statement lines${a.basis.from ? ` since ${date(a.basis.from)}` : ''}`} />
           </div>
           {a.thin ? <p className="mb-4 rounded-md border border-border bg-surface-raised p-3 text-sm text-fg-muted">Less than 13 weeks of statements: the movements that do not repeat are a rough guide. Import older statements to improve it.</p> : null}

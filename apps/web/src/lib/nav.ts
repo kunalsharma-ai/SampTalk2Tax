@@ -86,6 +86,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { href: '/purchases/bill-reader', label: 'Bill reader', perm: 'purchases.read' },
     ],
   },
+  { group: 'Inventory', items: [{ href: '/inventory', label: 'Stock items', perm: 'journals.read' }, { href: '/inventory/valuation', label: 'Stock valuation', perm: 'journals.read' }] },
   {
     group: 'Banking',
     items: [

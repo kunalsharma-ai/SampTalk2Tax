@@ -535,6 +535,21 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Enter the bank, amount, rate, how interest compounds, and the start and maturity dates, then choose the accounts. Most bank deposits in India compound quarterly.',
     where: 'Banking, from Fixed deposits. Saving posts the money leaving the bank on the start date.',
   },
+  inventory: {
+    what: 'Goods held for sale or use, with the quantity on hand, the weighted average cost of one unit and the value of the stock.',
+    how: 'Add an item with its code, unit, inventory account and cost of sales account. Then record what comes in and goes out on the item\'s page. Items at or below their reorder level are marked Reorder.',
+    where: 'Inventory. Every movement posts a journal, so the inventory account in the balance sheet holds the value of the stock.',
+  },
+  'inventory/[id]': {
+    what: 'One stock item: what is on hand, its average cost and value, and every movement with the journal it posted.',
+    how: 'Record a receipt at the unit cost paid, an issue when stock is sold or used, a write-off for damaged or lost stock, or a stock count with the quantity counted. Movements are kept in date order because the average cost depends on it; the latest can be reversed with a reason.',
+    where: 'Inventory, from Stock items. Receipts post Dr inventory; issues Dr cost of sales; write-offs and count differences Dr or Cr the expense you choose.',
+  },
+  'inventory/valuation': {
+    what: 'The value of stock at a date, item by item, set against the balance of each inventory account in the ledger.',
+    how: 'Pick a date. If an account shows a difference, something other than stock movements was posted to it, such as a manual journal or a bill coded straight to inventory; record it as a movement or move it to another account.',
+    where: 'Inventory. Use it at month end before closing, and for the stock figure in the balance sheet.',
+  },
   'deposits/[id]': {
     what: 'One fixed deposit: its terms, interest earned and accrued, and every journal posted for it.',
     how: 'Accrue interest to a date, or close the deposit with what the bank paid and the tax deducted, at maturity or early. The latest accrual or the closing can be reversed with a reason.',
