@@ -90,6 +90,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { href: '/banking/reconciliation-exceptions', label: 'Reconciliation exceptions', perm: 'banking.read' },
       { href: '/banking/cash-movements', label: 'Bank cash forecast', perm: 'banking.read' },
       { href: '/banking/feeds', label: 'Bank feeds', perm: 'banking.read' },
+      { href: '/banking/connections', label: 'Bank connections', perm: 'banking.read' },
       { href: '/treasury', label: 'Treasury' },
       { href: '/loans', label: 'Loans' },
       { href: '/deposits', label: 'Fixed deposits' },

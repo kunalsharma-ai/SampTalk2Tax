@@ -1284,7 +1284,7 @@ Part 36 · M1 · priority P1 · depends on: DS
 | UX-010 | Onboarding Wizard | capability | Import customers | Tested |
 | UX-011 | Onboarding Wizard | capability | Import vendors | Tested |
 | UX-012 | Onboarding Wizard | capability | Import opening balances | Tested |
-| UX-013 | Onboarding Wizard | capability | Connect banking providers | Not started |
+| UX-013 | Onboarding Wizard | capability | Connect banking providers | Integration pending |
 | UX-014 | Onboarding Wizard | capability | Configure tax settings | Tested |
 | UX-015 | Onboarding Wizard | capability | Configure team roles | Tested |
 | UX-016 | Onboarding Wizard | capability | Configure approval policies | Tested |

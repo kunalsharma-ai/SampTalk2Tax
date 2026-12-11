@@ -35,6 +35,8 @@ import { TaxExplanationService } from './gst/tax-explanation.service';
 import { BankFeedDeliveryController, BankFeedsController } from './bank-feeds/bank-feeds.controller';
 import { ReceiptFilesService } from './expenses/receipt-files.service';
 import { BankFeedsService } from './bank-feeds/bank-feeds.service';
+import { BankProvidersController } from './bank-providers/bank-providers.controller';
+import { BankProvidersService } from './bank-providers/bank-providers.service';
 import { SupplierStatementsController } from './supplier-statements/supplier-statements.controller';
 import { SupplierStatementsService } from './supplier-statements/supplier-statements.service';
 import { BillReaderController } from './bill-reader/bill-reader.controller';
@@ -533,6 +535,7 @@ export class AppModule {
         RoleDashboardsController,
         RiskMonitorController,
         BankFeedsController,
+        BankProvidersController,
         BankFeedDeliveryController,
         FinancialTagsController,
         AccountReconciliationsController,
@@ -765,6 +768,7 @@ export class AppModule {
         TaxExplanationService,
         SupplierStatementsService,
         BankFeedsService,
+        BankProvidersService,
         FinancialTagsService,
         AccountReconciliationsService,
         CostAllocationsService,
