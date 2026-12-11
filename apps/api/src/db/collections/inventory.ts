@@ -116,6 +116,8 @@ export interface StockMovementDoc {
   paidUnitCost?: string | null;
   /** REVALUATION: the standard cost before and after, and why it changed. */
   revaluation?: { from: string; to: string; reason: string } | null;
+  /** INV-014/015: the production order this issue (materials) or receipt (finished goods) belongs to. */
+  productionOrderId?: string | null;
   /** The other side of the entry: source of a receipt, cost of sales, write-off or count difference. */
   counterAccountId: string;
   reference: string | null;

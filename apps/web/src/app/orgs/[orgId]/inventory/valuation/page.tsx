@@ -132,6 +132,11 @@ export default function StockValuationPage() {
                     </Td>
                     <Td numeric>
                       <Money value={a.stockValue} currency={cur} />
+                      {a.workInProgress && !/^0(\.0+)?$/.test(a.workInProgress) ? (
+                        <span className="block text-xs text-fg-faint">
+                          incl. <Money value={a.workInProgress} currency={cur} /> work in progress
+                        </span>
+                      ) : null}
                     </Td>
                     <Td numeric>
                       <Money value={a.ledgerBalance} currency={cur} />

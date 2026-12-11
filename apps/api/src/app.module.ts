@@ -55,6 +55,8 @@ import { DemoOrganisationsService } from './demo-organisations/demo-organisation
 import { ModulesController } from './modules/modules.controller';
 import { IndustryConfigurationController } from './industry-configuration/industry-configuration.controller';
 import { IndustryConfigurationService } from './industry-configuration/industry-configuration.service';
+import { ManufacturingController } from './manufacturing/manufacturing.controller';
+import { ManufacturingService } from './manufacturing/manufacturing.service';
 import { ReminderSequencesController } from './reminder-sequences/reminder-sequences.controller';
 import { ReminderSequencesRunnerService } from './reminder-sequences/reminder-sequences-runner.service';
 import { ReminderSequencesService } from './reminder-sequences/reminder-sequences.service';
@@ -547,6 +549,7 @@ export class AppModule {
         DemoOrganisationSummaryController,
         ModulesController,
         IndustryConfigurationController,
+        ManufacturingController,
         ReminderSequencesController,
         CisController,
         RoleDashboardsController,
@@ -773,6 +776,7 @@ export class AppModule {
         DemoOrganisationsService,
         ModulesService,
         IndustryConfigurationService,
+        ManufacturingService,
         ReminderSequencesService,
         CisService,
         ReminderSequencesRunnerService,

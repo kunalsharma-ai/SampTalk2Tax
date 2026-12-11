@@ -194,3 +194,4 @@ export * from './cost-layers';
 export * from './standard-costing';
 export * from './industry-configuration';
 export * from './agent-status';
+export * from './manufacturing';

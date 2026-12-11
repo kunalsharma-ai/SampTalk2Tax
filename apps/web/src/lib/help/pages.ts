@@ -560,6 +560,26 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Open an item to record stock in or out of this warehouse or move it elsewhere. Archive a warehouse that is no longer used once it is empty.',
     where: 'Inventory, Warehouses. Values are at each item\'s average cost across all warehouses.',
   },
+  'inventory/boms': {
+    what: 'Bills of materials: for each item you make, the stock items one batch takes (with an allowance for scrap) and the labour and overhead charged per batch, with the cost per unit rolled up from today\'s component costs.',
+    how: 'Choose the item it makes and how many units one batch makes, add each component with its quantity and scrap percentage, and any labour or overhead per batch with the account it is absorbed from. Saving a bill for an item that already has one adds a new version and replaces the old one for new orders.',
+    where: 'Inventory. Adding bills needs the accounts manage permission. Production orders are started from the current bill of each item.',
+  },
+  'inventory/boms/[id]': {
+    what: 'One bill of materials: its components, scrap allowance, labour and overhead, and what making a quantity of the item costs at today\'s component costs.',
+    how: 'Enter a quantity and press Work it out to see the materials needed and the cost for that many units. Earlier versions are listed below; start a production order from the current one.',
+    where: 'Inventory, under Bills of materials. A component with nothing on hand and no standard cost has no cost yet, so the roll-up warns that it is incomplete.',
+  },
+  'inventory/production': {
+    what: 'Production orders: each makes a quantity of an item from its bill of materials, with the cost of materials, labour and overhead built up in a work-in-progress account until the goods are finished.',
+    how: 'Choose the bill, the quantity to make, the start date, the work-in-progress account (an inventory account of its own, such as 1320) and the expense account for production variances, then start the order. Filter the list by status; the total shows what is in work in progress now.',
+    where: 'Inventory. Starting and working orders needs the journals post permission. The stock valuation counts work in progress in its account, so it still agrees with the ledger.',
+  },
+  'inventory/production/[id]': {
+    what: 'One production order: the materials needed and issued, the labour and overhead absorbed, the goods finished and their cost, and every step posted.',
+    how: 'Issue materials (everything still needed, or extra of one component), apply labour and overhead for a number of units, then finish goods. A partial finish takes work in progress in proportion to the units still planned; ticking Last goods takes all of it and completes the order. Close an order that will not finish to send what is left to the production variance account.',
+    where: 'Inventory, under Production orders. Issues post Dr work in progress, Cr the component\'s inventory; labour and overhead post Dr work in progress, Cr the account each is absorbed from; finished goods post Dr the item\'s inventory, Cr work in progress (a standard-costed item comes in at standard with the difference to its variance account). Production movements are corrected on the order, not reversed on the item.',
+  },
   'inventory/landed-costs': {
     what: 'Freight, customs duty, insurance and handling added to the cost of the stock they brought in, spread over the receipts they relate to.',
     how: 'Enter what the cost is, the amount and where it was paid from or is owed, tick the receipts it relates to and choose to spread it by value or by quantity. Each item\'s stock still on hand takes its share, so its average cost rises; the share of goods already sold goes to cost of sales.',

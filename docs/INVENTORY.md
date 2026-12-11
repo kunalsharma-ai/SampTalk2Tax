@@ -47,7 +47,7 @@ Audit actions: `stock_item.created`, `stock_item.updated`, `stock_movement.poste
 
 ## Not yet
 
-Bills and invoices do not move stock yet (receipts and issues are recorded on the item); manufacturing (INV-014 onward) is not built.
+Bills and invoices do not move stock yet (receipts and issues are recorded on the item). Manufacturing (INV-014/015/016) is described in docs/MANUFACTURING.md; job, service, project and contract costing (INV-017 to INV-020) are not built.
 
 ## Warehouses (INV-004)
 
@@ -167,6 +167,6 @@ carried at standard cost × quantity:
   issued at goes to the variance account.
 - The item page shows the standard, adverse, favourable and net variances posted.
 
-Variances are not yet split into price and usage variances (that needs manufacturing, INV-014).
+Production orders (docs/MANUFACTURING.md) report material usage against the bill; a standard-costed finished item comes in at standard with the difference from the cost built up posted to its variance account.
 Rules: `packages/accounting-engine/src/standard-costing.ts`; migration 20270404100000 lets items be
 standard-costed and movements be revaluations.

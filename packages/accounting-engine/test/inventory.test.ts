@@ -161,6 +161,7 @@ describe("inventory at weighted average cost", () => {
       {
         accountId: "inv",
         stockValue: "125.00",
+        workInProgress: "0.00",
         ledgerBalance: "140.00",
         difference: "15.00",
         agrees: false,
@@ -168,6 +169,7 @@ describe("inventory at weighted average cost", () => {
       {
         accountId: "raw",
         stockValue: "0.00",
+        workInProgress: "0.00",
         ledgerBalance: "0.00",
         difference: "0.00",
         agrees: true,

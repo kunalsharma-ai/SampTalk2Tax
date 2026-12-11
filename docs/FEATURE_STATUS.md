@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 348 |
+| Not started | 345 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 24 |
-| Tested | 917 |
+| Tested | 920 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -39,7 +39,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
-| Inventory, manufacturing and service finance | M6 | 21 | 7 | 14 |
+| Inventory, manufacturing and service finance | M6 | 21 | 4 | 17 |
 | Project financial management | M6 | 33 | 33 | 0 |
 | CRM and finance integration | M6 | 13 | 2 | 11 |
 | Financial fraud and risk intelligence | M4 | 19 | 14 | 5 |
@@ -6099,6 +6099,50 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/cost-layers-flow.test.mjs
   - apps/web/src/components/inventory/cost-layers.tsx
   - docs/INVENTORY.md
+
+### INV-014 — Manufacturing cost accounting
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Manufacturing cost accounting: production orders issue materials at each component's own cost, absorb labour and overhead from chosen accounts, finish goods at the actual cost built up (standard items at standard with the difference to the variance account), usage variances against the bill, closing sends what is left to a production variance account.
+- Evidence:
+  - packages/accounting-engine/src/manufacturing.ts
+  - packages/accounting-engine/test/manufacturing.test.ts
+  - apps/api/src/manufacturing/manufacturing.service.ts
+  - apps/api/test/manufacturing.e2e.test.ts
+  - apps/web/e2e/manufacturing-flow.test.mjs
+  - docs/MANUFACTURING.md
+  - apps/web/src/app/orgs/[orgId]/inventory/production/[orderId]/page.tsx
+
+### INV-015 — Work-in-progress accounting
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Work-in-progress accounting: a WIP inventory account per order; issues and conversion Dr WIP, completions Cr WIP (partial in proportion to units still planned, final takes the rest), close to variance; the stock valuation counts WIP so the WIP account agrees with the ledger.
+- Evidence:
+  - packages/accounting-engine/src/manufacturing.ts
+  - packages/accounting-engine/test/manufacturing.test.ts
+  - apps/api/src/manufacturing/manufacturing.service.ts
+  - apps/api/test/manufacturing.e2e.test.ts
+  - apps/web/e2e/manufacturing-flow.test.mjs
+  - docs/MANUFACTURING.md
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/web/src/app/orgs/[orgId]/inventory/production/page.tsx
+
+### INV-016 — Bill of materials cost tracking
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Bills of materials: components with scrap allowance and labour/overhead per batch, versioned per item, cost rolled up from current component costs for any quantity; single level.
+- Evidence:
+  - packages/accounting-engine/src/manufacturing.ts
+  - packages/accounting-engine/test/manufacturing.test.ts
+  - apps/api/src/manufacturing/manufacturing.service.ts
+  - apps/api/test/manufacturing.e2e.test.ts
+  - apps/web/e2e/manufacturing-flow.test.mjs
+  - docs/MANUFACTURING.md
+  - apps/web/src/app/orgs/[orgId]/inventory/boms/page.tsx
+  - apps/web/src/app/orgs/[orgId]/inventory/boms/[bomId]/page.tsx
 
 ### INV-021 — Provide industry-specific configuration rather than forcing every company into the same workflow
 
