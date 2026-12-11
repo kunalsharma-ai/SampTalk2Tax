@@ -20,7 +20,7 @@ const AE = ['AE'] as const;
 const DE = ['DE'] as const;
 const US = ['US'] as const;
 export const NAV: { group: string; items: NavItem[] }[] = [
-  { group: 'Overview', items: [{ href: '', label: 'Dashboard' }, { href: '/copilot', label: 'Copilot', plan: 'AI' }, { href: '/alerts', label: 'Alerts' }, { href: '/approvals', label: 'Approvals' }, { href: '/tasks', label: 'My tasks' }] },
+  { group: 'Overview', items: [{ href: '', label: 'Dashboard' }, { href: '/copilot', label: 'Copilot', plan: 'AI' }, { href: '/alerts', label: 'Alerts' }, { href: '/approvals', label: 'Approvals' }, { href: '/tasks', label: 'My tasks' }, { href: '/documents', label: 'Documents' }] },
   {
     group: 'Sales',
     items: [

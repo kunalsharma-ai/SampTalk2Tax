@@ -1571,7 +1571,7 @@ Part 45 · M1 · priority P1 · depends on: DS
 | NAV-031 |  | capability | Fraud and Risk | Not started |
 | NAV-032 |  | capability | Compliance | Not started |
 | NAV-033 |  | capability | Audit | Implemented |
-| NAV-034 |  | capability | Documents | Not started |
+| NAV-034 |  | capability | Documents | Tested |
 | NAV-035 |  | capability | AI Agent Workforce | Not started |
 | NAV-036 |  | capability | Automation Studio | Implementing |
 | NAV-037 |  | capability | Financial Recovery | Not started |
@@ -1610,7 +1610,7 @@ Part 46 · M1 · priority P1 · depends on: none
 | DS-015 |  | capability | AI recommendation cards | Not started |
 | DS-016 |  | capability | Agent status indicators | Not started |
 | DS-017 |  | capability | Workflow builders | Not started |
-| DS-018 |  | capability | Document viewers | Not started |
+| DS-018 |  | capability | Document viewers | Tested |
 | DS-019 |  | capability | Notification center | Not started |
 | DS-020 |  | capability | Financial alerts | Not started |
 | DS-021 |  | capability | Audit timeline | Not started |

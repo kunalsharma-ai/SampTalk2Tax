@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 469 |
+| Not started | 467 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 22 |
-| Tested | 798 |
+| Tested | 800 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -64,8 +64,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Testing and quality assurance | M1 | 31 | 0 | 31 |
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
-| Navigation structure | M1 | 48 | 31 | 17 |
-| Design system | M1 | 36 | 33 | 3 |
+| Navigation structure | M1 | 48 | 30 | 18 |
+| Design system | M1 | 36 | 32 | 4 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
 ## Features with progress and evidence
@@ -11558,6 +11558,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Evidence:
   - apps/web/src
 
+### NAV-034 — Documents
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Overview → Documents: every file in use across the books (newest version, removed files left out), only on records the caller may see, searchable by file or record name, filtered by file type and record type, each opened in the document viewer with a link to its record.
+- Evidence:
+  - apps/api/src/attachments/attachments.service.ts
+  - apps/api/test/documents-library.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/documents/page.tsx
+  - apps/web/src/components/document-viewer.tsx
+  - apps/web/e2e/documents-library-flow.test.mjs
+  - docs/DOCUMENTS.md
+
 ### NAV-036 — Automation Studio
 
 - Module: Navigation structure
@@ -11662,6 +11675,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Status: **Implemented**
 - Evidence:
   - apps/web/src/components/approvals/approval-card.tsx
+
+### DS-018 — Document viewers
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Document viewer for PDFs (pdf.js, page by page, XFA off) and images: zoom, actual size, rotate, download, link to the record. Used on the Documents page and on every record's Attachments card.
+- Evidence:
+  - apps/web/src/components/document-viewer.tsx
+  - apps/web/src/components/attachments.tsx
+  - apps/web/e2e/documents-library-flow.test.mjs
+  - docs/DOCUMENTS.md
 
 ### RULE-001 — Do not create fake functional buttons
 

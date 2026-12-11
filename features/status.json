@@ -10911,6 +10911,28 @@
         "docs/BANK_CONNECTIONS.md"
       ],
       "notes": "Banking → Bank connections: the organisation's own GoCardless Bank Account Data keys (checked with the provider, sealed, rotatable), bank picker by country, consent link (90 days; details, balances, transactions), back from the bank the connection is checked, each account at the bank (last 4 digits only) feeds one of the organisation's bank accounts in the same currency, Get transactions pulls booked transactions into the account as unmatched lines with the bank-feed checks (never twice, nothing on or before the last reconciliation). Tested end to end against a local stand-in for the provider's API; waiting on real provider keys for a live check."
+    },
+    "NAV-034": {
+      "status": "Tested",
+      "evidence": [
+        "apps/api/src/attachments/attachments.service.ts",
+        "apps/api/test/documents-library.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/documents/page.tsx",
+        "apps/web/src/components/document-viewer.tsx",
+        "apps/web/e2e/documents-library-flow.test.mjs",
+        "docs/DOCUMENTS.md"
+      ],
+      "notes": "Overview → Documents: every file in use across the books (newest version, removed files left out), only on records the caller may see, searchable by file or record name, filtered by file type and record type, each opened in the document viewer with a link to its record."
+    },
+    "DS-018": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/document-viewer.tsx",
+        "apps/web/src/components/attachments.tsx",
+        "apps/web/e2e/documents-library-flow.test.mjs",
+        "docs/DOCUMENTS.md"
+      ],
+      "notes": "Document viewer for PDFs (pdf.js, page by page, XFA off) and images: zoom, actual size, rotate, download, link to the record. Used on the Documents page and on every record's Attachments card."
     }
   }
 }

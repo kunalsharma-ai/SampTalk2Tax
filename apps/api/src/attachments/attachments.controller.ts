@@ -16,6 +16,12 @@ const UploadQuery = z.object({ entityType: z.enum(ENTITIES), entityId: z.uuid(),
 const VersionQuery = z.object({ fileName: z.string().min(1).max(255), note: z.string().trim().min(3, 'Say why the file changed, in at least 3 characters').max(500, 'Keep the note under 500 characters') });
 /** The raw upload body: only bytes. A string or an array (a tampered body) is treated as no file. */
 const bytesOf = (body: unknown): Buffer => (typeof body === 'string' || Array.isArray(body) || !Buffer.isBuffer(body) ? Buffer.alloc(0) : body);
+const LibraryQuery = z.object({
+  search: z.string().trim().max(100).optional(),
+  recordType: z.enum(ENTITIES).optional(),
+  fileType: z.enum(['pdf', 'image']).optional(),
+  limit: z.coerce.number().int().min(1).max(200).default(100),
+});
 const RemoveBody = z.object({ reason: z.string().trim().min(3).max(500) });
 
 /**
@@ -33,6 +39,13 @@ export class AttachmentsController {
   @RequirePermission('org.read')
   list(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Query(new ZodPipe(ListQuery)) q: z.infer<typeof ListQuery>) {
     return this.attachments.list(org, user, q.entityType, q.entityId, q.includeRemoved);
+  }
+
+  /** Documents library (NAV-034): every file in use on records the caller may see, newest first. */
+  @Get('library')
+  @RequirePermission('org.read')
+  library(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Query(new ZodPipe(LibraryQuery)) q: z.infer<typeof LibraryQuery>) {
+    return this.attachments.library(org, user, q);
   }
 
   /** The same file on more than one record (DOC-018), most serious first; only records the caller may see. */
