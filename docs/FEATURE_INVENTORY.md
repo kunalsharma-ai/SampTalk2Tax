@@ -718,10 +718,10 @@ Part 20 · M6 · priority P3 · depends on: GL, PROC
 | INV-014 |  | capability | Manufacturing cost accounting | Tested |
 | INV-015 |  | capability | Work-in-progress accounting | Tested |
 | INV-016 |  | capability | Bill of materials cost tracking | Tested |
-| INV-017 |  | capability | Job costing | Not started |
-| INV-018 |  | capability | Service costing | Not started |
-| INV-019 |  | capability | Project costing | Not started |
-| INV-020 |  | capability | Contract costing | Not started |
+| INV-017 |  | capability | Job costing | Tested |
+| INV-018 |  | capability | Service costing | Tested |
+| INV-019 |  | capability | Project costing | Tested |
+| INV-020 |  | capability | Contract costing | Tested |
 | INV-021 |  | rule | Provide industry-specific configuration rather than forcing every company into the same workflow | Tested |
 
 ## Project financial management

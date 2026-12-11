@@ -92,6 +92,8 @@ export interface MovementInput {
   warehouseId?: string | null;
   /** BATCH items: the batch a receipt or found stock comes in as, or the batch taken out. FIFO: an optional label on receipts. */
   batch?: string | null;
+  /** INV-017/019: ISSUE and WRITE_OFF charged to a job or project; its cost line carries the project. */
+  projectId?: string | null;
 }
 
 type Acc = {
@@ -499,6 +501,15 @@ export class InventoryService {
         const bi = batchNumberIssue(batch);
         if (bi) errors.push(bi);
       }
+      if (input.projectId) {
+        if (production || !(input.kind === "ISSUE" || input.kind === "WRITE_OFF"))
+          errors.push("Only issues and write-offs can be charged to a job or project");
+        else {
+          const p = await this.prisma.dimensionValue.findFirst({ where: { id: input.projectId, orgId: org.id } });
+          if (!p || p.type !== "PROJECT") errors.push("Choose a job or project from Departments and projects");
+          else if (!p.isActive) errors.push(`${p.code} is no longer active`);
+        }
+      }
       if (batch && method === "AVERAGE")
         errors.push("This item is costed at average cost; batches are kept only for batch-costed items");
       if (batch && method === "STANDARD")
@@ -572,6 +583,7 @@ export class InventoryService {
         };
         const counterSide = {
           accountId: counterId!,
+          ...(input.projectId && !production ? { projectId: input.projectId } : {}),
           description: input.reference?.trim()
             ? `${label} (${input.reference.trim()})`
             : label,
@@ -655,6 +667,7 @@ export class InventoryService {
           reference: input.reference?.trim() || null,
           note: input.note?.trim() || null,
           productionOrderId: production?.orderId ?? null,
+          projectId: input.projectId ?? null,
           entryId: entry?.id ?? null,
           reversedAt: null,
           reversedOn: null,
@@ -1042,7 +1055,6 @@ export class InventoryService {
       reversedOn: m.reversedOn ? fromDbDate(m.reversedOn) : null,
       reversalEntryId: m.reversalEntryId,
       by: names.get(m.createdById) ?? null,
-      canReverse: isLatest && !m.reversedAt,
       /** The issue or receipt a return is made against (INV-006/007). */
       returnOf: m.returnOf ?? null,
       /** FIFO and batch items (INV-010/013). */
@@ -1052,6 +1064,10 @@ export class InventoryService {
       variance: m.variance ?? null,
       paidUnitCost: m.paidUnitCost ?? null,
       revaluation: m.revaluation ?? null,
+      /** INV-014..019: the production order or job/project the movement belongs to. */
+      productionOrderId: m.productionOrderId ?? null,
+      projectId: m.projectId ?? null,
+      canReverse: isLatest && !m.reversedAt && !m.productionOrderId,
     };
   }
 

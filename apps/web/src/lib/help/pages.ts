@@ -580,6 +580,16 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Issue materials (everything still needed, or extra of one component), apply labour and overhead for a number of units, then finish goods. A partial finish takes work in progress in proportion to the units still planned; ticking Last goods takes all of it and completes the order. Close an order that will not finish to send what is left to the production variance account.',
     where: 'Inventory, under Production orders. Issues post Dr work in progress, Cr the component\'s inventory; labour and overhead post Dr work in progress, Cr the account each is absorbed from; finished goods post Dr the item\'s inventory, Cr work in progress (a standard-costed item comes in at standard with the difference to its variance account). Production movements are corrected on the order, not reversed on the item.',
   },
+  'job-costing': {
+    what: 'Cost sheets for jobs, services, projects and contracts: each sets a budget by cost category (materials, labour, subcontractors, overhead, other) against the costs actually posted to the project, with its revenue, margin and what is over budget.',
+    how: 'Add the project under Departments and projects first, then start its cost sheet here: choose job, service, project or contract costing and enter the budget. Tag bill, expense, payroll and journal lines with the project, and issue stock to it from the item page, and the costs appear on the sheet as they are posted.',
+    where: 'Accounting, next to Departments and projects. Starting and revising sheets needs the budgets manage permission; recognising contract revenue needs journals post.',
+  },
+  'job-costing/[id]': {
+    what: 'One cost sheet: budget against actual by category, every account posted to the project, stock issued to it, and for a service the cost per unit delivered or for a contract the revenue earned by stage of completion.',
+    how: 'Revise the budget as the work changes and close the sheet when the work is done. For a service, record the units delivered. For a contract, revise the estimated total cost and press Recognise revenue: the difference between revenue earned and revenue posted goes to the contract asset (earned, not billed) or the contract liability (billed, not earned).',
+    where: 'Accounting, under Job and project costing. An expense account counts as materials (cost of sales), labour (payroll) or overhead (anything else) unless the sheet says otherwise. Stage of completion is cost incurred against the estimated total cost; an expected loss is flagged at once. Written from general accounting practice (Ind AS 115); have an accountant confirm the treatment.',
+  },
   'inventory/landed-costs': {
     what: 'Freight, customs duty, insurance and handling added to the cost of the stock they brought in, spread over the receipts they relate to.',
     how: 'Enter what the cost is, the amount and where it was paid from or is owed, tick the receipts it relates to and choose to spread it by value or by quantity. Each item\'s stock still on hand takes its share, so its average cost rises; the share of goods already sold goes to cost of sales.',

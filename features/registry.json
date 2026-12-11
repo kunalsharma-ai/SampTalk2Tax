@@ -18267,9 +18267,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "packages/accounting-engine/test/job-costing.test.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/page.tsx",
+        "docs/JOB_COSTING.md",
+        "apps/api/src/inventory/inventory.service.ts"
+      ],
+      "notes": "Job costing: a cost sheet per project with a budget by category (materials, labour, subcontractors, overhead, other) against the costs posted to the project (any journal line tagged with it, stock issued to the job included), overruns, revenue and margin."
     },
     {
       "id": "INV-018",
@@ -18292,9 +18301,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "packages/accounting-engine/test/job-costing.test.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Service costing: units delivered (hour, visit, interview) recorded on the sheet, cost per unit against the budgeted cost per planned unit."
     },
     {
       "id": "INV-019",
@@ -18317,9 +18334,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "packages/accounting-engine/test/job-costing.test.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Project costing: the same cost sheet for longer projects; every account posted to the project with its category; stock issued listed."
     },
     {
       "id": "INV-020",
@@ -18342,9 +18367,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "packages/accounting-engine/test/job-costing.test.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Contract costing: revenue by stage of completion (cost to date / estimated total cost) posted against billing through contract asset and contract liability accounts, tagged with the project; expected loss flagged. Needs accountant review (Ind AS 115 input method)."
     },
     {
       "id": "INV-021",

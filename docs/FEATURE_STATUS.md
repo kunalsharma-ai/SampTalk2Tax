@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 345 |
+| Not started | 341 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 24 |
-| Tested | 920 |
+| Tested | 924 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -39,7 +39,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
-| Inventory, manufacturing and service finance | M6 | 21 | 4 | 17 |
+| Inventory, manufacturing and service finance | M6 | 21 | 0 | 21 |
 | Project financial management | M6 | 33 | 33 | 0 |
 | CRM and finance integration | M6 | 13 | 2 | 11 |
 | Financial fraud and risk intelligence | M4 | 19 | 14 | 5 |
@@ -6143,6 +6143,63 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - docs/MANUFACTURING.md
   - apps/web/src/app/orgs/[orgId]/inventory/boms/page.tsx
   - apps/web/src/app/orgs/[orgId]/inventory/boms/[bomId]/page.tsx
+
+### INV-017 — Job costing
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Job costing: a cost sheet per project with a budget by category (materials, labour, subcontractors, overhead, other) against the costs posted to the project (any journal line tagged with it, stock issued to the job included), overruns, revenue and margin.
+- Evidence:
+  - packages/accounting-engine/src/job-costing.ts
+  - packages/accounting-engine/test/job-costing.test.ts
+  - apps/api/src/job-costing/job-costing.service.ts
+  - apps/api/test/job-costing.e2e.test.ts
+  - apps/web/e2e/job-costing-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/page.tsx
+  - docs/JOB_COSTING.md
+  - apps/api/src/inventory/inventory.service.ts
+
+### INV-018 — Service costing
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Service costing: units delivered (hour, visit, interview) recorded on the sheet, cost per unit against the budgeted cost per planned unit.
+- Evidence:
+  - packages/accounting-engine/src/job-costing.ts
+  - packages/accounting-engine/test/job-costing.test.ts
+  - apps/api/src/job-costing/job-costing.service.ts
+  - apps/api/test/job-costing.e2e.test.ts
+  - apps/web/e2e/job-costing-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/page.tsx
+  - docs/JOB_COSTING.md
+
+### INV-019 — Project costing
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Project costing: the same cost sheet for longer projects; every account posted to the project with its category; stock issued listed.
+- Evidence:
+  - packages/accounting-engine/src/job-costing.ts
+  - packages/accounting-engine/test/job-costing.test.ts
+  - apps/api/src/job-costing/job-costing.service.ts
+  - apps/api/test/job-costing.e2e.test.ts
+  - apps/web/e2e/job-costing-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/page.tsx
+  - docs/JOB_COSTING.md
+
+### INV-020 — Contract costing
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Contract costing: revenue by stage of completion (cost to date / estimated total cost) posted against billing through contract asset and contract liability accounts, tagged with the project; expected loss flagged. Needs accountant review (Ind AS 115 input method).
+- Evidence:
+  - packages/accounting-engine/src/job-costing.ts
+  - packages/accounting-engine/test/job-costing.test.ts
+  - apps/api/src/job-costing/job-costing.service.ts
+  - apps/api/test/job-costing.e2e.test.ts
+  - apps/web/e2e/job-costing-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/page.tsx
+  - docs/JOB_COSTING.md
 
 ### INV-021 — Provide industry-specific configuration rather than forcing every company into the same workflow
 
