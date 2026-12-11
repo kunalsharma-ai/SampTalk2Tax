@@ -98,7 +98,7 @@ export function CommandPalette({ orgId, groups, searchRecords, allowed }: { orgI
         aria-keyshortcuts="Control+K Meta+K"
       >
         {t('Search')}
-        <kbd className="rounded border border-line px-1 text-[10px] text-fg-faint">Ctrl K</kbd>
+        <kbd className="rounded border border-line px-1 text-micro text-fg-faint">Ctrl K</kbd>
       </button>
       <button type="button" onClick={() => setOpen(true)} className="rounded p-2 text-fg-muted hover:text-fg md:hidden" aria-label={t('Find pages and records')}>
         ⌕

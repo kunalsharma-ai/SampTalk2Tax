@@ -182,3 +182,5 @@ export * from './reminder-sequence';
 export * from './procurement';
 export * from './procurement-budget';
 export * from './procurement-approvals';
+export * from './inventory';
+export * from './agent-status';

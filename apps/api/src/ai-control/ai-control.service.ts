@@ -2,7 +2,7 @@ import { HttpStatus, Inject, Injectable, Optional } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { IntegrationsService } from '../integrations/integrations.service';
 import { AiAgent, Prisma } from '@talk2tax/database';
-import { D } from '@talk2tax/accounting-engine';
+import { agentStatus, D } from '@talk2tax/accounting-engine';
 import { hasPermission, RoleName } from '@talk2tax/security';
 import { AuditService } from '../audit/audit.service';
 import { DomainError } from '../common/errors';
@@ -282,6 +282,64 @@ export class AiControlService {
     return this.overview(member);
   }
 
+  /** Failed AI tasks since a moment, in AGENT_KEYS order. */
+  private failureCounts(orgId: string, since: Date) {
+    return Promise.all([
+      Promise.all([
+        this.prisma.copilotMessage.count({ where: { orgId, role: 'ASSISTANT', status: 'FAILED', createdAt: { gte: since } } }),
+        this.prisma.policyAiDraft.count({ where: { orgId, status: 'FAILED', createdAt: { gte: since } } }),
+        this.prisma.dashboardAiDraft.count({ where: { orgId, status: 'FAILED', createdAt: { gte: since } } }),
+        this.prisma.reportAiCall.count({ where: { orgId, status: 'FAILED', createdAt: { gte: since } } }),
+      ]).then((n) => n.reduce((a, b) => a + b, 0)),
+      this.prisma.collectionDraft.count({ where: { orgId, status: 'FAILED', createdAt: { gte: since } } }),
+      this.prisma.bankAiSuggestion.count({ where: { orgId, status: 'FAILED', createdAt: { gte: since } } }),
+      this.prisma.closeAiReview.count({ where: { orgId, status: 'FAILED', createdAt: { gte: since } } }),
+      this.prisma.cfoReport.count({ where: { orgId, aiStatus: 'FAILED', aiStartedAt: { gte: since } } }),
+    ]);
+  }
+
+  /** AI tasks running now, in AGENT_KEYS order. */
+  private runningCounts(orgId: string) {
+    return Promise.all([
+      this.prisma.copilotMessage.count({ where: { orgId, role: 'ASSISTANT', status: 'PENDING' } }),
+      this.prisma.collectionDraft.count({ where: { orgId, status: 'DRAFTING' } }),
+      this.prisma.bankAiSuggestion.count({ where: { orgId, status: 'DRAFTING' } }),
+      this.prisma.closeAiReview.count({ where: { orgId, status: 'RUNNING' } }),
+      this.prisma.cfoReport.count({ where: { orgId, aiStatus: 'RUNNING' } }),
+    ]);
+  }
+
+  /**
+   * Agent status indicators (DS-016) for every member: each agent's state from the checks it runs
+   * before calling the AI model, its running tasks, proposals waiting for a person and failures in
+   * the last 24 hours. No usage, cost or settings: those stay in the control center.
+   */
+  async status(orgId: string) {
+    const [blocks, running, failures, waiting] = await Promise.all([
+      Promise.all(AGENT_KEYS.map((k) => this.check(orgId, k, true))),
+      this.runningCounts(orgId),
+      this.failureCounts(orgId, new Date(Date.now() - 86_400_000)),
+      Promise.all([
+        Promise.resolve(0),
+        this.prisma.collectionDraft.count({ where: { orgId, status: 'READY' } }),
+        this.prisma.bankAiSuggestion.count({ where: { orgId, status: 'READY' } }),
+        this.prisma.closeAdjustment.count({ where: { orgId, status: 'READY' } }),
+        Promise.resolve(0),
+      ]),
+    ]);
+    return {
+      agents: AGENT_KEYS.map((key, i) => ({
+        key,
+        name: AGENTS[key].name,
+        link: AGENTS[key].link,
+        running: running[i]!,
+        waiting: waiting[i]!,
+        recentFailures: failures[i]!,
+        ...agentStatus({ block: blocks[i]?.code ?? null, running: running[i]!, waiting: waiting[i]!, recentFailures: failures[i]! }),
+      })),
+    };
+  }
+
   async overview(member: Member) {
     const ai = await this.integrations.ai(member.orgId);
     const { orgId } = member;
@@ -308,25 +366,8 @@ export class AiControlService {
       this.prisma.collectionDraft.groupBy({ by: ['status', 'edited'], where: { orgId, createdAt: { gte: accuracySince } }, _count: true }),
       this.prisma.bankAiSuggestion.groupBy({ by: ['status'], where: { orgId, createdAt: { gte: accuracySince }, OR: [{ status: { not: 'DISMISSED' } }, { decidedById: { not: null } }] }, _count: true }),
       this.prisma.closeAdjustment.groupBy({ by: ['status'], where: { orgId, createdAt: { gte: accuracySince } }, _count: true }),
-      Promise.all([
-        Promise.all([
-          this.prisma.copilotMessage.count({ where: { orgId, role: 'ASSISTANT', status: 'FAILED', createdAt: { gte: since } } }),
-          this.prisma.policyAiDraft.count({ where: { orgId, status: 'FAILED', createdAt: { gte: since } } }),
-          this.prisma.dashboardAiDraft.count({ where: { orgId, status: 'FAILED', createdAt: { gte: since } } }),
-          this.prisma.reportAiCall.count({ where: { orgId, status: 'FAILED', createdAt: { gte: since } } }),
-        ]).then((n) => n.reduce((a, b) => a + b, 0)),
-        this.prisma.collectionDraft.count({ where: { orgId, status: 'FAILED', createdAt: { gte: since } } }),
-        this.prisma.bankAiSuggestion.count({ where: { orgId, status: 'FAILED', createdAt: { gte: since } } }),
-        this.prisma.closeAiReview.count({ where: { orgId, status: 'FAILED', createdAt: { gte: since } } }),
-        this.prisma.cfoReport.count({ where: { orgId, aiStatus: 'FAILED', aiStartedAt: { gte: since } } }),
-      ]),
-      Promise.all([
-        this.prisma.copilotMessage.count({ where: { orgId, role: 'ASSISTANT', status: 'PENDING' } }),
-        this.prisma.collectionDraft.count({ where: { orgId, status: 'DRAFTING' } }),
-        this.prisma.bankAiSuggestion.count({ where: { orgId, status: 'DRAFTING' } }),
-        this.prisma.closeAiReview.count({ where: { orgId, status: 'RUNNING' } }),
-        this.prisma.cfoReport.count({ where: { orgId, aiStatus: 'RUNNING' } }),
-      ]),
+      this.failureCounts(orgId, since),
+      this.runningCounts(orgId),
       Promise.all([
         this.prisma.copilotMessage.findFirst({ where: { orgId, role: 'ASSISTANT' }, orderBy: { createdAt: 'desc' }, select: { createdAt: true } }),
         this.prisma.collectionDraft.findFirst({ where: { orgId }, orderBy: { createdAt: 'desc' }, select: { createdAt: true } }),

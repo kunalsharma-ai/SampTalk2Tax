@@ -1,7 +1,7 @@
 'use client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { RISK_LABEL, type RiskRating } from '@talk2tax/accounting-engine';
-import { chartSeries } from '@talk2tax/design-system';
+import { chartCursor, chartSeries } from '@talk2tax/design-system';
 import { Alert, Badge, Button, Card, CardHeader, Dialog, Field, Stat, Table, Td, Textarea, Th, Tr } from '@talk2tax/ui';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -75,7 +75,7 @@ export function Customer360({ orgId, contactId, currency }: { orgId: string; con
                 <XAxis dataKey="label" stroke="var(--t2t-text-faint)" tickLine={false} axisLine={false} fontSize={12} />
                 <YAxis stroke="var(--t2t-text-faint)" tickLine={false} axisLine={false} fontSize={12} tickFormatter={(v) => compact.format(v)} width={56} />
                 <Tooltip
-                  cursor={{ fill: 'rgba(14,165,233,0.08)' }}
+                  cursor={{ fill: chartCursor }}
                   contentStyle={{ background: 'var(--t2t-surface-raised)', border: '1px solid var(--t2t-border)', borderRadius: 10, fontSize: 12 }}
                   formatter={(_v, name, item) => {
                     const raw = (item.payload as { raw: CustomerInsight['months'][number] }).raw;

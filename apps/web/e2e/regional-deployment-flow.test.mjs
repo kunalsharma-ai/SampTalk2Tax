@@ -63,7 +63,10 @@ test('an organisation is served only from the region its data lives in', async (
     assert.match(await panel.innerText(), /E2E Region Traders/);
     assert.match(await panel.innerText(), /kept in eu-frankfurt/);
     assert.equal(await page.getByRole('navigation', { name: 'Main' }).count(), 0);
-    await page.locator('header select option', { hasText: 'E2E Region Traders (eu-frankfurt)' }).waitFor({ state: 'attached' });
+    // The organisation switcher names it and says where its data is kept.
+    await page.getByRole('button', { name: /^Organisation: E2E Region Traders/ }).click();
+    await page.getByRole('option').filter({ hasText: 'E2E Region Traders' }).getByText(/Data in /).waitFor();
+    await page.keyboard.press('Escape');
     // Its pages are refused by the API too, not only hidden.
     const status = await page.evaluate(async (id) => (await fetch(`/api/t2t/v1/orgs/${id}/accounts`, { headers: { 'x-t2t-csrf': '1' } })).status, orgId);
     assert.equal(status, 421);
