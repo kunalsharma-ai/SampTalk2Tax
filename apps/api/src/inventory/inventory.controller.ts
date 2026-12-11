@@ -21,6 +21,7 @@ import { openApi, ZodPipe } from "../common/zod";
 import { InventoryService } from "./inventory.service";
 import { WarehousesService } from "./warehouses.service";
 import { LandedCostsService } from "./landed-costs.service";
+import { StockReturnsService } from "./stock-returns.service";
 
 const id = z.string().uuid("Not a stock item id");
 const date = z
@@ -323,5 +324,37 @@ export class LandedCostsController {
   @ApiBody({ schema: openApi(LandedCostBody) })
   post(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Body(new ZodPipe(LandedCostBody)) b: z.infer<typeof LandedCostBody>) {
     return this.landed.post(org, user.id, b);
+  }
+}
+
+const ReturnBody = z
+  .object({
+    kind: z.enum(["CUSTOMER", "VENDOR"], { message: "Say whether a customer returned the goods or they go back to the vendor" }),
+    movementId: z.string().uuid("Choose the movement the goods are returned against"),
+    quantity,
+    date,
+    reference: text(60),
+    note: text(500),
+    warehouseId: z.string().uuid("Choose a warehouse").nullish(),
+  })
+  .strict();
+
+/** Customer returns and returns to vendors of stock (INV-006, INV-007). */
+@ApiTags("inventory")
+@ApiBearerAuth()
+@Controller("v1/orgs/:orgId/inventory/items/:id/returns")
+export class StockReturnsController {
+  constructor(private readonly returns: StockReturnsService) {}
+
+  @Post()
+  @RequirePermission("journals.post")
+  @ApiBody({ schema: openApi(ReturnBody) })
+  post(
+    @CurrentOrg() org: OrgContext,
+    @CurrentUser() user: AuthUser,
+    @Param("id", new ZodPipe(id)) itemId: string,
+    @Body(new ZodPipe(ReturnBody)) b: z.infer<typeof ReturnBody>,
+  ) {
+    return this.returns.post(org, user.id, itemId, b);
   }
 }

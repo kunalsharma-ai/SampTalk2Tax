@@ -27,7 +27,7 @@ export interface StockItemList {
 }
 
 /** Movement kinds as listed, including landed costs (INV-009), which are posted from their own page. */
-export type ListedMovementKind = StockMovementKind | "LANDED_COST";
+export type ListedMovementKind = StockMovementKind | "LANDED_COST" | "CUSTOMER_RETURN" | "VENDOR_RETURN";
 
 export interface StockMovement {
   id: string;
@@ -51,6 +51,8 @@ export interface StockMovement {
   canReverse: boolean;
   /** Where it was recorded (INV-004); null = not in a warehouse. */
   warehouse: string | null;
+  /** The issue or receipt a return is made against (INV-006/007). */
+  returnOf: string | null;
 }
 
 export interface WarehouseHolding {
@@ -145,6 +147,8 @@ export const MOVEMENT_KIND: Record<StockMovementKind, string> = {
 export const LISTED_KIND: Record<ListedMovementKind, string> = {
   ...MOVEMENT_KIND,
   LANDED_COST: "Landed cost",
+  CUSTOMER_RETURN: "Customer return",
+  VENDOR_RETURN: "Return to vendor",
 };
 
 export interface LandedCostReceipt {

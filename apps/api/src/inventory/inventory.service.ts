@@ -677,6 +677,8 @@ export class InventoryService {
       reversalEntryId: m.reversalEntryId,
       by: names.get(m.createdById) ?? null,
       canReverse: isLatest && !m.reversedAt,
+      /** The issue or receipt a return is made against (INV-006/007). */
+      returnOf: m.returnOf ?? null,
     };
   }
 

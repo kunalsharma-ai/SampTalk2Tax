@@ -610,6 +610,7 @@ export const SECTION_HELP: Record<string, Help> = {
   'Items held here': { what: 'The items in this warehouse with their quantity and value.', how: 'Open an item to move its stock or record a movement here.' },
   'Post a landed cost': { what: 'A freight, duty or handling cost to spread over stock receipts.', how: 'Tick the receipts it relates to. By value suits duty and insurance; by quantity suits freight charged per unit.' },
   'Landed costs posted': { what: 'Each landed cost with how it was spread and what went to stock and to cost of sales.', how: 'Open an item to see its landed cost movement and the journal it posted.' },
+  'Stock returns': { what: 'Goods a customer sent back, or goods going back to the vendor, recorded against the issue or receipt they belong to.', how: 'Choose the issue (customer) or receipt (vendor) and the quantity. A customer return comes in at the issued cost; a return to the vendor leaves at the received cost.' },
   'Stock movements': { what: 'Every receipt, issue, write-off and stock count on this item, with the quantity and value after it.', how: 'Open a journal to see its lines. Reverse the latest movement if it was wrong.' },
   'Inventory accounts against the ledger': { what: 'The stock value of each inventory account next to its balance in the ledger at the date.', how: 'A difference means something other than stock movements was posted to the account.' },
   'Stock by item': { what: 'The quantity and value of each item at the date.', how: 'Open an item to see the movements behind its value.' },
