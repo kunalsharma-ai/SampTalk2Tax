@@ -1607,8 +1607,8 @@ Part 46 · M1 · priority P1 · depends on: none
 | DS-012 |  | capability | Currency selectors | Tested |
 | DS-013 |  | capability | Multi-company selectors | Tested |
 | DS-014 |  | capability | Approval dialogs | Implemented |
-| DS-015 |  | capability | AI recommendation cards | Not started |
-| DS-016 |  | capability | Agent status indicators | Not started |
+| DS-015 |  | capability | AI recommendation cards | Tested |
+| DS-016 |  | capability | Agent status indicators | Tested |
 | DS-017 |  | capability | Workflow builders | Tested |
 | DS-018 |  | capability | Document viewers | Tested |
 | DS-019 |  | capability | Notification center | Tested |

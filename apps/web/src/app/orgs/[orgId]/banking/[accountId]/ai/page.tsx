@@ -1,7 +1,7 @@
 'use client';
 import { IntegrationsLink } from '@/components/integrations-link';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert, Badge, Button, Card, EmptyState, Field, Stat, Textarea, cn } from '@talk2tax/ui';
+import { AiRecommendationCard, Alert, Badge, Button, Card, EmptyState, Field, Stat, Textarea, cn } from '@talk2tax/ui';
 import Link from 'next/link';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState } from 'react';
@@ -10,10 +10,11 @@ import { ErrorAlert } from '@/components/budgets/error-alert';
 import { Money } from '@/components/money';
 import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
-import { BANK_AI_STATUS, CONFIDENCE, dateTime, type BankAiOverview, type BankAiStatus, type BankAiSuggestion } from '@/lib/collections';
+import { BANK_AI_STATUS, dateTime, type BankAiOverview, type BankAiStatus, type BankAiSuggestion } from '@/lib/collections';
 import { date } from '@/lib/format';
 import { useOrg } from '@/lib/org';
 import { can } from '@/lib/types';
+import { AgentStatusChip } from '@/components/agent-status';
 
 export default function Page() {
   return (
@@ -68,7 +69,7 @@ function BankAi() {
       <PageHeader
         title="AI suggestions"
         description="For each bank line that is not matched yet, the AI model suggests what it is: ledger lines already in the books, a receipt or payment against open invoices or bills, or an entry to an account, with its reasons. Every suggestion is checked against the books. Nothing is recorded until you accept it, and then exactly as if you had done it by hand."
-        actions={manage && usable ? <Button loading={start.isPending || running} disabled={running} onClick={() => start.mutate()}>{running ? 'Looking at lines…' : 'Suggest for unmatched lines'}</Button> : null}
+        actions={<><AgentStatusChip agent="BANKING" />{manage && usable ? <Button loading={start.isPending || running} disabled={running} onClick={() => start.mutate()}>{running ? 'Looking at lines…' : 'Suggest for unmatched lines'}</Button> : null}</>}
       />
       <ErrorAlert title="Could not load suggestions" error={overview.error ?? list.error} />
       <ErrorAlert title="Did not start" error={start.error} />
@@ -214,66 +215,63 @@ function SuggestionCard({ s, currency, manage, focused }: { s: BankAiSuggestion;
   const st = BANK_AI_STATUS[s.status];
   return (
     <li ref={ref}>
-      <Card className={cn('p-4', focused && 'ring-2 ring-accent')} aria-label={`${s.line.description}: ${st.label}`}>
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:gap-6">
-          <div className="min-w-0 lg:w-[34%]">
-            <p className="text-xs text-fg-muted">{date(s.line.date)}{s.line.reference ? ` · ${s.line.reference}` : ''}</p>
-            <p className="mt-0.5 break-words text-sm font-medium">{s.line.description}</p>
-            <p className="num mt-1 text-base font-semibold"><Money value={s.line.amount} currency={currency} signed /></p>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <Badge tone={st.tone}>{st.label}</Badge>
-              {s.confidence ? <Badge tone={CONFIDENCE[s.confidence].tone}>{CONFIDENCE[s.confidence].label}</Badge> : null}
-              {!s.lineOpen && s.status === 'READY' ? <Badge tone="neutral">Line already dealt with</Badge> : null}
-            </div>
-          </div>
-          <div className="min-w-0 flex-1">
-            <What s={s} currency={currency} />
-            {s.reason ? <p className="mt-2 text-sm text-fg-muted"><span className="text-fg-faint">Why: </span>{s.reason}</p> : null}
-            {s.checks.length ? (
-              <ul className="mt-2 flex flex-col gap-0.5 text-xs" aria-label="Checks against the books">
-                {s.checks.map((c) => (
-                  <li key={c.label} className={cn('flex gap-1.5', c.ok ? 'text-fg-muted' : 'text-negative')}>
-                    <span aria-hidden>{c.ok ? '✓' : '✕'}</span>
-                    {c.label}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            <p className="mt-2 text-xs text-fg-faint">
-              Shown {s.shown.ledger} ledger lines, {s.shown.documents} open documents, {s.shown.accounts} accounts and {s.shown.history} earlier bookings
-              {s.usage ? ` · ${s.usage.inputTokens.toLocaleString('en-IN')} tokens in, ${s.usage.outputTokens.toLocaleString('en-IN')} out` : ''}
-            </p>
-            {s.decidedBy ? (
-              <p className="mt-2 text-sm">
-                {s.status === 'ACCEPTED' ? 'Accepted' : 'Dismissed'} by {s.decidedBy} on {dateTime(s.decidedAt!)}
-                {s.result?.paymentNumber ? ` · ${s.result.paymentNumber} recorded` : ''}
-                {s.result?.entryNumber ? ` · ${s.result.entryNumber} posted` : ''}
-                {s.decisionNote ? <span className="text-fg-muted"> · {s.decisionNote}</span> : null}
-              </p>
-            ) : null}
-            {manage && s.status === 'READY' ? (
-              <div className="mt-3 border-t border-line pt-3">
-                <ErrorAlert title="Not accepted" error={accept.error} />
-                <ErrorAlert title="Not dismissed" error={dismiss.error} />
-                {dismissing ? (
-                  <form className="flex flex-col gap-2" onSubmit={(e) => { e.preventDefault(); dismiss.mutate(); }}>
-                    <Field label="Why not? (optional)">{(p) => <Textarea {...p} rows={2} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} autoFocus />}</Field>
-                    <div className="flex justify-end gap-2">
-                      <Button type="button" variant="ghost" size="sm" onClick={() => setDismissing(false)}>Cancel</Button>
-                      <Button type="submit" variant="danger" size="sm" loading={dismiss.isPending}>Dismiss suggestion</Button>
-                    </div>
-                  </form>
-                ) : (
-                  <div className="flex flex-wrap justify-end gap-2">
-                    <Button variant="ghost" size="sm" onClick={() => setDismissing(true)}>Dismiss…</Button>
-                    {s.canAccept ? <Button size="sm" loading={accept.isPending} onClick={() => accept.mutate()}>Accept</Button> : null}
-                  </div>
-                )}
-              </div>
-            ) : null}
-          </div>
+      <AiRecommendationCard
+        ariaLabel={`${s.line.description}: ${st.label}`}
+        className={cn(focused && 'ring-2 ring-accent')}
+        title={s.line.description}
+        confidence={s.confidence}
+        status={
+          <>
+            <Badge tone={st.tone}>{st.label}</Badge>
+            {!s.lineOpen && s.status === 'READY' ? <Badge tone="neutral">Line already dealt with</Badge> : null}
+          </>
+        }
+        reason={s.reason}
+        checks={s.checks}
+        approvalNote={manage && s.status === 'READY' ? 'Nothing is recorded until a person accepts it.' : null}
+        meta={
+          <>
+            Shown {s.shown.ledger} ledger lines, {s.shown.documents} open documents, {s.shown.accounts} accounts and {s.shown.history} earlier bookings
+            {s.usage ? ` · ${s.usage.inputTokens.toLocaleString('en-IN')} tokens in, ${s.usage.outputTokens.toLocaleString('en-IN')} out` : ''}
+          </>
+        }
+        actions={
+          manage && s.status === 'READY' && !dismissing ? (
+            <>
+              <Button variant="ghost" size="sm" onClick={() => setDismissing(true)}>Dismiss…</Button>
+              {s.canAccept ? <Button size="sm" loading={accept.isPending} onClick={() => accept.mutate()}>Accept</Button> : null}
+            </>
+          ) : null
+        }
+      >
+        <p className="text-xs text-fg-muted">{date(s.line.date)}{s.line.reference ? ` · ${s.line.reference}` : ''} · <span className="num font-semibold text-fg"><Money value={s.line.amount} currency={currency} signed /></span></p>
+        <div className="mt-2">
+          <What s={s} currency={currency} />
         </div>
-      </Card>
+        {s.decidedBy ? (
+          <p className="mt-2 text-sm">
+            {s.status === 'ACCEPTED' ? 'Accepted' : 'Dismissed'} by {s.decidedBy} on {dateTime(s.decidedAt!)}
+            {s.result?.paymentNumber ? ` · ${s.result.paymentNumber} recorded` : ''}
+            {s.result?.entryNumber ? ` · ${s.result.entryNumber} posted` : ''}
+            {s.decisionNote ? <span className="text-fg-muted"> · {s.decisionNote}</span> : null}
+          </p>
+        ) : null}
+        {manage && s.status === 'READY' ? (
+          <div className="mt-2">
+            <ErrorAlert title="Not accepted" error={accept.error} />
+            <ErrorAlert title="Not dismissed" error={dismiss.error} />
+            {dismissing ? (
+              <form className="flex flex-col gap-2" onSubmit={(e) => { e.preventDefault(); dismiss.mutate(); }}>
+                <Field label="Why not? (optional)">{(p) => <Textarea {...p} rows={2} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} autoFocus />}</Field>
+                <div className="flex justify-end gap-2">
+                  <Button type="button" variant="ghost" size="sm" onClick={() => setDismissing(false)}>Cancel</Button>
+                  <Button type="submit" variant="danger" size="sm" loading={dismiss.isPending}>Dismiss suggestion</Button>
+                </div>
+              </form>
+            ) : null}
+          </div>
+        ) : null}
+      </AiRecommendationCard>
     </li>
   );
 }
