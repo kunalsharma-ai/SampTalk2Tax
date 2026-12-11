@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 408 |
+| Not started | 355 |
 | Designed | 0 |
 | Implementing | 39 |
-| Implemented | 15 |
-| Tested | 866 |
+| Implemented | 24 |
+| Tested | 910 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -30,7 +30,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
 | Payroll and workforce finance | M3 | 34 | 20 | 14 |
-| Procurement and spend management | M2 | 30 | 30 | 0 |
+| Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
 | Treasury management | M6 | 28 | 21 | 7 |
 | Financial planning and analysis | M4 | 35 | 22 | 13 |
@@ -46,7 +46,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Continuous audit and governance | M6 | 30 | 0 | 30 |
 | Document intelligence | M2 | 27 | 22 | 5 |
 | Advanced financial reporting | M6 | 41 | 0 | 41 |
-| Dashboard design | M1 | 68 | 11 | 57 |
+| Dashboard design | M1 | 68 | 0 | 68 |
 | Executive financial command center | M4 | 38 | 38 | 0 |
 | AI financial war room | M7 | 17 | 1 | 16 |
 | Revenue leakage and profit optimization | M4 | 15 | 15 | 0 |
@@ -65,7 +65,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
 | Navigation structure | M1 | 48 | 0 | 48 |
-| Design system | M1 | 36 | 12 | 24 |
+| Design system | M1 | 36 | 0 | 36 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
 ## Features with progress and evidence
@@ -3316,6 +3316,394 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Notes: Every rate is cited to its source in the engine and on the settings page, but the rules have not been reviewed by a payroll professional; that review is required before real use.
 - Evidence:
   - docs/PAYROLL_INDIA.md
+
+### PROC-001 — Purchase requisitions
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Purchase requisitions: ask to buy with lines, estimate, account and needed-by date; approved by someone other than the requester; ordered through an awarded quote.
+- Evidence:
+  - packages/accounting-engine/src/procurement.ts
+  - apps/api/src/procurement/requisitions.service.ts
+  - apps/api/test/requisitions.e2e.test.ts
+  - apps/web/e2e/requisitions-flow.test.mjs
+  - docs/PROCUREMENT.md
+  - apps/web/src/app/orgs/[orgId]/purchases/requisitions/page.tsx
+
+### PROC-002 — Purchase requests
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Purchase requests are the same record as requisitions (PROC-001): draft, submit, approve or reject with a note, cancel with a reason.
+- Evidence:
+  - packages/accounting-engine/src/procurement.ts
+  - apps/api/src/procurement/requisitions.service.ts
+  - apps/api/test/requisitions.e2e.test.ts
+  - apps/web/e2e/requisitions-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-003 — RFQs
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Requests for quotation: vendors picked per requisition with a reply-by date; emailed through the mailer and communication policy where the vendor has an address, recorded with the reason otherwise.
+- Evidence:
+  - packages/accounting-engine/src/procurement.ts
+  - apps/api/src/procurement/requisitions.service.ts
+  - apps/api/test/requisitions.e2e.test.ts
+  - apps/web/e2e/requisitions-flow.test.mjs
+  - docs/PROCUREMENT.md
+  - apps/web/src/app/orgs/[orgId]/purchases/requisitions/[requisitionId]/page.tsx
+
+### PROC-004 — Supplier quotations
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Supplier quotations recorded per vendor: unit price per line, delivery days, received and valid-until dates, reference; one per vendor; removable before the award.
+- Evidence:
+  - packages/accounting-engine/src/procurement.ts
+  - packages/accounting-engine/test/procurement.test.ts
+  - apps/api/src/procurement/requisitions.service.ts
+  - apps/api/test/requisitions.e2e.test.ts
+  - apps/web/e2e/requisitions-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-005 — Quotation comparison
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Quotation comparison: complete and valid first, then arrives in time, then lowest total, then shortest delivery; reasons, best price per line, difference from estimate; awarding another quote needs a reason and creates a draft purchase order.
+- Evidence:
+  - packages/accounting-engine/src/procurement.ts
+  - packages/accounting-engine/test/procurement.test.ts
+  - apps/api/test/requisitions.e2e.test.ts
+  - apps/web/e2e/requisitions-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-006 — Purchase orders
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Purchase orders are AP-015 (issue, receive, bill, match); requisition awards create draft orders.
+- Evidence:
+  - apps/api/test/purchase-orders.e2e.test.ts
+  - apps/web/e2e/purchase-orders-flow.test.mjs
+  - docs/PURCHASE_ORDERS_AND_MATCHING.md
+
+### PROC-007 — Purchase contracts
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Purchase contracts are vendor contracts (AP-032): prices, terms, spend cap, findings on bills.
+- Evidence:
+  - apps/api/test/vendor-contracts.e2e.test.ts
+  - apps/web/e2e/vendor-contracts-flow.test.mjs
+  - docs/VENDOR_CONTRACTS.md
+
+### PROC-008 — Approval hierarchies
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Approval hierarchy for requisitions: a second, different approver from one estimated total and an owner or admin for the final approval from another; fixed when sent; set by org.manage, audited.
+- Evidence:
+  - packages/accounting-engine/src/procurement-approvals.ts
+  - packages/accounting-engine/test/procurement-approvals.test.ts
+  - apps/api/src/procurement/requisitions.service.ts
+  - apps/api/test/procurement-approvals.e2e.test.ts
+  - apps/web/e2e/approval-levels-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-009 — Procurement budgets
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Procurement budgets: the approved budget per account and fiscal year, less posted spend and purchase commitments, on Purchase commitments.
+- Evidence:
+  - packages/accounting-engine/src/procurement-budget.ts
+  - packages/accounting-engine/test/procurement-budget.test.ts
+  - apps/api/src/procurement/procurement-budget.service.ts
+  - apps/api/test/commitments.e2e.test.ts
+  - apps/web/e2e/commitments-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-010 — Goods receipts
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Goods receipts against purchase orders (AP-016), over-receipt refused, three-way match.
+- Evidence:
+  - apps/api/test/purchase-orders.e2e.test.ts
+  - apps/web/e2e/purchase-orders-flow.test.mjs
+  - docs/PURCHASE_ORDERS_AND_MATCHING.md
+
+### PROC-011 — Service receipts
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Service receipts use goods receipts (AP-016): a service line on a purchase order is confirmed delivered by recording the units delivered (hours, visits, months) on a receipt, and three-way matching bills only what was confirmed.
+- Evidence:
+  - packages/accounting-engine/src/purchase-orders.ts
+  - packages/accounting-engine/test/purchase-orders.test.ts
+  - apps/api/src/db/guards
+  - apps/api/src/db/constraints/catalog.json
+  - apps/api/src/purchase-orders/purchase-orders.service.ts
+  - apps/api/src/purchase-orders/matching.ts
+  - apps/api/test/purchase-orders.e2e.test.ts
+  - apps/web/e2e/purchase-orders-flow.test.mjs
+  - docs/PURCHASE_ORDERS_AND_MATCHING.md
+  - apps/web/src/app/orgs/[orgId]/purchases/orders/[orderId]/page.tsx
+
+### PROC-012 — Purchase returns
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Purchase returns: goods sent back from a purchase order's receipts lower what is kept and left to bill; billed goods get a draft vendor credit at the order price.
+- Evidence:
+  - packages/accounting-engine/src/purchase-returns.ts
+  - apps/api/src/purchase-orders/purchase-returns.service.ts
+  - apps/api/test/purchase-returns.e2e.test.ts
+  - apps/web/e2e/purchase-returns-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/purchases/returns/page.tsx
+  - docs/PROCUREMENT.md
+
+### PROC-013 — Supplier scorecards
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Supplier scorecards are vendor performance grades.
+- Evidence:
+  - apps/api/test/vendor-performance.e2e.test.ts
+  - apps/web/e2e/vendor-performance-flow.test.mjs
+  - docs/VENDOR_PERFORMANCE.md
+
+### PROC-014 — Vendor onboarding
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Vendor onboarding with approval.
+- Evidence:
+  - apps/api/test/vendor-onboarding.e2e.test.ts
+  - apps/web/e2e/vendor-onboarding-flow.test.mjs
+  - docs/VENDOR_ONBOARDING.md
+
+### PROC-015 — Contract renewals
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Vendor contract renewals: due from 60 days before the end; renew into a new contract from the day after with a price change, or record not renewing; lapsed contracts listed for 90 days.
+- Evidence:
+  - packages/accounting-engine/src/contract-renewals.ts
+  - packages/accounting-engine/test/contract-renewals.test.ts
+  - apps/api/src/vendor-contracts/vendor-contracts.service.ts
+  - apps/api/test/contract-renewals.e2e.test.ts
+  - apps/web/e2e/contract-renewals-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-016 — Procurement analytics
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Procurement analytics are the vendor spend report (RPT-016).
+- Evidence:
+  - apps/api/test/vendor-spend.e2e.test.ts
+  - apps/web/e2e/vendor-spend-flow.test.mjs
+  - docs/VENDOR_SPEND.md
+
+### PROC-017 — Purchase commitments
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Purchase commitments: issued orders still to bill (net, by quantity not on posted bills) and approved requisitions not yet ordered, by account and fiscal year.
+- Evidence:
+  - packages/accounting-engine/src/procurement-budget.ts
+  - packages/accounting-engine/test/procurement-budget.test.ts
+  - apps/api/src/procurement/procurement-budget.service.ts
+  - apps/api/test/commitments.e2e.test.ts
+  - apps/web/e2e/commitments-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-018 — Spend categorization
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Spend is categorised by account: bill lines are coded from the vendor's history (AP-026, AP-020) and spend is reported by vendor and account (RPT-016). Rule-based, no AI.
+- Evidence:
+  - packages/accounting-engine/src/expense-categorization.ts
+  - packages/accounting-engine/test/expense-categorization.test.ts
+  - apps/api/src/expense-categorization/expense-categorization.service.ts
+  - apps/api/test/expense-categorization.e2e.test.ts
+  - apps/web/src/components/purchases/bill-coding.tsx
+  - apps/web/e2e/expense-categorization-flow.test.mjs
+  - docs/EXPENSE_CATEGORIZATION.md
+  - apps/web/src/components/ledger/document-form.tsx
+  - packages/accounting-engine/src/vendor-spend.ts
+  - packages/accounting-engine/test/vendor-spend.test.ts
+  - apps/api/src/reports/reports.service.ts
+  - apps/api/test/vendor-spend.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/reports/vendor-spend/page.tsx
+  - apps/web/e2e/vendor-spend-flow.test.mjs
+  - docs/VENDOR_SPEND.md
+
+### PROC-019 — Procurement policy enforcement
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Procurement policy enforcement: approving a requisition over budget needs a note, recorded with the budget check in the audit trail; requesters never approve their own (PROC-001).
+- Evidence:
+  - packages/accounting-engine/src/procurement-budget.ts
+  - packages/accounting-engine/test/procurement-budget.test.ts
+  - apps/api/src/procurement/procurement-budget.service.ts
+  - apps/api/test/commitments.e2e.test.ts
+  - apps/web/e2e/commitments-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-020 — Budget availability checks
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Budget availability checks on each requisition before approval: available before and after per account, over / nearly spent / no budget.
+- Evidence:
+  - packages/accounting-engine/src/procurement-budget.ts
+  - packages/accounting-engine/test/procurement-budget.test.ts
+  - apps/api/src/procurement/procurement-budget.service.ts
+  - apps/api/test/commitments.e2e.test.ts
+  - apps/web/e2e/commitments-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-021 — Supplier recommendations
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Supplier recommendations on a requisition: vendors who billed similar items in the last year, by items supplied, lowest last price, recency, with reasons. From the books, no AI.
+- Evidence:
+  - packages/accounting-engine/src/procurement-insights.ts
+  - packages/accounting-engine/test/procurement-insights.test.ts
+  - apps/api/src/procurement/procurement-insights.service.ts
+  - apps/api/test/procurement-insights.e2e.test.ts
+  - apps/web/e2e/requisition-insights-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-022 — Quote comparison intelligence
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Quote comparison (compareQuotations in procurement.ts): lines covered, total, lead time and validity, with a recommended quote; awarding another needs a reason. Rule-based, no AI.
+- Evidence:
+  - packages/accounting-engine/src/procurement.ts
+  - packages/accounting-engine/test/procurement.test.ts
+  - apps/api/test/requisitions.e2e.test.ts
+  - apps/web/e2e/requisitions-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-023 — Spend anomaly detection
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Spend anomalies are the unusual-bill checks (AP-031: amounts and lines against the vendor's earlier bills, bank detail changes) with reviews; bill exceptions against purchase orders are AP-035. Rule-based, no AI.
+- Evidence:
+  - packages/accounting-engine/src/bill-checks.ts + test/bill-checks.test.ts
+  - apps/api/src/bill-checks; MongoDB collection bill_check_reviews
+  - /v1/orgs/:orgId/purchases/bill-checks (+ /:documentId, /:documentId/review)
+  - apps/api/test/bill-checks.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/purchases/bill-checks, bill page Unusual bill checks card
+  - apps/web/e2e/bill-checks-flow.test.mjs
+  - docs/BILL_CHECKS.md
+
+### PROC-024 — Contract risk analysis
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Contract risk: spend over the cap, billing outside the term or price, and renewals due or lapsed (AP-032, PROC-015/030). Rule-based, no AI.
+- Evidence:
+  - packages/accounting-engine/src/contract-compliance.ts
+  - packages/accounting-engine/test/contract-compliance.test.ts
+  - apps/api/src/vendor-contracts/vendor-contracts.service.ts
+  - apps/api/test/vendor-contracts.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/purchases/vendor-contracts/page.tsx
+  - apps/web/src/app/orgs/[orgId]/purchases/vendor-contracts/new/page.tsx
+  - apps/web/src/app/orgs/[orgId]/purchases/vendor-contracts/[contractId]/page.tsx
+  - apps/web/e2e/vendor-contracts-flow.test.mjs
+  - docs/VENDOR_CONTRACTS.md
+  - packages/accounting-engine/src/contract-renewals.ts
+  - packages/accounting-engine/test/contract-renewals.test.ts
+  - apps/api/test/contract-renewals.e2e.test.ts
+  - apps/web/e2e/contract-renewals-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-025 — Supplier concentration risk
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Supplier concentration risk is covered by financial dependencies (largest vendors share of purchases).
+- Evidence:
+  - apps/api/test/financial-dependencies.e2e.test.ts
+  - apps/web/e2e/financial-dependencies-flow.test.mjs
+
+### PROC-026 — Procurement savings recommendations
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Procurement savings recommendations: items bought from several vendors at different prices in the last year, with the saving at the lowest unit price. From posted bills, no AI.
+- Evidence:
+  - packages/accounting-engine/src/procurement-savings.ts
+  - packages/accounting-engine/test/procurement-savings.test.ts
+  - apps/api/src/procurement/procurement-insights.service.ts
+  - apps/api/test/procurement-savings.e2e.test.ts
+  - apps/web/e2e/procurement-savings-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-027 — Purchase demand forecasting
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Purchase demand forecasting: items bought on 3+ days in the last year, median gap and quantity, next expected purchase date and overdue flag. Rule-based, no AI.
+- Evidence:
+  - packages/accounting-engine/src/procurement-savings.ts
+  - packages/accounting-engine/test/procurement-savings.test.ts
+  - apps/api/src/procurement/procurement-insights.service.ts
+  - apps/api/test/procurement-savings.e2e.test.ts
+  - apps/web/e2e/procurement-savings-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-028 — Duplicate procurement detection
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Duplicate procurement detection: requisitions, open purchase orders and posted bills in the last 90 days with the same kind of item on the same account. Rule-based word matching, no AI.
+- Evidence:
+  - packages/accounting-engine/src/procurement-insights.ts
+  - packages/accounting-engine/test/procurement-insights.test.ts
+  - apps/api/src/procurement/procurement-insights.service.ts
+  - apps/api/test/procurement-insights.e2e.test.ts
+  - apps/web/e2e/requisition-insights-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-029 — Intelligent sourcing suggestions
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Sourcing suggestions: vendors who billed similar items, ranked by items covered, lowest last price and recency (PROC-021). Rule-based, no AI.
+- Evidence:
+  - packages/accounting-engine/src/procurement-insights.ts
+  - packages/accounting-engine/test/procurement-insights.test.ts
+  - apps/api/src/procurement/procurement-insights.service.ts
+  - apps/api/test/procurement-insights.e2e.test.ts
+  - apps/web/e2e/requisition-insights-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-030 — Contract renewal alerts
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Contract renewal alerts: CONTRACT_RENEWAL check, warning within the window, critical once lapsed, cleared by a renewal or a decision. No AI: a rule on contract dates.
+- Evidence:
+  - packages/accounting-engine/src/contract-renewals.ts
+  - packages/accounting-engine/test/contract-renewals.test.ts
+  - apps/api/src/vendor-contracts/vendor-contracts.service.ts
+  - apps/api/test/contract-renewals.e2e.test.ts
+  - apps/web/e2e/contract-renewals-flow.test.mjs
+  - docs/PROCUREMENT.md
+  - apps/api/src/alerts/alerts.service.ts (CONTRACT_RENEWAL)
 
 ### EXP-001 — Build a Ramp-style modern expense experience while maintaining original design and implementation
 
@@ -6831,6 +7219,97 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/report-exports.e2e.test.ts › exports the trial balance as CSV with the same figures as the report
   - apps/api/test/cash-flow-statement.e2e.test.ts
 
+### DASH-001 — This is a critical project requirement
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Critical requirement: a sophisticated visual experience. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-002 — The visual experience must feel like an exceptionally sophisticated enterprise financial intelligence product
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Feels like a sophisticated enterprise financial intelligence product. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-003 — Creative
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Creative. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-004 — Modern
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Modern. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-005 — Polished
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Polished. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-006 — Professional
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Professional. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-007 — Visually distinctive
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Visually distinctive. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
 ### DASH-008 — Fast
 
 - Module: Dashboard design
@@ -6865,6 +7344,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/revenue-globe-flow.test.mjs
   - apps/web/e2e/cash-flow-network-flow.test.mjs
   - docs/VISUAL_ACCESSIBILITY.md
+
+### DASH-011 — Highly intuitive
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Highly intuitive. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-012 — Data-rich without becoming cluttered
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Data-rich without becoming cluttered. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
 
 ### DASH-013 — Create an original visual identity for Sampledge Talk2Tax
 
@@ -6940,6 +7445,36 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Evidence:
   - packages/design-system/src/tokens.ts
   - packages/design-system/test/contrast.test.mjs
+
+### DASH-021 — Use refined gradients, glass-like surfaces where appropriate, precise typography and subtle depth
+
+- Module: Dashboard design
+- Status: **Tested**
+- Notes: Gradients, glass, type and depth come from the design system: chart series use the categorical tokens (each 3:1 against the background), text on accents uses --t2t-on-accent, two small type steps (caption, micro) replace arbitrary pixel sizes, glass is kept to the fixed chrome. scripts/check-design-quality.mjs enforces it in CI.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/design-system/test/contrast.test.mjs
+  - packages/ui/src/cn.ts
+  - apps/web/test/type-scale.test.ts
+  - scripts/check-design-quality.mjs
+  - scripts/check-design-quality.test.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-022 — Avoid excessive visual noise
+
+- Module: Dashboard design
+- Status: **Tested**
+- Notes: The design check fails on raw colours, off-scale font sizes, glass outside the chrome, endless motion (pulse, bounce, ping, infinite animations) and gradient text, with reviewed exceptions that must still match code. The cash-flow network's dashes now run four times and rest.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/design-system/test/contrast.test.mjs
+  - packages/ui/src/cn.ts
+  - apps/web/test/type-scale.test.ts
+  - scripts/check-design-quality.mjs
+  - scripts/check-design-quality.test.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - docs/DESIGN_QUALITY.md
 
 ### DASH-023 — Interactive 3D financial landscapes
 
@@ -12103,6 +12638,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/modules-flow.test.mjs
   - docs/MODULES.md
 
+### DS-001 — Create a reusable design system
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Reusable design system: tokens (colours, chart series, gradients, radii, motion) in packages/design-system with contrast tests, components in packages/ui, and a CI check that screens use them.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+  - packages/design-system/test/contrast.test.mjs
+
 ### DS-002 — Navigation sidebar
 
 - Module: Design system
@@ -12260,6 +12809,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/approvals-flow.test.mjs
   - apps/web/e2e/journal-approvals-flow.test.mjs
 
+### DS-015 — AI recommendation cards
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Shared AI recommendation card: AI mark, confidence in words, proposal, reason, checks against the books (failures announced), what the model saw, and the person's actions with a note that nothing changes until a person accepts. Used for the bank reconciliation agent's suggestions.
+- Evidence:
+  - packages/ui/src/ai.tsx
+  - apps/web/src/app/orgs/[orgId]/banking/[accountId]/ai/page.tsx
+  - apps/web/e2e/bank-ai-flow.test.mjs
+  - docs/AI_INDICATORS.md
+
+### DS-016 — Agent status indicators
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Each AI agent's status (stopped, not set up, off, limit reached, working, waiting for you, recent failures, ready) from the checks it runs before calling the model, running tasks, waiting proposals and failures in the last 24 hours. Strip in the AI control center; each agent's page shows its own. Readable by every member; no usage or cost.
+- Evidence:
+  - packages/accounting-engine/src/agent-status.ts
+  - packages/accounting-engine/test/agent-status.test.ts
+  - apps/api/src/ai-control/ai-control.service.ts
+  - apps/api/test/agent-status.e2e.test.ts
+  - packages/ui/src/ai.tsx
+  - apps/web/src/components/agent-status.tsx
+  - apps/web/e2e/agent-status-flow.test.mjs
+  - docs/AI_INDICATORS.md
+
 ### DS-017 — Workflow builders
 
 - Module: Design system
@@ -12393,6 +12968,109 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/test/date-range.test.ts
   - apps/web/e2e/document-filters-flow.test.mjs
   - docs/DESIGN_SYSTEM.md
+
+### DS-028 — Use animation to improve comprehension
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Animation is used only to explain a change (what arrived, where a figure came from, which way it moved, how far a process got) and always follows the person's motion setting; under reduced motion everything ends at once.
+- Evidence:
+  - apps/web/src/app/globals.css
+  - apps/web/src/lib/motion.ts
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - apps/web/e2e/motion-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-029 — Cash movement animation
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Cash flows run along their routes in the cash-flow network; bank cash forecast balances count to their new values and tint the way they moved. Still under reduced motion.
+- Evidence:
+  - apps/web/src/components/reports/cash-flow-network.tsx
+  - apps/web/e2e/cash-flow-network-flow.test.mjs
+  - apps/web/src/components/moving-money.tsx
+  - apps/web/src/app/orgs/[orgId]/banking/cash-movements/page.tsx
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-030 — Financial chart transitions
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Every chart series grows into new values and stands still under reduced motion; a unit test fails any chart series that ignores the setting.
+- Evidence:
+  - apps/web/test/chart-motion.test.ts
+  - apps/web/src/components/period-chart.tsx
+  - docs/MOTION.md
+
+### DS-031 — Risk alert transitions
+
+- Module: Design system
+- Status: **Tested**
+- Notes: A new risk alert found by a check run slides in and glows once; alerts already there, and alerts on a fresh visit, stay still.
+- Evidence:
+  - apps/web/src/app/orgs/[orgId]/alerts/page.tsx
+  - apps/web/src/components/moving-money.tsx
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-032 — Workflow execution visualization
+
+- Module: Design system
+- Status: **Tested**
+- Notes: A workflow run drawn as a path from its trigger through its conditions to each action, steps appearing in order with what happened to each; a waiting step pulses.
+- Evidence:
+  - apps/web/src/lib/workflows.ts
+  - apps/web/test/workflow-path.test.ts
+  - apps/web/src/app/orgs/[orgId]/automations/[workflowId]/page.tsx
+  - apps/web/e2e/automations-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-033 — Agent collaboration visualization
+
+- Module: Design system
+- Status: **Tested**
+- Notes: AI control center → Agents and people: each agent's work drawn as hand-offs from the agent's proposals to the person who decides and on to the books or a customer, with counts; work in hand flows along the lane (three passes, still under reduced motion); each lane is read out as a sentence.
+- Evidence:
+  - apps/web/src/lib/ai-control.ts
+  - apps/web/test/agent-handoffs.test.ts
+  - apps/web/src/components/agent-collaboration.tsx
+  - apps/web/e2e/ai-control-flow.test.mjs
+  - docs/AGENT_COLLABORATION.md
+
+### DS-034 — Financial scenario updates
+
+- Module: Design system
+- Status: **Tested**
+- Notes: A digital-twin scenario's headline figures count to their new values and tint up or down as drivers change, settling on the exact decimal; at once under reduced motion.
+- Evidence:
+  - apps/web/src/components/moving-money.tsx
+  - apps/web/src/components/twin/scenario-builder.tsx
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-035 — Interactive drill-down transitions
+
+- Module: Design system
+- Status: **Tested**
+- Notes: The accounts behind a waterfall figure open from it and are scrolled into view (smoothly unless motion is reduced).
+- Evidence:
+  - apps/web/src/app/orgs/[orgId]/reports/visuals/page.tsx
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - apps/web/e2e/financial-visuals-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-036 — Avoid decorative animation that interferes with accounting work
+
+- Module: Design system
+- Status: **Tested**
+- Notes: No decorative or looping motion on working screens; nothing moves while a person types; in-between figures are display only; all motion ends at once when reduced.
+- Evidence:
+  - apps/web/src/app/globals.css
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - apps/web/test/chart-motion.test.ts
+  - docs/MOTION.md
 
 ### RULE-001 — Do not create fake functional buttons
 

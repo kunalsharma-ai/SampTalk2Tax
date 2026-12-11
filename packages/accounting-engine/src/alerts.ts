@@ -57,6 +57,7 @@ export const ALERT_RULE_KEYS = [
   'APPROVAL_WAITING',
   'UNUSUAL_BANK_ACTIVITY',
   'UNUSUAL_EXPENSE',
+  'CONTRACT_RENEWAL',
 ] as const;
 export type AlertRuleKey = (typeof ALERT_RULE_KEYS)[number];
 
@@ -164,6 +165,13 @@ export const ALERT_RULES: readonly AlertRuleDef[] = Object.freeze([
     name: 'Unusual expense claims',
     description: 'An expense claim submitted in the set number of days with a serious or medium warning sign: the same receipt on another claim, receipts split around a limit, an unusually large amount, lines just under a limit or someone who keeps landing there, an old receipt, or receipts over the set amount with no file attached. Critical for a serious sign. Clears once the claim no longer shows one, for example after it is rejected or voided.',
     params: [p('days', 'Look back', 'days', '7', '90', '30'), p('receiptsFrom', 'Receipts needed from', 'amount', '100', '9999999999999', '5000', false)],
+  },
+  {
+    key: 'CONTRACT_RENEWAL',
+    area: 'LEAKAGE',
+    name: 'Vendor contract renewal',
+    description: 'A vendor contract ends within the set number of days with no renewal and no decision not to renew, or has ended in the last 90 days without one, so bills are no longer checked against agreed prices. Critical once it has ended. Clears once it is renewed or not renewing is recorded.',
+    params: [p('days', 'Warn from', 'days', '7', '180', '60')],
   },
 ] satisfies AlertRuleDef[]);
 

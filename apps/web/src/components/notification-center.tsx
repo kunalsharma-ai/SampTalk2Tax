@@ -90,7 +90,7 @@ export function NotificationCenter({ orgId }: { orgId: string }) {
           <span
             aria-hidden="true"
             data-testid="notification-count"
-            className={cn('absolute -right-0.5 -top-0.5 min-w-4 rounded-full px-1 text-center text-[10px] font-semibold leading-4 text-white', q.data?.critical ? 'bg-negative' : 'bg-accent')}
+            className={cn('absolute -right-0.5 -top-0.5 min-w-4 rounded-full px-1 text-center text-micro font-semibold leading-4 text-white', q.data?.critical ? 'bg-negative' : 'bg-accent')}
           >
             {unread > 99 ? '99+' : unread}
           </span>
