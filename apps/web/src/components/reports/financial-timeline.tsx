@@ -38,6 +38,8 @@ export const SOURCE_LABEL: Record<string, string> = {
   FX_REVALUATION: 'Currency revaluation',
   FX_SETTLEMENT: 'Currency settlement',
   BAD_DEBT: 'Bad debts',
+  ALLOCATION: 'Cost allocations',
+  INVENTORY: 'Inventory',
   YEAR_END: 'Year end',
   CLOSE: 'Month-end close',
 };

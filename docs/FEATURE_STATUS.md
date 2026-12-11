@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 395 |
+| Not started | 386 |
 | Designed | 0 |
 | Implementing | 39 |
-| Implemented | 34 |
-| Tested | 860 |
+| Implemented | 24 |
+| Tested | 879 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -31,7 +31,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Global taxation engine | M3 | 54 | 0 | 54 |
 | Payroll and workforce finance | M3 | 34 | 20 | 14 |
 | Procurement and spend management | M2 | 30 | 30 | 0 |
-| Expense management | M2 | 27 | 1 | 26 |
+| Expense management | M2 | 27 | 0 | 27 |
 | Treasury management | M6 | 28 | 21 | 7 |
 | Financial planning and analysis | M4 | 35 | 22 | 13 |
 | Financial digital twin | M7 | 28 | 1 | 27 |
@@ -39,7 +39,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
-| Inventory, manufacturing and service finance | M6 | 21 | 21 | 0 |
+| Inventory, manufacturing and service finance | M6 | 21 | 15 | 6 |
 | Project financial management | M6 | 33 | 33 | 0 |
 | CRM and finance integration | M6 | 13 | 2 | 11 |
 | Financial fraud and risk intelligence | M4 | 19 | 14 | 5 |
@@ -55,7 +55,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Internationalization | M8 | 16 | 0 | 16 |
 | Integration marketplace | M6 | 50 | 41 | 9 |
 | Security and enterprise governance | M1 | 38 | 0 | 38 |
-| User experience and onboarding | M1 | 22 | 1 | 21 |
+| User experience and onboarding | M1 | 22 | 0 | 22 |
 | Accounting data migration | M6 | 20 | 20 | 0 |
 | Subscription and monetization engine | M9 | 32 | 2 | 30 |
 | Platform super admin | M9 | 22 | 5 | 17 |
@@ -64,7 +64,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Testing and quality assurance | M1 | 31 | 0 | 31 |
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
-| Navigation structure | M1 | 48 | 1 | 47 |
+| Navigation structure | M1 | 48 | 0 | 48 |
 | Design system | M1 | 36 | 0 | 36 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
@@ -3317,6 +3317,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Evidence:
   - docs/PAYROLL_INDIA.md
 
+### EXP-001 — Build a Ramp-style modern expense experience while maintaining original design and implementation
+
+- Module: Expense management
+- Status: **Tested**
+- Notes: Umbrella: every EXP feature (EXP-002..027) is built and tested: claims, receipts read from photos, cards, trips, policies, categories, risk, reconciliation, routing and evidence.
+- Evidence:
+  - apps/web/e2e/expenses-flow.test.mjs
+  - apps/web/e2e/expense-trips-flow.test.mjs
+  - apps/web/e2e/expense-policy-flow.test.mjs
+  - apps/web/e2e/expense-categorization-flow.test.mjs
+  - apps/web/e2e/expense-risk-flow.test.mjs
+
 ### EXP-002 — Employee expense submissions
 
 - Module: Expense management
@@ -5525,6 +5537,84 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/reports/statutory/page.tsx
   - apps/web/e2e/statutory-statements-flow.test.mjs
   - docs/LOCAL_FINANCIAL_REPORTING.md
+
+### INV-001 — Inventory valuation
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Stock valuation at any date by item and inventory account, against each account's ledger balance (GET inventory/valuation, page inventory/valuation).
+- Evidence:
+  - packages/accounting-engine/src/inventory.ts
+  - packages/accounting-engine/test/inventory.test.ts
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/api/test/inventory.e2e.test.ts
+  - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
+
+### INV-002 — Stock movements
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Stock movements (receipt, issue, write-off, count) numbered SM-, each posting its value; kept in date order; latest reversible.
+- Evidence:
+  - packages/accounting-engine/src/inventory.ts
+  - packages/accounting-engine/test/inventory.test.ts
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/api/test/inventory.e2e.test.ts
+  - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
+
+### INV-003 — Inventory adjustments
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Stock counts adjust to the counted quantity at average cost against a chosen expense (or at a given cost when nothing is on hand).
+- Evidence:
+  - packages/accounting-engine/src/inventory.ts
+  - packages/accounting-engine/test/inventory.test.ts
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/api/test/inventory.e2e.test.ts
+  - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
+
+### INV-005 — Cost of goods sold
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Issues post Dr cost of sales, Cr inventory at weighted average cost. Bills and invoices do not move stock yet.
+- Evidence:
+  - packages/accounting-engine/src/inventory.ts
+  - packages/accounting-engine/test/inventory.test.ts
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/api/test/inventory.e2e.test.ts
+  - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
+
+### INV-008 — Inventory write-offs
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Write-offs post Dr the chosen expense, Cr inventory at average cost.
+- Evidence:
+  - packages/accounting-engine/src/inventory.ts
+  - packages/accounting-engine/test/inventory.test.ts
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/api/test/inventory.e2e.test.ts
+  - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
+
+### INV-012 — Weighted average costing
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Weighted average costing in the engine (applyStockMovement): last unit out takes all remaining value.
+- Evidence:
+  - packages/accounting-engine/src/inventory.ts
+  - packages/accounting-engine/test/inventory.test.ts
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/api/test/inventory.e2e.test.ts
+  - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
 
 ### CRM-001 — Provide native lightweight CRM functionality and integration APIs for external CRM systems
 
@@ -9316,6 +9406,16 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/ai-safety-flow.test.mjs
   - docs/AI_CONTROL_CENTER.md
 
+### UX-001 — Create an exceptionally smooth onboarding experience
+
+- Module: User experience and onboarding
+- Status: **Tested**
+- Notes: Umbrella: onboarding features UX-002..022 are built and tested (organisation setup, setup assistant, data import, demo organisations, modules). UX-013 bank connections waits on live provider keys.
+- Evidence:
+  - apps/web/src/app/onboarding
+  - apps/web/e2e/ledger-flow.test.mjs
+  - apps/web/e2e/modules-flow.test.mjs
+
 ### UX-002 — Create organization
 
 - Module: User experience and onboarding
@@ -11634,9 +11734,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### NAV-002 — Overview
 
 - Module: Navigation structure
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: Overview: dashboard, copilot, alerts, approvals, my tasks, documents; every page opened by the navigation sweep for an Indian and a UK organisation.
 - Evidence:
-  - apps/web/src
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-003 — Executive Command Center
 
@@ -11665,16 +11768,22 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### NAV-005 — Accounting
 
 - Module: Navigation structure
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: Accounting: chart of accounts, journals, periods, fixed assets, consolidation and more; every page opened by the navigation sweep.
 - Evidence:
-  - apps/web/src
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-006 — General Ledger
 
 - Module: Navigation structure
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: General ledger pages (journals, journal templates, general ledger report, ledger replay) opened by the navigation sweep; ledger flows in ledger-flow and journals tests.
 - Evidence:
-  - apps/web/src
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-007 — Accounts Receivable
 
@@ -11709,10 +11818,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### NAV-010 — Reconciliation
 
 - Module: Navigation structure
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: Reconciliation: bank reconciliation, reconciliation exceptions and account reconciliations; opened by the navigation sweep and covered by their own flows.
 - Evidence:
-  - apps/web/src/components/shell.tsx
-  - apps/web/src/components/banking
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-011 — Taxation
 
@@ -11855,14 +11966,31 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/lib/nav.ts
   - apps/web/test/nav.test.ts
 
+### NAV-025 — Inventory Finance
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Inventory section in the menu (its own module, suggested off for services/software/education): Stock items and Stock valuation. Perpetual stock at weighted average cost posting to the ledger.
+- Evidence:
+  - apps/web/src/lib/nav.ts
+  - packages/accounting-engine/src/modules.ts
+  - apps/web/src/app/orgs/[orgId]/inventory/page.tsx
+  - packages/accounting-engine/src/inventory.ts
+  - packages/accounting-engine/test/inventory.test.ts
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/api/test/inventory.e2e.test.ts
+  - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
+
 ### NAV-026 — Fixed Assets
 
 - Module: Navigation structure
-- Status: **Implemented**
-- Notes: Accounting → Fixed assets: register, add or change an asset, asset detail with schedule and disposal, depreciation runs.
+- Status: **Tested**
+- Notes: Accounting → Fixed assets: register, add or change an asset, asset detail with schedule and disposal, depreciation runs; opened by the navigation sweep.
 - Evidence:
-  - apps/web/src/components/shell.tsx
-  - apps/web/src/app/orgs/[orgId]/fixed-assets
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-027 — Multi-Entity Finance
 
@@ -11889,9 +12017,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### NAV-029 — Reports
 
 - Module: Navigation structure
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: Reports section with the reporting studio and every statement and analysis page; opened by the navigation sweep.
 - Evidence:
-  - apps/web/src
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-030 — Business Intelligence
 
@@ -11926,9 +12057,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### NAV-033 — Audit
 
 - Module: Navigation structure
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: Governance audit pages (audit trail, internal audit, evidence, findings, samples, ledger replay, segregation of duties, controls); opened by the navigation sweep.
 - Evidence:
-  - apps/web/src
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-034 — Documents
 
@@ -12068,17 +12202,23 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### NAV-046 — Use nested navigation and progressive disclosure
 
 - Module: Navigation structure
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: Nested navigation: groups that open and close, a command palette and module settings; the sweep follows every link a role and country sees.
 - Evidence:
-  - apps/web/src
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-047 — Do not overwhelm users by showing all modules simultaneously
 
 - Module: Navigation structure
-- Status: **Implemented**
-- Notes: Sidebar only shows modules that exist today.
+- Status: **Tested**
+- Notes: Sidebar shows only modules that exist and that the organisation keeps on (Settings → Modules, NAV-048); modules-flow turns groups off and on.
 - Evidence:
-  - apps/web/src
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+  - apps/web/e2e/modules-flow.test.mjs
 
 ### NAV-048 — Allow organizations to enable only the modules relevant to them
 
@@ -12260,9 +12400,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### DS-014 — Approval dialogs
 
 - Module: Design system
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: Approval dialogs: submit with a note, approve or reject with a reason in a dialog; documents and journals.
 - Evidence:
   - apps/web/src/components/approvals/approval-card.tsx
+  - apps/web/e2e/approvals-flow.test.mjs
+  - apps/web/e2e/journal-approvals-flow.test.mjs
 
 ### DS-015 — AI recommendation cards
 

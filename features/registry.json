@@ -9641,9 +9641,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/expenses-flow.test.mjs",
+        "apps/web/e2e/expense-trips-flow.test.mjs",
+        "apps/web/e2e/expense-policy-flow.test.mjs",
+        "apps/web/e2e/expense-categorization-flow.test.mjs",
+        "apps/web/e2e/expense-risk-flow.test.mjs"
+      ],
+      "notes": "Umbrella: every EXP feature (EXP-002..027) is built and tested: claims, receipts read from photos, cards, trips, policies, categories, risk, reconciliation, routing and evidence."
     },
     {
       "id": "EXP-002",
@@ -17531,9 +17537,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/inventory.ts",
+        "packages/accounting-engine/test/inventory.test.ts",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/api/test/inventory.e2e.test.ts",
+        "apps/web/e2e/inventory-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Stock valuation at any date by item and inventory account, against each account's ledger balance (GET inventory/valuation, page inventory/valuation)."
     },
     {
       "id": "INV-002",
@@ -17556,9 +17569,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/inventory.ts",
+        "packages/accounting-engine/test/inventory.test.ts",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/api/test/inventory.e2e.test.ts",
+        "apps/web/e2e/inventory-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Stock movements (receipt, issue, write-off, count) numbered SM-, each posting its value; kept in date order; latest reversible."
     },
     {
       "id": "INV-003",
@@ -17581,9 +17601,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/inventory.ts",
+        "packages/accounting-engine/test/inventory.test.ts",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/api/test/inventory.e2e.test.ts",
+        "apps/web/e2e/inventory-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Stock counts adjust to the counted quantity at average cost against a chosen expense (or at a given cost when nothing is on hand)."
     },
     {
       "id": "INV-004",
@@ -17631,9 +17658,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/inventory.ts",
+        "packages/accounting-engine/test/inventory.test.ts",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/api/test/inventory.e2e.test.ts",
+        "apps/web/e2e/inventory-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Issues post Dr cost of sales, Cr inventory at weighted average cost. Bills and invoices do not move stock yet."
     },
     {
       "id": "INV-006",
@@ -17706,9 +17740,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/inventory.ts",
+        "packages/accounting-engine/test/inventory.test.ts",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/api/test/inventory.e2e.test.ts",
+        "apps/web/e2e/inventory-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Write-offs post Dr the chosen expense, Cr inventory at average cost."
     },
     {
       "id": "INV-009",
@@ -17806,9 +17847,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/inventory.ts",
+        "packages/accounting-engine/test/inventory.test.ts",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/api/test/inventory.e2e.test.ts",
+        "apps/web/e2e/inventory-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Weighted average costing in the engine (applyStockMovement): last unit out takes all remaining value."
     },
     {
       "id": "INV-013",
@@ -30839,9 +30887,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/onboarding",
+        "apps/web/e2e/ledger-flow.test.mjs",
+        "apps/web/e2e/modules-flow.test.mjs"
+      ],
+      "notes": "Umbrella: onboarding features UX-002..022 are built and tested (organisation setup, setup assistant, data import, demo organisations, modules). UX-013 bank connections waits on live provider keys."
     },
     {
       "id": "UX-002",
@@ -36958,11 +37010,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src"
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
       ],
-      "notes": null
+      "notes": "Overview: dashboard, copilot, alerts, approvals, my tasks, documents; every page opened by the navigation sweep for an Indian and a UK organisation."
     },
     {
       "id": "NAV-003",
@@ -37044,11 +37098,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src"
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
       ],
-      "notes": null
+      "notes": "Accounting: chart of accounts, journals, periods, fixed assets, consolidation and more; every page opened by the navigation sweep."
     },
     {
       "id": "NAV-006",
@@ -37070,11 +37126,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src"
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
       ],
-      "notes": null
+      "notes": "General ledger pages (journals, journal templates, general ledger report, ledger replay) opened by the navigation sweep; ledger flows in ledger-flow and journals tests."
     },
     {
       "id": "NAV-007",
@@ -37180,12 +37238,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src/components/shell.tsx",
-        "apps/web/src/components/banking"
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
       ],
-      "notes": null
+      "notes": "Reconciliation: bank reconciliation, reconciliation exceptions and account reconciliations; opened by the navigation sweep and covered by their own flows."
     },
     {
       "id": "NAV-011",
@@ -37600,9 +37659,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/lib/nav.ts",
+        "packages/accounting-engine/src/modules.ts",
+        "apps/web/src/app/orgs/[orgId]/inventory/page.tsx",
+        "packages/accounting-engine/src/inventory.ts",
+        "packages/accounting-engine/test/inventory.test.ts",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/api/test/inventory.e2e.test.ts",
+        "apps/web/e2e/inventory-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Inventory section in the menu (its own module, suggested off for services/software/education): Stock items and Stock valuation. Perpetual stock at weighted average cost posting to the ledger."
     },
     {
       "id": "NAV-026",
@@ -37624,12 +37693,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src/components/shell.tsx",
-        "apps/web/src/app/orgs/[orgId]/fixed-assets"
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
       ],
-      "notes": "Accounting → Fixed assets: register, add or change an asset, asset detail with schedule and disposal, depreciation runs."
+      "notes": "Accounting → Fixed assets: register, add or change an asset, asset detail with schedule and disposal, depreciation runs; opened by the navigation sweep."
     },
     {
       "id": "NAV-027",
@@ -37709,11 +37779,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src"
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
       ],
-      "notes": null
+      "notes": "Reports section with the reporting studio and every statement and analysis page; opened by the navigation sweep."
     },
     {
       "id": "NAV-030",
@@ -37819,11 +37891,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src"
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
       ],
-      "notes": null
+      "notes": "Governance audit pages (audit trail, internal audit, evidence, findings, samples, ledger replay, segregation of duties, controls); opened by the navigation sweep."
     },
     {
       "id": "NAV-034",
@@ -38196,11 +38270,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src"
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
       ],
-      "notes": null
+      "notes": "Nested navigation: groups that open and close, a command palette and module settings; the sweep follows every link a role and country sees."
     },
     {
       "id": "NAV-047",
@@ -38222,11 +38298,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src"
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/modules-flow.test.mjs"
       ],
-      "notes": "Sidebar only shows modules that exist today."
+      "notes": "Sidebar shows only modules that exist and that the organisation keeps on (Settings → Modules, NAV-048); modules-flow turns groups off and on."
     },
     {
       "id": "NAV-048",
@@ -38649,11 +38728,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src/components/approvals/approval-card.tsx"
+        "apps/web/src/components/approvals/approval-card.tsx",
+        "apps/web/e2e/approvals-flow.test.mjs",
+        "apps/web/e2e/journal-approvals-flow.test.mjs"
       ],
-      "notes": null
+      "notes": "Approval dialogs: submit with a note, approve or reject with a reason in a dialog; documents and journals."
     },
     {
       "id": "DS-015",
