@@ -76,6 +76,7 @@ export interface RequisitionDetail {
     given: { name: string; at: string; note: string | null }[];
   };
   budgetCheck: RequisitionBudgetCheck | null;
+  insights: RequisitionInsights | null;
   can: { edit: boolean; decide: boolean; buy: boolean; cancel: boolean };
 }
 
@@ -176,4 +177,37 @@ export interface ProcurementPolicy {
   seniorApprovalFrom: string | null;
   currency: string;
   can: { manage: boolean };
+}
+
+export interface RequisitionInsights {
+  duplicates: {
+    summary: string;
+    windowDays: number;
+    matches: {
+      kind: "REQUISITION" | "ORDER" | "BILL";
+      id: string;
+      reference: string;
+      date: string;
+      status: string;
+      description: string;
+      quantity: string;
+      amount: string;
+      vendor: string | null;
+      line: string;
+      words: string;
+    }[];
+  };
+  suggestedVendors: {
+    vendorId: string;
+    vendorName: string;
+    lineIds: string[];
+    lastPrices: {
+      lineId: string;
+      line: string;
+      unitPrice: string;
+      date: string;
+    }[];
+    lastSupplied: string;
+    reasons: string[];
+  }[];
 }

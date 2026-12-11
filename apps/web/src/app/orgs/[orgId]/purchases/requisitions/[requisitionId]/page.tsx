@@ -29,6 +29,7 @@ import {
   BUDGET_STATE,
   REQUISITION_STATUS,
   type RequisitionBudgetCheck,
+  type RequisitionInsights,
   type RequisitionDetail,
 } from "@/lib/requisitions";
 
@@ -165,6 +166,7 @@ export default function RequisitionPage() {
               </tbody>
             </Table>
           </Card>
+          {r.insights ? <Insights r={r} cur={cur} /> : null}
           {r.budgetCheck ? (
             <BudgetCheck check={r.budgetCheck} cur={cur} />
           ) : null}
@@ -909,7 +911,10 @@ function Approvals({ r }: { r: RequisitionDetail }) {
   const a = r.approval;
   return (
     <Card className="p-4">
-      <CardHeader title="Approvals on this requisition" description={a.summary} />
+      <CardHeader
+        title="Approvals on this requisition"
+        description={a.summary}
+      />
       <ol
         className="mt-3 flex flex-col gap-2 text-sm"
         aria-label="Approvals given"
@@ -942,5 +947,102 @@ function Approvals({ r }: { r: RequisitionDetail }) {
         })}
       </ol>
     </Card>
+  );
+}
+
+const KIND_LABEL = {
+  REQUISITION: "Requisition",
+  ORDER: "Purchase order",
+  BILL: "Bill",
+} as const;
+
+function Insights({ r, cur }: { r: RequisitionDetail; cur: string }) {
+  const { orgId } = useOrg();
+  const i = r.insights as RequisitionInsights;
+  const href = (m: RequisitionInsights["duplicates"]["matches"][number]) =>
+    m.kind === "REQUISITION"
+      ? `/orgs/${orgId}/purchases/requisitions/${m.id}`
+      : m.kind === "ORDER"
+        ? `/orgs/${orgId}/purchases/orders/${m.id}`
+        : `/orgs/${orgId}/purchases/bills/${m.id}`;
+  return (
+    <div className="mb-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
+      <Card className="overflow-x-auto">
+        <div className="p-4 pb-0">
+          <CardHeader
+            title="Possible duplicates"
+            description={i.duplicates.summary}
+          />
+        </div>
+        {i.duplicates.matches.length ? (
+          <Table aria-label="Possible duplicates">
+            <thead>
+              <tr>
+                <Th>Line</Th>
+                <Th>Already on</Th>
+                <Th numeric>Quantity</Th>
+                <Th numeric>Amount</Th>
+              </tr>
+            </thead>
+            <tbody>
+              {i.duplicates.matches.map((m) => (
+                <Tr key={`${m.kind}-${m.id}-${m.line}-${m.description}`}>
+                  <Td className="text-sm">{m.line}</Td>
+                  <Td className="text-sm">
+                    {KIND_LABEL[m.kind]}{" "}
+                    <Link
+                      className="text-accent hover:underline"
+                      href={href(m)}
+                    >
+                      {m.reference}
+                    </Link>
+                    {m.vendor ? `, ${m.vendor}` : ""}, {date(m.date)}
+                    <span className="block text-fg-muted">{m.description}</span>
+                  </Td>
+                  <Td numeric className="num">
+                    {m.quantity}
+                  </Td>
+                  <Td numeric>
+                    <Money value={m.amount} currency={cur} />
+                  </Td>
+                </Tr>
+              ))}
+            </tbody>
+          </Table>
+        ) : null}
+      </Card>
+      <Card className="p-4">
+        <CardHeader
+          title="Suggested vendors"
+          description="Vendors who billed these items in the last year, most items first, then the lowest last price. Worked out from your bills; ask them for quotes below."
+        />
+        {i.suggestedVendors.length ? (
+          <ol
+            className="mt-3 flex flex-col gap-3 text-sm"
+            aria-label="Suggested vendors"
+          >
+            {i.suggestedVendors.map((s) => (
+              <li key={s.vendorId}>
+                <span className="font-medium">{s.vendorName}</span>
+                <span className="block text-fg-muted">
+                  {s.reasons.join(" · ")}
+                </span>
+                <span className="block">
+                  {s.lastPrices.map((p) => (
+                    <span key={p.lineId} className="mr-3">
+                      {p.line}: <Money value={p.unitPrice} currency={cur} />
+                    </span>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="mt-3 text-sm text-fg-muted">
+            No vendor has billed anything like these items in the last year.
+          </p>
+        )}
+      </Card>
+    </div>
   );
 }

@@ -37,6 +37,7 @@ import { PurchaseOrdersService } from "../purchase-orders/purchase-orders.servic
 import { SalesOrg } from "../sales-orders/sales-orders.service";
 import { MailerService } from "../workflows/email";
 import { ProcurementBudgetService } from "./procurement-budget.service";
+import { ProcurementInsightsService } from "./procurement-insights.service";
 
 export interface RequisitionInput {
   title: string;
@@ -93,6 +94,7 @@ export class RequisitionsService {
     private readonly orders: PurchaseOrdersService,
     private readonly mailer: MailerService,
     private readonly budget: ProcurementBudgetService,
+    private readonly insights: ProcurementInsightsService,
   ) {}
 
   private scale(org: SalesOrg) {
@@ -818,6 +820,9 @@ export class RequisitionsService {
       approval: await this.approvalOut(org.id, r),
       budgetCheck: ["DRAFT", "SUBMITTED", "APPROVED"].includes(r.status)
         ? await this.budget.checkRequisition(org, r)
+        : null,
+      insights: ["DRAFT", "SUBMITTED", "APPROVED"].includes(r.status)
+        ? await this.insights.forRequisition(org, r)
         : null,
       can: this.can(org, r, userId),
     };

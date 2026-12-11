@@ -134,3 +134,22 @@ longer checked against agreed prices).
   `POST /purchases/vendor-contracts/:id/not-renewing`; contract detail carries `renewal`.
 - Tests: `packages/accounting-engine/test/contract-renewals.test.ts`,
   `apps/api/test/contract-renewals.e2e.test.ts`, `apps/web/e2e/contract-renewals-flow.test.mjs`.
+
+# Possible duplicates and suggested vendors (PROC-028, PROC-021)
+
+While a requisition is a draft, waiting or approved, its page shows two checks worked out from the
+organisation's own records (no AI, nothing changes):
+
+- **Possible duplicates**: other open requisitions, draft or issued purchase orders and posted bills
+  from the last 90 days with the same kind of item charged to the same account as one of its lines.
+  Items match when at least half of their describing words are the same (case, filler words such as
+  "pcs" or "set of", and plurals ignored).
+- **Suggested vendors**: vendors who billed similar items in the last 365 days, ranked by how many of
+  the requisition's items they supplied, then by having the lowest last price, then by how recently;
+  with their last unit price for each item (in the organisation's currency).
+
+- Engine: `packages/accounting-engine/src/procurement-insights.ts` (`itemWords`, `itemSimilarity`,
+  `possibleDuplicates`, `suggestVendors`).
+- API: the requisition detail carries `insights` (`ProcurementInsightsService`).
+- Tests: `packages/accounting-engine/test/procurement-insights.test.ts`,
+  `apps/api/test/procurement-insights.e2e.test.ts`, `apps/web/e2e/requisition-insights-flow.test.mjs`.

@@ -84,6 +84,8 @@ export const hi: Record<string, string> = {
   'Contracts to decide': 'निर्णय के लिए अनुबंध',
   'Renewal': 'नवीनीकरण',
   'Purchase requisitions': 'खरीद अनुरोध',
+  'Possible duplicates': 'संभावित दोहराव',
+  'Suggested vendors': 'सुझाए गए विक्रेता',
   'Purchase commitments': 'खरीद प्रतिबद्धताएँ',
   'Approval levels': 'स्वीकृति स्तर',
   'Approvals on this requisition': 'इस अनुरोध पर स्वीकृतियाँ',
