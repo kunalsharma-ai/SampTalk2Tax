@@ -87,7 +87,7 @@ export default function ReminderPage() {
                 <div className="flex flex-col gap-3">
                   <Field label="Subject">{(p) => <Input {...p} value={subject} onChange={(e) => setSubject(e.target.value)} readOnly={!editable || !canManage} maxLength={300} />}</Field>
                   <Field label="Message" hint={editable && canManage ? 'Edit freely. The checks below run again on what you write.' : undefined}>
-                    {(p) => <Textarea {...p} className="font-mono text-[13px] leading-relaxed" rows={Math.min(22, Math.max(10, body.split('\n').length + 2))} value={body} onChange={(e) => setBody(e.target.value)} readOnly={!editable || !canManage} maxLength={20000} />}
+                    {(p) => <Textarea {...p} className="font-mono text-sm leading-relaxed" rows={Math.min(22, Math.max(10, body.split('\n').length + 2))} value={body} onChange={(e) => setBody(e.target.value)} readOnly={!editable || !canManage} maxLength={20000} />}
                   </Field>
                   {changed ? (
                     <button type="button" className="w-fit text-xs text-accent hover:underline" onClick={() => { setSubject(r.aiSubject ?? ''); setBody(r.aiBody ?? ''); }}>

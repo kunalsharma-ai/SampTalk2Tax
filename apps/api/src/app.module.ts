@@ -279,7 +279,9 @@ import { InvoicePrintController, InvoiceTemplatesController, SignaturesControlle
 import { InvoiceTemplatesService } from './invoice-templates/invoice-templates.service';
 import { LoansController } from './loans/loans.controller';
 import { DepositsController } from './deposits/deposits.controller';
-import { InventoryController, LandedCostsController, WarehousesController } from './inventory/inventory.controller';
+import { InventoryController, WarehousesController, LandedCostsController } from './inventory/inventory.controller';
+import { RequisitionsController, ProcurementPolicyController } from './procurement/requisitions.controller';
+import { CommitmentsController, ProcurementSavingsController } from './procurement/commitments.controller';
 import { LandedCostsService } from './inventory/landed-costs.service';
 import { WarehousesService } from './inventory/warehouses.service';
 import { CrmController } from './crm/crm.controller';
@@ -364,6 +366,9 @@ import { ReportSchedulesService } from './report-schedules/report-schedules.serv
 import { LoansService } from './loans/loans.service';
 import { DepositsService } from './deposits/deposits.service';
 import { InventoryService } from './inventory/inventory.service';
+import { RequisitionsService } from './procurement/requisitions.service';
+import { ProcurementBudgetService } from './procurement/procurement-budget.service';
+import { ProcurementInsightsService } from './procurement/procurement-insights.service';
 import { CrmService } from './crm/crm.service';
 import { SalesOrdersService } from './sales-orders/sales-orders.service';
 import { ProFormaController } from './sales-orders/pro-forma.controller';
@@ -404,7 +409,8 @@ import { TaxScenariosService } from './tax-scenarios/tax-scenarios.service';
 import { VendorContractsController } from './vendor-contracts/vendor-contracts.controller';
 import { VendorContractsService } from './vendor-contracts/vendor-contracts.service';
 import { RetainersService } from './sales-orders/retainers.service';
-import { BillExceptionsController, BillMatchController, PurchaseOrdersController } from './purchase-orders/purchase-orders.controller';
+import { BillExceptionsController, BillMatchController, PurchaseOrdersController, PurchaseReturnsController } from './purchase-orders/purchase-orders.controller';
+import { PurchaseReturnsService } from './purchase-orders/purchase-returns.service';
 import { BillExceptionsService } from './purchase-orders/bill-exceptions.service';
 import { PurchaseOrdersService } from './purchase-orders/purchase-orders.service';
 import { DimensionsController } from './dimensions/dimensions.controller';
@@ -593,6 +599,10 @@ export class AppModule {
         LoansController,
         DepositsController,
         InventoryController,
+        RequisitionsController,
+        ProcurementPolicyController,
+        CommitmentsController,
+        ProcurementSavingsController,
         WarehousesController,
         LandedCostsController,
         CrmController,
@@ -642,6 +652,7 @@ export class AppModule {
     PurchaseOrdersController,
     BillMatchController,
     BillExceptionsController,
+    PurchaseReturnsController,
         VendorBankDetailsController,
         InvoiceTemplatesController,
         InvoicePrintController,
@@ -827,6 +838,9 @@ export class AppModule {
         LoansService,
         DepositsService,
         InventoryService,
+        RequisitionsService,
+        ProcurementBudgetService,
+        ProcurementInsightsService,
         WarehousesService,
         LandedCostsService,
         CrmService,
@@ -881,6 +895,7 @@ export class AppModule {
     InternationalPaymentsService,
     PurchaseOrdersService,
     BillExceptionsService,
+    PurchaseReturnsService,
         JournalTemplatesRunnerService,
         RetentionRunnerService,
         RecurringBillsService,

@@ -1,4 +1,5 @@
 'use client';
+import { categorical } from '@talk2tax/design-system';
 import type { KeyboardEvent } from 'react';
 import { money } from '@/lib/format';
 
@@ -19,15 +20,15 @@ export interface Dependency { group: DependencyGroup; id: string; name: string; 
 export interface Dependencies { currency: string; from: string; to: string; fromDate: string; toDate: string; groups: Record<DependencyGroup, DependencyGroupView>; dependencies: Dependency[] }
 
 export const GROUP: Record<DependencyGroup, { label: string; flow: string; colour: string }> = {
-  CUSTOMERS: { label: 'Customers', flow: 'Revenue from', colour: '#38bdf8' },
-  VENDORS: { label: 'Vendors', flow: 'Spending with', colour: '#a78bfa' },
-  CASH: { label: 'Cash and bank', flow: 'Cash held in', colour: '#34d399' },
-  BORROWING: { label: 'Lenders and cards', flow: 'Owed on', colour: '#fbbf24' },
+  CUSTOMERS: { label: 'Customers', flow: 'Revenue from', colour: categorical.sky },
+  VENDORS: { label: 'Vendors', flow: 'Spending with', colour: categorical.violet },
+  CASH: { label: 'Cash and bank', flow: 'Cash held in', colour: categorical.emerald },
+  BORROWING: { label: 'Lenders and cards', flow: 'Owed on', colour: categorical.amber },
 };
 export const SEVERITY: Record<DependencySeverity, { label: string; colour: string; tone: 'negative' | 'warning' | 'neutral' }> = {
-  CRITICAL: { label: 'Critical', colour: '#f87171', tone: 'negative' },
-  HIGH: { label: 'High', colour: '#fb923c', tone: 'warning' },
-  WATCH: { label: 'Watch', colour: '#fbbf24', tone: 'neutral' },
+  CRITICAL: { label: 'Critical', colour: categorical.red, tone: 'negative' },
+  HIGH: { label: 'High', colour: categorical.orange, tone: 'warning' },
+  WATCH: { label: 'Watch', colour: categorical.amber, tone: 'neutral' },
 };
 
 export interface GraphPick { group: DependencyGroup; id: string; name: string; amount: string; share: number; others?: number }

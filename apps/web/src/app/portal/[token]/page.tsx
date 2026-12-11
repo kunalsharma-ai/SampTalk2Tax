@@ -120,7 +120,7 @@ export default function CustomerPortalPage() {
                   <Td numeric>{i.kind === 'INVOICE' ? <Money value={i.open} currency={i.currency} /> : <span className="text-fg-muted">−<Money value={i.open} currency={i.currency} /></span>}</Td>
                   <Td><Badge tone={STATE[i.state].tone}>{STATE[i.state].label}</Badge></Td>
                   <Td className="text-right">
-                    {i.payLink ? <a className="inline-flex rounded-[var(--t2t-radius-md)] bg-[var(--t2t-accent)] px-3 py-1.5 text-sm font-medium text-[var(--t2t-on-accent,#04121f)]" href={i.payLink.url} target="_blank" rel="noopener noreferrer">Pay <Money value={i.open} currency={i.currency} /></a> : null}
+                    {i.payLink ? <a className="inline-flex rounded-[var(--t2t-radius-md)] bg-[var(--t2t-accent)] px-3 py-1.5 text-sm font-medium text-[var(--t2t-on-accent)]" href={i.payLink.url} target="_blank" rel="noopener noreferrer">Pay <Money value={i.open} currency={i.currency} /></a> : null}
                   </Td>
                 </Tr>
               ))}

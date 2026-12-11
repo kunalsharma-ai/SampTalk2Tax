@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { Money } from '@/components/money';
 import { SEVERITY_LABEL, SEVERITY_TONE, STATE_LABEL, STATE_TONE, type ContractIssueView, type VendorContract } from '@/components/purchases/vendor-contracts';
+import { ContractRenewalCard, type ContractRenewal } from '@/components/purchases/contract-renewal';
 import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
 import { date } from '@/lib/format';
@@ -18,6 +19,7 @@ interface Detail extends VendorContract {
   prices: { key: string; label: string; hsnCode: string | null; unitPrice: string }[];
   note: string | null;
   terminateReason: string | null;
+  renewal: ContractRenewal;
 }
 
 /** One vendor contract with its terms and the bills checked against it (AP-032). */
@@ -86,6 +88,20 @@ export default function VendorContractPage() {
         )}
         {c.note ? <p className="px-4 pb-4 text-sm text-fg-muted">{c.note}</p> : null}
       </Card>
+      {c.status === 'ACTIVE' ? (
+        <ContractRenewalCard<Detail>
+          orgId={orgId}
+          contractId={c.id}
+          renewal={c.renewal}
+          endDate={c.endDate}
+          paymentTermsDays={c.paymentTermsDays}
+          canManage={can(org.role, 'purchases.manage')}
+          onDone={(x) => {
+            qc.setQueryData(key, x);
+            void qc.invalidateQueries({ queryKey: ['contract-renewals', orgId] });
+          }}
+        />
+      ) : null}
       {c.status === 'TERMINATED' ? (
         <Card>
           <CardHeader title="Terminated" description={`On ${date(c.terminatedOn!)}: ${c.terminateReason}`} />

@@ -8890,9 +8890,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement.ts",
+        "apps/api/src/procurement/requisitions.service.ts",
+        "apps/api/test/requisitions.e2e.test.ts",
+        "apps/web/e2e/requisitions-flow.test.mjs",
+        "docs/PROCUREMENT.md",
+        "apps/web/src/app/orgs/[orgId]/purchases/requisitions/page.tsx"
+      ],
+      "notes": "Purchase requisitions: ask to buy with lines, estimate, account and needed-by date; approved by someone other than the requester; ordered through an awarded quote."
     },
     {
       "id": "PROC-002",
@@ -8915,9 +8922,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement.ts",
+        "apps/api/src/procurement/requisitions.service.ts",
+        "apps/api/test/requisitions.e2e.test.ts",
+        "apps/web/e2e/requisitions-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Purchase requests are the same record as requisitions (PROC-001): draft, submit, approve or reject with a note, cancel with a reason."
     },
     {
       "id": "PROC-003",
@@ -8940,9 +8953,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement.ts",
+        "apps/api/src/procurement/requisitions.service.ts",
+        "apps/api/test/requisitions.e2e.test.ts",
+        "apps/web/e2e/requisitions-flow.test.mjs",
+        "docs/PROCUREMENT.md",
+        "apps/web/src/app/orgs/[orgId]/purchases/requisitions/[requisitionId]/page.tsx"
+      ],
+      "notes": "Requests for quotation: vendors picked per requisition with a reply-by date; emailed through the mailer and communication policy where the vendor has an address, recorded with the reason otherwise."
     },
     {
       "id": "PROC-004",
@@ -8965,9 +8985,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement.ts",
+        "packages/accounting-engine/test/procurement.test.ts",
+        "apps/api/src/procurement/requisitions.service.ts",
+        "apps/api/test/requisitions.e2e.test.ts",
+        "apps/web/e2e/requisitions-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Supplier quotations recorded per vendor: unit price per line, delivery days, received and valid-until dates, reference; one per vendor; removable before the award."
     },
     {
       "id": "PROC-005",
@@ -8990,9 +9017,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement.ts",
+        "packages/accounting-engine/test/procurement.test.ts",
+        "apps/api/test/requisitions.e2e.test.ts",
+        "apps/web/e2e/requisitions-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Quotation comparison: complete and valid first, then arrives in time, then lowest total, then shortest delivery; reasons, best price per line, difference from estimate; awarding another quote needs a reason and creates a draft purchase order."
     },
     {
       "id": "PROC-006",
@@ -9015,9 +9048,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/purchase-orders.e2e.test.ts",
+        "apps/web/e2e/purchase-orders-flow.test.mjs",
+        "docs/PURCHASE_ORDERS_AND_MATCHING.md"
+      ],
+      "notes": "Purchase orders are AP-015 (issue, receive, bill, match); requisition awards create draft orders."
     },
     {
       "id": "PROC-007",
@@ -9040,9 +9077,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/vendor-contracts.e2e.test.ts",
+        "apps/web/e2e/vendor-contracts-flow.test.mjs",
+        "docs/VENDOR_CONTRACTS.md"
+      ],
+      "notes": "Purchase contracts are vendor contracts (AP-032): prices, terms, spend cap, findings on bills."
     },
     {
       "id": "PROC-008",
@@ -9065,9 +9106,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-approvals.ts",
+        "packages/accounting-engine/test/procurement-approvals.test.ts",
+        "apps/api/src/procurement/requisitions.service.ts",
+        "apps/api/test/procurement-approvals.e2e.test.ts",
+        "apps/web/e2e/approval-levels-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Approval hierarchy for requisitions: a second, different approver from one estimated total and an owner or admin for the final approval from another; fixed when sent; set by org.manage, audited."
     },
     {
       "id": "PROC-009",
@@ -9090,9 +9138,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-budget.ts",
+        "packages/accounting-engine/test/procurement-budget.test.ts",
+        "apps/api/src/procurement/procurement-budget.service.ts",
+        "apps/api/test/commitments.e2e.test.ts",
+        "apps/web/e2e/commitments-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Procurement budgets: the approved budget per account and fiscal year, less posted spend and purchase commitments, on Purchase commitments."
     },
     {
       "id": "PROC-010",
@@ -9115,9 +9170,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/purchase-orders.e2e.test.ts",
+        "apps/web/e2e/purchase-orders-flow.test.mjs",
+        "docs/PURCHASE_ORDERS_AND_MATCHING.md"
+      ],
+      "notes": "Goods receipts against purchase orders (AP-016), over-receipt refused, three-way match."
     },
     {
       "id": "PROC-011",
@@ -9140,9 +9199,20 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/purchase-orders.ts",
+        "packages/accounting-engine/test/purchase-orders.test.ts",
+        "apps/api/src/db/guards",
+        "apps/api/src/db/constraints/catalog.json",
+        "apps/api/src/purchase-orders/purchase-orders.service.ts",
+        "apps/api/src/purchase-orders/matching.ts",
+        "apps/api/test/purchase-orders.e2e.test.ts",
+        "apps/web/e2e/purchase-orders-flow.test.mjs",
+        "docs/PURCHASE_ORDERS_AND_MATCHING.md",
+        "apps/web/src/app/orgs/[orgId]/purchases/orders/[orderId]/page.tsx"
+      ],
+      "notes": "Service receipts use goods receipts (AP-016): a service line on a purchase order is confirmed delivered by recording the units delivered (hours, visits, months) on a receipt, and three-way matching bills only what was confirmed."
     },
     {
       "id": "PROC-012",
@@ -9165,9 +9235,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/purchase-returns.ts",
+        "apps/api/src/purchase-orders/purchase-returns.service.ts",
+        "apps/api/test/purchase-returns.e2e.test.ts",
+        "apps/web/e2e/purchase-returns-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/purchases/returns/page.tsx",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Purchase returns: goods sent back from a purchase order's receipts lower what is kept and left to bill; billed goods get a draft vendor credit at the order price."
     },
     {
       "id": "PROC-013",
@@ -9190,9 +9267,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/vendor-performance.e2e.test.ts",
+        "apps/web/e2e/vendor-performance-flow.test.mjs",
+        "docs/VENDOR_PERFORMANCE.md"
+      ],
+      "notes": "Supplier scorecards are vendor performance grades."
     },
     {
       "id": "PROC-014",
@@ -9215,9 +9296,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/vendor-onboarding.e2e.test.ts",
+        "apps/web/e2e/vendor-onboarding-flow.test.mjs",
+        "docs/VENDOR_ONBOARDING.md"
+      ],
+      "notes": "Vendor onboarding with approval."
     },
     {
       "id": "PROC-015",
@@ -9240,9 +9325,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/contract-renewals.ts",
+        "packages/accounting-engine/test/contract-renewals.test.ts",
+        "apps/api/src/vendor-contracts/vendor-contracts.service.ts",
+        "apps/api/test/contract-renewals.e2e.test.ts",
+        "apps/web/e2e/contract-renewals-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Vendor contract renewals: due from 60 days before the end; renew into a new contract from the day after with a price change, or record not renewing; lapsed contracts listed for 90 days."
     },
     {
       "id": "PROC-016",
@@ -9265,9 +9357,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/vendor-spend.e2e.test.ts",
+        "apps/web/e2e/vendor-spend-flow.test.mjs",
+        "docs/VENDOR_SPEND.md"
+      ],
+      "notes": "Procurement analytics are the vendor spend report (RPT-016)."
     },
     {
       "id": "PROC-017",
@@ -9290,9 +9386,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-budget.ts",
+        "packages/accounting-engine/test/procurement-budget.test.ts",
+        "apps/api/src/procurement/procurement-budget.service.ts",
+        "apps/api/test/commitments.e2e.test.ts",
+        "apps/web/e2e/commitments-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Purchase commitments: issued orders still to bill (net, by quantity not on posted bills) and approved requisitions not yet ordered, by account and fiscal year."
     },
     {
       "id": "PROC-018",
@@ -9315,9 +9418,25 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/expense-categorization.ts",
+        "packages/accounting-engine/test/expense-categorization.test.ts",
+        "apps/api/src/expense-categorization/expense-categorization.service.ts",
+        "apps/api/test/expense-categorization.e2e.test.ts",
+        "apps/web/src/components/purchases/bill-coding.tsx",
+        "apps/web/e2e/expense-categorization-flow.test.mjs",
+        "docs/EXPENSE_CATEGORIZATION.md",
+        "apps/web/src/components/ledger/document-form.tsx",
+        "packages/accounting-engine/src/vendor-spend.ts",
+        "packages/accounting-engine/test/vendor-spend.test.ts",
+        "apps/api/src/reports/reports.service.ts",
+        "apps/api/test/vendor-spend.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/reports/vendor-spend/page.tsx",
+        "apps/web/e2e/vendor-spend-flow.test.mjs",
+        "docs/VENDOR_SPEND.md"
+      ],
+      "notes": "Spend is categorised by account: bill lines are coded from the vendor's history (AP-026, AP-020) and spend is reported by vendor and account (RPT-016). Rule-based, no AI."
     },
     {
       "id": "PROC-019",
@@ -9340,9 +9459,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-budget.ts",
+        "packages/accounting-engine/test/procurement-budget.test.ts",
+        "apps/api/src/procurement/procurement-budget.service.ts",
+        "apps/api/test/commitments.e2e.test.ts",
+        "apps/web/e2e/commitments-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Procurement policy enforcement: approving a requisition over budget needs a note, recorded with the budget check in the audit trail; requesters never approve their own (PROC-001)."
     },
     {
       "id": "PROC-020",
@@ -9365,9 +9491,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-budget.ts",
+        "packages/accounting-engine/test/procurement-budget.test.ts",
+        "apps/api/src/procurement/procurement-budget.service.ts",
+        "apps/api/test/commitments.e2e.test.ts",
+        "apps/web/e2e/commitments-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Budget availability checks on each requisition before approval: available before and after per account, over / nearly spent / no budget."
     },
     {
       "id": "PROC-021",
@@ -9390,9 +9523,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-insights.ts",
+        "packages/accounting-engine/test/procurement-insights.test.ts",
+        "apps/api/src/procurement/procurement-insights.service.ts",
+        "apps/api/test/procurement-insights.e2e.test.ts",
+        "apps/web/e2e/requisition-insights-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Supplier recommendations on a requisition: vendors who billed similar items in the last year, by items supplied, lowest last price, recency, with reasons. From the books, no AI."
     },
     {
       "id": "PROC-022",
@@ -9415,9 +9555,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement.ts",
+        "packages/accounting-engine/test/procurement.test.ts",
+        "apps/api/test/requisitions.e2e.test.ts",
+        "apps/web/e2e/requisitions-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Quote comparison (compareQuotations in procurement.ts): lines covered, total, lead time and validity, with a recommended quote; awarding another needs a reason. Rule-based, no AI."
     },
     {
       "id": "PROC-023",
@@ -9440,9 +9586,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/bill-checks.ts + test/bill-checks.test.ts",
+        "apps/api/src/bill-checks; MongoDB collection bill_check_reviews",
+        "/v1/orgs/:orgId/purchases/bill-checks (+ /:documentId, /:documentId/review)",
+        "apps/api/test/bill-checks.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/purchases/bill-checks, bill page Unusual bill checks card",
+        "apps/web/e2e/bill-checks-flow.test.mjs",
+        "docs/BILL_CHECKS.md"
+      ],
+      "notes": "Spend anomalies are the unusual-bill checks (AP-031: amounts and lines against the vendor's earlier bills, bank detail changes) with reviews; bill exceptions against purchase orders are AP-035. Rule-based, no AI."
     },
     {
       "id": "PROC-024",
@@ -9465,9 +9619,24 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/contract-compliance.ts",
+        "packages/accounting-engine/test/contract-compliance.test.ts",
+        "apps/api/src/vendor-contracts/vendor-contracts.service.ts",
+        "apps/api/test/vendor-contracts.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/purchases/vendor-contracts/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/purchases/vendor-contracts/new/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/purchases/vendor-contracts/[contractId]/page.tsx",
+        "apps/web/e2e/vendor-contracts-flow.test.mjs",
+        "docs/VENDOR_CONTRACTS.md",
+        "packages/accounting-engine/src/contract-renewals.ts",
+        "packages/accounting-engine/test/contract-renewals.test.ts",
+        "apps/api/test/contract-renewals.e2e.test.ts",
+        "apps/web/e2e/contract-renewals-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Contract risk: spend over the cap, billing outside the term or price, and renewals due or lapsed (AP-032, PROC-015/030). Rule-based, no AI."
     },
     {
       "id": "PROC-025",
@@ -9490,9 +9659,12 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/financial-dependencies.e2e.test.ts",
+        "apps/web/e2e/financial-dependencies-flow.test.mjs"
+      ],
+      "notes": "Supplier concentration risk is covered by financial dependencies (largest vendors share of purchases)."
     },
     {
       "id": "PROC-026",
@@ -9515,9 +9687,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-savings.ts",
+        "packages/accounting-engine/test/procurement-savings.test.ts",
+        "apps/api/src/procurement/procurement-insights.service.ts",
+        "apps/api/test/procurement-savings.e2e.test.ts",
+        "apps/web/e2e/procurement-savings-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Procurement savings recommendations: items bought from several vendors at different prices in the last year, with the saving at the lowest unit price. From posted bills, no AI."
     },
     {
       "id": "PROC-027",
@@ -9540,9 +9719,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-savings.ts",
+        "packages/accounting-engine/test/procurement-savings.test.ts",
+        "apps/api/src/procurement/procurement-insights.service.ts",
+        "apps/api/test/procurement-savings.e2e.test.ts",
+        "apps/web/e2e/procurement-savings-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Purchase demand forecasting: items bought on 3+ days in the last year, median gap and quantity, next expected purchase date and overdue flag. Rule-based, no AI."
     },
     {
       "id": "PROC-028",
@@ -9565,9 +9751,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-insights.ts",
+        "packages/accounting-engine/test/procurement-insights.test.ts",
+        "apps/api/src/procurement/procurement-insights.service.ts",
+        "apps/api/test/procurement-insights.e2e.test.ts",
+        "apps/web/e2e/requisition-insights-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Duplicate procurement detection: requisitions, open purchase orders and posted bills in the last 90 days with the same kind of item on the same account. Rule-based word matching, no AI."
     },
     {
       "id": "PROC-029",
@@ -9590,9 +9783,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-insights.ts",
+        "packages/accounting-engine/test/procurement-insights.test.ts",
+        "apps/api/src/procurement/procurement-insights.service.ts",
+        "apps/api/test/procurement-insights.e2e.test.ts",
+        "apps/web/e2e/requisition-insights-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Sourcing suggestions: vendors who billed similar items, ranked by items covered, lowest last price and recency (PROC-021). Rule-based, no AI."
     },
     {
       "id": "PROC-030",
@@ -9615,9 +9815,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/contract-renewals.ts",
+        "packages/accounting-engine/test/contract-renewals.test.ts",
+        "apps/api/src/vendor-contracts/vendor-contracts.service.ts",
+        "apps/api/test/contract-renewals.e2e.test.ts",
+        "apps/web/e2e/contract-renewals-flow.test.mjs",
+        "docs/PROCUREMENT.md",
+        "apps/api/src/alerts/alerts.service.ts (CONTRACT_RENEWAL)"
+      ],
+      "notes": "Contract renewal alerts: CONTRACT_RENEWAL check, warning within the window, critical once lapsed, cleared by a renewal or a decision. No AI: a rule on contract dates."
     },
     {
       "id": "EXP-001",
@@ -22764,9 +22972,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Critical requirement: a sophisticated visual experience. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
     },
     {
       "id": "DASH-002",
@@ -22789,9 +23004,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Feels like a sophisticated enterprise financial intelligence product. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
     },
     {
       "id": "DASH-003",
@@ -22814,9 +23036,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Creative. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
     },
     {
       "id": "DASH-004",
@@ -22839,9 +23068,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Modern. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
     },
     {
       "id": "DASH-005",
@@ -22864,9 +23100,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Polished. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
     },
     {
       "id": "DASH-006",
@@ -22889,9 +23132,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Professional. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
     },
     {
       "id": "DASH-007",
@@ -22914,9 +23164,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Visually distinctive. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
     },
     {
       "id": "DASH-008",
@@ -23031,9 +23288,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Highly intuitive. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
     },
     {
       "id": "DASH-012",
@@ -23056,9 +23320,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Data-rich without becoming cluttered. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
     },
     {
       "id": "DASH-013",
@@ -23308,9 +23579,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/design-system/test/contrast.test.mjs",
+        "packages/ui/src/cn.ts",
+        "apps/web/test/type-scale.test.ts",
+        "scripts/check-design-quality.mjs",
+        "scripts/check-design-quality.test.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Gradients, glass, type and depth come from the design system: chart series use the categorical tokens (each 3:1 against the background), text on accents uses --t2t-on-accent, two small type steps (caption, micro) replace arbitrary pixel sizes, glass is kept to the fixed chrome. scripts/check-design-quality.mjs enforces it in CI."
     },
     {
       "id": "DASH-022",
@@ -23333,9 +23613,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/design-system/test/contrast.test.mjs",
+        "packages/ui/src/cn.ts",
+        "apps/web/test/type-scale.test.ts",
+        "scripts/check-design-quality.mjs",
+        "scripts/check-design-quality.test.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "The design check fails on raw colours, off-scale font sizes, glass outside the chrome, endless motion (pulse, bounce, ping, infinite animations) and gradient text, with reviewed exceptions that must still match code. The cash-flow network's dashes now run four times and rest."
     },
     {
       "id": "DASH-023",
@@ -38294,9 +38583,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md",
+        "packages/design-system/test/contrast.test.mjs"
+      ],
+      "notes": "Reusable design system: tokens (colours, chart series, gradients, radii, motion) in packages/design-system with contrast tests, components in packages/ui, and a CI check that screens use them."
     },
     {
       "id": "DS-002",
@@ -38681,9 +38978,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/ui/src/ai.tsx",
+        "apps/web/src/app/orgs/[orgId]/banking/[accountId]/ai/page.tsx",
+        "apps/web/e2e/bank-ai-flow.test.mjs",
+        "docs/AI_INDICATORS.md"
+      ],
+      "notes": "Shared AI recommendation card: AI mark, confidence in words, proposal, reason, checks against the books (failures announced), what the model saw, and the person's actions with a note that nothing changes until a person accepts. Used for the bank reconciliation agent's suggestions."
     },
     {
       "id": "DS-016",
@@ -38703,9 +39005,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-status.ts",
+        "packages/accounting-engine/test/agent-status.test.ts",
+        "apps/api/src/ai-control/ai-control.service.ts",
+        "apps/api/test/agent-status.e2e.test.ts",
+        "packages/ui/src/ai.tsx",
+        "apps/web/src/components/agent-status.tsx",
+        "apps/web/e2e/agent-status-flow.test.mjs",
+        "docs/AI_INDICATORS.md"
+      ],
+      "notes": "Each AI agent's status (stopped, not set up, off, limit reached, working, waiting for you, recent failures, ready) from the checks it runs before calling the model, running tasks, waiting proposals and failures in the last 24 hours. Strip in the AI control center; each agent's page shows its own. Readable by every member; no usage or cost."
     },
     {
       "id": "DS-017",
@@ -39035,9 +39346,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/globals.css",
+        "apps/web/src/lib/motion.ts",
+        "apps/web/e2e/motion-transitions-flow.test.mjs",
+        "apps/web/e2e/motion-flow.test.mjs",
+        "docs/MOTION.md"
+      ],
+      "notes": "Animation is used only to explain a change (what arrived, where a figure came from, which way it moved, how far a process got) and always follows the person's motion setting; under reduced motion everything ends at once."
     },
     {
       "id": "DS-029",
@@ -39057,9 +39374,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/reports/cash-flow-network.tsx",
+        "apps/web/e2e/cash-flow-network-flow.test.mjs",
+        "apps/web/src/components/moving-money.tsx",
+        "apps/web/src/app/orgs/[orgId]/banking/cash-movements/page.tsx",
+        "apps/web/e2e/motion-transitions-flow.test.mjs",
+        "docs/MOTION.md"
+      ],
+      "notes": "Cash flows run along their routes in the cash-flow network; bank cash forecast balances count to their new values and tint the way they moved. Still under reduced motion."
     },
     {
       "id": "DS-030",
@@ -39079,9 +39403,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/test/chart-motion.test.ts",
+        "apps/web/src/components/period-chart.tsx",
+        "docs/MOTION.md"
+      ],
+      "notes": "Every chart series grows into new values and stands still under reduced motion; a unit test fails any chart series that ignores the setting."
     },
     {
       "id": "DS-031",
@@ -39101,9 +39429,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/orgs/[orgId]/alerts/page.tsx",
+        "apps/web/src/components/moving-money.tsx",
+        "apps/web/e2e/motion-transitions-flow.test.mjs",
+        "docs/MOTION.md"
+      ],
+      "notes": "A new risk alert found by a check run slides in and glows once; alerts already there, and alerts on a fresh visit, stay still."
     },
     {
       "id": "DS-032",
@@ -39123,9 +39456,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/lib/workflows.ts",
+        "apps/web/test/workflow-path.test.ts",
+        "apps/web/src/app/orgs/[orgId]/automations/[workflowId]/page.tsx",
+        "apps/web/e2e/automations-flow.test.mjs",
+        "docs/MOTION.md"
+      ],
+      "notes": "A workflow run drawn as a path from its trigger through its conditions to each action, steps appearing in order with what happened to each; a waiting step pulses."
     },
     {
       "id": "DS-033",
@@ -39145,9 +39484,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/lib/ai-control.ts",
+        "apps/web/test/agent-handoffs.test.ts",
+        "apps/web/src/components/agent-collaboration.tsx",
+        "apps/web/e2e/ai-control-flow.test.mjs",
+        "docs/AGENT_COLLABORATION.md"
+      ],
+      "notes": "AI control center → Agents and people: each agent's work drawn as hand-offs from the agent's proposals to the person who decides and on to the books or a customer, with counts; work in hand flows along the lane (three passes, still under reduced motion); each lane is read out as a sentence."
     },
     {
       "id": "DS-034",
@@ -39167,9 +39512,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/moving-money.tsx",
+        "apps/web/src/components/twin/scenario-builder.tsx",
+        "apps/web/e2e/motion-transitions-flow.test.mjs",
+        "docs/MOTION.md"
+      ],
+      "notes": "A digital-twin scenario's headline figures count to their new values and tint up or down as drivers change, settling on the exact decimal; at once under reduced motion."
     },
     {
       "id": "DS-035",
@@ -39189,9 +39539,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/orgs/[orgId]/reports/visuals/page.tsx",
+        "apps/web/e2e/motion-transitions-flow.test.mjs",
+        "apps/web/e2e/financial-visuals-flow.test.mjs",
+        "docs/MOTION.md"
+      ],
+      "notes": "The accounts behind a waterfall figure open from it and are scrolled into view (smoothly unless motion is reduced)."
     },
     {
       "id": "DS-036",
@@ -39211,9 +39566,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/globals.css",
+        "apps/web/e2e/motion-transitions-flow.test.mjs",
+        "apps/web/test/chart-motion.test.ts",
+        "docs/MOTION.md"
+      ],
+      "notes": "No decorative or looping motion on working screens; nothing moves while a person types; in-between figures are display only; all motion ends at once when reduced."
     },
     {
       "id": "RULE-001",

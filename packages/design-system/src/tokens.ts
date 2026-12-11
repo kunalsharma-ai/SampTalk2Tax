@@ -35,5 +35,29 @@ export const semantic = {
 /** Chart series colours, in order. Checked for contrast against the surface in tests. */
 export const chartSeries = [palette.brand.sky, palette.indigo[400], palette.emerald[400], palette.violet[400], palette.amber[400]] as const;
 
+/**
+ * Categorical colours for charts and maps with many groups (networks, graphs, risk bands), so every
+ * picture draws from one palette rather than its own (DASH-022). Checked for 3:1 against the surface.
+ */
+export const categorical = {
+  sky: '#38bdf8',
+  indigo: palette.indigo[400],
+  emerald: palette.emerald[400],
+  violet: palette.violet[400],
+  cyan: '#22d3ee',
+  pink: '#f472b6',
+  rose: palette.rose[400],
+  amber: palette.amber[400],
+  lime: '#a3e635',
+  red: '#f87171',
+  orange: '#fb923c',
+  slate: '#94a3b8',
+} as const;
+
+/** The hover band behind a chart's bars: the action colour, faint. */
+export const chartCursor = 'rgba(14,165,233,0.08)';
+/** Text on the action gradient and on light chart tiles. */
+export const onAccent = palette.midnight[950];
+
 export const radius = { sm: '6px', md: '10px', lg: '14px', xl: '20px' } as const;
 export const motion = { fast: '120ms', base: '200ms', slow: '320ms', easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' } as const;
