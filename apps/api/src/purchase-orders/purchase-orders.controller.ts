@@ -5,6 +5,7 @@ import { AuthUser, CurrentOrg, CurrentUser, OrgContext, RequirePermission } from
 import { decimalString, isoDate, openApi, ZodPipe } from '../common/zod';
 import { BillExceptionsService } from './bill-exceptions.service';
 import { PurchaseOrdersService } from './purchase-orders.service';
+import { PurchaseReturnsService } from './purchase-returns.service';
 
 const id = z.string().uuid('Not a valid id');
 const text = (max: number) => z.string().trim().max(max, `Keep it under ${max} characters`).nullish();
@@ -170,5 +171,58 @@ export class BillExceptionsController {
   @RequirePermission('purchases.read')
   list(@CurrentOrg() org: OrgContext) {
     return this.exceptions.list(org);
+  }
+}
+
+const ReturnBody = z
+  .object({
+    returnDate: isoDate,
+    reason: z.enum(['DAMAGED', 'WRONG_ITEM', 'QUALITY', 'EXCESS', 'OTHER'], { message: 'Choose why the goods are going back' }),
+    note: text(1000),
+    raiseCredit: z.boolean().optional(),
+    lines: z.array(z.object({ orderLineId: id, quantity }).strict()).min(1, 'Enter what is going back').max(200),
+  })
+  .strict();
+const ReturnsQuery = z.object({ status: z.enum(['RECORDED', 'CANCELLED', 'ALL']).optional() });
+
+/** Goods sent back to vendors from purchase orders (PROC-012). */
+@ApiTags('purchases')
+@ApiBearerAuth()
+@Controller('v1/orgs/:orgId/purchases')
+export class PurchaseReturnsController {
+  constructor(private readonly returns: PurchaseReturnsService) {}
+
+  @Get('returns')
+  @RequirePermission('purchases.read')
+  list(@CurrentOrg() org: OrgContext, @Query(new ZodPipe(ReturnsQuery)) q: z.infer<typeof ReturnsQuery>) {
+    return this.returns.list(org, q);
+  }
+
+  @Get('orders/:id/returns')
+  @RequirePermission('purchases.read')
+  forOrder(@CurrentOrg() org: OrgContext, @Param('id', new ZodPipe(id)) oid: string) {
+    return this.returns.forOrder(org, oid);
+  }
+
+  /** Records goods sent back; prepares a draft vendor credit for the part already billed. */
+  @Post('orders/:id/returns')
+  @RequirePermission('purchases.manage')
+  @ApiBody({ schema: openApi(ReturnBody) })
+  record(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Param('id', new ZodPipe(id)) oid: string, @Body(new ZodPipe(ReturnBody)) b: z.infer<typeof ReturnBody>) {
+    return this.returns.record(org, user, oid, b);
+  }
+
+  @Post('orders/:id/returns/:returnId/cancel')
+  @HttpCode(200)
+  @RequirePermission('purchases.manage')
+  @ApiBody({ schema: openApi(ReasonBody) })
+  cancel(
+    @CurrentOrg() org: OrgContext,
+    @CurrentUser() user: AuthUser,
+    @Param('id', new ZodPipe(id)) oid: string,
+    @Param('returnId', new ZodPipe(id)) rid: string,
+    @Body(new ZodPipe(ReasonBody)) b: z.infer<typeof ReasonBody>,
+  ) {
+    return this.returns.cancel(org, user, oid, rid, b.reason);
   }
 }

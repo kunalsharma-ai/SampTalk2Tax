@@ -2,6 +2,8 @@ import { HttpStatus } from '@nestjs/common';
 import { D, Dec, matchBill, purchaseOrderRef, type MatchMode, type MatchResult } from '@talk2tax/accounting-engine';
 import { DomainError } from '../common/errors';
 import { Tx } from '../common/prisma.service';
+import { purchaseReturns } from '../db/collections/procurement';
+import { storeOf } from '../db/mirror-writes';
 
 type Db = Pick<Tx, 'purchaseOrder' | 'purchaseOrderLine' | 'goodsReceiptLine' | 'documentLine' | 'document' | 'billMatchAcceptance'>;
 
@@ -9,29 +11,47 @@ const invalid = (message: string, code = 'BILL_ORDER_INVALID'): never => {
   throw new DomainError(code, message, HttpStatus.UNPROCESSABLE_ENTITY);
 };
 
+/** Returned to the vendor (PROC-012) by order line, on returns that are not cancelled. */
+export async function returnedByLine(db: unknown, orderLineIds: string[]) {
+  const returned = new Map<string, Dec>();
+  const store = storeOf(db);
+  if (!store || !orderLineIds.length) return returned;
+  const wanted = new Set(orderLineIds);
+  const rows = await store.collection(purchaseReturns).find({ status: 'RECORDED', 'lines.orderLineId': { $in: orderLineIds } }, { projection: { lines: 1 } });
+  for (const r of rows) for (const l of r.lines) if (wanted.has(l.orderLineId)) returned.set(l.orderLineId, (returned.get(l.orderLineId) ?? new D(0)).plus(l.quantity));
+  return returned;
+}
+
 /**
- * Received (on goods receipts that are not cancelled) and billed (on bills that are not void,
- * drafts included) by order line. `excludeDocumentId` leaves one bill out of the billed figure.
+ * Received (on goods receipts that are not cancelled, less what was returned to the vendor) and
+ * billed (on bills that are not void, drafts included) by order line. `excludeDocumentId` leaves
+ * one bill out of the billed figure; `gross` leaves returns out of the received figure.
  */
-export async function lineProgress(db: Db, orgId: string, orderLineIds: string[], excludeDocumentId?: string) {
+export async function lineProgress(db: Db, orgId: string, orderLineIds: string[], excludeDocumentId?: string, opts: { gross?: boolean } = {}) {
   const received = new Map<string, Dec>();
   const billed = new Map<string, Dec>();
   /** On posted bills only. */
   const posted = new Map<string, Dec>();
-  if (!orderLineIds.length) return { received, billed, posted };
-  const [rl, bl] = await Promise.all([
+  const returned = new Map<string, Dec>();
+  if (!orderLineIds.length) return { received, billed, posted, returned };
+  const [rl, bl, rt] = await Promise.all([
     db.goodsReceiptLine.findMany({ where: { orgId, orderLineId: { in: orderLineIds }, receipt: { status: 'RECORDED' } }, select: { orderLineId: true, quantity: true } }),
     db.documentLine.findMany({
       where: { orgId, purchaseOrderLineId: { in: orderLineIds }, document: { status: { not: 'VOID' }, ...(excludeDocumentId ? { id: { not: excludeDocumentId } } : {}) } },
       select: { purchaseOrderLineId: true, quantity: true, document: { select: { status: true } } },
     }),
+    returnedByLine(db, orderLineIds),
   ]);
   for (const r of rl) received.set(r.orderLineId, (received.get(r.orderLineId) ?? new D(0)).plus(r.quantity.toString()));
+  for (const [id, q] of rt) {
+    returned.set(id, q);
+    if (!opts.gross) received.set(id, (received.get(id) ?? new D(0)).minus(q));
+  }
   for (const b of bl) {
     billed.set(b.purchaseOrderLineId!, (billed.get(b.purchaseOrderLineId!) ?? new D(0)).plus(b.quantity.toString()));
     if (b.document.status === 'POSTED') posted.set(b.purchaseOrderLineId!, (posted.get(b.purchaseOrderLineId!) ?? new D(0)).plus(b.quantity.toString()));
   }
-  return { received, billed, posted };
+  return { received, billed, posted, returned };
 }
 
 /**
@@ -90,7 +110,9 @@ export async function matchDocument(db: Db, orgId: string, documentId: string): 
   const doc = await db.document.findFirst({ where: { id: documentId, orgId }, select: { id: true, kind: true, status: true, postedAt: true, purchaseOrderId: true, lines: { orderBy: { lineNo: 'asc' }, select: { lineNo: true, description: true, quantity: true, unitPrice: true, purchaseOrderLineId: true } } } });
   if (!doc?.purchaseOrderId) return null;
   const o = await db.purchaseOrder.findFirstOrThrow({ where: { id: doc.purchaseOrderId, orgId }, include: { lines: true } });
-  const { received } = await lineProgress(db, orgId, o.lines.map((l) => l.id), doc.id);
+  // A posted bill is matched against what was received when it was posted: goods returned later
+  // are settled by a vendor credit, not by reopening the bill's match.
+  const { received } = await lineProgress(db, orgId, o.lines.map((l) => l.id), doc.id, { gross: doc.status === 'POSTED' });
   const billed = await billedBefore(db, orgId, o.lines.map((l) => l.id), doc);
   const result = matchBill({
     mode: o.matchMode,

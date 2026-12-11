@@ -71,6 +71,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { href: '/purchases/payment-fraud', label: 'Payment fraud checks', perm: 'reports.read' },
       { href: '/purchases/vendor-invoices', label: 'Vendor invoices' },
       { href: '/purchases/orders', label: 'Purchase orders' },
+      { href: '/purchases/returns', label: 'Purchase returns', perm: 'purchases.read' },
       { href: '/purchases/bills', label: 'Bills' },
       { href: '/purchases/bill-checks', label: 'Unusual bills', perm: 'purchases.read' },
       { href: '/purchases/bill-exceptions', label: 'Bill exceptions', perm: 'purchases.read' },

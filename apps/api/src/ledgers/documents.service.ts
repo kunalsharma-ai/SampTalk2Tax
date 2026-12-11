@@ -384,14 +384,17 @@ export class DocumentsService {
   }
 
   async deleteDraft(org: LedgerOrg, actor: Actor, ledger: Ledger, id: string) {
-    await this.prisma.$transaction(async (tx) => {
-      const existing = await this.lockDocument(tx, org.id, ledger, id);
-      if (existing.status !== 'DRAFT') throw new DomainError('DOCUMENT_POSTED', 'Posted documents cannot be deleted; void them instead', HttpStatus.CONFLICT);
-      // Its approval requests stay on record without the draft (the copy's foreign key did this).
-      await this.moved.updateMany(tx, APPROVAL_REQUESTS, org.id, { documentId: id }, { documentId: null });
-      await this.moved.remove(tx, DOCUMENTS, org.id, id);
-      await this.audit.append(tx, { orgId: org.id, actorId: actor.id, action: 'document.draft_deleted', entityType: 'document', entityId: id, data: { kind: existing.kind } });
-    });
+    await this.prisma.$transaction((tx) => this.deleteDraftInTx(tx, org, actor, ledger, id));
+  }
+
+  /** Deletes a draft inside the caller's transaction (a purchase return taking back its vendor credit). */
+  async deleteDraftInTx(tx: Tx, org: LedgerOrg, actor: Actor, ledger: Ledger, id: string) {
+    const existing = await this.lockDocument(tx, org.id, ledger, id);
+    if (existing.status !== 'DRAFT') throw new DomainError('DOCUMENT_POSTED', 'Posted documents cannot be deleted; void them instead', HttpStatus.CONFLICT);
+    // Its approval requests stay on record without the draft (the copy's foreign key did this).
+    await this.moved.updateMany(tx, APPROVAL_REQUESTS, org.id, { documentId: id }, { documentId: null });
+    await this.moved.remove(tx, DOCUMENTS, org.id, id);
+    await this.audit.append(tx, { orgId: org.id, actorId: actor.id, action: 'document.draft_deleted', entityType: 'document', entityId: id, data: { kind: existing.kind } });
   }
 
   async post(org: LedgerOrg, actor: Actor, ledger: Ledger, id: string, overrideCreditLimit: boolean) {

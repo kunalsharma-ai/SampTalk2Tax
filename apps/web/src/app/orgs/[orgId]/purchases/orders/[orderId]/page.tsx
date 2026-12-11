@@ -9,6 +9,7 @@ import { useState } from 'react';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { Money } from '@/components/money';
 import { MatchBadge, PurchaseOrderBadge } from '@/components/purchase-orders/badges';
+import { PurchaseReturnsCard } from '@/components/purchases/purchase-returns-card';
 import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
 import { date, dateTime, today } from '@/lib/format';
@@ -157,7 +158,7 @@ export default function PurchaseOrderPage() {
                     <Td className="text-fg-muted">{l.lineNo}</Td>
                     <Td>{l.description ?? '—'}<span className="block text-xs text-fg-muted">{l.account ? `${l.account.code} · ${l.account.name}` : ''}{l.hsnCode ? ` · HSN/SAC ${l.hsnCode}` : ''}</span></Td>
                     <Td numeric className="num">{l.quantity}</Td>
-                    {threeWay ? <Td numeric className="num">{l.received}</Td> : null}
+                    {threeWay ? <Td numeric className="num">{l.received}{Number(l.returned) ? <span className="block text-xs text-fg-muted">{l.returned} returned</span> : null}</Td> : null}
                     <Td numeric className="num">{l.billed}{Number(l.inDraftBills) ? <span className="block text-xs text-fg-muted">+{l.inDraftBills} in draft</span> : null}</Td>
                     <Td numeric className="num font-medium">{l.toBill}</Td>
                     <Td numeric><Money value={l.unitPrice} currency={cur} /></Td>
@@ -198,6 +199,7 @@ export default function PurchaseOrderPage() {
               )}
             </Card>
           ) : null}
+          {threeWay ? <PurchaseReturnsCard orgId={orgId} order={o} onChanged={refresh} /> : null}
           <Card>
             <CardHeader title="Bills" description="Bills matched to this order and how each one matches. A bill that does not match posts only after an approver accepts the differences." />
             {o.bills.length === 0 ? (

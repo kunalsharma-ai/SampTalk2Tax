@@ -170,3 +170,23 @@ description (as for possible duplicates).
 - API: `GET /v1/orgs/:orgId/procurement/savings` (purchases.read).
 - Tests: `packages/accounting-engine/test/procurement-savings.test.ts`,
   `apps/api/test/procurement-savings.e2e.test.ts`, `apps/web/e2e/procurement-savings-flow.test.mjs`.
+
+## Purchase returns (PROC-012)
+
+Goods sent back to a vendor are recorded on the purchase order they came on (Return goods on the
+order page; `POST /v1/orgs/:orgId/purchases/orders/:id/returns`). Only what is kept on a line
+(received on goods receipts, less earlier returns) can go back, and the reason is one of damaged,
+wrong item, quality, more than needed or other (with a note).
+
+- What is kept falls, so what is left to bill falls with it, a draft bill for the returned goods no
+  longer matches (three-way), and the line can receive replacements up to the ordered quantity.
+- A bill already posted keeps the match it was posted with: a return settles billed goods with a
+  vendor credit, not by reopening the bill.
+- For the part already billed on posted bills, the return prepares a draft vendor credit at the
+  order's price and tax rate (`raiseCredit: false` leaves it out). Post it once the vendor agrees.
+- Cancelling a return (entered by mistake) deletes its draft credit; once the credit is posted it
+  must be voided first. A goods receipt whose goods were returned cannot be cancelled while the
+  return stands.
+- `GET /purchases/returns` lists every return with its vendor credit, and counts credits still to
+  post and returns billed without a credit. Rules: `packages/accounting-engine/src/purchase-returns.ts`;
+  records: `purchase_returns` (migration 20270330100000).
