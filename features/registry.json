@@ -38440,9 +38440,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/calculators.ts",
+        "packages/accounting-engine/test/calculators.test.ts",
+        "apps/web/src/app/orgs/[orgId]/planning/calculators/page.tsx",
+        "apps/web/e2e/financial-calculators-flow.test.mjs",
+        "docs/FINANCIAL_CALCULATORS.md"
+      ],
+      "notes": "Planning → Financial calculators: loan instalments (EMI) with the full repayment schedule, tax on a price (inclusive or exclusive), margin and markup (from a price or a wanted margin), and break-even units. Exact decimals rounded to the organisation's currency; impossible figures show a reason instead of a result. Nothing is written to the books."
     },
     {
       "id": "DS-011",

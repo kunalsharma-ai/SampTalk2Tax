@@ -1130,6 +1130,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Choose the measure, the months ahead and the two changes with their ranges and points (3 to 11 each), then draw it. Drag the surface or use the arrow keys to turn it, play the months, and choose any value in the table to mark it on the surface.',
     where: 'Planning, from the digital twin. Needs reports.read. Every point re-runs the twin from your actual months; nothing is saved or posted, and all of it is hypothetical.',
   },
+  'planning/calculators': {
+    what: 'Financial calculators: loan instalments (EMI) with the full repayment schedule, tax added to or taken out of a price, margin and markup (or the price for a margin you want), and break-even units and sales.',
+    how: 'Type the figures; the answers update as you type. Amounts are exact decimals in your currency, rounded the way an invoice or a bank rounds them; the loan\'s last instalment takes the rounding so it ends at zero. To put a loan in the books, use Banking → Loans.',
+    where: 'Planning. Anyone in the organisation can use it; nothing is saved and nothing changes the books.',
+  },
   'planning/recovery': {
     what: 'A plan to recover when cash or profit is under pressure.',
     how: 'Pick options from your books, see their effect on cash, and track the actions.',
