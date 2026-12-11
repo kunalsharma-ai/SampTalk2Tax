@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 424 |
+| Not started | 422 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 25 |
-| Tested | 840 |
+| Tested | 842 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -65,7 +65,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
 | Navigation structure | M1 | 48 | 2 | 46 |
-| Design system | M1 | 36 | 17 | 19 |
+| Design system | M1 | 36 | 15 | 21 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
 ## Features with progress and evidence
@@ -11967,6 +11967,30 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/components/command-palette.tsx
   - apps/web/test/palette.test.ts
   - apps/web/e2e/command-palette-flow.test.mjs
+
+### DS-005 — Dashboard cards
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Dashboard cards: Stat for balances and KpiCard for this month's revenue, expenses, net income and month-end cash, each with its move against last month and a line of the year so far.
+- Evidence:
+  - packages/accounting-engine/src/kpi-trend.ts
+  - packages/accounting-engine/test/kpi-trend.test.ts
+  - packages/ui/src/kpi.tsx
+  - apps/web/src/app/orgs/[orgId]/page.tsx
+  - apps/web/e2e/kpi-cards-flow.test.mjs
+
+### DS-006 — Financial KPI cards
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Financial KPI cards: decimal change and percentage against the previous period (engine kpiTrend), coloured by whether the move is good news for that measure (expenses down is green), written out for screen readers; nothing to compare in the first month of a financial year.
+- Evidence:
+  - packages/accounting-engine/src/kpi-trend.ts
+  - packages/accounting-engine/test/kpi-trend.test.ts
+  - packages/ui/src/kpi.tsx
+  - apps/web/src/app/orgs/[orgId]/page.tsx
+  - apps/web/e2e/kpi-cards-flow.test.mjs
 
 ### DS-007 — Data tables
 

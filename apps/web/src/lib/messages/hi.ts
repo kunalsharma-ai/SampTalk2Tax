@@ -531,6 +531,15 @@ export const hi: Record<string, string> = {
   'Fixed asset': 'स्थायी संपत्ति',
   Alert: 'अलर्ट संदेश',
   'Find pages and records': 'पेज और रिकॉर्ड ढूँढें',
+  // KPI cards (DS-005/006)
+  'Revenue this month': 'इस महीने की आय',
+  'Expenses this month': 'इस महीने के ख़र्च',
+  'Net income this month': 'इस महीने की शुद्ध आय',
+  'Cash at month end': 'महीने के अंत में नकद',
+  Up: 'बढ़ा',
+  Down: 'घटा',
+  'No change': 'कोई बदलाव नहीं',
+  'Nothing to compare with yet': 'अभी तुलना के लिए कुछ नहीं',
   // Filters, date selectors and loading or error states (DS-008/011/026/027)
   'To date': 'तक',
   'Try again': 'फिर से कोशिश करें',
