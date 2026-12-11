@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 440 |
+| Not started | 434 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 25 |
-| Tested | 824 |
+| Tested | 830 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -65,7 +65,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
 | Navigation structure | M1 | 48 | 2 | 46 |
-| Design system | M1 | 36 | 33 | 3 |
+| Design system | M1 | 36 | 27 | 9 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
 ## Features with progress and evidence
@@ -11947,6 +11947,54 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/test/palette.test.ts
   - apps/web/e2e/command-palette-flow.test.mjs
 
+### DS-007 — Data tables
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Data tables: shared Table (keyboard-scrollable) and SortableTh with aria-sort; invoice and bill lists sort by number, date, due date and total on the server and page after filtering.
+- Evidence:
+  - packages/ui/src/filters.tsx
+  - packages/ui/src/states.tsx
+  - packages/ui/src/date-range.ts
+  - packages/ui/src/table.tsx
+  - apps/web/src/components/ledger/documents-list.tsx
+  - apps/api/test/document-filters.e2e.test.ts
+  - apps/web/test/date-range.test.ts
+  - apps/web/e2e/document-filters-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
+
+### DS-008 — Advanced filters
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Advanced filters: FilterBar with search, extra fields and a removable chip per filter in force; invoice and bill lists filter by words in number/reference/contact, issue dates and a total range, kept in the URL.
+- Evidence:
+  - packages/ui/src/filters.tsx
+  - packages/ui/src/states.tsx
+  - packages/ui/src/date-range.ts
+  - packages/ui/src/table.tsx
+  - apps/web/src/components/ledger/documents-list.tsx
+  - apps/api/test/document-filters.e2e.test.ts
+  - apps/web/test/date-range.test.ts
+  - apps/web/e2e/document-filters-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
+
+### DS-011 — Date selectors
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Date selectors: DateRangeField with presets (this/last month, quarter and financial year following the organisation's first month, last 30/90 days) and custom from/to.
+- Evidence:
+  - packages/ui/src/filters.tsx
+  - packages/ui/src/states.tsx
+  - packages/ui/src/date-range.ts
+  - packages/ui/src/table.tsx
+  - apps/web/src/components/ledger/documents-list.tsx
+  - apps/api/test/document-filters.e2e.test.ts
+  - apps/web/test/date-range.test.ts
+  - apps/web/e2e/document-filters-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
+
 ### DS-012 — Currency selectors
 
 - Module: Design system
@@ -11962,6 +12010,54 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Status: **Implemented**
 - Evidence:
   - apps/web/src/components/approvals/approval-card.tsx
+
+### DS-025 — Empty states
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Empty states: EmptyState used across lists; filtered lists say no records match these filters.
+- Evidence:
+  - packages/ui/src/filters.tsx
+  - packages/ui/src/states.tsx
+  - packages/ui/src/date-range.ts
+  - packages/ui/src/table.tsx
+  - apps/web/src/components/ledger/documents-list.tsx
+  - apps/api/test/document-filters.e2e.test.ts
+  - apps/web/test/date-range.test.ts
+  - apps/web/e2e/document-filters-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
+
+### DS-026 — Loading states
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Loading states: LoadingState placeholder rows announced to screen readers, still under reduced motion; used on invoice and bill lists.
+- Evidence:
+  - packages/ui/src/filters.tsx
+  - packages/ui/src/states.tsx
+  - packages/ui/src/date-range.ts
+  - packages/ui/src/table.tsx
+  - apps/web/src/components/ledger/documents-list.tsx
+  - apps/api/test/document-filters.e2e.test.ts
+  - apps/web/test/date-range.test.ts
+  - apps/web/e2e/document-filters-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
+
+### DS-027 — Error states
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Error states: ErrorState with the server's reason and Try again (role=alert); used on invoice and bill lists.
+- Evidence:
+  - packages/ui/src/filters.tsx
+  - packages/ui/src/states.tsx
+  - packages/ui/src/date-range.ts
+  - packages/ui/src/table.tsx
+  - apps/web/src/components/ledger/documents-list.tsx
+  - apps/api/test/document-filters.e2e.test.ts
+  - apps/web/test/date-range.test.ts
+  - apps/web/e2e/document-filters-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
 
 ### RULE-001 — Do not create fake functional buttons
 

@@ -1,5 +1,5 @@
 'use client';
-import { Badge, Table, Td, Th, Tr } from '@talk2tax/ui';
+import { Badge, SortableTh, Table, Td, Th, Tr } from '@talk2tax/ui';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Money } from '@/components/money';
@@ -17,19 +17,31 @@ export function DocStatus({ d }: { d: Pick<DocumentSummary, 'status' | 'paymentS
   return <Badge tone="accent">{isCredit ? 'Unapplied' : 'Awaiting payment'}</Badge>;
 }
 
-export function DocumentsTable({ l, orgId, items, currency, showContact = true }: { l: LedgerConfig; orgId: string; items: DocumentSummary[]; currency: string; showContact?: boolean }) {
+/** Orders the API can list documents in (DS-007). */
+export type DocumentSort = 'newest' | 'oldest' | 'total_desc' | 'total_asc' | 'due_soonest' | 'number';
+
+export function DocumentsTable({ l, orgId, items, currency, showContact = true, sort, onSort }: { l: LedgerConfig; orgId: string; items: DocumentSummary[]; currency: string; showContact?: boolean; sort?: DocumentSort; onSort?: (s: DocumentSort) => void }) {
   const router = useRouter();
+  // A sortable heading when the list can be re-ordered, a plain one otherwise.
+  const head = (label: string, numeric: boolean, first: DocumentSort, second: DocumentSort | null, dirs: [ 'ascending' | 'descending', 'ascending' | 'descending' | null ]) =>
+    onSort ? (
+      <SortableTh numeric={numeric} direction={sort === first ? dirs[0] : second && sort === second ? dirs[1] : null} onSort={() => onSort(sort === first && second ? second : first)}>
+        {label}
+      </SortableTh>
+    ) : (
+      <Th numeric={numeric}>{label}</Th>
+    );
   return (
     <Table>
       <thead>
         <tr>
-          <Th>Number</Th>
+          {head('Number', false, 'number', null, ['ascending', null])}
           <Th>Type</Th>
           {showContact ? <Th>{l.contact}</Th> : null}
-          <Th>Date</Th>
-          <Th>Due</Th>
+          {head('Date', false, 'newest', 'oldest', ['descending', 'ascending'])}
+          {head('Due', false, 'due_soonest', null, ['ascending', null])}
           <Th>Status</Th>
-          <Th numeric>Total</Th>
+          {head('Total', true, 'total_desc', 'total_asc', ['descending', 'ascending'])}
           <Th numeric>Still open</Th>
         </tr>
       </thead>
