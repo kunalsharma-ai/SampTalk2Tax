@@ -122,6 +122,12 @@ test('an owner builds, tests and turns on a workflow; the next large invoice giv
   await dialog.getByText('Total is at least 100000').waitFor();
   await dialog.getByText('(was 180000.00)').waitFor();
   await dialog.getByRole('list', { name: 'Attempts' }).getByText(/answered 200/).waitFor();
+  // The run drawn as a path (DS-032): trigger, the condition that held, then each action done.
+  const path = dialog.getByRole('list', { name: 'Run path' });
+  await path.getByRole('listitem', { name: '1 condition: All hold' }).waitFor();
+  await path.getByRole('listitem', { name: /^\d\. Task: Done$/ }).waitFor();
+  await path.getByRole('listitem', { name: /^\d\. Webhook: Done$/ }).waitFor();
+  assert.equal(await path.locator('li[data-state="done"]').count(), await path.getByRole('listitem').count());
   await page.keyboard.press('Escape');
 
   // The receiver got one signed delivery, which checks out with the secret shown on the page.

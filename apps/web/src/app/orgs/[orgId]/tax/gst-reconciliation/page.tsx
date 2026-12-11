@@ -9,7 +9,8 @@ import { Money } from '@/components/money';
 import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
 import { date, today } from '@/lib/format';
-import { useOrg } from '@/lib/org';
+import { useGstRegistration, useOrg } from '@/lib/org';
+import { GstNotSetUp } from '@/components/gst/gst-not-set-up';
 
 interface Reconciliation {
   period: string;
@@ -46,8 +47,10 @@ const nonZero = (s: GstSides) => ROWS.filter((r) => s[r.side][r.head] !== '0.00'
 export default function GstReconciliationPage() {
   const { org, orgId } = useOrg();
   const [period, setPeriod] = useState(lastMonth);
+  const reg = useGstRegistration();
+  const registered = reg.data?.registered === true;
   const valid = /^\d{4}-(0[1-9]|1[0-2])$/.test(period);
-  const q = useQuery({ queryKey: ['gst-reconciliation', orgId, period], queryFn: () => api<Reconciliation>(`/v1/orgs/${orgId}/gst/reconciliation?period=${period}`), enabled: valid });
+  const q = useQuery({ queryKey: ['gst-reconciliation', orgId, period], queryFn: () => api<Reconciliation>(`/v1/orgs/${orgId}/gst/reconciliation?period=${period}`), enabled: valid && registered });
   if (!org) return null;
   const r = q.data;
   const docHref = (kind: string | null, id: string) => (kind === 'BILL' || kind === 'VENDOR_CREDIT' ? `/orgs/${orgId}/purchases/bills/${id}` : `/orgs/${orgId}/sales/invoices/${id}`);
@@ -64,6 +67,7 @@ export default function GstReconciliationPage() {
         description="The month's GST accounts in the books against what its invoices, credit notes, bills and vendor credits say, the figures that go into GSTR-3B. Every difference is traced to the journal or document that made it, and the month's documents are checked for tax mistakes."
         actions={<div className="w-44"><Input type="month" aria-label="Month" value={period} max={today().slice(0, 7)} onChange={(e) => setPeriod(e.target.value)} /></div>}
       />
+      {reg.data && !registered ? <GstNotSetUp orgId={orgId}>Add your GSTIN to reconcile the GST accounts with your documents.</GstNotSetUp> : null}
       <ErrorAlert title="Could not reconcile GST" error={q.error} />
       {r ? (
         <>

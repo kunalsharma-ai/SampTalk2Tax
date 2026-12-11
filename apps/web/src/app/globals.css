@@ -75,6 +75,49 @@ body {
   50% { opacity: 1; }
 }
 .t2t-skeleton { animation: t2t-pulse 1.4s ease-in-out infinite; }
+/* Agent collaboration (DS-033): work in hand flows from the agent towards the person and the books, three times, then rests. */
+@keyframes t2t-handoff {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+.t2t-handoff { animation: t2t-handoff 1.6s ease-in-out 3 both; }
+/*
+ * Motion that explains (DS-028..036). Each animation answers a question: what just arrived (a new
+ * risk alert slides in and glows once), where a figure came from (a drill-down opens from its
+ * source), and which way a figure moved (it counts to its new value and tints up or down). Nothing
+ * loops, nothing moves while a person types or reads a figure, and all of it ends at once when
+ * motion is reduced (below).
+ */
+@keyframes t2t-arrive {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes t2t-glow {
+  from { box-shadow: 0 0 0 3px color-mix(in oklab, var(--t2t-warning) 55%, transparent); }
+  to { box-shadow: 0 0 0 0 transparent; }
+}
+.t2t-alert-new { animation: t2t-arrive 0.36s ease-out both, t2t-glow 1.8s ease-out 0.36s both; border-radius: var(--t2t-radius-md); }
+@keyframes t2t-drill-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+.t2t-drill-in { animation: t2t-drill-in 0.28s ease-out both; transform-origin: top center; }
+@keyframes t2t-flash-up {
+  from { background-color: color-mix(in oklab, var(--t2t-positive) 24%, transparent); }
+  to { background-color: transparent; }
+}
+@keyframes t2t-flash-down {
+  from { background-color: color-mix(in oklab, var(--t2t-negative) 24%, transparent); }
+  to { background-color: transparent; }
+}
+/* Workflow run path (DS-032): each step appears in order, left to right. */
+@keyframes t2t-step-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.t2t-step-in { animation: t2t-step-in 0.24s ease-out both; }
+.t2t-flash-up { animation: t2t-flash-up 1.2s ease-out both; border-radius: 4px; }
+.t2t-flash-down { animation: t2t-flash-down 1.2s ease-out both; border-radius: 4px; }
 html[data-motion='reduced'] *,
 html[data-motion='reduced'] *::before,
 html[data-motion='reduced'] *::after {
