@@ -1,6 +1,7 @@
 'use client';
 import { useQuery } from '@tanstack/react-query';
-import { Alert, Badge, Button, Card, CardHeader, EmptyState, Stat, Table, Td, Th, Tr } from '@talk2tax/ui';
+import { kpiTrend, type KpiBetter } from '@talk2tax/accounting-engine';
+import { Alert, Badge, Button, Card, CardHeader, EmptyState, KpiCard, Stat, Table, Td, Th, Tr } from '@talk2tax/ui';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
@@ -83,6 +84,7 @@ export default function DashboardPage() {
               }
             />
           </div>
+          <MonthKpis periods={d.periods} currency={c} />
           {d.draftJournals > 0 ? (
             <div className="mt-4">
               <Alert tone="warning" title={`${d.draftJournals} draft journal${d.draftJournals === 1 ? '' : 's'} not yet posted`}>
@@ -227,5 +229,40 @@ function ComplianceStrip({ orgId }: { orgId: string }) {
         <p className="px-5 py-4 text-sm text-fg-muted">Everything due in the next two weeks is done.</p>
       )}
     </Card>
+  );
+}
+
+/**
+ * This month against last month (DS-005/DS-006): revenue, expenses, net income and closing cash,
+ * each with its move (good or bad news for that measure) and a line of the year so far.
+ */
+function MonthKpis({ periods, currency }: { periods: PeriodPoint[]; currency: string }) {
+  if (!periods.length) return null;
+  const month = periods[periods.length - 1];
+  const before = periods.length > 1 ? periods[periods.length - 2] : null;
+  const card = (label: string, key: 'revenue' | 'expenses' | 'netIncome' | 'closingCash', better: KpiBetter) => {
+    const series = periods.map((p) => p[key]);
+    const t = kpiTrend(series, better);
+    return (
+      <KpiCard
+        key={key}
+        label={label}
+        value={<Money value={month[key]} currency={currency} signed={key === 'netIncome' || key === 'closingCash'} />}
+        change={t.direction ? { percent: t.percent, direction: t.direction, good: t.good } : null}
+        comparison={before ? `vs ${before.name}` : 'vs last month'}
+        points={series.map((v) => Number(v))} // not money: only shapes the line
+      />
+    );
+  };
+  return (
+    <section aria-label="This month" className="mt-6">
+      <h2 className="mb-3 text-sm font-semibold text-fg">{month.name}</h2>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {card('Revenue this month', 'revenue', 'up')}
+        {card('Expenses this month', 'expenses', 'down')}
+        {card('Net income this month', 'netIncome', 'up')}
+        {card('Cash at month end', 'closingCash', 'up')}
+      </div>
+    </section>
   );
 }

@@ -23,6 +23,8 @@ import { UsageService } from '../usage/usage.service';
 
 export const MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024;
 const MAX_PER_RECORD = 20;
+/** The newest files the library looks through in one request. */
+const LIBRARY_SCAN = 1000;
 
 type Org = OrgContext;
 
@@ -269,6 +271,48 @@ export class AttachmentsService {
     }
     out.sort(compareDuplicates);
     return { summary: { groups: out.length, high: out.filter((g) => g.risk === 'HIGH').length, medium: out.filter((g) => g.risk === 'MEDIUM').length }, items: out };
+  }
+
+  /**
+   * The documents library (NAV-034): files in use (not removed, not replaced by a newer version)
+   * on records the caller may see, newest first. Searches file names and record names; the search
+   * is plain text, matched in memory, never a pattern built from the caller's words.
+   */
+  async library(org: Org, actor: { id: string }, q: { search?: string; recordType?: AttachmentEntity; fileType?: 'pdf' | 'image'; limit: number }) {
+    const filter: Record<string, unknown> = { removedAt: null, replacedById: null };
+    if (q.recordType) filter.entityType = q.recordType;
+    if (q.fileType === 'pdf') filter.contentType = 'application/pdf';
+    if (q.fileType === 'image') filter.contentType = { $in: ['image/png', 'image/jpeg', 'image/webp'] };
+    const rows = await this.store.collection(attachments).find(filter, { projection: { content: 0 }, sort: { createdAt: -1 }, limit: LIBRARY_SCAN });
+    const refs = await this.describe(org, actor, rows.map((r) => ({ entityType: r.entityType as AttachmentEntity, entityId: r.entityId })));
+    const words = (q.search ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+    const visible = rows
+      .map((r) => ({ r, ref: refs.get(`${r.entityType}:${r.entityId}`) }))
+      .filter((x): x is { r: (typeof rows)[number]; ref: NonNullable<typeof x.ref> } => !!x.ref)
+      .filter(({ r, ref }) => {
+        const hay = `${r.fileName} ${ref.label}`.toLowerCase();
+        return words.every((w) => hay.includes(w));
+      });
+    const page = visible.slice(0, q.limit);
+    const users = await this.prisma.user.findMany({ where: { id: { in: [...new Set(page.map((x) => x.r.uploadedById))] } }, select: { id: true, name: true } });
+    const name = new Map(users.map((u) => [u.id, u.name]));
+    return {
+      total: visible.length,
+      truncated: rows.length === LIBRARY_SCAN,
+      items: page.map(({ r, ref }) => ({
+        id: r.id,
+        fileName: r.fileName,
+        contentType: r.contentType,
+        sizeBytes: r.sizeBytes,
+        version: r.version ?? 1,
+        uploadedBy: name.get(r.uploadedById) ?? null,
+        createdAt: r.createdAt.toISOString(),
+        entityType: r.entityType,
+        entityId: r.entityId,
+        label: ref.label,
+        path: ref.path,
+      })),
+    };
   }
 
   /** For each hash, the other records (that the caller may see) holding the same file. */

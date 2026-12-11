@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 433 |
+| Not started | 418 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 25 |
-| Tested | 831 |
+| Tested | 846 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -64,8 +64,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Testing and quality assurance | M1 | 31 | 0 | 31 |
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
-| Navigation structure | M1 | 48 | 2 | 46 |
-| Design system | M1 | 36 | 26 | 10 |
+| Navigation structure | M1 | 48 | 1 | 47 |
+| Design system | M1 | 36 | 12 | 24 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
 ## Features with progress and evidence
@@ -11783,6 +11783,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Evidence:
   - apps/web/src
 
+### NAV-034 — Documents
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Overview → Documents: every file in use across the books (newest version, removed files left out), only on records the caller may see, searchable by file or record name, filtered by file type and record type, each opened in the document viewer with a link to its record.
+- Evidence:
+  - apps/api/src/attachments/attachments.service.ts
+  - apps/api/test/documents-library.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/documents/page.tsx
+  - apps/web/src/components/document-viewer.tsx
+  - apps/web/e2e/documents-library-flow.test.mjs
+  - docs/DOCUMENTS.md
+
 ### NAV-035 — AI Agent Workforce
 
 - Module: Navigation structure
@@ -11936,6 +11949,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/modules-flow.test.mjs
   - docs/MODULES.md
 
+### DS-002 — Navigation sidebar
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Sidebar from lib/nav.ts filtered by role, country, plan, flags and the organisation's modules; collapsible on small screens; translated labels.
+- Evidence:
+  - apps/web/src/components/shell.tsx
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+  - apps/web/e2e/expenses-flow.test.mjs
+
 ### DS-003 — Command palette
 
 - Module: Design system
@@ -11946,6 +11970,40 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/lib/palette.ts
   - apps/web/test/palette.test.ts
   - apps/web/e2e/command-palette-flow.test.mjs
+
+### DS-004 — Global search
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Global search is the command palette (Ctrl+K / ⌘K or Search in the header) over pages, records and actions (see DS-003).
+- Evidence:
+  - apps/web/src/components/command-palette.tsx
+  - apps/web/test/palette.test.ts
+  - apps/web/e2e/command-palette-flow.test.mjs
+
+### DS-005 — Dashboard cards
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Dashboard cards: Stat for balances and KpiCard for this month's revenue, expenses, net income and month-end cash, each with its move against last month and a line of the year so far.
+- Evidence:
+  - packages/accounting-engine/src/kpi-trend.ts
+  - packages/accounting-engine/test/kpi-trend.test.ts
+  - packages/ui/src/kpi.tsx
+  - apps/web/src/app/orgs/[orgId]/page.tsx
+  - apps/web/e2e/kpi-cards-flow.test.mjs
+
+### DS-006 — Financial KPI cards
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Financial KPI cards: decimal change and percentage against the previous period (engine kpiTrend), coloured by whether the move is good news for that measure (expenses down is green), written out for screen readers; nothing to compare in the first month of a financial year.
+- Evidence:
+  - packages/accounting-engine/src/kpi-trend.ts
+  - packages/accounting-engine/test/kpi-trend.test.ts
+  - packages/ui/src/kpi.tsx
+  - apps/web/src/app/orgs/[orgId]/page.tsx
+  - apps/web/e2e/kpi-cards-flow.test.mjs
 
 ### DS-007 — Data tables
 
@@ -11978,6 +12036,28 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/test/date-range.test.ts
   - apps/web/e2e/document-filters-flow.test.mjs
   - docs/DESIGN_SYSTEM.md
+
+### DS-009 — Charts
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Charts (recharts and SVG) share tokens, carry role=img/group with a label naming their table, and show their figures in a table; keyboard and reduced-motion behaviour tested.
+- Evidence:
+  - apps/web/test/charts.test.ts
+  - apps/web/e2e/visual-accessibility.test.mjs
+  - docs/VISUAL_ACCESSIBILITY.md
+
+### DS-010 — Financial calculators
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Planning → Financial calculators: loan instalments (EMI) with the full repayment schedule, tax on a price (inclusive or exclusive), margin and markup (from a price or a wanted margin), and break-even units. Exact decimals rounded to the organisation's currency; impossible figures show a reason instead of a result. Nothing is written to the books.
+- Evidence:
+  - packages/accounting-engine/src/calculators.ts
+  - packages/accounting-engine/test/calculators.test.ts
+  - apps/web/src/app/orgs/[orgId]/planning/calculators/page.tsx
+  - apps/web/e2e/financial-calculators-flow.test.mjs
+  - docs/FINANCIAL_CALCULATORS.md
 
 ### DS-011 — Date selectors
 
@@ -12022,6 +12102,92 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Status: **Implemented**
 - Evidence:
   - apps/web/src/components/approvals/approval-card.tsx
+
+### DS-017 — Workflow builders
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Workflow builder: Governance → Automations builds a workflow from a trigger, conditions, branches and actions, tests it and keeps versions.
+- Evidence:
+  - apps/web/src/app/orgs/[orgId]/automations
+  - apps/web/e2e/automations-flow.test.mjs
+  - apps/web/e2e/automations-branches.test.mjs
+
+### DS-018 — Document viewers
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Document viewer for PDFs (pdf.js, page by page, XFA off) and images: zoom, actual size, rotate, download, link to the record. Used on the Documents page and on every record's Attachments card.
+- Evidence:
+  - apps/web/src/components/document-viewer.tsx
+  - apps/web/src/components/attachments.tsx
+  - apps/web/e2e/documents-library-flow.test.mjs
+  - docs/DOCUMENTS.md
+
+### DS-019 — Notification center
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Bell in the header with the unread count (red when something is critical); its panel lists the person's open tasks, approvals they can give now and active critical/warning alerts, each read with their own permissions, newest first, with links to each record; Mark all as seen is kept per person (notification_reads), and anything newer counts as unread again. Refreshes every minute.
+- Evidence:
+  - packages/accounting-engine/src/notification-center.ts
+  - packages/accounting-engine/test/notification-center.test.ts
+  - apps/api/src/notifications/notifications.service.ts
+  - apps/api/test/notifications.e2e.test.ts
+  - apps/web/src/components/notification-center.tsx
+  - apps/web/e2e/notifications-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
+
+### DS-020 — Financial alerts
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Financial alerts reach people through the notification center: active critical and warning alerts with their summary, ranked with overdue tasks (critical) and waiting approvals; the Alerts page keeps the full list and rules.
+- Evidence:
+  - packages/accounting-engine/src/notification-center.ts
+  - packages/accounting-engine/test/notification-center.test.ts
+  - apps/api/src/notifications/notifications.service.ts
+  - apps/api/test/notifications.e2e.test.ts
+  - apps/web/src/components/notification-center.tsx
+  - apps/web/e2e/notifications-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
+
+### DS-021 — Audit timeline
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Audit timeline: the transaction history card on documents, payments, journals and claims tells each record's story from the audit trail, with each event's hash checked.
+- Evidence:
+  - apps/web/src/components/transaction-history.tsx
+  - apps/web/e2e/transaction-history-flow.test.mjs
+
+### DS-022 — Scenario controls
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Scenario controls: the digital twin's driver sliders and inputs (volume, price, costs, timing) replay the model as they change.
+- Evidence:
+  - apps/web/src/app/orgs/[orgId]/planning/twin
+  - apps/web/e2e/twin-flow.test.mjs
+
+### DS-023 — Report builders
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Report builder: Reports → Report designer builds reports from rows, columns and formulas over the ledger, with templates and versions.
+- Evidence:
+  - apps/web/src/components/report-designer
+  - apps/web/e2e/report-designer-flow.test.mjs
+  - docs/REPORT_DESIGNER.md
+
+### DS-024 — Form components
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Form components: Input, Textarea, Select and Field (label, hint and error wired for screen readers) used by every form; the accessibility suite checks forms with axe.
+- Evidence:
+  - packages/ui/src/form.tsx
+  - apps/web/e2e/accessibility.test.mjs
 
 ### DS-025 — Empty states
 
