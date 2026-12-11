@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 408 |
+| Not started | 407 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 15 |
-| Tested | 866 |
+| Tested | 867 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -39,7 +39,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
-| Inventory, manufacturing and service finance | M6 | 21 | 14 | 7 |
+| Inventory, manufacturing and service finance | M6 | 21 | 13 | 8 |
 | Project financial management | M6 | 33 | 33 | 0 |
 | CRM and finance integration | M6 | 13 | 2 | 11 |
 | Financial fraud and risk intelligence | M4 | 19 | 14 | 5 |
@@ -5615,6 +5615,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/src/inventory/inventory.service.ts
   - apps/api/test/inventory.e2e.test.ts
   - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
+
+### INV-009 — Landed costs
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Landed costs spread over stock receipts by value or quantity; stock on hand takes its share (average cost rises), goods already sold go to cost of sales; posted per receipt and reversible.
+- Evidence:
+  - packages/accounting-engine/src/landed-costs.ts
+  - packages/accounting-engine/test/landed-costs.test.ts
+  - apps/api/src/inventory/landed-costs.service.ts
+  - apps/api/test/landed-costs.e2e.test.ts
+  - apps/web/e2e/landed-costs-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/inventory/landed-costs/page.tsx
   - docs/INVENTORY.md
 
 ### INV-012 — Weighted average costing

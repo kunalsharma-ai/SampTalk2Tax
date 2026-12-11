@@ -17780,9 +17780,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/landed-costs.ts",
+        "packages/accounting-engine/test/landed-costs.test.ts",
+        "apps/api/src/inventory/landed-costs.service.ts",
+        "apps/api/test/landed-costs.e2e.test.ts",
+        "apps/web/e2e/landed-costs-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/inventory/landed-costs/page.tsx",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Landed costs spread over stock receipts by value or quantity; stock on hand takes its share (average cost rises), goods already sold go to cost of sales; posted per receipt and reversible."
     },
     {
       "id": "INV-010",

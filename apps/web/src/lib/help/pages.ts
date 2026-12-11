@@ -530,6 +530,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Open an item to record stock in or out of this warehouse or move it elsewhere. Archive a warehouse that is no longer used once it is empty.',
     where: 'Inventory, Warehouses. Values are at each item\'s average cost across all warehouses.',
   },
+  'inventory/landed-costs': {
+    what: 'Freight, customs duty, insurance and handling added to the cost of the stock they brought in, spread over the receipts they relate to.',
+    how: 'Enter what the cost is, the amount and where it was paid from or is owed, tick the receipts it relates to and choose to spread it by value or by quantity. Each item\'s stock still on hand takes its share, so its average cost rises; the share of goods already sold goes to cost of sales.',
+    where: 'Inventory. Needs the journals post permission. Each receipt\'s share posts its own journal (Dr inventory and cost of sales, Cr the account paid from) and shows as a landed cost movement on the item, which can be reversed while it is the latest.',
+  },
   'inventory/valuation': {
     what: 'The value of stock at a date, item by item, set against the balance of each inventory account in the ledger.',
     how: 'Pick a date. If an account shows a difference, something other than stock movements was posted to it, such as a manual journal or a bill coded straight to inventory; record it as a movement or move it to another account.',

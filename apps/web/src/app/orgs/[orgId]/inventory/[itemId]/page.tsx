@@ -24,6 +24,7 @@ import { PageHeader } from "@/components/shell";
 import { api } from "@/lib/api";
 import { date } from "@/lib/format";
 import {
+  LISTED_KIND,
   MOVEMENT_HELP,
   MOVEMENT_KIND,
   type InventoryAccounts,
@@ -514,7 +515,7 @@ function Movements({
             <Tr key={m.id}>
               <Td className="whitespace-nowrap">{date(m.date)}</Td>
               <Td>
-                {m.number} {MOVEMENT_KIND[m.kind]}{" "}
+                {m.number} {LISTED_KIND[m.kind]}{" "}
                 {m.reversed ? <Badge tone="warning">Reversed</Badge> : null}
                 {m.counted ? (
                   <span className="block text-xs text-fg-faint">
@@ -569,7 +570,7 @@ function Movements({
           }}
         >
           <Field
-            label={`Reverse ${latest.number} (${MOVEMENT_KIND[latest.kind].toLowerCase()} on ${date(latest.date)})`}
+            label={`Reverse ${latest.number} (${LISTED_KIND[latest.kind].toLowerCase()} on ${date(latest.date)})`}
           >
             {(p) => (
               <Input

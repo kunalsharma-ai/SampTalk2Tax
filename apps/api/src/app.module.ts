@@ -279,7 +279,8 @@ import { InvoicePrintController, InvoiceTemplatesController, SignaturesControlle
 import { InvoiceTemplatesService } from './invoice-templates/invoice-templates.service';
 import { LoansController } from './loans/loans.controller';
 import { DepositsController } from './deposits/deposits.controller';
-import { InventoryController, WarehousesController } from './inventory/inventory.controller';
+import { InventoryController, LandedCostsController, WarehousesController } from './inventory/inventory.controller';
+import { LandedCostsService } from './inventory/landed-costs.service';
 import { WarehousesService } from './inventory/warehouses.service';
 import { CrmController } from './crm/crm.controller';
 import { CustomerInsightsController } from './crm/customer-insights.controller';
@@ -593,6 +594,7 @@ export class AppModule {
         DepositsController,
         InventoryController,
         WarehousesController,
+        LandedCostsController,
         CrmController,
         CustomerInsightsController,
         RevenueForecastController,
@@ -826,6 +828,7 @@ export class AppModule {
         DepositsService,
         InventoryService,
         WarehousesService,
+        LandedCostsService,
         CrmService,
         CustomerInsightsService,
         RevenueForecastService,

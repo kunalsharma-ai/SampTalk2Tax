@@ -20,6 +20,7 @@ import {
 import { openApi, ZodPipe } from "../common/zod";
 import { InventoryService } from "./inventory.service";
 import { WarehousesService } from "./warehouses.service";
+import { LandedCostsService } from "./landed-costs.service";
 
 const id = z.string().uuid("Not a stock item id");
 const date = z
@@ -281,5 +282,46 @@ export class WarehousesController {
   ) {
     await this.warehouses.cancelTransfer(org, user.id, itemId, transferId, b.reason);
     return { ok: true };
+  }
+}
+
+const LandedCostBody = z
+  .object({
+    date,
+    description: z.string().trim().min(1, "Say what the cost is, such as freight or customs duty").max(200, "Keep it under 200 characters"),
+    amount: z.string().trim().max(24, "Use an amount like 1500.50"),
+    basis: z.enum(["VALUE", "QUANTITY"], { message: "Spread it by value or by quantity" }),
+    counterAccountId: z.string().uuid("Choose where it was paid from or is owed"),
+    reference: text(60),
+    receiptIds: z.array(z.string().uuid("Not a receipt id")).min(1, "Choose the receipts the cost relates to").max(100),
+  })
+  .strict();
+const ReceiptsQuery = z.object({ days: z.coerce.number().int().min(7).max(366).optional() });
+
+/** Landed costs spread over stock receipts (INV-009). */
+@ApiTags("inventory")
+@ApiBearerAuth()
+@Controller("v1/orgs/:orgId/inventory/landed-costs")
+export class LandedCostsController {
+  constructor(private readonly landed: LandedCostsService) {}
+
+  @Get()
+  @RequirePermission("journals.read")
+  list(@CurrentOrg() org: OrgContext) {
+    return this.landed.list(org);
+  }
+
+  /** Recent receipts a landed cost can be added to. */
+  @Get("receipts")
+  @RequirePermission("journals.read")
+  receipts(@CurrentOrg() org: OrgContext, @Query(new ZodPipe(ReceiptsQuery)) q: z.infer<typeof ReceiptsQuery>) {
+    return this.landed.receipts(org, q.days);
+  }
+
+  @Post()
+  @RequirePermission("journals.post")
+  @ApiBody({ schema: openApi(LandedCostBody) })
+  post(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Body(new ZodPipe(LandedCostBody)) b: z.infer<typeof LandedCostBody>) {
+    return this.landed.post(org, user.id, b);
   }
 }
