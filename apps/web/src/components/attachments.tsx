@@ -7,11 +7,12 @@ import { api, uploadFile } from '@/lib/api';
 import { date } from '@/lib/format';
 import { shrinkPhoto } from '@/lib/photo';
 import { useOrg } from '@/lib/org';
+import { DocumentViewer } from './document-viewer';
 import type { Attachment, AttachmentEntity, AttachmentVersion } from '@/lib/types';
 
 const ACCEPT = 'application/pdf,image/png,image/jpeg,image/webp,.pdf,.png,.jpg,.jpeg,.webp';
 
-function size(bytes: number) {
+export function fileSize(bytes: number) {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
@@ -35,6 +36,7 @@ export function AttachmentsPanel({ entityType, entityId, canManage, description,
   const [versionFile, setVersionFile] = useState<File | null>(null);
   const [versionNote, setVersionNote] = useState('');
   const [historyOf, setHistoryOf] = useState<string | null>(null);
+  const [viewing, setViewing] = useState<Attachment | null>(null);
   const base = `/v1/orgs/${orgId}/attachments`;
   const key = ['attachments', orgId, entityType, entityId, showRemoved];
   const files = useQuery({ queryKey: key, queryFn: () => api<Attachment[]>(`${base}?entityType=${entityType}&entityId=${entityId}&includeRemoved=${showRemoved}`) });
@@ -134,7 +136,7 @@ export function AttachmentsPanel({ entityType, entityId, canManage, description,
                   <a className="break-all text-accent hover:underline" href={`/api/t2t${base}/${a.id}/content?inline=1`} target="_blank" rel="noopener noreferrer">{a.fileName}</a>
                 )}
                 <p className="text-xs text-fg-muted">
-                  {a.contentType.replace('application/', '').replace('image/', '').toUpperCase()} · {size(a.sizeBytes)} · added {date(a.createdAt.slice(0, 10))}{a.uploadedBy ? ` by ${a.uploadedBy}` : ''}
+                  {a.contentType.replace('application/', '').replace('image/', '').toUpperCase()} · {fileSize(a.sizeBytes)} · added {date(a.createdAt.slice(0, 10))}{a.uploadedBy ? ` by ${a.uploadedBy}` : ''}
                   {a.removedAt ? ` · removed: ${a.removedReason}` : ''}
                   {(a.version ?? 1) > 1 ? ` · version ${a.version}: ${a.versionNote ?? ''}` : ''}
                 </p>
@@ -145,7 +147,7 @@ export function AttachmentsPanel({ entityType, entityId, canManage, description,
                       <li key={v.id}>
                         <span className="font-medium">Version {v.version}</span>{v.current ? ' (in use)' : ''}:{' '}
                         {v.removedAt ? <span className="line-through">{v.fileName}</span> : <a className="text-accent hover:underline" href={`/api/t2t${base}/${v.id}/content?inline=1`} target="_blank" rel="noopener noreferrer">{v.fileName}</a>}
-                        <span className="text-fg-muted"> · {size(v.sizeBytes)} · added {date(v.createdAt.slice(0, 10))}{v.uploadedBy ? ` by ${v.uploadedBy}` : ''}{v.note ? ` · ${v.note}` : ''}</span>
+                        <span className="text-fg-muted"> · {fileSize(v.sizeBytes)} · added {date(v.createdAt.slice(0, 10))}{v.uploadedBy ? ` by ${v.uploadedBy}` : ''}{v.note ? ` · ${v.note}` : ''}</span>
                       </li>
                     ))}
                   </ol>
@@ -165,6 +167,7 @@ export function AttachmentsPanel({ entityType, entityId, canManage, description,
               </div>
               {!a.removedAt ? (
                 <div className="flex gap-1">
+                  <Button size="sm" variant="ghost" aria-label={`View ${a.fileName}`} onClick={() => setViewing(a)}>View</Button>
                   <a href={`/api/t2t${base}/${a.id}/content`} className="rounded px-2 py-1 text-xs text-fg-muted hover:text-fg" download>Download</a>
                   {(a.version ?? 1) > 1 ? <Button size="sm" variant="ghost" aria-expanded={historyOf === a.id} onClick={() => setHistoryOf(historyOf === a.id ? null : a.id)}>Versions</Button> : null}
                   {canManage ? <Button size="sm" variant="ghost" onClick={() => { addVersion.reset(); setVersionFile(null); setVersionNote(''); setVersioning(a); }}>New version…</Button> : null}
@@ -175,6 +178,7 @@ export function AttachmentsPanel({ entityType, entityId, canManage, description,
           ))}
         </ul>
       ) : null}
+      <DocumentViewer orgId={orgId} file={viewing} onClose={() => setViewing(null)} />
       <Dialog open={!!removing} onOpenChange={(o) => !o && setRemoving(null)} title={`Remove ${removing?.fileName ?? 'file'}`} description="The file stops showing here, but a record of it and your reason stay in the audit trail.">
         <form className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); if (removing) remove.mutate(removing); }}>
           {remove.error ? <Alert title="Could not remove">{remove.error.message}</Alert> : null}

@@ -38,6 +38,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Open a task, do the work it points to, then mark it done. Filter by status to see what is overdue.',
     where: 'Overview. Tasks are created by Automations, Alerts and other modules, never by hand on this page.',
   },
+  documents: {
+    what: 'Every file attached across the books in one list: bills, invoices, receipts, bank lines, claims, audit evidence and compliance documents. Only the newest version of each file, and only files on records you may see.',
+    how: 'Search by file or record name, or narrow by file type and by what the file is attached to. Click a file name to read it here: PDFs page by page, images as they are, with zoom and rotate. Open the record to add, replace or remove files.',
+    where: 'Overview. Files are added on their records (an invoice, a bill, a claim); this page never changes them.',
+  },
   account: {
     what: 'Your own profile: name, password, language, number and date formats, how much the interface moves, and your sign-in sessions.',
     how: 'Change what you need and save. Motion follows this device unless you choose Animate or Keep still: Keep still makes every change happen at once, with nothing gliding or looping. Signing out other sessions ends every sign-in except this one.',
@@ -1129,6 +1134,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     what: 'Two changes tried together across a range, such as price against payroll, with one outcome (net profit, EBITDA, cash at month end or the lowest cash) at every combination, drawn as a 3D surface that builds up month by month.',
     how: 'Choose the measure, the months ahead and the two changes with their ranges and points (3 to 11 each), then draw it. Drag the surface or use the arrow keys to turn it, play the months, and choose any value in the table to mark it on the surface.',
     where: 'Planning, from the digital twin. Needs reports.read. Every point re-runs the twin from your actual months; nothing is saved or posted, and all of it is hypothetical.',
+  },
+  'planning/calculators': {
+    what: 'Financial calculators: loan instalments (EMI) with the full repayment schedule, tax added to or taken out of a price, margin and markup (or the price for a margin you want), and break-even units and sales.',
+    how: 'Type the figures; the answers update as you type. Amounts are exact decimals in your currency, rounded the way an invoice or a bank rounds them; the loan\'s last instalment takes the rounding so it ends at zero. To put a loan in the books, use Banking → Loans.',
+    where: 'Planning. Anyone in the organisation can use it; nothing is saved and nothing changes the books.',
   },
   'planning/recovery': {
     what: 'A plan to recover when cash or profit is under pressure.',
