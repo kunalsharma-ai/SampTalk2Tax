@@ -18,7 +18,22 @@ export interface StockItemSummary {
   inventoryAccountId: string;
   cogsAccountId: string;
   lastMovementDate: string | null;
+  /** INV-010/013. */
+  costingMethod: CostingMethod;
 }
+
+/** Average (INV-012), first in first out (INV-013) or by batch (INV-010). */
+export type CostingMethod = "AVERAGE" | "FIFO" | "BATCH";
+export const COSTING_LABEL: Record<CostingMethod, string> = {
+  AVERAGE: "Weighted average",
+  FIFO: "First in, first out (FIFO)",
+  BATCH: "By batch (lot)",
+};
+export const COSTING_HELP: Record<CostingMethod, string> = {
+  AVERAGE: "Every unit on hand carries the same cost, recalculated on each receipt.",
+  FIFO: "Stock leaves from the oldest receipt still in stock, at that receipt's cost.",
+  BATCH: "Each receipt is a named batch; you choose the batch stock leaves from, at its own cost.",
+};
 
 export interface StockItemList {
   items: StockItemSummary[];
@@ -53,6 +68,27 @@ export interface StockMovement {
   warehouse: string | null;
   /** The issue or receipt a return is made against (INV-006/007). */
   returnOf: string | null;
+  /** FIFO and batch items (INV-010/013): the batch, and the receipts stock was taken from. */
+  batch: string | null;
+  drawnFrom: { layerId: string; number: string; quantity: string; value: string }[];
+}
+
+export interface CostLayer {
+  movementId: string;
+  number: string;
+  date: string;
+  batch: string | null;
+  received: string;
+  quantity: string;
+  value: string;
+  unitCost: string;
+}
+
+export interface BatchBalance {
+  batch: string;
+  quantity: string;
+  value: string;
+  unitCost: string;
 }
 
 export interface WarehouseHolding {
@@ -104,6 +140,9 @@ export interface StockItemDetail extends StockItemSummary {
   movements: StockMovement[];
   warehouses: WarehouseHolding[];
   transfers: StockTransfer[];
+  layers: CostLayer[];
+  batches: BatchBalance[];
+  layersAgree: boolean;
 }
 
 export interface InventoryAccounts {

@@ -517,7 +517,7 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
   },
   'inventory/[id]': {
     what: 'One stock item: what is on hand, its average cost and value, and every movement with the journal it posted.',
-    how: 'Record a receipt at the unit cost paid, an issue when stock is sold or used, a write-off for damaged or lost stock, or a stock count with the quantity counted. Record a customer return against the issue it was sold on, or a return to the vendor against its receipt. Movements are kept in date order because the average cost depends on it; the latest can be reversed with a reason.',
+    how: 'Record a receipt at the unit cost paid, an issue when stock is sold or used, a write-off for damaged or lost stock, or a stock count with the quantity counted. Record a customer return against the issue it was sold on, or a return to the vendor against its receipt. A FIFO item issues from its oldest receipt; a batch item needs a batch on each receipt and issues from the batch you choose, each at its own cost (Cost layers). Movements are kept in date order because the average cost depends on it; the latest can be reversed with a reason.',
     where: 'Inventory, from Stock items. Receipts post Dr inventory; issues Dr cost of sales; write-offs and count differences Dr or Cr the expense you choose.',
   },
   'inventory/warehouses': {

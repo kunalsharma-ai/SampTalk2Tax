@@ -18,6 +18,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { ErrorAlert } from "@/components/budgets/error-alert";
+import { CostLayersCard } from "@/components/inventory/cost-layers";
 import { StockReturnCard } from "@/components/inventory/stock-return";
 import { useWarehouses, WarehouseStockCard } from "@/components/inventory/warehouse-stock";
 import { Money } from "@/components/money";
@@ -25,6 +26,9 @@ import { PageHeader } from "@/components/shell";
 import { api } from "@/lib/api";
 import { date } from "@/lib/format";
 import {
+  COSTING_HELP,
+  COSTING_LABEL,
+  type CostingMethod,
   LISTED_KIND,
   MOVEMENT_HELP,
   MOVEMENT_KIND,
@@ -87,7 +91,7 @@ export default function StockItemPage() {
             <Stat
               label="Average cost"
               value={<Money value={i.averageCost} currency={cur} />}
-              sub="Per unit, weighted"
+              sub={`Per unit. Costed ${i.costingMethod === "AVERAGE" ? "at weighted average" : i.costingMethod === "FIFO" ? "first in, first out" : "by batch"}`}
             />
             <Stat
               label="Stock value"
@@ -114,7 +118,7 @@ export default function StockItemPage() {
             </div>
             {i.can.manageItems ? (
               <Settings
-                key={`${i.status}-${i.reorderLevel}`}
+                key={`${i.status}-${i.reorderLevel}-${i.costingMethod}`}
                 i={i}
                 orgId={orgId}
                 onDone={done}
@@ -130,6 +134,7 @@ export default function StockItemPage() {
               }}
             />
           ) : null}
+          <CostLayersCard i={i} cur={cur} />
           <WarehouseStockCard
             i={i}
             orgId={orgId}
@@ -181,9 +186,16 @@ function Record({
     counterAccountId: "",
     reference: "",
     note: "",
+    batch: "",
   });
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) =>
     setF((x) => ({ ...x, [k]: e.target.value }));
+  // FIFO and batch items (INV-010/013): receipts and found stock come in as a batch; batch items
+  // choose the batch stock leaves from.
+  const takesOut = kind === "ISSUE" || kind === "WRITE_OFF";
+  const batchField =
+    i.costingMethod === "BATCH" || (i.costingMethod === "FIFO" && kind === "RECEIPT");
+  const batchChoice = f.batch || (takesOut ? (i.batches[0]?.batch ?? "") : "");
   const choices =
     kind === "RECEIPT"
       ? (accounts.data?.source ?? [])
@@ -225,6 +237,7 @@ function Record({
             reference: f.reference || null,
             note: f.note || null,
             warehouseId: f.warehouseId || null,
+            batch: batchField ? batchChoice.trim() || null : null,
           },
         },
       ),
@@ -308,11 +321,57 @@ function Record({
               />
             )}
           </Field>
-        ) : (
+        ) : i.costingMethod === "AVERAGE" ? (
           <Field label="At average cost">
             {(p) => <Input {...p} value={i.averageCost} readOnly />}
           </Field>
+        ) : (
+          <Field label="At layer cost">
+            {(p) => (
+              <Input
+                {...p}
+                value={i.costingMethod === "FIFO" ? "Oldest stock first" : "The batch's own cost"}
+                readOnly
+              />
+            )}
+          </Field>
         )}
+        {batchField ? (
+          takesOut && i.costingMethod === "BATCH" ? (
+            <Field label="Batch">
+              {(p) => (
+                <Select {...p} value={batchChoice} onChange={set("batch")} required>
+                  {i.batches.map((b) => (
+                    <option key={b.batch} value={b.batch}>
+                      {b.batch} ({b.quantity} {i.unit} left)
+                    </option>
+                  ))}
+                </Select>
+              )}
+            </Field>
+          ) : (
+            <Field
+              label={i.costingMethod === "BATCH" ? "Batch (lot)" : "Batch (optional)"}
+              hint={kind === "ADJUSTMENT" ? "The batch counted" : "Lot or batch number on the goods"}
+            >
+              {(p) => (
+                <Input
+                  {...p}
+                  value={f.batch}
+                  onChange={set("batch")}
+                  maxLength={40}
+                  list={`batches-${i.id}`}
+                  required={i.costingMethod === "BATCH"}
+                />
+              )}
+            </Field>
+          )
+        ) : null}
+        <datalist id={`batches-${i.id}`}>
+          {i.batches.map((b) => (
+            <option key={b.batch} value={b.batch} />
+          ))}
+        </datalist>
         <Field
           label={
             kind === "RECEIPT"
@@ -402,6 +461,8 @@ function Settings({
   onDone: (i: StockItemDetail) => void;
 }) {
   const [reorder, setReorder] = useState(i.reorderLevel ?? "");
+  const [method, setMethod] = useState<CostingMethod>(i.costingMethod);
+  const empty = /^0(\.0+)?$/.test(i.onHand);
   const save = useMutation({
     mutationFn: (body: Record<string, unknown>) =>
       api<StockItemDetail>(`/v1/orgs/${orgId}/inventory/items/${i.id}`, {
@@ -438,6 +499,41 @@ function Settings({
           }
         >
           Save
+        </Button>
+      </form>
+      <form
+        className="mt-4 flex flex-wrap items-end gap-3 border-t border-line pt-4"
+        onSubmit={(e) => {
+          e.preventDefault();
+          save.mutate({ costingMethod: method });
+        }}
+      >
+        <Field
+          label="Costing method"
+          hint={empty ? COSTING_HELP[method] : "Can be changed only while nothing is on hand"}
+        >
+          {(p) => (
+            <Select
+              {...p}
+              value={method}
+              disabled={!empty}
+              onChange={(e) => setMethod(e.target.value as CostingMethod)}
+            >
+              {(Object.keys(COSTING_LABEL) as CostingMethod[]).map((k) => (
+                <option key={k} value={k}>
+                  {COSTING_LABEL[k]}
+                </option>
+              ))}
+            </Select>
+          )}
+        </Field>
+        <Button
+          type="submit"
+          variant="secondary"
+          disabled={!empty || method === i.costingMethod}
+          loading={save.isPending && save.variables && "costingMethod" in save.variables}
+        >
+          Change method
         </Button>
       </form>
       <div className="mt-4 border-t border-line pt-4">
@@ -530,6 +626,19 @@ function Movements({
                 {m.counted ? (
                   <span className="block text-xs text-fg-faint">
                     Counted {m.counted}
+                  </span>
+                ) : null}
+                {m.batch ? (
+                  <span className="block text-xs text-fg-faint">
+                    Batch {m.batch}
+                  </span>
+                ) : null}
+                {m.drawnFrom.length ? (
+                  <span className="block text-xs text-fg-faint">
+                    From{" "}
+                    {m.drawnFrom
+                      .map((d) => `${d.number} (${d.quantity})`)
+                      .join(", ")}
                   </span>
                 ) : null}
                 {m.warehouse ? (

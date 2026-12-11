@@ -50,6 +50,7 @@ const ItemBody = z
     inventoryAccountId: z.string().uuid("Choose the inventory account"),
     cogsAccountId: z.string().uuid("Choose the cost of sales account"),
     reorderLevel: quantity.nullish(),
+    costingMethod: z.enum(["AVERAGE", "FIFO", "BATCH"], { message: "Choose average, FIFO or batch costing" }).optional(),
   })
   .strict();
 const ItemChangeBody = z
@@ -70,6 +71,7 @@ const ItemChangeBody = z
       .optional(),
     reorderLevel: quantity.nullish(),
     status: z.enum(["ACTIVE", "ARCHIVED"]).optional(),
+    costingMethod: z.enum(["AVERAGE", "FIFO", "BATCH"], { message: "Choose average, FIFO or batch costing" }).optional(),
   })
   .strict();
 const MovementBody = z
@@ -82,6 +84,7 @@ const MovementBody = z
     reference: text(60),
     note: text(500),
     warehouseId: z.string().uuid("Choose a warehouse").nullish(),
+    batch: text(40),
   })
   .strict();
 const ReverseBody = z

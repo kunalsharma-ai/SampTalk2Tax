@@ -47,7 +47,7 @@ Audit actions: `stock_item.created`, `stock_item.updated`, `stock_movement.poste
 
 ## Not yet
 
-Bills and invoices do not move stock yet (receipts and issues are recorded on the item); purchase and sales returns (INV-006/007), warehouses (INV-004), landed costs (INV-009), batch, standard and FIFO costing (INV-010/011/013) and manufacturing (INV-014 onward) are not built.
+Bills and invoices do not move stock yet (receipts and issues are recorded on the item); standard costing (INV-011) and manufacturing (INV-014 onward) are not built.
 
 ## Warehouses (INV-004)
 
@@ -111,3 +111,36 @@ Returns are recorded on the item's page against the movement they belong to
   latest; a reversed return no longer counts against the original.
 Purchase-order returns with vendor credits are PROC-012 (docs/PROCUREMENT.md); this records the
 stock side. Rules: `packages/accounting-engine/src/stock-returns.ts`; migration 20270402100000.
+
+## FIFO and batch costing (INV-013, INV-010)
+
+Each item has a costing method, chosen when it is added and changeable only while nothing is on
+hand (`costingMethod` on `POST /inventory/items` and `PUT /inventory/items/:id`):
+
+- **Weighted average** (INV-012, the default): every unit on hand carries the same cost.
+- **FIFO** (INV-013): stock leaves from the oldest receipt still in stock, at that receipt's cost,
+  crossing into the next receipt when one runs out.
+- **By batch** (INV-010, specific identification): every receipt (and every count that finds
+  more) names a batch (lot) number; issues, write-offs and counts that find less name the batch they
+  take from and leave at that batch's own cost.
+
+How it works:
+
+- Under FIFO and batch costing each movement that brings stock in opens a **cost layer**; each
+  movement that takes stock out records the layers it drew on (`draws`, shown on the movement as
+  "From SM-000001 (10), SM-000002 (2)"). A layer emptied gives up all its value, so no rounding is
+  left behind; part of a layer leaves at the layer's unit cost.
+- The open layers are rebuilt by replaying the item's live movements since the method was set, so
+  reversing the latest movement simply drops it out. The item page shows the layers, the batches on
+  hand and whether the layers add up to the item's quantity and value.
+- **Landed costs** (INV-009) add to the receipt's own layer; the part of the receipt already gone
+  goes to cost of sales (by what is left of that layer rather than of the whole item).
+- **Returns** (INV-006/007): a return to the vendor leaves from the receipt's own layer at that
+  layer's cost (the difference from the received cost goes to cost of sales); a customer return
+  comes back as a new layer at the issued cost, in the batch it was issued from.
+- Layers are kept per item, not per warehouse: a FIFO issue in one warehouse takes the oldest
+  receipt of the item wherever it is held.
+
+Not built: LIFO (not allowed under Ind AS 2 or IFRS), expiry dates on batches, and batch tracking
+on items costed at weighted average. Rules: `packages/accounting-engine/src/cost-layers.ts`;
+migration 20270403100000 adds the costing method to stock items.

@@ -1,6 +1,7 @@
 import { HttpStatus, Injectable, NotFoundException } from "@nestjs/common";
 import {
   D,
+  drawFromLayers,
   minorUnits,
   stockReturnIssues,
   stockReturnValue,
@@ -17,6 +18,7 @@ import { holdLock } from "../db/locks";
 import { JournalsService } from "../journals/journals.service";
 import type { InventoryOrg } from "./inventory.service";
 import { WarehousesService } from "./warehouses.service";
+import { CostLayersService } from "./cost-layers.service";
 
 export interface StockReturnInput {
   kind: StockReturnKind;
@@ -44,6 +46,7 @@ export class StockReturnsService {
     private readonly audit: AuditService,
     private readonly journals: JournalsService,
     private readonly warehouses: WarehousesService,
+    private readonly costing: CostLayersService,
   ) {}
 
   private invalid(issues: string[], code = "INVALID_RETURN"): never {
@@ -80,6 +83,25 @@ export class StockReturnsService {
       if (errors.length) this.invalid(errors);
 
       const v = stockReturnValue({ kind: input.kind, quantity: input.quantity.trim(), unitCost: src.unitCost, position: item, scale });
+      // FIFO and batch items (INV-010/013): a vendor return takes the goods out of the receipt's own
+      // layer at that layer's cost (any difference from the received cost goes to cost of sales); a
+      // customer return comes back as a new layer in the batch it was issued from.
+      const method = this.costing.methodOf(item);
+      let draws: { layerId: string; quantity: string; value: string }[] | null = null;
+      let batch: string | null = null;
+      if (method !== "AVERAGE" && input.kind === "VENDOR") {
+        const d = drawFromLayers(await this.costing.layers(item), v.quantity.abs().toFixed(), scale, { method: "LAYER", layerId: src.id });
+        if (d.issues.length) this.invalid(d.issues);
+        draws = d.draws;
+        v.stock = d.value.negated();
+        v.costOfSales = d.value.minus(v.counter);
+        batch = src.batch ?? null;
+      }
+      if (method !== "AVERAGE" && input.kind === "CUSTOMER") {
+        const first = src.draws?.[0];
+        const from = first ? await this.store.collection(stockMovements).findById(first.layerId) : null;
+        batch = from?.batch ?? src.batch ?? null;
+      }
       const n = `SM-${String(await nextCounter(tx, org.id, "doc:STOCK_MOVEMENT")).padStart(6, "0")}`;
       const kind = input.kind === "CUSTOMER" ? "CUSTOMER_RETURN" : "VENDOR_RETURN";
       const label = `${n} ${input.kind === "CUSTOMER" ? "customer return" : "return to vendor"} of ${src.number}: ${item.code} ${item.name}`;
@@ -125,6 +147,8 @@ export class StockReturnsService {
         reversalEntryId: null,
         returnOf: src.id,
         warehouseId: warehouse?.id ?? null,
+        batch,
+        draws,
         createdById: actorId,
         createdAt: new Date(),
       });

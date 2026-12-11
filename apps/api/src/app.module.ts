@@ -283,6 +283,7 @@ import { InventoryController, LandedCostsController, StockReturnsController, War
 import { StockReturnsService } from './inventory/stock-returns.service';
 import { LandedCostsService } from './inventory/landed-costs.service';
 import { WarehousesService } from './inventory/warehouses.service';
+import { CostLayersService } from './inventory/cost-layers.service';
 import { CrmController } from './crm/crm.controller';
 import { CustomerInsightsController } from './crm/customer-insights.controller';
 import { CustomerInsightsService } from './crm/customer-insights.service';
@@ -830,6 +831,7 @@ export class AppModule {
         DepositsService,
         InventoryService,
         WarehousesService,
+        CostLayersService,
         LandedCostsService,
         StockReturnsService,
         CrmService,
