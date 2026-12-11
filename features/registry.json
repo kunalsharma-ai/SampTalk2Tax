@@ -37764,9 +37764,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/src/attachments/attachments.service.ts",
+        "apps/api/test/documents-library.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/documents/page.tsx",
+        "apps/web/src/components/document-viewer.tsx",
+        "apps/web/e2e/documents-library-flow.test.mjs",
+        "docs/DOCUMENTS.md"
+      ],
+      "notes": "Overview → Documents: every file in use across the books (newest version, removed files left out), only on records the caller may see, searchable by file or record name, filtered by file type and record type, each opened in the document viewer with a link to its record."
     },
     {
       "id": "NAV-035",
@@ -38641,9 +38648,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/document-viewer.tsx",
+        "apps/web/src/components/attachments.tsx",
+        "apps/web/e2e/documents-library-flow.test.mjs",
+        "docs/DOCUMENTS.md"
+      ],
+      "notes": "Document viewer for PDFs (pdf.js, page by page, XFA off) and images: zoom, actual size, rotate, download, link to the record. Used on the Documents page and on every record's Attachments card."
     },
     {
       "id": "DS-019",

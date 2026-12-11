@@ -531,6 +531,17 @@ export const hi: Record<string, string> = {
   'Fixed asset': 'स्थायी संपत्ति',
   Alert: 'अलर्ट संदेश',
   'Find pages and records': 'पेज और रिकॉर्ड ढूँढें',
+  Documents: 'दस्तावेज़',
+  'Files in use': 'उपयोग में फ़ाइलें',
+  'Search files': 'फ़ाइलें खोजें',
+  'File type': 'फ़ाइल का प्रकार',
+  'Attached to': 'किससे जुड़ी है',
+  'Previous page': 'पिछला पेज',
+  'Next page': 'अगला पेज',
+  'Actual size': 'असली आकार',
+  Rotate: 'घुमाएँ',
+  'No files match these filters.': 'इन फ़िल्टरों से कोई फ़ाइल नहीं मिली।',
+  'No files yet.': 'अभी कोई फ़ाइल नहीं।',
   // Financial calculators (DS-010)
   'Financial calculators': 'वित्तीय कैलकुलेटर',
   // KPI cards (DS-005/006)

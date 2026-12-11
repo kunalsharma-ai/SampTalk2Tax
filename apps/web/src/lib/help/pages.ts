@@ -38,6 +38,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Open a task, do the work it points to, then mark it done. Filter by status to see what is overdue.',
     where: 'Overview. Tasks are created by Automations, Alerts and other modules, never by hand on this page.',
   },
+  documents: {
+    what: 'Every file attached across the books in one list: bills, invoices, receipts, bank lines, claims, audit evidence and compliance documents. Only the newest version of each file, and only files on records you may see.',
+    how: 'Search by file or record name, or narrow by file type and by what the file is attached to. Click a file name to read it here: PDFs page by page, images as they are, with zoom and rotate. Open the record to add, replace or remove files.',
+    where: 'Overview. Files are added on their records (an invoice, a bill, a claim); this page never changes them.',
+  },
   account: {
     what: 'Your own profile: name, password, language, number and date formats, how much the interface moves, and your sign-in sessions.',
     how: 'Change what you need and save. Motion follows this device unless you choose Animate or Keep still: Keep still makes every change happen at once, with nothing gliding or looping. Signing out other sessions ends every sign-in except this one.',

@@ -562,6 +562,21 @@ export interface Attachment {
   alsoOn?: { entityType: AttachmentEntity; entityId: string; label: string; path: string | null; fileName: string }[];
 }
 
+/** A file in the documents library (NAV-034), with the record it belongs to. */
+export interface LibraryFile {
+  id: string;
+  fileName: string;
+  contentType: string;
+  sizeBytes: number;
+  version: number;
+  uploadedBy: string | null;
+  createdAt: string;
+  entityType: AttachmentEntity;
+  entityId: string;
+  label: string;
+  path: string | null;
+}
+
 /** One version of an attached file (AUDIT-007). */
 export interface AttachmentVersion {
   id: string;

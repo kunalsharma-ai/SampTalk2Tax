@@ -11401,6 +11401,28 @@
         "docs/FINANCIAL_CALCULATORS.md"
       ],
       "notes": "Planning → Financial calculators: loan instalments (EMI) with the full repayment schedule, tax on a price (inclusive or exclusive), margin and markup (from a price or a wanted margin), and break-even units. Exact decimals rounded to the organisation's currency; impossible figures show a reason instead of a result. Nothing is written to the books."
+    },
+    "NAV-034": {
+      "status": "Tested",
+      "evidence": [
+        "apps/api/src/attachments/attachments.service.ts",
+        "apps/api/test/documents-library.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/documents/page.tsx",
+        "apps/web/src/components/document-viewer.tsx",
+        "apps/web/e2e/documents-library-flow.test.mjs",
+        "docs/DOCUMENTS.md"
+      ],
+      "notes": "Overview → Documents: every file in use across the books (newest version, removed files left out), only on records the caller may see, searchable by file or record name, filtered by file type and record type, each opened in the document viewer with a link to its record."
+    },
+    "DS-018": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/document-viewer.tsx",
+        "apps/web/src/components/attachments.tsx",
+        "apps/web/e2e/documents-library-flow.test.mjs",
+        "docs/DOCUMENTS.md"
+      ],
+      "notes": "Document viewer for PDFs (pdf.js, page by page, XFA off) and images: zoom, actual size, rotate, download, link to the record. Used on the Documents page and on every record's Attachments card."
     }
   }
 }
