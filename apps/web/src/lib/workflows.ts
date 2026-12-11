@@ -189,3 +189,33 @@ export function emailToLabel(to: EmailTo, cat: Catalogue | undefined, contactWor
 }
 
 export const ACTION_LABEL: Record<ActionType, string> = { CREATE_TASK: 'Task', WEBHOOK: 'Webhook', SEND_EMAIL: 'Email' };
+
+export type PathState = 'done' | 'failed' | 'skipped' | 'waiting';
+export interface PathStep {
+  key: string;
+  label: string;
+  state: PathState;
+  detail: string;
+}
+
+/**
+ * Workflow execution as a path (DS-032): the trigger, the conditions, then each action in order,
+ * each with what happened to it, so a person sees where a run went and where it stopped.
+ */
+export function runPath(run: Pick<Run, 'triggerLabel' | 'status' | 'conditions' | 'branch' | 'actions'>): PathStep[] {
+  const held = run.conditions.every((c) => c.passed);
+  const steps: PathStep[] = [{ key: 'trigger', label: run.triggerLabel, state: 'done', detail: 'Started the run' }];
+  if (run.conditions.length) {
+    const failed = run.conditions.filter((c) => !c.passed).length;
+    steps.push({
+      key: 'conditions',
+      label: run.conditions.length === 1 ? '1 condition' : `${run.conditions.length} conditions`,
+      state: held ? 'done' : run.branch === 'OTHERWISE' ? 'done' : 'skipped',
+      detail: held ? 'All hold' : run.branch === 'OTHERWISE' ? `${failed} did not hold: the otherwise actions ran` : `${failed} did not hold: nothing more was done`,
+    });
+  }
+  const STATE: Record<ActionStatus, PathState> = { SUCCEEDED: 'done', FAILED: 'failed', PENDING: 'waiting', SKIPPED: 'skipped' };
+  const DETAIL: Record<ActionStatus, string> = { SUCCEEDED: 'Done', FAILED: 'Failed', PENDING: 'Waiting to send', SKIPPED: 'Not done (test)' };
+  for (const a of run.actions) steps.push({ key: `action-${a.position}`, label: `${a.position + 1}. ${ACTION_LABEL[a.type]}`, state: STATE[a.status], detail: DETAIL[a.status] });
+  return steps;
+}

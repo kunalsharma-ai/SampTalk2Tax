@@ -4,7 +4,7 @@ import { MODULES, OPTIONAL_MODULE_KEYS, moduleChoiceIssues, modulesFor, suggestH
 describe('modules an organisation uses (NAV-048)', () => {
   it('keeps the books, reports and governance always on', () => {
     expect(MODULES.filter((m) => m.required).map((m) => m.key)).toEqual(['Overview', 'Accounting', 'Reports', 'Governance']);
-    expect(OPTIONAL_MODULE_KEYS).toEqual(['Sales', 'Purchases', 'Banking', 'Expenses', 'Payroll', 'Tax', 'Planning']);
+    expect(OPTIONAL_MODULE_KEYS).toEqual(['Sales', 'Purchases', 'Inventory', 'Banking', 'Expenses', 'Payroll', 'Tax', 'Planning']);
   });
 
   it('offers payroll only in India', () => {
@@ -21,7 +21,7 @@ describe('modules an organisation uses (NAV-048)', () => {
   });
 
   it('suggests what a very small business may not need, with reasons', () => {
-    expect(suggestHiddenModules({ industry: 'SOFTWARE', size: 'MICRO' }, 'IN').map((s) => s.key)).toEqual(['Payroll', 'Expenses', 'Planning']);
+    expect(suggestHiddenModules({ industry: 'SOFTWARE', size: 'MICRO' }, 'IN').map((s) => s.key)).toEqual(['Payroll', 'Expenses', 'Planning', 'Inventory']);
     expect(suggestHiddenModules({ industry: 'RETAIL', size: 'MICRO' }, 'GB').map((s) => s.key)).toEqual(['Expenses']);
     expect(suggestHiddenModules({ industry: 'MANUFACTURING', size: 'MEDIUM' }, 'IN')).toEqual([]);
     expect(suggestHiddenModules({ industry: null, size: null }, 'IN')).toEqual([]);

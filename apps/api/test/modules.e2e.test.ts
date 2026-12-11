@@ -34,7 +34,7 @@ describe('modules an organisation uses (NAV-048)', () => {
     expect(r.countryCode).toBe('IN');
     expect(r.canManage).toBe(true);
     expect(r.hidden).toEqual([]);
-    expect(r.modules.map((m: { key: string }) => m.key)).toEqual(['Overview', 'Sales', 'Purchases', 'Banking', 'Expenses', 'Payroll', 'Accounting', 'Reports', 'Tax', 'Planning', 'Governance']);
+    expect(r.modules.map((m: { key: string }) => m.key)).toEqual(['Overview', 'Sales', 'Purchases', 'Inventory', 'Banking', 'Expenses', 'Payroll', 'Accounting', 'Reports', 'Tax', 'Planning', 'Governance']);
     expect(r.modules.every((m: { on: boolean }) => m.on)).toBe(true);
     expect(r.modules.filter((m: { required: boolean }) => m.required).map((m: { key: string }) => m.key)).toEqual(['Overview', 'Accounting', 'Reports', 'Governance']);
     expect(r.updatedAt).toBeNull();
@@ -126,6 +126,6 @@ describe('modules an organisation uses (NAV-048)', () => {
     const r = (await ctx.http().get(`${base}/modules`).set(owner.auth).expect(200)).body;
     expect(r.profileSet).toBe(true);
     // Planning is already off, so it is not suggested again.
-    expect(r.suggestions.map((s: { key: string }) => s.key)).toEqual(['Payroll', 'Expenses']);
+    expect(r.suggestions.map((s: { key: string }) => s.key)).toEqual(['Payroll', 'Expenses', 'Inventory']);
   });
 });

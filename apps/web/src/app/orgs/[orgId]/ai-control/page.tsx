@@ -4,12 +4,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, Badge, Button, Card, CardHeader, Field, Input, Stat, Table, Td, Textarea, Th, Tr, cn } from '@talk2tax/ui';
 import Link from 'next/link';
 import { useState } from 'react';
+import { AgentCollaboration } from '@/components/agent-collaboration';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
 import { monthName, tokens, usd, type AiAgentView, type AiControlView, type CopilotToolView } from '@/lib/ai-control';
 import { dateTime } from '@/lib/collections';
 import { useOrg } from '@/lib/org';
+import { AgentStatusStrip } from '@/components/agent-status';
 
 export default function AiControlPage() {
   const { org, orgId } = useOrg();
@@ -33,6 +35,7 @@ export default function AiControlPage() {
         title="AI control center"
         description="Every AI agent in one place: what each may do on its own, whether it is on, how many tokens it has used this month against its budget, and how often people accept what it proposes. No agent changes the books or sends anything without a person's approval."
       />
+      <AgentStatusStrip />
       <ErrorAlert title="Could not load the AI control center" error={q.error} />
       {v?.platformShutdown ? (
         <div className="mb-4">
@@ -99,6 +102,8 @@ export default function AiControlPage() {
             <Stat label="Running now" value={v.totals.running} />
             <Stat label="Waiting for a person" value={v.totals.waiting} tone={v.totals.waiting ? 'warning' : 'neutral'} sub={`Proposals, last ${v.accuracyDays} days`} />
           </div>
+
+          <AgentCollaboration agents={v.agents} days={v.accuracyDays} />
 
           <ul className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             {v.agents.map((a) => (

@@ -86,3 +86,42 @@ export interface CopilotToolView {
   enabled: boolean;
   youCanUse: boolean;
 }
+
+/** One stage of how an agent and people work together (DS-033). */
+export interface HandoffStage {
+  who: 'agent' | 'person' | 'result';
+  label: string;
+  count: number | null;
+  detail: string;
+}
+
+const RESULT: Partial<Record<AiAgentKey, string>> = { COLLECTIONS: 'Sent to customers', BANKING: 'Recorded in the books', CLOSE: 'Posted to the books' };
+const PROPOSES: Partial<Record<AiAgentKey, string>> = { COLLECTIONS: 'Drafts reminders', BANKING: 'Suggests bank matches', CLOSE: 'Proposes adjusting entries', COPILOT: 'Answers and proposes', CFO: 'Writes summaries' };
+
+/**
+ * Agent collaboration (DS-033): each agent's work as hand-offs, from the agent's proposals to the
+ * person who decides and on to what reaches the books or a customer. Counts are the control
+ * center's own (the last few days of proposals); agents that keep no proposals show the steps only.
+ */
+export function handoffs(a: Pick<AiAgentView, 'key' | 'running' | 'accuracy' | 'approval'>): { stages: HandoffStage[]; moving: boolean } {
+  const acc = a.accuracy;
+  const proposes = PROPOSES[a.key] ?? 'Proposes';
+  if (!acc) {
+    return {
+      moving: a.running > 0,
+      stages: [
+        { who: 'agent', label: proposes, count: null, detail: a.running ? `${a.running} working now` : 'On request' },
+        { who: 'person', label: 'A person reviews', count: null, detail: a.approval ?? 'Nothing happens until a person confirms it' },
+      ],
+    };
+  }
+  const total = acc.accepted + acc.rejected + acc.waiting;
+  return {
+    moving: a.running > 0 || acc.waiting > 0,
+    stages: [
+      { who: 'agent', label: proposes, count: total, detail: a.running ? `${a.running} working now` : `${total} ${total === 1 ? 'proposal' : 'proposals'}` },
+      { who: 'person', label: 'Waiting for a person', count: acc.waiting, detail: `${acc.rejected} rejected` },
+      { who: 'result', label: RESULT[a.key] ?? 'Accepted', count: acc.accepted, detail: acc.acceptedWithEdits ? `${acc.acceptedWithEdits} after a person's edits` : 'As proposed' },
+    ],
+  };
+}

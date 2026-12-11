@@ -1,5 +1,5 @@
 'use client';
-import { chartSeries } from '@talk2tax/design-system';
+import { chartCursor, chartSeries } from '@talk2tax/design-system';
 import { Bar, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { type AiPerformance, duration } from '@/lib/ai-performance';
 import { isMotionReduced } from '@/lib/motion';
@@ -32,7 +32,7 @@ export function AiPerformanceChart({ days }: { days: AiPerformance['days'] }) {
             tickFormatter={(v: number) => (v < 1 ? `${Math.round(v * 1000)} ms` : `${Number(v.toFixed(1))} s`)}
           />
           <Tooltip
-            cursor={{ fill: 'rgba(14,165,233,0.08)' }}
+            cursor={{ fill: chartCursor }}
             contentStyle={{ background: 'var(--t2t-surface-raised)', border: '1px solid var(--t2t-border)', borderRadius: 10, fontSize: 12 }}
             formatter={(v, name, item) => {
               const raw = (item.payload as { raw: AiPerformance['days'][number] }).raw;

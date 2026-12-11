@@ -14,6 +14,7 @@ import { dateTime, RISK, STATUS, type CollectionsOverview, type Reminder, type R
 import { date } from '@/lib/format';
 import { useOrg } from '@/lib/org';
 import { can } from '@/lib/types';
+import { AgentStatusChip } from '@/components/agent-status';
 
 export default function CollectionsPage() {
   return (
@@ -72,7 +73,7 @@ function Collections() {
             The AI model drafts one payment reminder per customer with overdue invoices, from the books, and says how likely the customer is to pay. Every amount and invoice number in a draft is checked against the books. Nothing is sent until a person reads the reminder and sends it.
           </>
         }
-        actions={canManage && usable ? <Button loading={start.isPending || running} disabled={running} onClick={() => start.mutate()}>{running ? 'Drafting reminders…' : 'Draft reminders'}</Button> : null}
+        actions={<><AgentStatusChip agent="COLLECTIONS" />{canManage && usable ? <Button loading={start.isPending || running} disabled={running} onClick={() => start.mutate()}>{running ? 'Drafting reminders…' : 'Draft reminders'}</Button> : null}</>}
       />
       <ErrorAlert title="Could not load collections" error={overview.error ?? list.error} />
       <ErrorAlert title="Drafting did not start" error={start.error} />
