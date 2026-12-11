@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 434 |
+| Not started | 426 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 25 |
-| Tested | 830 |
+| Tested | 838 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -65,7 +65,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
 | Navigation structure | M1 | 48 | 2 | 46 |
-| Design system | M1 | 36 | 27 | 9 |
+| Design system | M1 | 36 | 19 | 17 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
 ## Features with progress and evidence
@@ -12058,6 +12058,97 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/test/date-range.test.ts
   - apps/web/e2e/document-filters-flow.test.mjs
   - docs/DESIGN_SYSTEM.md
+
+### DS-028 — Use animation to improve comprehension
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Animation is used only to explain a change (what arrived, where a figure came from, which way it moved, how far a process got) and always follows the person's motion setting; under reduced motion everything ends at once.
+- Evidence:
+  - apps/web/src/app/globals.css
+  - apps/web/src/lib/motion.ts
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - apps/web/e2e/motion-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-029 — Cash movement animation
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Cash flows run along their routes in the cash-flow network; bank cash forecast balances count to their new values and tint the way they moved. Still under reduced motion.
+- Evidence:
+  - apps/web/src/components/reports/cash-flow-network.tsx
+  - apps/web/e2e/cash-flow-network-flow.test.mjs
+  - apps/web/src/components/moving-money.tsx
+  - apps/web/src/app/orgs/[orgId]/banking/cash-movements/page.tsx
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-030 — Financial chart transitions
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Every chart series grows into new values and stands still under reduced motion; a unit test fails any chart series that ignores the setting.
+- Evidence:
+  - apps/web/test/chart-motion.test.ts
+  - apps/web/src/components/period-chart.tsx
+  - docs/MOTION.md
+
+### DS-031 — Risk alert transitions
+
+- Module: Design system
+- Status: **Tested**
+- Notes: A new risk alert found by a check run slides in and glows once; alerts already there, and alerts on a fresh visit, stay still.
+- Evidence:
+  - apps/web/src/app/orgs/[orgId]/alerts/page.tsx
+  - apps/web/src/components/moving-money.tsx
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-032 — Workflow execution visualization
+
+- Module: Design system
+- Status: **Tested**
+- Notes: A workflow run drawn as a path from its trigger through its conditions to each action, steps appearing in order with what happened to each; a waiting step pulses.
+- Evidence:
+  - apps/web/src/lib/workflows.ts
+  - apps/web/test/workflow-path.test.ts
+  - apps/web/src/app/orgs/[orgId]/automations/[workflowId]/page.tsx
+  - apps/web/e2e/automations-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-034 — Financial scenario updates
+
+- Module: Design system
+- Status: **Tested**
+- Notes: A digital-twin scenario's headline figures count to their new values and tint up or down as drivers change, settling on the exact decimal; at once under reduced motion.
+- Evidence:
+  - apps/web/src/components/moving-money.tsx
+  - apps/web/src/components/twin/scenario-builder.tsx
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-035 — Interactive drill-down transitions
+
+- Module: Design system
+- Status: **Tested**
+- Notes: The accounts behind a waterfall figure open from it and are scrolled into view (smoothly unless motion is reduced).
+- Evidence:
+  - apps/web/src/app/orgs/[orgId]/reports/visuals/page.tsx
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - apps/web/e2e/financial-visuals-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-036 — Avoid decorative animation that interferes with accounting work
+
+- Module: Design system
+- Status: **Tested**
+- Notes: No decorative or looping motion on working screens; nothing moves while a person types; in-between figures are display only; all motion ends at once when reduced.
+- Evidence:
+  - apps/web/src/app/globals.css
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - apps/web/test/chart-motion.test.ts
+  - docs/MOTION.md
 
 ### RULE-001 — Do not create fake functional buttons
 

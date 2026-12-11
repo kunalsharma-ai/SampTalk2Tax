@@ -38856,9 +38856,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/globals.css",
+        "apps/web/src/lib/motion.ts",
+        "apps/web/e2e/motion-transitions-flow.test.mjs",
+        "apps/web/e2e/motion-flow.test.mjs",
+        "docs/MOTION.md"
+      ],
+      "notes": "Animation is used only to explain a change (what arrived, where a figure came from, which way it moved, how far a process got) and always follows the person's motion setting; under reduced motion everything ends at once."
     },
     {
       "id": "DS-029",
@@ -38878,9 +38884,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/reports/cash-flow-network.tsx",
+        "apps/web/e2e/cash-flow-network-flow.test.mjs",
+        "apps/web/src/components/moving-money.tsx",
+        "apps/web/src/app/orgs/[orgId]/banking/cash-movements/page.tsx",
+        "apps/web/e2e/motion-transitions-flow.test.mjs",
+        "docs/MOTION.md"
+      ],
+      "notes": "Cash flows run along their routes in the cash-flow network; bank cash forecast balances count to their new values and tint the way they moved. Still under reduced motion."
     },
     {
       "id": "DS-030",
@@ -38900,9 +38913,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/test/chart-motion.test.ts",
+        "apps/web/src/components/period-chart.tsx",
+        "docs/MOTION.md"
+      ],
+      "notes": "Every chart series grows into new values and stands still under reduced motion; a unit test fails any chart series that ignores the setting."
     },
     {
       "id": "DS-031",
@@ -38922,9 +38939,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/orgs/[orgId]/alerts/page.tsx",
+        "apps/web/src/components/moving-money.tsx",
+        "apps/web/e2e/motion-transitions-flow.test.mjs",
+        "docs/MOTION.md"
+      ],
+      "notes": "A new risk alert found by a check run slides in and glows once; alerts already there, and alerts on a fresh visit, stay still."
     },
     {
       "id": "DS-032",
@@ -38944,9 +38966,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/lib/workflows.ts",
+        "apps/web/test/workflow-path.test.ts",
+        "apps/web/src/app/orgs/[orgId]/automations/[workflowId]/page.tsx",
+        "apps/web/e2e/automations-flow.test.mjs",
+        "docs/MOTION.md"
+      ],
+      "notes": "A workflow run drawn as a path from its trigger through its conditions to each action, steps appearing in order with what happened to each; a waiting step pulses."
     },
     {
       "id": "DS-033",
@@ -38988,9 +39016,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/moving-money.tsx",
+        "apps/web/src/components/twin/scenario-builder.tsx",
+        "apps/web/e2e/motion-transitions-flow.test.mjs",
+        "docs/MOTION.md"
+      ],
+      "notes": "A digital-twin scenario's headline figures count to their new values and tint up or down as drivers change, settling on the exact decimal; at once under reduced motion."
     },
     {
       "id": "DS-035",
@@ -39010,9 +39043,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/orgs/[orgId]/reports/visuals/page.tsx",
+        "apps/web/e2e/motion-transitions-flow.test.mjs",
+        "apps/web/e2e/financial-visuals-flow.test.mjs",
+        "docs/MOTION.md"
+      ],
+      "notes": "The accounts behind a waterfall figure open from it and are scrolled into view (smoothly unless motion is reduced)."
     },
     {
       "id": "DS-036",
@@ -39032,9 +39070,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/globals.css",
+        "apps/web/e2e/motion-transitions-flow.test.mjs",
+        "apps/web/test/chart-motion.test.ts",
+        "docs/MOTION.md"
+      ],
+      "notes": "No decorative or looping motion on working screens; nothing moves while a person types; in-between figures are display only; all motion ends at once when reduced."
     },
     {
       "id": "RULE-001",
