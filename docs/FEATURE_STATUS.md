@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 401 |
+| Not started | 399 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 25 |
-| Tested | 863 |
+| Tested | 865 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -30,7 +30,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
 | Payroll and workforce finance | M3 | 34 | 20 | 14 |
-| Procurement and spend management | M2 | 30 | 13 | 17 |
+| Procurement and spend management | M2 | 30 | 11 | 19 |
 | Expense management | M2 | 27 | 1 | 26 |
 | Treasury management | M6 | 28 | 21 | 7 |
 | Financial planning and analysis | M4 | 35 | 22 | 13 |
@@ -3456,6 +3456,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/vendor-onboarding-flow.test.mjs
   - docs/VENDOR_ONBOARDING.md
 
+### PROC-015 — Contract renewals
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Vendor contract renewals: due from 60 days before the end; renew into a new contract from the day after with a price change, or record not renewing; lapsed contracts listed for 90 days.
+- Evidence:
+  - packages/accounting-engine/src/contract-renewals.ts
+  - packages/accounting-engine/test/contract-renewals.test.ts
+  - apps/api/src/vendor-contracts/vendor-contracts.service.ts
+  - apps/api/test/contract-renewals.e2e.test.ts
+  - apps/web/e2e/contract-renewals-flow.test.mjs
+  - docs/PROCUREMENT.md
+
 ### PROC-016 — Procurement analytics
 
 - Module: Procurement and spend management
@@ -3513,6 +3526,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Evidence:
   - apps/api/test/financial-dependencies.e2e.test.ts
   - apps/web/e2e/financial-dependencies-flow.test.mjs
+
+### PROC-030 — Contract renewal alerts
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Contract renewal alerts: CONTRACT_RENEWAL check, warning within the window, critical once lapsed, cleared by a renewal or a decision. No AI: a rule on contract dates.
+- Evidence:
+  - packages/accounting-engine/src/contract-renewals.ts
+  - packages/accounting-engine/test/contract-renewals.test.ts
+  - apps/api/src/vendor-contracts/vendor-contracts.service.ts
+  - apps/api/test/contract-renewals.e2e.test.ts
+  - apps/web/e2e/contract-renewals-flow.test.mjs
+  - docs/PROCUREMENT.md
+  - apps/api/src/alerts/alerts.service.ts (CONTRACT_RENEWAL)
 
 ### EXP-002 — Employee expense submissions
 
