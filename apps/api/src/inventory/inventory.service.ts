@@ -24,10 +24,12 @@ import {
   stockItems,
   StockMovementDoc,
   stockMovements,
+  warehouses,
 } from "../db/collections/inventory";
 import { nextCounter } from "../db/counters";
 import { lineSums, postedBetween } from "../db/ledger-queries";
 import { holdLock } from "../db/locks";
+import { WarehousesService } from "./warehouses.service";
 import { JournalsService } from "../journals/journals.service";
 
 export interface InventoryOrg {
@@ -62,6 +64,8 @@ export interface MovementInput {
   counterAccountId?: string | null;
   reference?: string | null;
   note?: string | null;
+  /** The warehouse the stock goes into or comes out of (INV-004); none = not in a warehouse. For a count, the quantity counted there. */
+  warehouseId?: string | null;
 }
 
 type Acc = {
@@ -105,6 +109,7 @@ export class InventoryService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly journals: JournalsService,
+    private readonly warehouses: WarehousesService,
   ) {}
 
   private can(org: InventoryOrg) {
@@ -316,7 +321,22 @@ export class InventoryService {
         errors.push(
           `The latest movement on this item is dated ${last}; date this one on or after it, because the average cost depends on the order`,
         );
-      errors.push(...stockMovementIssues(item, input, scale));
+      // Stock is held in warehouses (INV-004): issues and write-offs take out what the chosen
+      // warehouse holds, and a count counts that warehouse; the item's totals follow.
+      const wh = await this.warehouses.usable(input.warehouseId);
+      const held = await this.warehouses.quantityIn(id, wh?.id ?? null);
+      const where = wh ? ` in ${wh.name}` : new D(item.onHand).eq(held) ? "" : " outside any warehouse";
+      if ((input.kind === "ISSUE" || input.kind === "WRITE_OFF") && /^\d{1,12}(\.\d+)?$/.test(input.quantity?.trim() ?? "") && new D(input.quantity.trim()).gt(held) && new D(input.quantity.trim()).lte(item.onHand))
+        errors.push(`Only ${held.toFixed()} on hand${where}; you cannot take out ${new D(input.quantity.trim()).toFixed()}`);
+      const counted = input.kind === "ADJUSTMENT" && /^\d{1,12}(\.\d+)?$/.test(input.quantity?.trim() ?? "") ? new D(input.quantity.trim()) : null;
+      if (counted && counted.eq(held) && !new D(item.onHand).eq(held))
+        errors.push(`The count matches the quantity on hand${where}: nothing to adjust`);
+      const applied = counted ? { ...input, quantity: new D(item.onHand).minus(held).plus(counted).toFixed() } : input;
+      errors.push(
+        ...stockMovementIssues(item, applied, scale).filter(
+          (e) => !(errors.some((x) => x.startsWith("The count matches")) && e.startsWith("The count matches")),
+        ),
+      );
       if (
         input.kind === "RECEIPT" &&
         input.unitCost?.trim() &&
@@ -348,7 +368,7 @@ export class InventoryService {
         );
       if (errors.length) this.invalid(errors);
 
-      const r = applyStockMovement(item, input, scale);
+      const r = applyStockMovement(item, applied, scale);
       const n = `SM-${String(await nextCounter(tx, org.id, "doc:STOCK_MOVEMENT")).padStart(6, "0")}`;
       const abs = r.value.abs().toFixed(scale);
       const label = `${n} ${KIND_LABEL[input.kind].toLowerCase()}: ${item.code} ${item.name}`;
@@ -425,6 +445,7 @@ export class InventoryService {
           onHandAfter: after.onHand,
           valueAfter: after.value,
           counterAccountId: counterId!,
+          warehouseId: wh?.id ?? null,
           reference: input.reference?.trim() || null,
           note: input.note?.trim() || null,
           entryId: entry?.id ?? null,
@@ -451,6 +472,7 @@ export class InventoryService {
           onHandAfter: after.onHand,
           valueAfter: after.value,
           entryNumber: entry?.entryNumber ?? null,
+          warehouse: wh?.code ?? null,
         },
       });
       return { movementId, number: n };
@@ -487,9 +509,13 @@ export class InventoryService {
         onHand: new D(item.onHand).minus(m.quantity),
         value: new D(item.value).minus(m.value),
       };
-      if (back.onHand.lt(0))
+      if (
+        back.onHand.lt(0) ||
+        (new D(m.quantity).gt(0) &&
+          (await this.warehouses.quantityIn(id, m.warehouseId ?? null)).lt(m.quantity))
+      )
         this.invalid(
-          ["Reversing this would leave less than nothing on hand"],
+          ["Reversing this would leave less than nothing on hand where it was recorded; move the stock back first"],
           "CANNOT_REVERSE",
         );
       const rev = m.entryId
@@ -604,16 +630,23 @@ export class InventoryService {
         : { id: aid, code: "", name: "" };
     };
     const latest = moves.filter((m) => !m.reversedAt).at(-1);
+    const byWarehouse = await this.warehouses.forItem(org, i);
+    const whNames = new Map(
+      (await this.store.collection(warehouses).find({})).map((w) => [w.id, w.name]),
+    );
     return {
+      warehouses: byWarehouse.stock,
+      transfers: byWarehouse.transfers,
       ...this.summary(i, scale),
       can: this.can(org),
       accounts: {
         inventory: acc(i.inventoryAccountId),
         cogs: acc(i.cogsAccountId),
       },
-      movements: moves.map((m) =>
-        this.movement(m, scale, acc, names, latest?.id === m.id),
-      ),
+      movements: moves.map((m) => ({
+        ...this.movement(m, scale, acc, names, latest?.id === m.id),
+        warehouse: m.warehouseId ? (whNames.get(m.warehouseId) ?? null) : null,
+      })),
     };
   }
 

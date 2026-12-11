@@ -18,6 +18,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { ErrorAlert } from "@/components/budgets/error-alert";
+import { useWarehouses, WarehouseStockCard } from "@/components/inventory/warehouse-stock";
 import { Money } from "@/components/money";
 import { PageHeader } from "@/components/shell";
 import { api } from "@/lib/api";
@@ -118,6 +119,15 @@ export default function StockItemPage() {
               />
             ) : null}
           </div>
+          <WarehouseStockCard
+            i={i}
+            orgId={orgId}
+            cur={cur}
+            onDone={async () => {
+              await qc.invalidateQueries({ queryKey: key });
+              await qc.invalidateQueries({ queryKey: ["warehouses", orgId] });
+            }}
+          />
           <Movements
             key={i.movements.find((m) => m.canReverse)?.id ?? "none"}
             i={i}
@@ -148,7 +158,12 @@ function Record({
       api<InventoryAccounts>(`/v1/orgs/${orgId}/inventory/accounts`),
   });
   const [kind, setKind] = useState<StockMovementKind>("RECEIPT");
+  const wh = useWarehouses(orgId);
+  const activeWarehouses = (wh.data?.warehouses ?? []).filter(
+    (w) => w.status === "ACTIVE",
+  );
   const [f, setF] = useState({
+    warehouseId: "",
     date: maxDate(i.lastMovementDate, today()),
     quantity: "",
     unitCost: "",
@@ -198,6 +213,7 @@ function Record({
             counterAccountId: counter || null,
             reference: f.reference || null,
             note: f.note || null,
+            warehouseId: f.warehouseId || null,
           },
         },
       ),
@@ -305,6 +321,27 @@ function Record({
             </Select>
           )}
         </Field>
+        {activeWarehouses.length ? (
+          <Field
+            label="Warehouse"
+            hint={
+              kind === "ADJUSTMENT"
+                ? "The count is of the stock held there"
+                : undefined
+            }
+          >
+            {(p) => (
+              <Select {...p} value={f.warehouseId} onChange={set("warehouseId")}>
+                <option value="">Not in a warehouse</option>
+                {activeWarehouses.map((w) => (
+                  <option key={w.id} value={w.id}>
+                    {w.code} {w.name}
+                  </option>
+                ))}
+              </Select>
+            )}
+          </Field>
+        ) : null}
         <Field label="Reference (optional)" hint="GRN, invoice or count sheet">
           {(p) => (
             <Input
@@ -482,6 +519,11 @@ function Movements({
                 {m.counted ? (
                   <span className="block text-xs text-fg-faint">
                     Counted {m.counted}
+                  </span>
+                ) : null}
+                {m.warehouse ? (
+                  <span className="block text-xs text-fg-faint">
+                    {m.warehouse}
                   </span>
                 ) : null}
                 {m.reference || m.note ? (

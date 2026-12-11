@@ -520,6 +520,16 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Record a receipt at the unit cost paid, an issue when stock is sold or used, a write-off for damaged or lost stock, or a stock count with the quantity counted. Movements are kept in date order because the average cost depends on it; the latest can be reversed with a reason.',
     where: 'Inventory, from Stock items. Receipts post Dr inventory; issues Dr cost of sales; write-offs and count differences Dr or Cr the expense you choose.',
   },
+  'inventory/warehouses': {
+    what: 'The places stock is held, such as a godown, shop or depot, with the items in each and their value at each item\'s average cost.',
+    how: 'Add a warehouse with a code and name. Record receipts, issues, write-offs and counts in a warehouse from the item\'s page, and move stock between warehouses there. Stock recorded without one shows as not in a warehouse until it is moved into one.',
+    where: 'Inventory. Needs the journals read permission; adding needs accounts manage, moving stock needs journals post. Moving stock changes no value, so nothing posts; a warehouse can be archived only when it holds nothing.',
+  },
+  'inventory/warehouses/[id]': {
+    what: 'One warehouse and the items it holds, with their quantity and value.',
+    how: 'Open an item to record stock in or out of this warehouse or move it elsewhere. Archive a warehouse that is no longer used once it is empty.',
+    where: 'Inventory, Warehouses. Values are at each item\'s average cost across all warehouses.',
+  },
   'inventory/valuation': {
     what: 'The value of stock at a date, item by item, set against the balance of each inventory account in the ledger.',
     how: 'Pick a date. If an account shows a difference, something other than stock movements was posted to it, such as a manual journal or a bill coded straight to inventory; record it as a movement or move it to another account.',

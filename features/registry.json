@@ -17633,9 +17633,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/warehouse-stock.ts",
+        "packages/accounting-engine/test/warehouse-stock.test.ts",
+        "apps/api/src/inventory/warehouses.service.ts",
+        "apps/api/test/warehouses.e2e.test.ts",
+        "apps/web/e2e/warehouses-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/inventory/warehouses/page.tsx",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Warehouses with stock held and valued at the item's average cost; movements recorded per warehouse; transfers between warehouses (nothing posts); archive only when empty."
     },
     {
       "id": "INV-005",
