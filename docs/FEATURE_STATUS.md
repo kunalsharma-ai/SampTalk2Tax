@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 468 |
+| Not started | 421 |
 | Designed | 0 |
 | Implementing | 39 |
-| Implemented | 22 |
-| Tested | 799 |
+| Implemented | 25 |
+| Tested | 843 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -64,8 +64,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Testing and quality assurance | M1 | 31 | 0 | 31 |
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
-| Navigation structure | M1 | 48 | 31 | 17 |
-| Design system | M1 | 36 | 32 | 4 |
+| Navigation structure | M1 | 48 | 2 | 46 |
+| Design system | M1 | 36 | 14 | 22 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
 ## Features with progress and evidence
@@ -11491,6 +11491,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Evidence:
   - apps/web/src
 
+### NAV-003 — Executive Command Center
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Overview → Dashboard and Reports → Role dashboards (executive and board views) and Executive report. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+  - apps/web/e2e/role-dashboards-admin-flow.test.mjs
+
 ### NAV-004 — AI Finance Copilot
 
 - Module: Navigation structure
@@ -11518,6 +11529,36 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Evidence:
   - apps/web/src
 
+### NAV-007 — Accounts Receivable
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Sales group: invoices, receipts, ageing, collections, disputes, payment links, predictions and the rest of receivables. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
+### NAV-008 — Accounts Payable
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Purchases group: bills, payments, ageing, schedules, batches, vendor checks and the rest of payables. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
+### NAV-009 — Banking
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Banking group: bank accounts, feeds, bank connections, unusual activity, reconciliation exceptions, cash forecast, treasury, loans, fixed deposits. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
 ### NAV-010 — Reconciliation
 
 - Module: Navigation structure
@@ -11525,6 +11566,118 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Evidence:
   - apps/web/src/components/shell.tsx
   - apps/web/src/components/banking
+
+### NAV-011 — Taxation
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Tax group, filtered by the organisation's country (GST/TDS for India; VAT and CIS for the UK; GST/BAS/HST/VAT 201/UStVA/US sales tax for their countries). Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
+### NAV-012 — Payroll
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Payroll group (pay runs, employees, leave, bonus, settings) for countries whose payroll module exists (India today). Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
+### NAV-013 — Expenses
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Expenses group: claims, reports, trips, company cards, receipts, categories, risk, forecasts, budgets, reconciliation, routing, evidence; employees see their own items. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
+### NAV-014 — Procurement
+
+- Module: Navigation structure
+- Status: **Implemented**
+- Notes: Procurement pages live in Purchases: purchase orders, vendor onboarding, supplier negotiation, vendor contracts, bill exceptions. No separate Procurement section; requisitions, RFQs and the other PROC features are not built yet.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
+### NAV-015 — Treasury
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Banking → Treasury (cash by currency), Loans and Fixed deposits. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
+### NAV-016 — Financial Planning
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Planning group: Virtual CFO, budgets, forecasts, digital twin, recovery, disasters, impact, opportunities, decision memory. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
+### NAV-017 — Budgets
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Planning → Budgets and Budget vs actual. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
+### NAV-018 — Forecasting
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Planning → Cash-flow forecast and Forecast lab; Sales → Revenue forecast; Expenses → Expense forecast; Tax → Tax forecast. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
+### NAV-019 — Financial Digital Twin
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Planning → Digital twin (scenarios, surface). Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+  - apps/web/e2e/twin-flow.test.mjs
+
+### NAV-020 — Financial War Room
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: The war room opens from each digital twin scenario (Planning → Digital twin → scenario). Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+  - apps/web/e2e/war-room-flow.test.mjs
+
+### NAV-021 — Projects
+
+- Module: Navigation structure
+- Status: **Implemented**
+- Notes: Accounting → Departments and projects (dimensions on lines) and Reports → Profit by department / Department performance. No project workspace with budgets, billing or profitability yet.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-022 — Contracts
 
@@ -11535,6 +11688,26 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/lib/nav.ts
   - apps/web/e2e/contracts-flow.test.mjs
 
+### NAV-023 — Customers
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Sales → Customers, Customer onboarding, insights and behaviour. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
+### NAV-024 — Vendors
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Purchases → Vendors, Vendor onboarding, performance, risk, tax checks, contracts. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
 ### NAV-026 — Fixed Assets
 
 - Module: Navigation structure
@@ -11544,6 +11717,28 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/components/shell.tsx
   - apps/web/src/app/orgs/[orgId]/fixed-assets
 
+### NAV-027 — Multi-Entity Finance
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Organisation switcher in the header for people in several organisations, and Reports → Group consolidation. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+  - apps/web/e2e/consolidation-flow.test.mjs
+
+### NAV-028 — Financial Consolidation
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Reports → Group consolidation. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+  - apps/web/e2e/consolidation-flow.test.mjs
+
 ### NAV-029 — Reports
 
 - Module: Navigation structure
@@ -11551,12 +11746,52 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Evidence:
   - apps/web/src
 
+### NAV-030 — Business Intelligence
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Reports group: reporting studio, dashboards, role dashboards, financial visuals, timeline, landscape, revenue globe, KPIs, report designer, scheduled reports. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
+### NAV-031 — Fraud and Risk
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Reports → Risk monitor; Purchases → Payment fraud checks, Vendor risk, Unusual bills; Banking → Unusual bank activity; Expenses → Unusual expenses. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
+### NAV-032 — Compliance
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Tax → Compliance calendar, Compliance documents, Deadline risk, Regulatory changes; Governance → controls, internal audit and audit evidence. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
 ### NAV-033 — Audit
 
 - Module: Navigation structure
 - Status: **Implemented**
 - Evidence:
   - apps/web/src
+
+### NAV-035 — AI Agent Workforce
+
+- Module: Navigation structure
+- Status: **Implemented**
+- Notes: Governance → AI control center, AI activity and AI performance cover the assistant and background AI work. No workforce of separately managed agents yet (most AGENT features not started).
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-036 — Automation Studio
 
@@ -11567,6 +11802,28 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/automations-flow.test.mjs
   - apps/web/e2e/automations-schedule-email.test.mjs
   - apps/web/src/app/orgs/[orgId]/automations
+
+### NAV-037 — Financial Recovery
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Planning → Recovery planner. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+  - apps/web/e2e/recovery-flow.test.mjs
+
+### NAV-038 — Financial Benchmarking
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Planning → Benchmarking, shown once the benchmarking flag is on for the organisation. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+  - apps/web/e2e/benchmarking-flow.test.mjs
 
 ### NAV-039 — Integrations
 
@@ -11583,6 +11840,26 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/integrations-flow.test.mjs
   - docs/INTEGRATIONS.md
 
+### NAV-040 — Subscription Management
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Governance → Subscription and Usage. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
+### NAV-041 — Organization Settings
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Governance → Organisation setup, Team and roles, Modules, Integrations, Payment gateways, Approval rules, Data retention, Communication policy, Single sign-on, Access rules. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+
 ### NAV-042 — User Management
 
 - Module: Navigation structure
@@ -11595,6 +11872,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/invite
   - apps/web/e2e/members-flow.test.mjs
 
+### NAV-043 — Security Center
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Security for an organisation: Governance → Single sign-on, Access rules, AI control center, Segregation of duties, Audit trail; two-step sign-in in the account. Platform side: Admin → Security alerts, Encryption keys, File scanning, Backups. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+  - apps/web/e2e/platform-admin-flow.test.mjs
+
 ### NAV-044 — Support
 
 - Module: Navigation structure
@@ -11604,6 +11892,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/lib/nav.ts
   - apps/web/src/app/orgs/[orgId]/support/page.tsx
   - apps/web/e2e/support-flow.test.mjs
+
+### NAV-045 — Super Admin
+
+- Module: Navigation structure
+- Status: **Tested**
+- Notes: Platform admin (header link for platform staff): organisations, people, plans, subscriptions, invoices, payments, coupons, contracts, flags, announcements, maintenance, support, security, backups, system health. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error.
+- Evidence:
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+  - apps/web/e2e/platform-admin-flow.test.mjs
+  - apps/web/e2e/platform-dashboard-flow.test.mjs
 
 ### NAV-046 — Use nested navigation and progressive disclosure
 
@@ -11636,6 +11936,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/modules-flow.test.mjs
   - docs/MODULES.md
 
+### DS-002 — Navigation sidebar
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Sidebar from lib/nav.ts filtered by role, country, plan, flags and the organisation's modules; collapsible on small screens; translated labels.
+- Evidence:
+  - apps/web/src/components/shell.tsx
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+  - apps/web/e2e/expenses-flow.test.mjs
+
 ### DS-003 — Command palette
 
 - Module: Design system
@@ -11646,6 +11957,82 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/lib/palette.ts
   - apps/web/test/palette.test.ts
   - apps/web/e2e/command-palette-flow.test.mjs
+
+### DS-004 — Global search
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Global search is the command palette (Ctrl+K / ⌘K or Search in the header) over pages, records and actions (see DS-003).
+- Evidence:
+  - apps/web/src/components/command-palette.tsx
+  - apps/web/test/palette.test.ts
+  - apps/web/e2e/command-palette-flow.test.mjs
+
+### DS-005 — Dashboard cards
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Dashboard cards: Stat for balances and KpiCard for this month's revenue, expenses, net income and month-end cash, each with its move against last month and a line of the year so far.
+- Evidence:
+  - packages/accounting-engine/src/kpi-trend.ts
+  - packages/accounting-engine/test/kpi-trend.test.ts
+  - packages/ui/src/kpi.tsx
+  - apps/web/src/app/orgs/[orgId]/page.tsx
+  - apps/web/e2e/kpi-cards-flow.test.mjs
+
+### DS-006 — Financial KPI cards
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Financial KPI cards: decimal change and percentage against the previous period (engine kpiTrend), coloured by whether the move is good news for that measure (expenses down is green), written out for screen readers; nothing to compare in the first month of a financial year.
+- Evidence:
+  - packages/accounting-engine/src/kpi-trend.ts
+  - packages/accounting-engine/test/kpi-trend.test.ts
+  - packages/ui/src/kpi.tsx
+  - apps/web/src/app/orgs/[orgId]/page.tsx
+  - apps/web/e2e/kpi-cards-flow.test.mjs
+
+### DS-007 — Data tables
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Data tables: shared Table (keyboard-scrollable) and SortableTh with aria-sort; invoice and bill lists sort by number, date, due date and total on the server and page after filtering.
+- Evidence:
+  - packages/ui/src/filters.tsx
+  - packages/ui/src/states.tsx
+  - packages/ui/src/date-range.ts
+  - packages/ui/src/table.tsx
+  - apps/web/src/components/ledger/documents-list.tsx
+  - apps/api/test/document-filters.e2e.test.ts
+  - apps/web/test/date-range.test.ts
+  - apps/web/e2e/document-filters-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
+
+### DS-008 — Advanced filters
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Advanced filters: FilterBar with search, extra fields and a removable chip per filter in force; invoice and bill lists filter by words in number/reference/contact, issue dates and a total range, kept in the URL.
+- Evidence:
+  - packages/ui/src/filters.tsx
+  - packages/ui/src/states.tsx
+  - packages/ui/src/date-range.ts
+  - packages/ui/src/table.tsx
+  - apps/web/src/components/ledger/documents-list.tsx
+  - apps/api/test/document-filters.e2e.test.ts
+  - apps/web/test/date-range.test.ts
+  - apps/web/e2e/document-filters-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
+
+### DS-009 — Charts
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Charts (recharts and SVG) share tokens, carry role=img/group with a label naming their table, and show their figures in a table; keyboard and reduced-motion behaviour tested.
+- Evidence:
+  - apps/web/test/charts.test.ts
+  - apps/web/e2e/visual-accessibility.test.mjs
+  - docs/VISUAL_ACCESSIBILITY.md
 
 ### DS-010 — Financial calculators
 
@@ -11658,6 +12045,22 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/planning/calculators/page.tsx
   - apps/web/e2e/financial-calculators-flow.test.mjs
   - docs/FINANCIAL_CALCULATORS.md
+
+### DS-011 — Date selectors
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Date selectors: DateRangeField with presets (this/last month, quarter and financial year following the organisation's first month, last 30/90 days) and custom from/to.
+- Evidence:
+  - packages/ui/src/filters.tsx
+  - packages/ui/src/states.tsx
+  - packages/ui/src/date-range.ts
+  - packages/ui/src/table.tsx
+  - apps/web/src/components/ledger/documents-list.tsx
+  - apps/api/test/document-filters.e2e.test.ts
+  - apps/web/test/date-range.test.ts
+  - apps/web/e2e/document-filters-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
 
 ### DS-012 — Currency selectors
 
@@ -11674,6 +12077,129 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Status: **Implemented**
 - Evidence:
   - apps/web/src/components/approvals/approval-card.tsx
+
+### DS-017 — Workflow builders
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Workflow builder: Governance → Automations builds a workflow from a trigger, conditions, branches and actions, tests it and keeps versions.
+- Evidence:
+  - apps/web/src/app/orgs/[orgId]/automations
+  - apps/web/e2e/automations-flow.test.mjs
+  - apps/web/e2e/automations-branches.test.mjs
+
+### DS-019 — Notification center
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Bell in the header with the unread count (red when something is critical); its panel lists the person's open tasks, approvals they can give now and active critical/warning alerts, each read with their own permissions, newest first, with links to each record; Mark all as seen is kept per person (notification_reads), and anything newer counts as unread again. Refreshes every minute.
+- Evidence:
+  - packages/accounting-engine/src/notification-center.ts
+  - packages/accounting-engine/test/notification-center.test.ts
+  - apps/api/src/notifications/notifications.service.ts
+  - apps/api/test/notifications.e2e.test.ts
+  - apps/web/src/components/notification-center.tsx
+  - apps/web/e2e/notifications-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
+
+### DS-020 — Financial alerts
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Financial alerts reach people through the notification center: active critical and warning alerts with their summary, ranked with overdue tasks (critical) and waiting approvals; the Alerts page keeps the full list and rules.
+- Evidence:
+  - packages/accounting-engine/src/notification-center.ts
+  - packages/accounting-engine/test/notification-center.test.ts
+  - apps/api/src/notifications/notifications.service.ts
+  - apps/api/test/notifications.e2e.test.ts
+  - apps/web/src/components/notification-center.tsx
+  - apps/web/e2e/notifications-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
+
+### DS-021 — Audit timeline
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Audit timeline: the transaction history card on documents, payments, journals and claims tells each record's story from the audit trail, with each event's hash checked.
+- Evidence:
+  - apps/web/src/components/transaction-history.tsx
+  - apps/web/e2e/transaction-history-flow.test.mjs
+
+### DS-022 — Scenario controls
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Scenario controls: the digital twin's driver sliders and inputs (volume, price, costs, timing) replay the model as they change.
+- Evidence:
+  - apps/web/src/app/orgs/[orgId]/planning/twin
+  - apps/web/e2e/twin-flow.test.mjs
+
+### DS-023 — Report builders
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Report builder: Reports → Report designer builds reports from rows, columns and formulas over the ledger, with templates and versions.
+- Evidence:
+  - apps/web/src/components/report-designer
+  - apps/web/e2e/report-designer-flow.test.mjs
+  - docs/REPORT_DESIGNER.md
+
+### DS-024 — Form components
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Form components: Input, Textarea, Select and Field (label, hint and error wired for screen readers) used by every form; the accessibility suite checks forms with axe.
+- Evidence:
+  - packages/ui/src/form.tsx
+  - apps/web/e2e/accessibility.test.mjs
+
+### DS-025 — Empty states
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Empty states: EmptyState used across lists; filtered lists say no records match these filters.
+- Evidence:
+  - packages/ui/src/filters.tsx
+  - packages/ui/src/states.tsx
+  - packages/ui/src/date-range.ts
+  - packages/ui/src/table.tsx
+  - apps/web/src/components/ledger/documents-list.tsx
+  - apps/api/test/document-filters.e2e.test.ts
+  - apps/web/test/date-range.test.ts
+  - apps/web/e2e/document-filters-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
+
+### DS-026 — Loading states
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Loading states: LoadingState placeholder rows announced to screen readers, still under reduced motion; used on invoice and bill lists.
+- Evidence:
+  - packages/ui/src/filters.tsx
+  - packages/ui/src/states.tsx
+  - packages/ui/src/date-range.ts
+  - packages/ui/src/table.tsx
+  - apps/web/src/components/ledger/documents-list.tsx
+  - apps/api/test/document-filters.e2e.test.ts
+  - apps/web/test/date-range.test.ts
+  - apps/web/e2e/document-filters-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
+
+### DS-027 — Error states
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Error states: ErrorState with the server's reason and Try again (role=alert); used on invoice and bill lists.
+- Evidence:
+  - packages/ui/src/filters.tsx
+  - packages/ui/src/states.tsx
+  - packages/ui/src/date-range.ts
+  - packages/ui/src/table.tsx
+  - apps/web/src/components/ledger/documents-list.tsx
+  - apps/api/test/document-filters.e2e.test.ts
+  - apps/web/test/date-range.test.ts
+  - apps/web/e2e/document-filters-flow.test.mjs
+  - docs/DESIGN_SYSTEM.md
 
 ### RULE-001 — Do not create fake functional buttons
 
