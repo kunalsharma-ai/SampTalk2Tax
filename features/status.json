@@ -11462,6 +11462,127 @@
         "docs/DESIGN_QUALITY.md"
       ],
       "notes": "The design check fails on raw colours, off-scale font sizes, glass outside the chrome, endless motion (pulse, bounce, ping, infinite animations) and gradient text, with reviewed exceptions that must still match code. The cash-flow network's dashes now run four times and rest."
+    },
+    "DS-001": {
+      "status": "Tested",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md",
+        "packages/design-system/test/contrast.test.mjs"
+      ],
+      "notes": "Reusable design system: tokens (colours, chart series, gradients, radii, motion) in packages/design-system with contrast tests, components in packages/ui, and a CI check that screens use them."
+    },
+    "DASH-001": {
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Critical requirement: a sophisticated visual experience. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
+    },
+    "DASH-002": {
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Feels like a sophisticated enterprise financial intelligence product. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
+    },
+    "DASH-003": {
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Creative. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
+    },
+    "DASH-004": {
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Modern. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
+    },
+    "DASH-005": {
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Polished. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
+    },
+    "DASH-006": {
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Professional. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
+    },
+    "DASH-007": {
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Visually distinctive. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
+    },
+    "DASH-011": {
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Highly intuitive. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
+    },
+    "DASH-012": {
+      "status": "Implemented",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/ui/src/index.ts",
+        "scripts/check-design-quality.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "apps/web/e2e/accessibility.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Data-rich without becoming cluttered. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met."
     }
   }
 }
