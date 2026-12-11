@@ -11434,6 +11434,34 @@
         "docs/ORG_SWITCHER.md"
       ],
       "notes": "Searchable organisation switcher in the header: country, currency, role, data region, and what would stop the person working there for each organisation; real before demonstrations; keyboard combobox; switching keeps the section but never a record or period."
+    },
+    "DASH-021": {
+      "status": "Tested",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/design-system/test/contrast.test.mjs",
+        "packages/ui/src/cn.ts",
+        "apps/web/test/type-scale.test.ts",
+        "scripts/check-design-quality.mjs",
+        "scripts/check-design-quality.test.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Gradients, glass, type and depth come from the design system: chart series use the categorical tokens (each 3:1 against the background), text on accents uses --t2t-on-accent, two small type steps (caption, micro) replace arbitrary pixel sizes, glass is kept to the fixed chrome. scripts/check-design-quality.mjs enforces it in CI."
+    },
+    "DASH-022": {
+      "status": "Tested",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/design-system/test/contrast.test.mjs",
+        "packages/ui/src/cn.ts",
+        "apps/web/test/type-scale.test.ts",
+        "scripts/check-design-quality.mjs",
+        "scripts/check-design-quality.test.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "The design check fails on raw colours, off-scale font sizes, glass outside the chrome, endless motion (pulse, bounce, ping, infinite animations) and gradient text, with reviewed exceptions that must still match code. The cash-flow network's dashes now run four times and rest."
     }
   }
 }

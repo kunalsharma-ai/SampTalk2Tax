@@ -53,7 +53,7 @@ export default function SystemHealthPage() {
                 </div>
               ))}
             </div>
-            <div className="flex justify-between px-5 pb-4 text-[11px] text-fg-faint"><span>{d.requests.windowMinutes} min ago</span><span>now</span></div>
+            <div className="flex justify-between px-5 pb-4 text-caption text-fg-faint"><span>{d.requests.windowMinutes} min ago</span><span>now</span></div>
           </Card>
 
           <div className="mb-6 grid gap-6 lg:grid-cols-2">

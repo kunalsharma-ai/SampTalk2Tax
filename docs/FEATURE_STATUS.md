@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 418 |
+| Not started | 416 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 25 |
-| Tested | 846 |
+| Tested | 848 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -46,7 +46,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Continuous audit and governance | M6 | 30 | 0 | 30 |
 | Document intelligence | M2 | 27 | 22 | 5 |
 | Advanced financial reporting | M6 | 41 | 0 | 41 |
-| Dashboard design | M1 | 68 | 11 | 57 |
+| Dashboard design | M1 | 68 | 9 | 59 |
 | Executive financial command center | M4 | 38 | 38 | 0 |
 | AI financial war room | M7 | 17 | 1 | 16 |
 | Revenue leakage and profit optimization | M4 | 15 | 15 | 0 |
@@ -6836,6 +6836,36 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Evidence:
   - packages/design-system/src/tokens.ts
   - packages/design-system/test/contrast.test.mjs
+
+### DASH-021 — Use refined gradients, glass-like surfaces where appropriate, precise typography and subtle depth
+
+- Module: Dashboard design
+- Status: **Tested**
+- Notes: Gradients, glass, type and depth come from the design system: chart series use the categorical tokens (each 3:1 against the background), text on accents uses --t2t-on-accent, two small type steps (caption, micro) replace arbitrary pixel sizes, glass is kept to the fixed chrome. scripts/check-design-quality.mjs enforces it in CI.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/design-system/test/contrast.test.mjs
+  - packages/ui/src/cn.ts
+  - apps/web/test/type-scale.test.ts
+  - scripts/check-design-quality.mjs
+  - scripts/check-design-quality.test.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-022 — Avoid excessive visual noise
+
+- Module: Dashboard design
+- Status: **Tested**
+- Notes: The design check fails on raw colours, off-scale font sizes, glass outside the chrome, endless motion (pulse, bounce, ping, infinite animations) and gradient text, with reviewed exceptions that must still match code. The cash-flow network's dashes now run four times and rest.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/design-system/test/contrast.test.mjs
+  - packages/ui/src/cn.ts
+  - apps/web/test/type-scale.test.ts
+  - scripts/check-design-quality.mjs
+  - scripts/check-design-quality.test.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - docs/DESIGN_QUALITY.md
 
 ### DASH-023 — Interactive 3D financial landscapes
 

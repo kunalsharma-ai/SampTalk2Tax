@@ -23244,9 +23244,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/design-system/test/contrast.test.mjs",
+        "packages/ui/src/cn.ts",
+        "apps/web/test/type-scale.test.ts",
+        "scripts/check-design-quality.mjs",
+        "scripts/check-design-quality.test.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "Gradients, glass, type and depth come from the design system: chart series use the categorical tokens (each 3:1 against the background), text on accents uses --t2t-on-accent, two small type steps (caption, micro) replace arbitrary pixel sizes, glass is kept to the fixed chrome. scripts/check-design-quality.mjs enforces it in CI."
     },
     {
       "id": "DASH-022",
@@ -23269,9 +23278,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/design-system/src/tokens.ts",
+        "packages/design-system/test/contrast.test.mjs",
+        "packages/ui/src/cn.ts",
+        "apps/web/test/type-scale.test.ts",
+        "scripts/check-design-quality.mjs",
+        "scripts/check-design-quality.test.mjs",
+        "apps/web/e2e/visual-regression.test.mjs",
+        "docs/DESIGN_QUALITY.md"
+      ],
+      "notes": "The design check fails on raw colours, off-scale font sizes, glass outside the chrome, endless motion (pulse, bounce, ping, infinite animations) and gradient text, with reviewed exceptions that must still match code. The cash-flow network's dashes now run four times and rest."
     },
     {
       "id": "DASH-023",

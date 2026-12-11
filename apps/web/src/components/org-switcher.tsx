@@ -123,7 +123,7 @@ export function OrgSwitcher({ orgs, current }: { orgs: Org[]; current: Org | und
             {list.length === 0 ? <p className="px-2 py-3 text-sm text-fg-muted">{t('No organisation matches.')}</p> : null}
             {list.map((g) => (
               <div key={g.label} role="group" aria-label={t(g.label)}>
-                <p aria-hidden className="px-2 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-fg-faint">
+                <p aria-hidden className="px-2 pb-1 pt-2 text-caption font-semibold uppercase tracking-wide text-fg-faint">
                   {t(g.label)}
                 </p>
                 {g.orgs.map((o) => {

@@ -38,7 +38,7 @@ const tones: Record<Tone, string> = {
 };
 
 export function Badge({ tone = 'neutral', children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
-  return <span className={cn('inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium', tones[tone], className)}>{children}</span>;
+  return <span className={cn('inline-flex items-center rounded-full border px-2 py-0.5 text-caption font-medium', tones[tone], className)}>{children}</span>;
 }
 
 export function Alert({ tone = 'negative', title, children }: { tone?: Tone; title?: string; children?: ReactNode }) {

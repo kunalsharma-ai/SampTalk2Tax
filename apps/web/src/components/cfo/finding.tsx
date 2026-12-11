@@ -111,7 +111,7 @@ export function HealthCard({ health, headline }: { health: CfoHealth; headline: 
           <li key={c.key} className="rounded-md border border-line p-2" title={c.reason}>
             <div className="flex items-baseline justify-between text-xs"><span className="font-medium text-fg">{c.label}</span><span className="num text-fg-muted">{c.points} / {c.max}</span></div>
             <div className="mt-1 h-1.5 overflow-hidden rounded bg-surface-hover"><div className={`h-full ${c.points / c.max >= 0.7 ? 'bg-positive' : c.points / c.max >= 0.4 ? 'bg-warning' : 'bg-negative'}`} style={{ width: `${(c.points / c.max) * 100}%` }} /></div>
-            <p className="mt-1 text-[11px] leading-snug text-fg-muted">{c.reason.split('. ')[0]}.</p>
+            <p className="mt-1 text-caption leading-snug text-fg-muted">{c.reason.split('. ')[0]}.</p>
           </li>
         ))}
       </ul>
