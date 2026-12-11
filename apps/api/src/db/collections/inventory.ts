@@ -24,6 +24,10 @@ export interface StockItemDoc {
   status: "ACTIVE" | "ARCHIVED";
   /** Date of the latest movement: a new one may not be dated before it (the average depends on order). */
   lastMovementDate: Date | null;
+  /** INV-010/013: AVERAGE (weighted average, the default when missing), FIFO or BATCH. */
+  costingMethod?: "AVERAGE" | "FIFO" | "BATCH";
+  /** When the costing method last changed (nothing was on hand then): cost layers start after it. */
+  costingSince?: Date | null;
   createdById: string;
   createdAt: Date;
   updatedAt: Date;
@@ -55,6 +59,7 @@ export const stockItems = defineCollection<StockItemDoc>({
       name: { bsonType: "string", minLength: 1, maxLength: 200 },
       unit: { bsonType: "string", minLength: 1, maxLength: 20 },
       status: { enum: ["ACTIVE", "ARCHIVED"] },
+      costingMethod: { enum: ["AVERAGE", "FIFO", "BATCH"] },
     },
   },
   indexes: [
@@ -96,6 +101,10 @@ export interface StockMovementDoc {
   } | null;
   /** The warehouse the stock went into or came out of (INV-004); null = not in a warehouse. */
   warehouseId?: string | null;
+  /** FIFO and BATCH items (INV-010/013): the batch (lot) stock came in as, or was taken from. */
+  batch?: string | null;
+  /** FIFO and BATCH items: the cost layers (receipts) a movement taking stock out drew on. */
+  draws?: { layerId: string; quantity: string; value: string }[] | null;
   /** The other side of the entry: source of a receipt, cost of sales, write-off or count difference. */
   counterAccountId: string;
   reference: string | null;

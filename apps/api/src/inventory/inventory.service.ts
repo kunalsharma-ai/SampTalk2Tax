@@ -3,6 +3,12 @@ import { hasPermission, type RoleName } from "@talk2tax/security";
 import {
   applyStockMovement,
   averageUnitCost,
+  batchNumberIssue,
+  COSTING_METHODS,
+  costingMethodChangeIssues,
+  drawFromLayers,
+  type CostingMethod,
+  type LayerDraw,
   D,
   inventoryValuation,
   minorUnits,
@@ -30,6 +36,7 @@ import { nextCounter } from "../db/counters";
 import { lineSums, postedBetween } from "../db/ledger-queries";
 import { holdLock } from "../db/locks";
 import { WarehousesService } from "./warehouses.service";
+import { CostLayersService } from "./cost-layers.service";
 import { JournalsService } from "../journals/journals.service";
 
 export interface InventoryOrg {
@@ -45,6 +52,8 @@ export interface StockItemInput {
   inventoryAccountId: string;
   cogsAccountId: string;
   reorderLevel?: string | null;
+  /** INV-010/013: AVERAGE (default), FIFO or BATCH. */
+  costingMethod?: CostingMethod;
 }
 
 export interface StockItemChange {
@@ -53,6 +62,8 @@ export interface StockItemChange {
   cogsAccountId?: string;
   reorderLevel?: string | null;
   status?: "ACTIVE" | "ARCHIVED";
+  /** Only while nothing is on hand. */
+  costingMethod?: CostingMethod;
 }
 
 export interface MovementInput {
@@ -66,6 +77,8 @@ export interface MovementInput {
   note?: string | null;
   /** The warehouse the stock goes into or comes out of (INV-004); none = not in a warehouse. For a count, the quantity counted there. */
   warehouseId?: string | null;
+  /** BATCH items: the batch a receipt or found stock comes in as, or the batch taken out. FIFO: an optional label on receipts. */
+  batch?: string | null;
 }
 
 type Acc = {
@@ -110,6 +123,7 @@ export class InventoryService {
     private readonly audit: AuditService,
     private readonly journals: JournalsService,
     private readonly warehouses: WarehousesService,
+    private readonly costing: CostLayersService,
   ) {}
 
   private can(org: InventoryOrg) {
@@ -180,6 +194,9 @@ export class InventoryService {
     if (!name) errors.push("Give the item a name");
     if (!unit) errors.push("Give the unit it is counted in, such as pcs or kg");
     const reorderLevel = this.reorder(input.reorderLevel, errors);
+    const costingMethod = input.costingMethod ?? "AVERAGE";
+    if (!(COSTING_METHODS as readonly string[]).includes(costingMethod))
+      errors.push("Choose average, FIFO or batch costing");
     const chart = await this.chart([
       input.inventoryAccountId,
       input.cogsAccountId,
@@ -217,6 +234,8 @@ export class InventoryService {
           reorderLevel,
           status: "ACTIVE",
           lastMovementDate: null,
+          costingMethod,
+          costingSince: null,
           createdById: actorId,
           createdAt: now,
           updatedAt: now,
@@ -238,6 +257,7 @@ export class InventoryService {
       inventoryAccountId: input.inventoryAccountId,
       cogsAccountId: input.cogsAccountId,
       reorderLevel,
+      costingMethod,
     });
     return this.getItem(org, id);
   }
@@ -271,6 +291,21 @@ export class InventoryService {
         errors,
       );
       set.cogsAccountId = input.cogsAccountId;
+    }
+    if (
+      input.costingMethod !== undefined &&
+      input.costingMethod !== this.costing.methodOf(item)
+    ) {
+      const issues = costingMethodChangeIssues(
+        this.costing.methodOf(item),
+        input.costingMethod,
+        item.onHand,
+      );
+      if (issues.length) errors.push(...issues);
+      else {
+        set.costingMethod = input.costingMethod;
+        set.costingSince = new Date();
+      }
     }
     if (input.status !== undefined) {
       if (input.status === "ARCHIVED" && !new D(item.onHand).isZero())
@@ -366,9 +401,40 @@ export class InventoryService {
             : "Choose the expense account for the difference",
           errors,
         );
+      // FIFO and batch items (INV-010/013): stock comes in as a layer and leaves from layers.
+      const method = this.costing.methodOf(item);
+      const batch = input.batch?.trim() || null;
+      const inbound =
+        input.kind === "RECEIPT" ||
+        (input.kind === "ADJUSTMENT" && !!counted && counted.gt(held));
+      if (method === "BATCH" || (batch && method === "FIFO" && inbound)) {
+        const bi = batchNumberIssue(batch);
+        if (bi) errors.push(bi);
+      }
+      if (batch && method === "AVERAGE")
+        errors.push("This item is costed at average cost; batches are kept only for batch-costed items");
       if (errors.length) this.invalid(errors);
 
       const r = applyStockMovement(item, applied, scale);
+      let draws: LayerDraw[] | null = null;
+      if (method !== "AVERAGE" && r.quantity.lt(0)) {
+        const d = drawFromLayers(
+          await this.costing.layers(item),
+          r.quantity.negated().toFixed(),
+          scale,
+          method === "BATCH" ? { method: "BATCH", batch: batch! } : { method: "FIFO" },
+        );
+        if (d.issues.length) this.invalid(d.issues);
+        draws = d.draws;
+        r.value = d.value.negated();
+        r.unitCost = d.value
+          .dividedBy(r.quantity.negated())
+          .toDecimalPlaces(Math.max(scale, 4));
+        r.after = {
+          onHand: new D(item.onHand).plus(r.quantity),
+          value: new D(item.value).plus(r.value),
+        };
+      }
       const n = `SM-${String(await nextCounter(tx, org.id, "doc:STOCK_MOVEMENT")).padStart(6, "0")}`;
       const abs = r.value.abs().toFixed(scale);
       const label = `${n} ${KIND_LABEL[input.kind].toLowerCase()}: ${item.code} ${item.name}`;
@@ -446,6 +512,8 @@ export class InventoryService {
           valueAfter: after.value,
           counterAccountId: counterId!,
           warehouseId: wh?.id ?? null,
+          batch: method === "AVERAGE" ? null : batch,
+          draws,
           reference: input.reference?.trim() || null,
           note: input.note?.trim() || null,
           entryId: entry?.id ?? null,
@@ -473,6 +541,8 @@ export class InventoryService {
           valueAfter: after.value,
           entryNumber: entry?.entryNumber ?? null,
           warehouse: wh?.code ?? null,
+          batch: method === "AVERAGE" ? null : batch,
+          draws,
         },
       });
       return { movementId, number: n };
@@ -603,6 +673,7 @@ export class InventoryService {
       belowReorder:
         i.reorderLevel != null && new D(i.onHand).lte(i.reorderLevel),
       status: i.status,
+      costingMethod: this.costing.methodOf(i),
       inventoryAccountId: i.inventoryAccountId,
       cogsAccountId: i.cogsAccountId,
       lastMovementDate: i.lastMovementDate
@@ -634,10 +705,13 @@ export class InventoryService {
     const whNames = new Map(
       (await this.store.collection(warehouses).find({})).map((w) => [w.id, w.name]),
     );
+    const costing = await this.costing.describe(i, scale);
+    const numbers = new Map(moves.map((m) => [m.id, m.number]));
     return {
       warehouses: byWarehouse.stock,
       transfers: byWarehouse.transfers,
       ...this.summary(i, scale),
+      ...costing,
       can: this.can(org),
       accounts: {
         inventory: acc(i.inventoryAccountId),
@@ -646,6 +720,10 @@ export class InventoryService {
       movements: moves.map((m) => ({
         ...this.movement(m, scale, acc, names, latest?.id === m.id),
         warehouse: m.warehouseId ? (whNames.get(m.warehouseId) ?? null) : null,
+        drawnFrom: (m.draws ?? []).map((d) => ({
+          ...d,
+          number: numbers.get(d.layerId) ?? "",
+        })),
       })),
     };
   }
@@ -679,6 +757,9 @@ export class InventoryService {
       canReverse: isLatest && !m.reversedAt,
       /** The issue or receipt a return is made against (INV-006/007). */
       returnOf: m.returnOf ?? null,
+      /** FIFO and batch items (INV-010/013). */
+      batch: m.batch ?? null,
+      draws: m.draws ?? null,
     };
   }
 

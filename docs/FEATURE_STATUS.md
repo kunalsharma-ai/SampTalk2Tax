@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 352 |
+| Not started | 350 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 24 |
-| Tested | 913 |
+| Tested | 915 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -39,7 +39,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
-| Inventory, manufacturing and service finance | M6 | 21 | 11 | 10 |
+| Inventory, manufacturing and service finance | M6 | 21 | 9 | 12 |
 | Project financial management | M6 | 33 | 33 | 0 |
 | CRM and finance integration | M6 | 13 | 2 | 11 |
 | Financial fraud and risk intelligence | M4 | 19 | 14 | 5 |
@@ -6045,6 +6045,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/inventory/landed-costs/page.tsx
   - docs/INVENTORY.md
 
+### INV-010 — Batch costing
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Batch (lot) costing by specific identification: receipts and found stock name a batch, issues and write-offs name the batch they take from at its own cost; batches on hand shown with quantity, unit cost and value.
+- Evidence:
+  - packages/accounting-engine/src/cost-layers.ts
+  - packages/accounting-engine/test/cost-layers.test.ts
+  - apps/api/src/inventory/cost-layers.service.ts
+  - apps/api/test/cost-layers.e2e.test.ts
+  - apps/web/e2e/cost-layers-flow.test.mjs
+  - apps/web/src/components/inventory/cost-layers.tsx
+  - docs/INVENTORY.md
+
 ### INV-012 — Weighted average costing
 
 - Module: Inventory, manufacturing and service finance
@@ -6056,6 +6070,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/src/inventory/inventory.service.ts
   - apps/api/test/inventory.e2e.test.ts
   - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
+
+### INV-013 — FIFO where supported
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: FIFO costing per item: issues, write-offs and counts take from the oldest receipt layer; landed costs and vendor returns use the receipt's own layer; layers rebuilt from live movements so reversals drop out; method changes only when nothing is on hand.
+- Evidence:
+  - packages/accounting-engine/src/cost-layers.ts
+  - packages/accounting-engine/test/cost-layers.test.ts
+  - apps/api/src/inventory/cost-layers.service.ts
+  - apps/api/test/cost-layers.e2e.test.ts
+  - apps/web/e2e/cost-layers-flow.test.mjs
+  - apps/web/src/components/inventory/cost-layers.tsx
   - docs/INVENTORY.md
 
 ### CRM-001 — Provide native lightweight CRM functionality and integration APIs for external CRM systems

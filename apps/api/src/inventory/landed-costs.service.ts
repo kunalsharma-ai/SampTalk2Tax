@@ -3,6 +3,7 @@ import {
   allocateLandedCost,
   D,
   landedCostIssues,
+  landedCostLayerSplit,
   landedCostSplit,
   minorUnits,
   type LandedCostBasis,
@@ -18,6 +19,7 @@ import { nextCounter } from "../db/counters";
 import { holdLock } from "../db/locks";
 import { JournalsService } from "../journals/journals.service";
 import type { InventoryOrg } from "./inventory.service";
+import { CostLayersService } from "./cost-layers.service";
 
 export interface LandedCostInput {
   date: string;
@@ -47,6 +49,7 @@ export class LandedCostsService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly journals: JournalsService,
+    private readonly costing: CostLayersService,
   ) {}
 
   private invalid(issues: string[], code = "INVALID_LANDED_COST"): never {
@@ -176,7 +179,12 @@ export class LandedCostsService {
         if (s.share.isZero()) continue;
         const r = receipts.find((x) => x.id === s.key)!;
         const i = items.get(r.itemId)!;
-        const split = landedCostSplit(s.share, r.quantity, i.onHand, scale);
+        // FIFO and batch items (INV-010/013): the share stays in stock in proportion to what is left
+        // of the receipt's own layer; average items by what is on hand.
+        const split =
+          this.costing.methodOf(i) === "AVERAGE"
+            ? landedCostSplit(s.share, r.quantity, i.onHand, scale)
+            : landedCostLayerSplit(s.share, (await this.costing.layers(i)).find((l) => l.id === r.id) ?? null, scale);
         const n = `SM-${String(await nextCounter(tx, org.id, "doc:STOCK_MOVEMENT")).padStart(6, "0")}`;
         const label = `${n} landed cost ${batch} (${description}) on ${r.number}: ${i.code} ${i.name}`;
         const lines = [

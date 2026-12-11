@@ -23,10 +23,13 @@ import { Money } from "@/components/money";
 import { PageHeader } from "@/components/shell";
 import { api } from "@/lib/api";
 import { date } from "@/lib/format";
-import type {
-  InventoryAccounts,
-  StockItemDetail,
-  StockItemList,
+import {
+  COSTING_HELP,
+  COSTING_LABEL,
+  type CostingMethod,
+  type InventoryAccounts,
+  type StockItemDetail,
+  type StockItemList,
 } from "@/lib/inventory";
 import { useOrg } from "@/lib/org";
 
@@ -165,6 +168,7 @@ function NewItem({ orgId }: { orgId: string }) {
     reorderLevel: "",
     inventoryAccountId: "",
     cogsAccountId: "",
+    costingMethod: "AVERAGE",
   });
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) =>
     setF((x) => ({ ...x, [k]: e.target.value }));
@@ -181,6 +185,7 @@ function NewItem({ orgId }: { orgId: string }) {
           reorderLevel: f.reorderLevel || null,
           inventoryAccountId: inv,
           cogsAccountId: cogs,
+          costingMethod: f.costingMethod,
         },
       }),
     onSuccess: (i) => {
@@ -264,6 +269,24 @@ function NewItem({ orgId }: { orgId: string }) {
               value={f.reorderLevel}
               onChange={set("reorderLevel")}
             />
+          )}
+        </Field>
+        <Field
+          label="Costing method"
+          hint={COSTING_HELP[f.costingMethod as CostingMethod]}
+        >
+          {(p) => (
+            <Select
+              {...p}
+              value={f.costingMethod}
+              onChange={set("costingMethod")}
+            >
+              {(Object.keys(COSTING_LABEL) as CostingMethod[]).map((k) => (
+                <option key={k} value={k}>
+                  {COSTING_LABEL[k]}
+                </option>
+              ))}
+            </Select>
           )}
         </Field>
         <div className="md:col-span-3">
