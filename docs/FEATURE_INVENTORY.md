@@ -345,22 +345,22 @@ Part 11 · M2 · priority P2 · depends on: GL, WFLOW
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| PROC-001 |  | capability | Purchase requisitions | Not started |
-| PROC-002 |  | capability | Purchase requests | Not started |
-| PROC-003 |  | capability | RFQs | Not started |
-| PROC-004 |  | capability | Supplier quotations | Not started |
-| PROC-005 |  | capability | Quotation comparison | Not started |
-| PROC-006 |  | capability | Purchase orders | Not started |
-| PROC-007 |  | capability | Purchase contracts | Not started |
+| PROC-001 |  | capability | Purchase requisitions | Tested |
+| PROC-002 |  | capability | Purchase requests | Tested |
+| PROC-003 |  | capability | RFQs | Tested |
+| PROC-004 |  | capability | Supplier quotations | Tested |
+| PROC-005 |  | capability | Quotation comparison | Tested |
+| PROC-006 |  | capability | Purchase orders | Tested |
+| PROC-007 |  | capability | Purchase contracts | Tested |
 | PROC-008 |  | capability | Approval hierarchies | Not started |
 | PROC-009 |  | capability | Procurement budgets | Not started |
-| PROC-010 |  | capability | Goods receipts | Not started |
+| PROC-010 |  | capability | Goods receipts | Tested |
 | PROC-011 |  | capability | Service receipts | Not started |
 | PROC-012 |  | capability | Purchase returns | Not started |
-| PROC-013 |  | capability | Supplier scorecards | Not started |
-| PROC-014 |  | capability | Vendor onboarding | Not started |
+| PROC-013 |  | capability | Supplier scorecards | Tested |
+| PROC-014 |  | capability | Vendor onboarding | Tested |
 | PROC-015 |  | capability | Contract renewals | Not started |
-| PROC-016 |  | capability | Procurement analytics | Not started |
+| PROC-016 |  | capability | Procurement analytics | Tested |
 | PROC-017 |  | capability | Purchase commitments | Not started |
 | PROC-018 |  | capability | Spend categorization | Not started |
 | PROC-019 |  | capability | Procurement policy enforcement | Not started |
@@ -369,7 +369,7 @@ Part 11 · M2 · priority P2 · depends on: GL, WFLOW
 | PROC-022 | AI Procurement | capability | Quote comparison intelligence | Not started |
 | PROC-023 | AI Procurement | capability | Spend anomaly detection | Not started |
 | PROC-024 | AI Procurement | capability | Contract risk analysis | Not started |
-| PROC-025 | AI Procurement | capability | Supplier concentration risk | Not started |
+| PROC-025 | AI Procurement | capability | Supplier concentration risk | Tested |
 | PROC-026 | AI Procurement | capability | Procurement savings recommendations | Not started |
 | PROC-027 | AI Procurement | capability | Purchase demand forecasting | Not started |
 | PROC-028 | AI Procurement | capability | Duplicate procurement detection | Not started |

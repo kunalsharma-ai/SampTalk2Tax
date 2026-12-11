@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 386 |
+| Not started | 374 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 24 |
-| Tested | 879 |
+| Tested | 891 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -30,7 +30,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
 | Payroll and workforce finance | M3 | 34 | 20 | 14 |
-| Procurement and spend management | M2 | 30 | 30 | 0 |
+| Procurement and spend management | M2 | 30 | 18 | 12 |
 | Expense management | M2 | 27 | 0 | 27 |
 | Treasury management | M6 | 28 | 21 | 7 |
 | Financial planning and analysis | M4 | 35 | 22 | 13 |
@@ -3316,6 +3316,138 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Notes: Every rate is cited to its source in the engine and on the settings page, but the rules have not been reviewed by a payroll professional; that review is required before real use.
 - Evidence:
   - docs/PAYROLL_INDIA.md
+
+### PROC-001 — Purchase requisitions
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Purchase requisitions: ask to buy with lines, estimate, account and needed-by date; approved by someone other than the requester; ordered through an awarded quote.
+- Evidence:
+  - packages/accounting-engine/src/procurement.ts
+  - apps/api/src/procurement/requisitions.service.ts
+  - apps/api/test/requisitions.e2e.test.ts
+  - apps/web/e2e/requisitions-flow.test.mjs
+  - docs/PROCUREMENT.md
+  - apps/web/src/app/orgs/[orgId]/purchases/requisitions/page.tsx
+
+### PROC-002 — Purchase requests
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Purchase requests are the same record as requisitions (PROC-001): draft, submit, approve or reject with a note, cancel with a reason.
+- Evidence:
+  - packages/accounting-engine/src/procurement.ts
+  - apps/api/src/procurement/requisitions.service.ts
+  - apps/api/test/requisitions.e2e.test.ts
+  - apps/web/e2e/requisitions-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-003 — RFQs
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Requests for quotation: vendors picked per requisition with a reply-by date; emailed through the mailer and communication policy where the vendor has an address, recorded with the reason otherwise.
+- Evidence:
+  - packages/accounting-engine/src/procurement.ts
+  - apps/api/src/procurement/requisitions.service.ts
+  - apps/api/test/requisitions.e2e.test.ts
+  - apps/web/e2e/requisitions-flow.test.mjs
+  - docs/PROCUREMENT.md
+  - apps/web/src/app/orgs/[orgId]/purchases/requisitions/[requisitionId]/page.tsx
+
+### PROC-004 — Supplier quotations
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Supplier quotations recorded per vendor: unit price per line, delivery days, received and valid-until dates, reference; one per vendor; removable before the award.
+- Evidence:
+  - packages/accounting-engine/src/procurement.ts
+  - packages/accounting-engine/test/procurement.test.ts
+  - apps/api/src/procurement/requisitions.service.ts
+  - apps/api/test/requisitions.e2e.test.ts
+  - apps/web/e2e/requisitions-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-005 — Quotation comparison
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Quotation comparison: complete and valid first, then arrives in time, then lowest total, then shortest delivery; reasons, best price per line, difference from estimate; awarding another quote needs a reason and creates a draft purchase order.
+- Evidence:
+  - packages/accounting-engine/src/procurement.ts
+  - packages/accounting-engine/test/procurement.test.ts
+  - apps/api/test/requisitions.e2e.test.ts
+  - apps/web/e2e/requisitions-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-006 — Purchase orders
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Purchase orders are AP-015 (issue, receive, bill, match); requisition awards create draft orders.
+- Evidence:
+  - apps/api/test/purchase-orders.e2e.test.ts
+  - apps/web/e2e/purchase-orders-flow.test.mjs
+  - docs/PURCHASE_ORDERS_AND_MATCHING.md
+
+### PROC-007 — Purchase contracts
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Purchase contracts are vendor contracts (AP-032): prices, terms, spend cap, findings on bills.
+- Evidence:
+  - apps/api/test/vendor-contracts.e2e.test.ts
+  - apps/web/e2e/vendor-contracts-flow.test.mjs
+  - docs/VENDOR_CONTRACTS.md
+
+### PROC-010 — Goods receipts
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Goods receipts against purchase orders (AP-016), over-receipt refused, three-way match.
+- Evidence:
+  - apps/api/test/purchase-orders.e2e.test.ts
+  - apps/web/e2e/purchase-orders-flow.test.mjs
+  - docs/PURCHASE_ORDERS_AND_MATCHING.md
+
+### PROC-013 — Supplier scorecards
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Supplier scorecards are vendor performance grades.
+- Evidence:
+  - apps/api/test/vendor-performance.e2e.test.ts
+  - apps/web/e2e/vendor-performance-flow.test.mjs
+  - docs/VENDOR_PERFORMANCE.md
+
+### PROC-014 — Vendor onboarding
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Vendor onboarding with approval.
+- Evidence:
+  - apps/api/test/vendor-onboarding.e2e.test.ts
+  - apps/web/e2e/vendor-onboarding-flow.test.mjs
+  - docs/VENDOR_ONBOARDING.md
+
+### PROC-016 — Procurement analytics
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Procurement analytics are the vendor spend report (RPT-016).
+- Evidence:
+  - apps/api/test/vendor-spend.e2e.test.ts
+  - apps/web/e2e/vendor-spend-flow.test.mjs
+  - docs/VENDOR_SPEND.md
+
+### PROC-025 — Supplier concentration risk
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Supplier concentration risk is covered by financial dependencies (largest vendors share of purchases).
+- Evidence:
+  - apps/api/test/financial-dependencies.e2e.test.ts
+  - apps/web/e2e/financial-dependencies-flow.test.mjs
 
 ### EXP-001 — Build a Ramp-style modern expense experience while maintaining original design and implementation
 

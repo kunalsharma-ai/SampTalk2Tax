@@ -8890,9 +8890,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement.ts",
+        "apps/api/src/procurement/requisitions.service.ts",
+        "apps/api/test/requisitions.e2e.test.ts",
+        "apps/web/e2e/requisitions-flow.test.mjs",
+        "docs/PROCUREMENT.md",
+        "apps/web/src/app/orgs/[orgId]/purchases/requisitions/page.tsx"
+      ],
+      "notes": "Purchase requisitions: ask to buy with lines, estimate, account and needed-by date; approved by someone other than the requester; ordered through an awarded quote."
     },
     {
       "id": "PROC-002",
@@ -8915,9 +8922,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement.ts",
+        "apps/api/src/procurement/requisitions.service.ts",
+        "apps/api/test/requisitions.e2e.test.ts",
+        "apps/web/e2e/requisitions-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Purchase requests are the same record as requisitions (PROC-001): draft, submit, approve or reject with a note, cancel with a reason."
     },
     {
       "id": "PROC-003",
@@ -8940,9 +8953,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement.ts",
+        "apps/api/src/procurement/requisitions.service.ts",
+        "apps/api/test/requisitions.e2e.test.ts",
+        "apps/web/e2e/requisitions-flow.test.mjs",
+        "docs/PROCUREMENT.md",
+        "apps/web/src/app/orgs/[orgId]/purchases/requisitions/[requisitionId]/page.tsx"
+      ],
+      "notes": "Requests for quotation: vendors picked per requisition with a reply-by date; emailed through the mailer and communication policy where the vendor has an address, recorded with the reason otherwise."
     },
     {
       "id": "PROC-004",
@@ -8965,9 +8985,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement.ts",
+        "packages/accounting-engine/test/procurement.test.ts",
+        "apps/api/src/procurement/requisitions.service.ts",
+        "apps/api/test/requisitions.e2e.test.ts",
+        "apps/web/e2e/requisitions-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Supplier quotations recorded per vendor: unit price per line, delivery days, received and valid-until dates, reference; one per vendor; removable before the award."
     },
     {
       "id": "PROC-005",
@@ -8990,9 +9017,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement.ts",
+        "packages/accounting-engine/test/procurement.test.ts",
+        "apps/api/test/requisitions.e2e.test.ts",
+        "apps/web/e2e/requisitions-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Quotation comparison: complete and valid first, then arrives in time, then lowest total, then shortest delivery; reasons, best price per line, difference from estimate; awarding another quote needs a reason and creates a draft purchase order."
     },
     {
       "id": "PROC-006",
@@ -9015,9 +9048,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/purchase-orders.e2e.test.ts",
+        "apps/web/e2e/purchase-orders-flow.test.mjs",
+        "docs/PURCHASE_ORDERS_AND_MATCHING.md"
+      ],
+      "notes": "Purchase orders are AP-015 (issue, receive, bill, match); requisition awards create draft orders."
     },
     {
       "id": "PROC-007",
@@ -9040,9 +9077,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/vendor-contracts.e2e.test.ts",
+        "apps/web/e2e/vendor-contracts-flow.test.mjs",
+        "docs/VENDOR_CONTRACTS.md"
+      ],
+      "notes": "Purchase contracts are vendor contracts (AP-032): prices, terms, spend cap, findings on bills."
     },
     {
       "id": "PROC-008",
@@ -9115,9 +9156,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/purchase-orders.e2e.test.ts",
+        "apps/web/e2e/purchase-orders-flow.test.mjs",
+        "docs/PURCHASE_ORDERS_AND_MATCHING.md"
+      ],
+      "notes": "Goods receipts against purchase orders (AP-016), over-receipt refused, three-way match."
     },
     {
       "id": "PROC-011",
@@ -9190,9 +9235,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/vendor-performance.e2e.test.ts",
+        "apps/web/e2e/vendor-performance-flow.test.mjs",
+        "docs/VENDOR_PERFORMANCE.md"
+      ],
+      "notes": "Supplier scorecards are vendor performance grades."
     },
     {
       "id": "PROC-014",
@@ -9215,9 +9264,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/vendor-onboarding.e2e.test.ts",
+        "apps/web/e2e/vendor-onboarding-flow.test.mjs",
+        "docs/VENDOR_ONBOARDING.md"
+      ],
+      "notes": "Vendor onboarding with approval."
     },
     {
       "id": "PROC-015",
@@ -9265,9 +9318,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/vendor-spend.e2e.test.ts",
+        "apps/web/e2e/vendor-spend-flow.test.mjs",
+        "docs/VENDOR_SPEND.md"
+      ],
+      "notes": "Procurement analytics are the vendor spend report (RPT-016)."
     },
     {
       "id": "PROC-017",
@@ -9490,9 +9547,12 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/financial-dependencies.e2e.test.ts",
+        "apps/web/e2e/financial-dependencies-flow.test.mjs"
+      ],
+      "notes": "Supplier concentration risk is covered by financial dependencies (largest vendors share of purchases)."
     },
     {
       "id": "PROC-026",
