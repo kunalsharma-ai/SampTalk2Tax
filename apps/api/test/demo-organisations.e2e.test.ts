@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { DEMO_PROFILE_KEYS } from '@talk2tax/accounting-engine';
+import { addDays, DEMO_PROFILE_KEYS } from '@talk2tax/accounting-engine';
 import { bootApp, createOrg, Ctx, registerUser, TestUser, today } from './helpers';
 
 /**
@@ -247,8 +247,12 @@ describe('the demonstration group (DEMO-006)', () => {
     const items = (Array.isArray(ic) ? ic : ic.items) as { kind: string; description: string; from: { currency: string }; to: { currency: string } }[];
     expect(items.filter((x) => x.kind === 'CHARGE')).toHaveLength(6);
     expect(items.every((x) => x.description.includes('(synthetic)') && x.from.currency === 'EUR' && x.to.currency === 'USD')).toBe(true);
-    const from = `${T.slice(0, 4)}-01-01`;
-    const r = (await ctx.http().get(`${G}/report?from=${from}&to=${T}`).set(group.auth).expect(200)).body;
+    // The demo dates its rates in the group's own time zone, which can be a day behind India's
+    // late in the evening UTC: report up to the latest rate date rather than India's today.
+    const to = (detail.rates as { periodEnd: string }[]).map((x) => x.periodEnd).filter((d) => d <= T).sort().at(-1)!;
+    expect([T, addDays(T, -1)]).toContain(to);
+    const from = `${to.slice(0, 4)}-01-01`;
+    const r = (await ctx.http().get(`${G}/report?from=${from}&to=${to}`).set(group.auth).expect(200)).body;
     expect(r.balanced).toBe(true);
     expect(r.balanceSheet.balanced).toBe(true);
     const ledger = r.eliminations.filter((e: { source: string }) => e.source === 'LEDGER');

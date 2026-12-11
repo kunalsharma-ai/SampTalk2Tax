@@ -122,6 +122,17 @@ const PAY_INCLUDE = {
 type PayWithAll = Prisma.PaymentGetPayload<{ include: typeof PAY_INCLUDE }>;
 
 export type DocumentView = 'all' | 'draft' | 'open' | 'overdue' | 'paid' | 'void';
+/** Orders a document list can be shown in (DS-007). */
+export const DOCUMENT_SORTS = ['newest', 'oldest', 'total_desc', 'total_asc', 'due_soonest', 'number'] as const;
+export type DocumentSort = (typeof DOCUMENT_SORTS)[number];
+export interface DocumentListFilters {
+  search?: string;
+  from?: string;
+  to?: string;
+  minTotal?: string;
+  maxTotal?: string;
+  sort?: DocumentSort;
+}
 
 function requestHash(input: unknown): string {
   return createHash('sha256').update(JSON.stringify(input)).digest('hex');
@@ -151,7 +162,7 @@ export class DocumentsService {
 
   // ------------------------------------------------------------------ reads
 
-  async list(org: LedgerOrg, ledger: Ledger, q: { kind?: DocumentKind; view: DocumentView; contactId?: string; limit: number; offset: number }) {
+  async list(org: LedgerOrg, ledger: Ledger, q: { kind?: DocumentKind; view: DocumentView; contactId?: string; limit: number; offset: number } & DocumentListFilters) {
     const k = ledgerKinds(ledger);
     const kinds = q.kind ? [q.kind] : [k.charge, k.credit];
     this.assertKinds(ledger, kinds);
@@ -163,6 +174,7 @@ export class DocumentsService {
         ...(q.contactId ? { contactId: q.contactId } : {}),
         ...(q.view === 'draft' ? { status: 'DRAFT' } : q.view === 'void' ? { status: 'VOID' } : q.view === 'all' ? {} : { status: 'POSTED' }),
         ...(q.view === 'overdue' ? { dueDate: { lt: today }, kind: { in: kinds.filter((x) => x === 'INVOICE' || x === 'BILL') } } : {}),
+        ...(q.from || q.to ? { issueDate: { ...(q.from ? { gte: toDbDate(q.from) } : {}), ...(q.to ? { lte: toDbDate(q.to) } : {}) } } : {}),
       },
       select: { id: true, kind: true, status: true, number: true, debitNoteForId: true, contactId: true, issueDate: true, dueDate: true, reference: true, currency: true, exchangeRate: true, subtotal: true, taxTotal: true, total: true, createdAt: true },
     });
@@ -176,12 +188,33 @@ export class DocumentsService {
       if (a.creditDocumentId !== a.targetId) add(a.creditDocumentId, a.amount);
     }
     const usedOf = (id: string) => used.get(id) ?? new Prisma.Decimal(0);
-    const shown = docs.filter((d) => (q.view === 'open' || q.view === 'overdue' ? d.total.gt(usedOf(d.id)) : q.view === 'paid' ? d.total.eq(usedOf(d.id)) : true));
-    // As PostgreSQL ordered them: newest first, then number descending with drafts (no number) first, then newest created.
-    shown.sort((a, b) => b.issueDate.getTime() - a.issueDate.getTime() || (a.number === b.number ? 0 : a.number === null ? -1 : b.number === null ? 1 : a.number < b.number ? 1 : -1) || b.createdAt.getTime() - a.createdAt.getTime());
+    let shown = docs.filter((d) => (q.view === 'open' || q.view === 'overdue' ? d.total.gt(usedOf(d.id)) : q.view === 'paid' ? d.total.eq(usedOf(d.id)) : true));
+    if (q.minTotal) shown = shown.filter((d) => d.total.gte(q.minTotal!));
+    if (q.maxTotal) shown = shown.filter((d) => d.total.lte(q.maxTotal!));
+    const words = (q.search ?? '').toLowerCase().split(/\s+/).filter(Boolean).slice(0, 8);
+    const needNames = words.length ? [...new Set(shown.map((d) => d.contactId))] : [];
+    const allNames = new Map((needNames.length ? await this.prisma.contact.findMany({ where: { orgId: org.id, id: { in: needNames } }, select: { id: true, name: true } }) : []).map((c) => [c.id, c.name]));
+    if (words.length) {
+      shown = shown.filter((d) => {
+        const text = `${d.number ?? ''} ${d.reference ?? ''} ${allNames.get(d.contactId) ?? ''}`.toLowerCase();
+        return words.every((w) => text.includes(w));
+      });
+    }
+    // Default: as PostgreSQL ordered them: newest first, then number descending with drafts (no number) first, then newest created.
+    const byNewest = (a: (typeof docs)[number], b: (typeof docs)[number]) =>
+      b.issueDate.getTime() - a.issueDate.getTime() || (a.number === b.number ? 0 : a.number === null ? -1 : b.number === null ? 1 : a.number < b.number ? 1 : -1) || b.createdAt.getTime() - a.createdAt.getTime();
+    const sorts: Record<DocumentSort, (a: (typeof docs)[number], b: (typeof docs)[number]) => number> = {
+      newest: byNewest,
+      oldest: (a, b) => -byNewest(a, b),
+      total_desc: (a, b) => b.total.comparedTo(a.total) || byNewest(a, b),
+      total_asc: (a, b) => a.total.comparedTo(b.total) || byNewest(a, b),
+      due_soonest: (a, b) => (a.dueDate?.getTime() ?? Infinity) - (b.dueDate?.getTime() ?? Infinity) || byNewest(a, b), // not money
+      number: (a, b) => (a.number ?? '').localeCompare(b.number ?? '', 'en', { numeric: true }) || byNewest(a, b),
+    };
+    shown.sort(sorts[q.sort ?? 'newest']);
     const count = shown.length;
     const page = shown.slice(q.offset, q.offset + q.limit);
-    const names = new Map((page.length ? await this.prisma.contact.findMany({ where: { orgId: org.id, id: { in: [...new Set(page.map((d) => d.contactId))] } }, select: { id: true, name: true } }) : []).map((c) => [c.id, c.name]));
+    const names = words.length ? allNames : new Map((page.length ? await this.prisma.contact.findMany({ where: { orgId: org.id, id: { in: [...new Set(page.map((d) => d.contactId))] } }, select: { id: true, name: true } }) : []).map((c) => [c.id, c.name]));
     const rows = page.map((d) => ({
       id: d.id,
       kind: d.kind,
