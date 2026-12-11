@@ -91,6 +91,7 @@ export const hi: Record<string, string> = {
   'Reconciliation exceptions': 'मिलान अपवाद',
   'Bank cash forecast': 'बैंक नकदी पूर्वानुमान',
   'Bank feeds': 'बैंक फ़ीड',
+  'Bank connections': 'बैंक कनेक्शन',
   Treasury: 'ट्रेज़री',
   Loans: 'ऋण',
   'Fixed deposits': 'सावधि जमा',

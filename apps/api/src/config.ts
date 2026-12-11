@@ -192,6 +192,9 @@ const schema = z.object({
   PAYMENTS_RAZORPAY_API_URL: z.string().url().default('https://api.razorpay.com'),
   /** Seconds to wait for a payment gateway to answer. */
   PAYMENTS_TIMEOUT_SECONDS: z.coerce.number().int().min(1).max(120).default(20),
+  /** Banking data provider API (UX-013): GoCardless Bank Account Data. Tests point it at a stand-in. */
+  BANK_DATA_API_URL: z.string().url().default('https://bankaccountdata.gocardless.com/api/v2'),
+  BANK_DATA_TIMEOUT_SECONDS: z.coerce.number().int().min(1).max(120).default(20),
   /** How often renewals are issued and reminders sent (seconds); 0 turns the runner off. */
   BILLING_RUNNER_INTERVAL_SECONDS: z.coerce.number().int().min(0).max(86400).default(3600),
   /** How often customer contracts are billed as periods fall due (seconds); 0 turns the runner off. */

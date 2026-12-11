@@ -89,6 +89,8 @@ Three images: `talk2tax-migrate` (the release step, the MongoDB migrations), `ta
 | `SSO_DNS_SERVERS` | no | DNS servers for checking sign-in domains' TXT records, comma-separated host[:port]. Default: the system's |
 | `CLAMAV_URL` | recommended | A ClamAV daemon (clamd) as `tcp://host:3310`. Every upload is scanned before it is kept, and uploads are refused while it cannot answer. Empty: structural checks only |
 | `CLAMAV_TIMEOUT_SECONDS` | no | Longest a scan may take. Default 15 |
+| `BANK_DATA_API_URL` | no | The banking data provider's API for bank connections (UX-013). Default `https://bankaccountdata.gocardless.com/api/v2`. Each organisation enters its own provider keys in the app; tests point this at the local stand-in |
+| `BANK_DATA_TIMEOUT_SECONDS` | no | Seconds to wait for the banking data provider. Default 20 |
 | `PAYMENTS_TIMEOUT_SECONDS` | no | Seconds to wait for a payment gateway. Default 20 |
 | `PAYMENTS_STRIPE_API_URL`, `PAYMENTS_RAZORPAY_API_URL` | no | Tests and previews only: point the gateway clients at the local stand-in. Gateways themselves are set up in Platform admin → Payments |
 | `REGION_DIRECTORY` | no | JSON of the other regions and their web addresses, used to point people to an organisation's home region |

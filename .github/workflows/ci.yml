@@ -101,6 +101,9 @@ jobs:
           # (test-support/oidc-stand-in.mjs); domains are checked against that DNS server only.
           SSO_ALLOW_PRIVATE_NETWORKS: 'true'
           SSO_DNS_SERVERS: 127.0.0.1:4559
+          # The bank connections browser test runs a local stand-in for the GoCardless Bank Account
+          # Data API (test-support/bank-data-stand-in.mjs); nothing reaches GoCardless or a bank.
+          BANK_DATA_API_URL: http://127.0.0.1:4561
         run: |
           (cd apps/api && node dist/main.js > /tmp/api.log 2>&1 &)
           (cd apps/web && npx next start -p 3000 > /tmp/web.log 2>&1 &)

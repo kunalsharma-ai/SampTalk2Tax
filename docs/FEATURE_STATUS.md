@@ -8,12 +8,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 470 |
+| Not started | 469 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 22 |
 | Tested | 798 |
-| Integration pending | 14 |
+| Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
 | Production ready | 0 |
@@ -55,7 +55,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Internationalization | M8 | 16 | 0 | 16 |
 | Integration marketplace | M6 | 50 | 41 | 9 |
 | Security and enterprise governance | M1 | 38 | 0 | 38 |
-| User experience and onboarding | M1 | 22 | 2 | 20 |
+| User experience and onboarding | M1 | 22 | 1 | 21 |
 | Accounting data migration | M6 | 20 | 20 | 0 |
 | Subscription and monetization engine | M9 | 32 | 2 | 30 |
 | Platform super admin | M9 | 22 | 5 | 17 |
@@ -9302,6 +9302,21 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/import/page.tsx
   - apps/web/e2e/data-import-flow.test.mjs
   - docs/DATA_IMPORT.md
+
+### UX-013 — Connect banking providers
+
+- Module: User experience and onboarding
+- Status: **Integration pending**
+- Notes: Banking → Bank connections: the organisation's own GoCardless Bank Account Data keys (checked with the provider, sealed, rotatable), bank picker by country, consent link (90 days; details, balances, transactions), back from the bank the connection is checked, each account at the bank (last 4 digits only) feeds one of the organisation's bank accounts in the same currency, Get transactions pulls booked transactions into the account as unmatched lines with the bank-feed checks (never twice, nothing on or before the last reconciliation). Tested end to end against a local stand-in for the provider's API; waiting on real provider keys for a live check.
+- Evidence:
+  - packages/accounting-engine/src/bank-providers.ts
+  - packages/accounting-engine/test/bank-providers.test.ts
+  - apps/api/src/bank-providers/bank-providers.service.ts
+  - apps/api/src/bank-providers/gocardless-client.ts
+  - apps/api/test/bank-providers.e2e.test.ts
+  - apps/web/e2e/bank-connections-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/banking/connections/page.tsx
+  - docs/BANK_CONNECTIONS.md
 
 ### UX-014 — Configure tax settings
 
