@@ -156,6 +156,8 @@ export interface StockItemDetail extends StockItemSummary {
 }
 
 export interface InventoryAccounts {
+  /** New items' defaults, set by the industry configuration (INV-021). */
+  defaults: { costingMethod: CostingMethod; varianceAccountId: string | null };
   inventory: Choice[];
   cogs: Choice[];
   source: (Choice & { type: string })[];

@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 349 |
+| Not started | 348 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 24 |
-| Tested | 916 |
+| Tested | 917 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -39,7 +39,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
-| Inventory, manufacturing and service finance | M6 | 21 | 8 | 13 |
+| Inventory, manufacturing and service finance | M6 | 21 | 7 | 14 |
 | Project financial management | M6 | 33 | 33 | 0 |
 | CRM and finance integration | M6 | 13 | 2 | 11 |
 | Financial fraud and risk intelligence | M4 | 19 | 14 | 5 |
@@ -6099,6 +6099,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/cost-layers-flow.test.mjs
   - apps/web/src/components/inventory/cost-layers.tsx
   - docs/INVENTORY.md
+
+### INV-021 — Provide industry-specific configuration rather than forcing every company into the same workflow
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Per-industry starting configuration (11 industries): default costing method for new stock items, industry accounts added through the chart service (codes in use reported, not overwritten), modules on/off, workflow notes; applied part by part by owners/admins and audited.
+- Evidence:
+  - packages/accounting-engine/src/industry-configuration.ts
+  - packages/accounting-engine/test/industry-configuration.test.ts
+  - apps/api/src/industry-configuration/industry-configuration.service.ts
+  - apps/api/test/industry-configuration.e2e.test.ts
+  - apps/web/e2e/industry-configuration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/industry/page.tsx
+  - docs/INDUSTRY_CONFIGURATION.md
 
 ### CRM-001 — Provide native lightweight CRM functionality and integration APIs for external CRM systems
 
