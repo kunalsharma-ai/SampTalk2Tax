@@ -150,12 +150,23 @@ test('an owner finds a bill’s PDF and photo under Documents and reads them in 
   assert.ok(await viewer.getByRole('button', { name: 'Previous page' }).isDisabled());
   const width1 = await viewer.locator('canvas').evaluate((c) => c.getBoundingClientRect().width);
   assert.ok(width1 > 500, `page drawn at ${width1}px`);
-  // Something was drawn: the canvas is not blank white.
-  const inked = await viewer.locator('canvas').evaluate((c) => {
-    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
-    for (let i = 0; i < d.length; i += 4) if (d[i] < 128) return true;
-    return false;
-  });
+  // Something was drawn: the canvas is not blank white. pdf.js paints after the page is laid
+  // out, so wait for the ink rather than reading the canvas once.
+  const inked = await viewer
+    .locator('canvas')
+    .evaluate(
+      (c) =>
+        new Promise((resolve) => {
+          const until = Date.now() + 10_000;
+          const look = () => {
+            const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+            for (let i = 0; i < d.length; i += 4) if (d[i] < 128) return resolve(true);
+            if (Date.now() > until) return resolve(false);
+            setTimeout(look, 100);
+          };
+          look();
+        }),
+    );
   assert.ok(inked, 'the PDF text was drawn');
   await viewer.getByRole('button', { name: 'Next page' }).click();
   await viewer.getByRole('img', { name: 'Page 2' }).waitFor();
