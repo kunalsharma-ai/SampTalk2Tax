@@ -71,7 +71,9 @@ export interface StockMovementDoc {
   /** SM-000001, per organisation. */
   number: string;
   /** LANDED_COST (INV-009): freight, duty and the like added to a receipt's stock; no quantity. */
-  kind: "RECEIPT" | "ISSUE" | "WRITE_OFF" | "ADJUSTMENT" | "LANDED_COST";
+  kind: "RECEIPT" | "ISSUE" | "WRITE_OFF" | "ADJUSTMENT" | "LANDED_COST" | "CUSTOMER_RETURN" | "VENDOR_RETURN";
+  /** CUSTOMER_RETURN, VENDOR_RETURN (INV-006/007): the issue or receipt the goods are returned against. */
+  returnOf?: string | null;
   date: Date;
   /** Signed: more stock is positive. */
   quantity: string;
@@ -138,7 +140,7 @@ export const stockMovements = defineCollection<StockMovementDoc>({
     ],
     properties: {
       number: { bsonType: "string", pattern: "^SM-[0-9]{6}$" },
-      kind: { enum: ["RECEIPT", "ISSUE", "WRITE_OFF", "ADJUSTMENT", "LANDED_COST"] },
+      kind: { enum: ["RECEIPT", "ISSUE", "WRITE_OFF", "ADJUSTMENT", "LANDED_COST", "CUSTOMER_RETURN", "VENDOR_RETURN"] },
     },
   },
   indexes: [

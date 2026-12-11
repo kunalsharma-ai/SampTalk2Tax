@@ -707,8 +707,8 @@ Part 20 · M6 · priority P3 · depends on: GL, PROC
 | INV-003 |  | capability | Inventory adjustments | Tested |
 | INV-004 |  | capability | Warehouse accounting | Tested |
 | INV-005 |  | capability | Cost of goods sold | Tested |
-| INV-006 |  | capability | Purchase returns | Not started |
-| INV-007 |  | capability | Sales returns | Not started |
+| INV-006 |  | capability | Purchase returns | Tested |
+| INV-007 |  | capability | Sales returns | Tested |
 | INV-008 |  | capability | Inventory write-offs | Tested |
 | INV-009 |  | capability | Landed costs | Tested |
 | INV-010 |  | capability | Batch costing | Not started |

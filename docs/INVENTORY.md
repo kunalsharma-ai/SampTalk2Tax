@@ -92,3 +92,22 @@ amount exactly.
   lists receipts of the last 120 days with what was already added to each.
 Rules: `packages/accounting-engine/src/landed-costs.ts`; migration 20270401100000 lets stock
 movements be landed costs.
+
+## Stock returns (INV-006, INV-007)
+
+Returns are recorded on the item's page against the movement they belong to
+(`POST /inventory/items/:id/returns`, `kind` CUSTOMER or VENDOR, `movementId`).
+
+- **Customer return** (INV-007), against an issue: the goods come back at the unit cost they were
+  issued at, reversing that cost of sales (Dr inventory, Cr the issue's cost of sales account).
+- **Return to the vendor** (INV-006), against a receipt: the goods leave at the unit cost they came
+  in at, reducing what is owed (Dr the receipt's payable, Cr inventory). When the return takes out
+  the last of the stock, all its remaining value leaves with it and the difference from the
+  receipt cost goes to cost of sales, so no value is left on an empty item.
+- No more can be returned than the original movement less earlier returns; a vendor return cannot
+  take out more than is on hand (in the warehouse it leaves from). Returns take the original
+  movement's warehouse unless another is given.
+- A return is a movement like any other: it posts its journal and can be reversed while it is the
+  latest; a reversed return no longer counts against the original.
+Purchase-order returns with vendor credits are PROC-012 (docs/PROCUREMENT.md); this records the
+stock side. Rules: `packages/accounting-engine/src/stock-returns.ts`; migration 20270402100000.

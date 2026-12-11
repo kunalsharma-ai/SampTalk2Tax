@@ -17698,9 +17698,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/stock-returns.ts",
+        "packages/accounting-engine/test/stock-returns.test.ts",
+        "apps/api/src/inventory/stock-returns.service.ts",
+        "apps/api/test/stock-returns.e2e.test.ts",
+        "apps/web/e2e/stock-returns-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Stock returned to the vendor against its receipt, at the received cost (Dr payable, Cr inventory); the last stock takes all its value. Purchase-order returns with vendor credits are PROC-012."
     },
     {
       "id": "INV-007",
@@ -17723,9 +17730,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/stock-returns.ts",
+        "packages/accounting-engine/test/stock-returns.test.ts",
+        "apps/api/src/inventory/stock-returns.service.ts",
+        "apps/api/test/stock-returns.e2e.test.ts",
+        "apps/web/e2e/stock-returns-flow.test.mjs",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Customer returns against the issue they were sold on, back into stock at the issued cost (Dr inventory, Cr cost of sales)."
     },
     {
       "id": "INV-008",

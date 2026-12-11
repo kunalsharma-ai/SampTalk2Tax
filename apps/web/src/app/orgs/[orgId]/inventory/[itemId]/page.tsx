@@ -18,6 +18,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { ErrorAlert } from "@/components/budgets/error-alert";
+import { StockReturnCard } from "@/components/inventory/stock-return";
 import { useWarehouses, WarehouseStockCard } from "@/components/inventory/warehouse-stock";
 import { Money } from "@/components/money";
 import { PageHeader } from "@/components/shell";
@@ -120,6 +121,15 @@ export default function StockItemPage() {
               />
             ) : null}
           </div>
+          {i.can.move && i.status === "ACTIVE" ? (
+            <StockReturnCard
+              i={i}
+              orgId={orgId}
+              onDone={async () => {
+                await qc.invalidateQueries({ queryKey: key });
+              }}
+            />
+          ) : null}
           <WarehouseStockCard
             i={i}
             orgId={orgId}

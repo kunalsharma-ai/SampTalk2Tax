@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 407 |
+| Not started | 405 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 15 |
-| Tested | 867 |
+| Tested | 869 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -39,7 +39,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
-| Inventory, manufacturing and service finance | M6 | 21 | 13 | 8 |
+| Inventory, manufacturing and service finance | M6 | 21 | 11 | 10 |
 | Project financial management | M6 | 33 | 33 | 0 |
 | CRM and finance integration | M6 | 13 | 2 | 11 |
 | Financial fraud and risk intelligence | M4 | 19 | 14 | 5 |
@@ -5602,6 +5602,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/src/inventory/inventory.service.ts
   - apps/api/test/inventory.e2e.test.ts
   - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
+
+### INV-006 — Purchase returns
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Stock returned to the vendor against its receipt, at the received cost (Dr payable, Cr inventory); the last stock takes all its value. Purchase-order returns with vendor credits are PROC-012.
+- Evidence:
+  - packages/accounting-engine/src/stock-returns.ts
+  - packages/accounting-engine/test/stock-returns.test.ts
+  - apps/api/src/inventory/stock-returns.service.ts
+  - apps/api/test/stock-returns.e2e.test.ts
+  - apps/web/e2e/stock-returns-flow.test.mjs
+  - docs/INVENTORY.md
+
+### INV-007 — Sales returns
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Customer returns against the issue they were sold on, back into stock at the issued cost (Dr inventory, Cr cost of sales).
+- Evidence:
+  - packages/accounting-engine/src/stock-returns.ts
+  - packages/accounting-engine/test/stock-returns.test.ts
+  - apps/api/src/inventory/stock-returns.service.ts
+  - apps/api/test/stock-returns.e2e.test.ts
+  - apps/web/e2e/stock-returns-flow.test.mjs
   - docs/INVENTORY.md
 
 ### INV-008 — Inventory write-offs
