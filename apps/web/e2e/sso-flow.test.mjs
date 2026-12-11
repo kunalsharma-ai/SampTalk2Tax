@@ -88,7 +88,7 @@ test('an owner sets up single sign-on and a colleague signs in with it', async (
   assert.equal(await colleague.getByLabel('Email').inputValue(), `meera@${domain}`);
   await colleague.getByRole('button', { name: 'Sign in' }).click();
   await colleague.waitForURL(orgUrl);
-  await colleague.locator('option:checked', { hasText: 'E2E SSO Co' }).waitFor({ state: 'attached' });
+  await colleague.getByRole('button', { name: /^Organisation: E2E SSO Co/ }).waitFor();
   assert.equal(idp.tokens.at(-1).email, `meera@${domain}`);
 
   await owner.goto(`${orgUrl}/members`);
