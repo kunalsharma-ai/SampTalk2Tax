@@ -53,6 +53,8 @@ import { FinancialLandscapeService } from './financial-visuals/financial-landsca
 import { RevenueGlobeService } from './financial-visuals/revenue-globe.service';
 import { DemoOrganisationsService } from './demo-organisations/demo-organisations.service';
 import { ModulesController } from './modules/modules.controller';
+import { IndustryConfigurationController } from './industry-configuration/industry-configuration.controller';
+import { IndustryConfigurationService } from './industry-configuration/industry-configuration.service';
 import { ReminderSequencesController } from './reminder-sequences/reminder-sequences.controller';
 import { ReminderSequencesRunnerService } from './reminder-sequences/reminder-sequences-runner.service';
 import { ReminderSequencesService } from './reminder-sequences/reminder-sequences.service';
@@ -544,6 +546,7 @@ export class AppModule {
         DemoOrganisationsController,
         DemoOrganisationSummaryController,
         ModulesController,
+        IndustryConfigurationController,
         ReminderSequencesController,
         CisController,
         RoleDashboardsController,
@@ -769,6 +772,7 @@ export class AppModule {
         RevenueGlobeService,
         DemoOrganisationsService,
         ModulesService,
+        IndustryConfigurationService,
         ReminderSequencesService,
         CisService,
         ReminderSequencesRunnerService,

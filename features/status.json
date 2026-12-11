@@ -12282,6 +12282,19 @@
         "docs/INVENTORY.md"
       ],
       "notes": "Standard costing: stock carried at standard; receipts post purchase price variance to the item's variance account; issues at standard; revising the standard revalues stock on hand (reversible); landed costs and vendor/customer return differences go to the variance account; variance totals on the item page."
+    },
+    "INV-021": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/industry-configuration.ts",
+        "packages/accounting-engine/test/industry-configuration.test.ts",
+        "apps/api/src/industry-configuration/industry-configuration.service.ts",
+        "apps/api/test/industry-configuration.e2e.test.ts",
+        "apps/web/e2e/industry-configuration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/industry/page.tsx",
+        "docs/INDUSTRY_CONFIGURATION.md"
+      ],
+      "notes": "Per-industry starting configuration (11 industries): default costing method for new stock items, industry accounts added through the chart service (codes in use reported, not overwritten), modules on/off, workflow notes; applied part by part by owners/admins and audited."
     }
   }
 }

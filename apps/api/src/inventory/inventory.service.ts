@@ -38,6 +38,7 @@ import {
   warehouses,
 } from "../db/collections/inventory";
 import { nextCounter } from "../db/counters";
+import { inventorySettings } from "../db/collections/inventory-settings";
 import { lineSums, postedBetween } from "../db/ledger-queries";
 import { holdLock } from "../db/locks";
 import { WarehousesService } from "./warehouses.service";
@@ -208,13 +209,17 @@ export class InventoryService {
     if (!name) errors.push("Give the item a name");
     if (!unit) errors.push("Give the unit it is counted in, such as pcs or kg");
     const reorderLevel = this.reorder(input.reorderLevel, errors);
-    const costingMethod = input.costingMethod ?? "AVERAGE";
+    // Without a choice, the organisation's default (set by its industry configuration, INV-021).
+    const defaults = input.costingMethod
+      ? null
+      : await this.store.collection(inventorySettings).findOne({});
+    const costingMethod = input.costingMethod ?? defaults?.defaultCostingMethod ?? "AVERAGE";
     if (!(COSTING_METHODS as readonly string[]).includes(costingMethod))
       errors.push("Choose average, FIFO, batch or standard costing");
     const standard = await this.standardSetup(
       costingMethod,
       input.standardCost,
-      input.varianceAccountId,
+      input.varianceAccountId ?? defaults?.defaultVarianceAccountId,
       this.scale(org),
       errors,
     );
@@ -1107,7 +1112,13 @@ export class InventoryService {
           type: a.type,
           subtype: a.subtype,
         }));
+    const settings = await this.store.collection(inventorySettings).findOne({});
     return {
+      /** New items' defaults (INV-021). */
+      defaults: {
+        costingMethod: settings?.defaultCostingMethod ?? "AVERAGE",
+        varianceAccountId: settings?.defaultVarianceAccountId ?? null,
+      },
       inventory: pick(RULES.inventory),
       cogs: pick(RULES.cogs),
       source: pick(RULES.source),

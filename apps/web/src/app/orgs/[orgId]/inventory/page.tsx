@@ -168,7 +168,7 @@ function NewItem({ orgId }: { orgId: string }) {
     reorderLevel: "",
     inventoryAccountId: "",
     cogsAccountId: "",
-    costingMethod: "AVERAGE",
+    costingMethod: "",
     standardCost: "",
     varianceAccountId: "",
   });
@@ -177,7 +177,12 @@ function NewItem({ orgId }: { orgId: string }) {
   const inv = f.inventoryAccountId || accounts.data?.inventory[0]?.id || "";
   const cogs = f.cogsAccountId || accounts.data?.cogs[0]?.id || "";
   const expense = accounts.data?.expense ?? [];
-  const variance = f.varianceAccountId || (expense.find((a) => /variance/i.test(a.name)) ?? expense[0])?.id || "";
+  const method = (f.costingMethod || accounts.data?.defaults.costingMethod || "AVERAGE") as CostingMethod;
+  const variance =
+    f.varianceAccountId ||
+    accounts.data?.defaults.varianceAccountId ||
+    (expense.find((a) => /variance/i.test(a.name)) ?? expense[0])?.id ||
+    "";
   const m = useMutation({
     mutationFn: () =>
       api<StockItemDetail>(`/v1/orgs/${orgId}/inventory/items`, {
@@ -189,8 +194,8 @@ function NewItem({ orgId }: { orgId: string }) {
           reorderLevel: f.reorderLevel || null,
           inventoryAccountId: inv,
           cogsAccountId: cogs,
-          costingMethod: f.costingMethod,
-          ...(f.costingMethod === "STANDARD"
+          costingMethod: method,
+          ...(method === "STANDARD"
             ? { standardCost: f.standardCost.trim() || null, varianceAccountId: variance || null }
             : {}),
         },
@@ -280,12 +285,12 @@ function NewItem({ orgId }: { orgId: string }) {
         </Field>
         <Field
           label="Costing method"
-          hint={COSTING_HELP[f.costingMethod as CostingMethod]}
+          hint={COSTING_HELP[method]}
         >
           {(p) => (
             <Select
               {...p}
-              value={f.costingMethod}
+              value={method}
               onChange={set("costingMethod")}
             >
               {(Object.keys(COSTING_LABEL) as CostingMethod[]).map((k) => (
@@ -296,7 +301,7 @@ function NewItem({ orgId }: { orgId: string }) {
             </Select>
           )}
         </Field>
-        {f.costingMethod === "STANDARD" ? (
+        {method === "STANDARD" ? (
           <>
             <Field label="Standard cost per unit">
               {(p) => <Input {...p} inputMode="decimal" value={f.standardCost} onChange={set("standardCost")} required />}

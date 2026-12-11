@@ -722,7 +722,7 @@ Part 20 · M6 · priority P3 · depends on: GL, PROC
 | INV-018 |  | capability | Service costing | Not started |
 | INV-019 |  | capability | Project costing | Not started |
 | INV-020 |  | capability | Contract costing | Not started |
-| INV-021 |  | rule | Provide industry-specific configuration rather than forcing every company into the same workflow | Not started |
+| INV-021 |  | rule | Provide industry-specific configuration rather than forcing every company into the same workflow | Tested |
 
 ## Project financial management
 
