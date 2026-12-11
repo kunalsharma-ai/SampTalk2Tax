@@ -105,6 +105,16 @@ export const ALLOWED = [
     why: "the live sign while the assistant is listening",
   },
   {
+    path: "apps/web/src/app/orgs/[orgId]/automations/[workflowId]/page.tsx",
+    rule: "endless-motion",
+    why: "the live sign on a workflow step that is waiting to run",
+  },
+  {
+    path: "packages/ui/src/ai.tsx",
+    rule: "endless-motion",
+    why: "the live sign while an AI agent is working; it stops when the agent is idle",
+  },
+  {
     path: "apps/web/src/app/(auth)/layout.tsx",
     rule: "gradient-text",
     why: "the Talk2Tax name on the sign-in pages, in the logo gradient",

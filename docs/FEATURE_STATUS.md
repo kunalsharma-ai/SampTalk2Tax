@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 350 |
+| Not started | 349 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 24 |
-| Tested | 915 |
+| Tested | 916 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -39,7 +39,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
-| Inventory, manufacturing and service finance | M6 | 21 | 9 | 12 |
+| Inventory, manufacturing and service finance | M6 | 21 | 8 | 13 |
 | Project financial management | M6 | 33 | 33 | 0 |
 | CRM and finance integration | M6 | 13 | 2 | 11 |
 | Financial fraud and risk intelligence | M4 | 19 | 14 | 5 |
@@ -6057,6 +6057,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/cost-layers.e2e.test.ts
   - apps/web/e2e/cost-layers-flow.test.mjs
   - apps/web/src/components/inventory/cost-layers.tsx
+  - docs/INVENTORY.md
+
+### INV-011 — Standard costing
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Standard costing: stock carried at standard; receipts post purchase price variance to the item's variance account; issues at standard; revising the standard revalues stock on hand (reversible); landed costs and vendor/customer return differences go to the variance account; variance totals on the item page.
+- Evidence:
+  - packages/accounting-engine/src/standard-costing.ts
+  - packages/accounting-engine/test/standard-costing.test.ts
+  - apps/api/src/inventory/inventory.service.ts
+  - apps/api/test/standard-costing.e2e.test.ts
+  - apps/web/e2e/standard-costing-flow.test.mjs
+  - apps/web/src/components/inventory/standard-cost.tsx
   - docs/INVENTORY.md
 
 ### INV-012 — Weighted average costing

@@ -7,6 +7,11 @@ import {
   COSTING_METHODS,
   costingMethodChangeIssues,
   drawFromLayers,
+  standardCostIssues,
+  standardOutflow,
+  standardReceipt,
+  standardRevaluation,
+  varianceSummary,
   type CostingMethod,
   type LayerDraw,
   D,
@@ -52,8 +57,11 @@ export interface StockItemInput {
   inventoryAccountId: string;
   cogsAccountId: string;
   reorderLevel?: string | null;
-  /** INV-010/013: AVERAGE (default), FIFO or BATCH. */
+  /** INV-010/011/013: AVERAGE (default), FIFO, BATCH or STANDARD. */
   costingMethod?: CostingMethod;
+  /** STANDARD: the cost of one unit, and the expense account variances go to. */
+  standardCost?: string | null;
+  varianceAccountId?: string | null;
 }
 
 export interface StockItemChange {
@@ -64,6 +72,9 @@ export interface StockItemChange {
   status?: "ACTIVE" | "ARCHIVED";
   /** Only while nothing is on hand. */
   costingMethod?: CostingMethod;
+  /** STANDARD: set here only while nothing is on hand; with stock, revise it (a revaluation). */
+  standardCost?: string | null;
+  varianceAccountId?: string | null;
 }
 
 export interface MovementInput {
@@ -105,6 +116,9 @@ const KIND_LABEL: Record<StockMovementKind, string> = {
   WRITE_OFF: "Write-off",
   ADJUSTMENT: "Stock count",
 };
+
+/** STANDARD items (INV-011): the standard cost and a usable variance account, or the problems. */
+type StandardSetup = { standardCost: string | null; varianceAccountId: string | null };
 
 /**
  * Inventory finance (NAV-025, INV-001/002/003/005/008/012). Stock items are valued at weighted
@@ -196,7 +210,14 @@ export class InventoryService {
     const reorderLevel = this.reorder(input.reorderLevel, errors);
     const costingMethod = input.costingMethod ?? "AVERAGE";
     if (!(COSTING_METHODS as readonly string[]).includes(costingMethod))
-      errors.push("Choose average, FIFO or batch costing");
+      errors.push("Choose average, FIFO, batch or standard costing");
+    const standard = await this.standardSetup(
+      costingMethod,
+      input.standardCost,
+      input.varianceAccountId,
+      this.scale(org),
+      errors,
+    );
     const chart = await this.chart([
       input.inventoryAccountId,
       input.cogsAccountId,
@@ -236,6 +257,7 @@ export class InventoryService {
           lastMovementDate: null,
           costingMethod,
           costingSince: null,
+          ...standard,
           createdById: actorId,
           createdAt: now,
           updatedAt: now,
@@ -258,6 +280,7 @@ export class InventoryService {
       cogsAccountId: input.cogsAccountId,
       reorderLevel,
       costingMethod,
+      ...standard,
     });
     return this.getItem(org, id);
   }
@@ -306,6 +329,35 @@ export class InventoryService {
         set.costingMethod = input.costingMethod;
         set.costingSince = new Date();
       }
+    }
+    const method = set.costingMethod ?? this.costing.methodOf(item);
+    if (
+      method === "STANDARD" &&
+      (set.costingMethod === "STANDARD" ||
+        input.standardCost !== undefined ||
+        input.varianceAccountId !== undefined)
+    ) {
+      if (
+        input.standardCost !== undefined &&
+        !new D(item.onHand).isZero() &&
+        (input.standardCost ?? "") !== (item.standardCost ?? "")
+      )
+        errors.push(
+          "Stock is on hand: revise the standard cost instead, which revalues it",
+        );
+      else
+        Object.assign(
+          set,
+          await this.standardSetup(
+            method,
+            input.standardCost !== undefined ? input.standardCost : item.standardCost,
+            input.varianceAccountId !== undefined
+              ? input.varianceAccountId
+              : item.varianceAccountId,
+            this.scale(org),
+            errors,
+          ),
+        );
     }
     if (input.status !== undefined) {
       if (input.status === "ARCHIVED" && !new D(item.onHand).isZero())
@@ -413,11 +465,39 @@ export class InventoryService {
       }
       if (batch && method === "AVERAGE")
         errors.push("This item is costed at average cost; batches are kept only for batch-costed items");
+      if (batch && method === "STANDARD")
+        errors.push("This item is costed at standard cost; batches are kept only for batch-costed items");
       if (errors.length) this.invalid(errors);
 
-      const r = applyStockMovement(item, applied, scale);
+      // Standard items (INV-011): stock moves at the standard cost; a receipt's price difference
+      // is a purchase price variance.
+      const std = method === "STANDARD" ? new D(item.standardCost ?? "0") : null;
+      const r = applyStockMovement(
+        item,
+        std && input.kind === "ADJUSTMENT" ? { ...applied, unitCost: std.toFixed() } : applied,
+        scale,
+      );
+      let variance: InstanceType<typeof D> | null = null;
+      let paidUnitCost: string | null = null;
+      if (std) {
+        if (input.kind === "RECEIPT") {
+          const sr = standardReceipt(r.quantity.toFixed(), input.unitCost!.trim(), std.toFixed(), scale);
+          paidUnitCost = new D(input.unitCost!.trim()).toFixed();
+          r.value = sr.stock;
+          variance = sr.variance;
+        } else if (r.quantity.lt(0)) {
+          r.value = standardOutflow(item, r.quantity.negated().toFixed(), std.toFixed(), scale).negated();
+        } else {
+          r.value = std.times(r.quantity).toDecimalPlaces(scale);
+        }
+        r.unitCost = std;
+        r.after = {
+          onHand: new D(item.onHand).plus(r.quantity),
+          value: new D(item.value).plus(r.value),
+        };
+      }
       let draws: LayerDraw[] | null = null;
-      if (method !== "AVERAGE" && r.quantity.lt(0)) {
+      if ((method === "FIFO" || method === "BATCH") && r.quantity.lt(0)) {
         const d = drawFromLayers(
           await this.costing.layers(item),
           r.quantity.negated().toFixed(),
@@ -451,6 +531,15 @@ export class InventoryService {
             : label,
         };
         const up = r.value.gt(0);
+        const paid = variance ? r.value.plus(variance).toFixed(scale) : abs;
+        const varianceLines =
+          variance && !variance.isZero()
+            ? [
+                variance.gt(0)
+                  ? { accountId: item.varianceAccountId!, debit: variance.toFixed(scale), description: `${label}: paid above standard` }
+                  : { accountId: item.varianceAccountId!, credit: variance.negated().toFixed(scale), description: `${label}: paid below standard` },
+              ]
+            : [];
         entry = await this.journals.postSystemEntry(
           tx,
           org,
@@ -463,7 +552,8 @@ export class InventoryService {
             lines: up
               ? [
                   { ...inventorySide, debit: abs },
-                  { ...counterSide, credit: abs },
+                  ...varianceLines,
+                  { ...counterSide, credit: paid },
                 ]
               : [
                   { ...counterSide, debit: abs },
@@ -512,8 +602,10 @@ export class InventoryService {
           valueAfter: after.value,
           counterAccountId: counterId!,
           warehouseId: wh?.id ?? null,
-          batch: method === "AVERAGE" ? null : batch,
+          batch: method === "FIFO" || method === "BATCH" ? batch : null,
           draws,
+          variance: variance ? variance.toFixed(scale) : null,
+          paidUnitCost,
           reference: input.reference?.trim() || null,
           note: input.note?.trim() || null,
           entryId: entry?.id ?? null,
@@ -541,13 +633,144 @@ export class InventoryService {
           valueAfter: after.value,
           entryNumber: entry?.entryNumber ?? null,
           warehouse: wh?.code ?? null,
-          batch: method === "AVERAGE" ? null : batch,
+          batch: method === "FIFO" || method === "BATCH" ? batch : null,
           draws,
+          variance: variance ? variance.toFixed(scale) : null,
         },
       });
       return { movementId, number: n };
     });
     return { ...result, item: await this.getItem(org, id) };
+  }
+
+  /** Checks the standard cost and variance account of a standard-costed item (INV-011). */
+  private async standardSetup(
+    method: string,
+    standardCost: string | null | undefined,
+    varianceAccountId: string | null | undefined,
+    scale: number,
+    errors: string[],
+  ): Promise<StandardSetup> {
+    if (method !== "STANDARD") return { standardCost: null, varianceAccountId: null };
+    const issues = standardCostIssues(standardCost, scale);
+    errors.push(...issues);
+    if (!varianceAccountId)
+      errors.push("Choose the expense account purchase price variances go to");
+    else
+      this.check(
+        await this.chart([varianceAccountId]),
+        varianceAccountId,
+        RULES.expense,
+        "Post variances to an expense account",
+        errors,
+      );
+    return {
+      standardCost: issues.length ? null : new D(standardCost!.trim()).toFixed(),
+      varianceAccountId: varianceAccountId ?? null,
+    };
+  }
+
+  /**
+   * Revises the standard cost of a standard-costed item (INV-011). Stock on hand is revalued to
+   * the new standard: a revaluation movement posts the change against the variance account.
+   */
+  async reviseStandard(
+    org: InventoryOrg,
+    actorId: string,
+    id: string,
+    input: { standardCost: string; date: string; reason: string },
+  ) {
+    const scale = this.scale(org);
+    const reason = input.reason?.trim();
+    await this.prisma.$transaction(async (tx) => {
+      await holdLock(`stock:${id}`);
+      const item = await this.find(id);
+      if (this.costing.methodOf(item) !== "STANDARD")
+        this.invalid(["This item is not costed at standard"], "NOT_STANDARD");
+      const errors = standardCostIssues(input.standardCost, scale);
+      if (!reason) errors.push("Say why the standard cost is changing");
+      if (input.date > todayIso()) errors.push("A revision cannot be dated in the future");
+      const last = item.lastMovementDate ? fromDbDate(item.lastMovementDate) : null;
+      if (last && input.date < last)
+        errors.push(`The latest movement on this item is dated ${last}; date the revision on or after it`);
+      if (!errors.length && new D(input.standardCost.trim()).eq(item.standardCost ?? "0"))
+        errors.push("That is already the standard cost");
+      if (errors.length) this.invalid(errors);
+      const to = new D(input.standardCost.trim()).toFixed();
+      const from = new D(item.standardCost ?? "0").toFixed();
+      const rv = standardRevaluation(item, to, scale);
+      let movement: { id: string; number: string } | null = null;
+      if (!new D(item.onHand).isZero()) {
+        const n = `SM-${String(await nextCounter(tx, org.id, "doc:STOCK_MOVEMENT")).padStart(6, "0")}`;
+        const label = `${n} standard cost ${from} to ${to}: ${item.code} ${item.name}`;
+        const amt = rv.change.abs().toFixed(scale);
+        const entry = rv.change.isZero()
+          ? null
+          : await this.journals.postSystemEntry(tx, org, { id: actorId }, {
+              date: input.date,
+              source: "INVENTORY",
+              memo: `${label} (${reason})`,
+              reference: n,
+              lines: rv.change.gt(0)
+                ? [
+                    { accountId: item.inventoryAccountId, debit: amt, description: `${item.onHand} ${item.unit} ${item.code} revalued` },
+                    { accountId: item.varianceAccountId!, credit: amt, description: label },
+                  ]
+                : [
+                    { accountId: item.varianceAccountId!, debit: amt, description: label },
+                    { accountId: item.inventoryAccountId, credit: amt, description: `${item.onHand} ${item.unit} ${item.code} revalued` },
+                  ],
+            });
+        const m = await this.store.collection(stockMovements).insertOne({
+          orgId: org.id,
+          itemId: id,
+          number: n,
+          kind: "REVALUATION",
+          date: toDbDate(input.date),
+          quantity: "0",
+          unitCost: new D(to).toFixed(Math.max(scale, 4)),
+          value: rv.change.toFixed(scale),
+          counted: null,
+          onHandAfter: new D(item.onHand).toFixed(),
+          valueAfter: rv.value.toFixed(scale),
+          counterAccountId: item.varianceAccountId!,
+          variance: rv.change.negated().toFixed(scale),
+          revaluation: { from, to, reason: reason! },
+          warehouseId: null,
+          reference: null,
+          note: reason!,
+          entryId: entry?.id ?? null,
+          reversedAt: null,
+          reversedOn: null,
+          reversalEntryId: null,
+          createdById: actorId,
+          createdAt: new Date(),
+        });
+        movement = { id: m.id, number: n };
+      }
+      const updated = await this.store.collection(stockItems).updateOne(
+        { id, updatedAt: item.updatedAt },
+        {
+          $set: {
+            standardCost: to,
+            value: rv.value.toFixed(scale),
+            ...(movement ? { lastMovementDate: toDbDate(input.date) } : {}),
+            updatedAt: new Date(),
+          },
+        },
+      );
+      if (!updated.matched)
+        throw new DomainError("STOCK_CHANGED", "The item changed while this was being recorded; try again", HttpStatus.CONFLICT);
+      await this.audit.append(tx, {
+        orgId: org.id,
+        actorId,
+        action: "stock_item.standard_revised",
+        entityType: "stock_item",
+        entityId: id,
+        data: { from, to, reason, date: input.date, change: rv.change.toFixed(scale), movement: movement?.number ?? null },
+      });
+    });
+    return this.getItem(org, id);
   }
 
   /** Reverses the item's latest movement: the journal is reversed and the item goes back to where it was. */
@@ -618,6 +841,9 @@ export class InventoryService {
             $set: {
               onHand: back.onHand.toFixed(),
               value: back.value.toFixed(this.scale(org)),
+              ...(m.kind === "REVALUATION" && m.revaluation
+                ? { standardCost: m.revaluation.from }
+                : {}),
               lastMovementDate: prev ? prev.date : null,
               updatedAt: new Date(),
             },
@@ -674,6 +900,8 @@ export class InventoryService {
         i.reorderLevel != null && new D(i.onHand).lte(i.reorderLevel),
       status: i.status,
       costingMethod: this.costing.methodOf(i),
+      standardCost: i.standardCost ?? null,
+      varianceAccountId: i.varianceAccountId ?? null,
       inventoryAccountId: i.inventoryAccountId,
       cogsAccountId: i.cogsAccountId,
       lastMovementDate: i.lastMovementDate
@@ -691,6 +919,7 @@ export class InventoryService {
     const chart = await this.chart([
       i.inventoryAccountId,
       i.cogsAccountId,
+      i.varianceAccountId,
       ...moves.map((m) => m.counterAccountId),
     ]);
     const names = await this.names(moves.map((m) => m.createdById));
@@ -716,7 +945,15 @@ export class InventoryService {
       accounts: {
         inventory: acc(i.inventoryAccountId),
         cogs: acc(i.cogsAccountId),
+        variance: i.varianceAccountId ? acc(i.varianceAccountId) : null,
       },
+      /** STANDARD items (INV-011): purchase price variances posted, adverse and favourable. */
+      variances: varianceSummary(
+        moves
+          .filter((m) => !m.reversedAt && m.variance != null)
+          .map((m) => ({ date: fromDbDate(m.date), kind: m.kind, amount: m.variance! })),
+        scale,
+      ),
       movements: moves.map((m) => ({
         ...this.movement(m, scale, acc, names, latest?.id === m.id),
         warehouse: m.warehouseId ? (whNames.get(m.warehouseId) ?? null) : null,
@@ -760,6 +997,10 @@ export class InventoryService {
       /** FIFO and batch items (INV-010/013). */
       batch: m.batch ?? null,
       draws: m.draws ?? null,
+      /** STANDARD items (INV-011). */
+      variance: m.variance ?? null,
+      paidUnitCost: m.paidUnitCost ?? null,
+      revaluation: m.revaluation ?? null,
     };
   }
 

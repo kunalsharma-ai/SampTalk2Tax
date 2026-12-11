@@ -162,7 +162,7 @@ describe("cost layers", () => {
     ]);
     expect(costingMethodChangeIssues("AVERAGE", "FIFO", "0")).toEqual([]);
     expect(costingMethodChangeIssues("AVERAGE", "LIFO", "0")).toEqual([
-      "Choose average, FIFO or batch costing",
+      "Choose average, FIFO, batch or standard costing",
     ]);
   });
 });

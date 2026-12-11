@@ -25,7 +25,11 @@ export interface StockItemDoc {
   /** Date of the latest movement: a new one may not be dated before it (the average depends on order). */
   lastMovementDate: Date | null;
   /** INV-010/013: AVERAGE (weighted average, the default when missing), FIFO or BATCH. */
-  costingMethod?: "AVERAGE" | "FIFO" | "BATCH";
+  costingMethod?: "AVERAGE" | "FIFO" | "BATCH" | "STANDARD";
+  /** STANDARD (INV-011): the cost of one unit the stock is carried at. */
+  standardCost?: string | null;
+  /** STANDARD: the expense account purchase price variances go to. */
+  varianceAccountId?: string | null;
   /** When the costing method last changed (nothing was on hand then): cost layers start after it. */
   costingSince?: Date | null;
   createdById: string;
@@ -36,7 +40,7 @@ export interface StockItemDoc {
 export const stockItems = defineCollection<StockItemDoc>({
   name: "stock_items",
   scope: "tenant",
-  decimals: ["onHand", "value", "reorderLevel"],
+  decimals: ["onHand", "value", "reorderLevel", "standardCost"],
   schema: {
     bsonType: "object",
     required: [
@@ -59,7 +63,7 @@ export const stockItems = defineCollection<StockItemDoc>({
       name: { bsonType: "string", minLength: 1, maxLength: 200 },
       unit: { bsonType: "string", minLength: 1, maxLength: 20 },
       status: { enum: ["ACTIVE", "ARCHIVED"] },
-      costingMethod: { enum: ["AVERAGE", "FIFO", "BATCH"] },
+      costingMethod: { enum: ["AVERAGE", "FIFO", "BATCH", "STANDARD"] },
     },
   },
   indexes: [
@@ -76,7 +80,8 @@ export interface StockMovementDoc {
   /** SM-000001, per organisation. */
   number: string;
   /** LANDED_COST (INV-009): freight, duty and the like added to a receipt's stock; no quantity. */
-  kind: "RECEIPT" | "ISSUE" | "WRITE_OFF" | "ADJUSTMENT" | "LANDED_COST" | "CUSTOMER_RETURN" | "VENDOR_RETURN";
+  /** REVALUATION (INV-011): a new standard cost applied to the stock on hand; no quantity. */
+  kind: "RECEIPT" | "ISSUE" | "WRITE_OFF" | "ADJUSTMENT" | "LANDED_COST" | "CUSTOMER_RETURN" | "VENDOR_RETURN" | "REVALUATION";
   /** CUSTOMER_RETURN, VENDOR_RETURN (INV-006/007): the issue or receipt the goods are returned against. */
   returnOf?: string | null;
   date: Date;
@@ -105,6 +110,12 @@ export interface StockMovementDoc {
   batch?: string | null;
   /** FIFO and BATCH items: the cost layers (receipts) a movement taking stock out drew on. */
   draws?: { layerId: string; quantity: string; value: string }[] | null;
+  /** STANDARD items (INV-011): purchase price variance posted with the movement; positive = Dr (adverse). */
+  variance?: string | null;
+  /** STANDARD receipts: the unit cost actually paid (unitCost is the standard). */
+  paidUnitCost?: string | null;
+  /** REVALUATION: the standard cost before and after, and why it changed. */
+  revaluation?: { from: string; to: string; reason: string } | null;
   /** The other side of the entry: source of a receipt, cost of sales, write-off or count difference. */
   counterAccountId: string;
   reference: string | null;
@@ -129,6 +140,7 @@ export const stockMovements = defineCollection<StockMovementDoc>({
     "counted",
     "onHandAfter",
     "valueAfter",
+    "variance",
   ],
   schema: {
     bsonType: "object",
@@ -149,7 +161,7 @@ export const stockMovements = defineCollection<StockMovementDoc>({
     ],
     properties: {
       number: { bsonType: "string", pattern: "^SM-[0-9]{6}$" },
-      kind: { enum: ["RECEIPT", "ISSUE", "WRITE_OFF", "ADJUSTMENT", "LANDED_COST", "CUSTOMER_RETURN", "VENDOR_RETURN"] },
+      kind: { enum: ["RECEIPT", "ISSUE", "WRITE_OFF", "ADJUSTMENT", "LANDED_COST", "CUSTOMER_RETURN", "VENDOR_RETURN", "REVALUATION"] },
     },
   },
   indexes: [

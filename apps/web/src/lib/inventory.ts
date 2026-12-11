@@ -18,21 +18,26 @@ export interface StockItemSummary {
   inventoryAccountId: string;
   cogsAccountId: string;
   lastMovementDate: string | null;
-  /** INV-010/013. */
+  /** INV-010/011/013. */
   costingMethod: CostingMethod;
+  /** STANDARD (INV-011). */
+  standardCost: string | null;
+  varianceAccountId: string | null;
 }
 
 /** Average (INV-012), first in first out (INV-013) or by batch (INV-010). */
-export type CostingMethod = "AVERAGE" | "FIFO" | "BATCH";
+export type CostingMethod = "AVERAGE" | "FIFO" | "BATCH" | "STANDARD";
 export const COSTING_LABEL: Record<CostingMethod, string> = {
   AVERAGE: "Weighted average",
   FIFO: "First in, first out (FIFO)",
   BATCH: "By batch (lot)",
+  STANDARD: "Standard cost",
 };
 export const COSTING_HELP: Record<CostingMethod, string> = {
   AVERAGE: "Every unit on hand carries the same cost, recalculated on each receipt.",
   FIFO: "Stock leaves from the oldest receipt still in stock, at that receipt's cost.",
   BATCH: "Each receipt is a named batch; you choose the batch stock leaves from, at its own cost.",
+  STANDARD: "Stock is carried at a set cost per unit; what you pay above or below it is a purchase price variance.",
 };
 
 export interface StockItemList {
@@ -42,7 +47,7 @@ export interface StockItemList {
 }
 
 /** Movement kinds as listed, including landed costs (INV-009), which are posted from their own page. */
-export type ListedMovementKind = StockMovementKind | "LANDED_COST" | "CUSTOMER_RETURN" | "VENDOR_RETURN";
+export type ListedMovementKind = StockMovementKind | "LANDED_COST" | "CUSTOMER_RETURN" | "VENDOR_RETURN" | "REVALUATION";
 
 export interface StockMovement {
   id: string;
@@ -71,6 +76,10 @@ export interface StockMovement {
   /** FIFO and batch items (INV-010/013): the batch, and the receipts stock was taken from. */
   batch: string | null;
   drawnFrom: { layerId: string; number: string; quantity: string; value: string }[];
+  /** STANDARD items (INV-011): purchase price variance (positive = paid above standard). */
+  variance: string | null;
+  paidUnitCost: string | null;
+  revaluation: { from: string; to: string; reason: string } | null;
 }
 
 export interface CostLayer {
@@ -136,7 +145,8 @@ export interface WarehouseDetail extends Omit<Warehouse, "items"> {
 
 export interface StockItemDetail extends StockItemSummary {
   can: { manageItems: boolean; move: boolean };
-  accounts: { inventory: Choice; cogs: Choice };
+  accounts: { inventory: Choice; cogs: Choice; variance: Choice | null };
+  variances: { adverse: string; favourable: string; net: string };
   movements: StockMovement[];
   warehouses: WarehouseHolding[];
   transfers: StockTransfer[];
@@ -188,6 +198,7 @@ export const LISTED_KIND: Record<ListedMovementKind, string> = {
   LANDED_COST: "Landed cost",
   CUSTOMER_RETURN: "Customer return",
   VENDOR_RETURN: "Return to vendor",
+  REVALUATION: "Standard cost revised",
 };
 
 export interface LandedCostReceipt {

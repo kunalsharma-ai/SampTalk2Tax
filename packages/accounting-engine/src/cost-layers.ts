@@ -1,7 +1,7 @@
 import { D, type Dec } from "./money";
 
 /**
- * Cost layers for FIFO and batch costing (INV-013, INV-010). An item is costed one of three ways:
+ * Cost layers for FIFO and batch costing (INV-013, INV-010). An item is costed one of four ways (STANDARD, INV-011, in standard-costing.ts):
  *
  *   AVERAGE  weighted average cost (INV-012): every unit on hand carries the same cost.
  *   FIFO     first in, first out: stock leaves from the oldest receipt still in stock.
@@ -15,7 +15,7 @@ import { D, type Dec } from "./money";
  * latest movement) simply drops out of the replay. The item's stored value always equals the sum
  * of its open layers.
  */
-export const COSTING_METHODS = ["AVERAGE", "FIFO", "BATCH"] as const;
+export const COSTING_METHODS = ["AVERAGE", "FIFO", "BATCH", "STANDARD"] as const;
 export type CostingMethod = (typeof COSTING_METHODS)[number];
 
 export interface LayerDraw {
@@ -215,7 +215,7 @@ export function costingMethodChangeIssues(
   onHand: string,
 ): string[] {
   if (!(COSTING_METHODS as readonly string[]).includes(to))
-    return ["Choose average, FIFO or batch costing"];
+    return ["Choose average, FIFO, batch or standard costing"];
   if (from === to) return [];
   if (!new D(onHand).isZero())
     return [

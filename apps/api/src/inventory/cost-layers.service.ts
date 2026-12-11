@@ -24,7 +24,8 @@ export class CostLayersService {
   }
 
   async layers(item: StockItemDoc): Promise<CostLayer[]> {
-    if (this.methodOf(item) === "AVERAGE") return [];
+    const m = this.methodOf(item);
+    if (m !== "FIFO" && m !== "BATCH") return [];
     const filter: Record<string, unknown> = {
       itemId: item.id,
       reversedAt: null,
@@ -50,7 +51,7 @@ export class CostLayersService {
   /** What the item page shows: open layers with the movement that opened each, and batch totals. */
   async describe(item: StockItemDoc, scale: number) {
     const method = this.methodOf(item);
-    if (method === "AVERAGE")
+    if (method !== "FIFO" && method !== "BATCH")
       return {
         costingMethod: method,
         layers: [],

@@ -19,6 +19,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { ErrorAlert } from "@/components/budgets/error-alert";
 import { CostLayersCard } from "@/components/inventory/cost-layers";
+import { StandardCostCard } from "@/components/inventory/standard-cost";
 import { StockReturnCard } from "@/components/inventory/stock-return";
 import { useWarehouses, WarehouseStockCard } from "@/components/inventory/warehouse-stock";
 import { Money } from "@/components/money";
@@ -89,9 +90,9 @@ export default function StockItemPage() {
               }
             />
             <Stat
-              label="Average cost"
+              label={i.costingMethod === "STANDARD" ? "Standard cost" : "Average cost"}
               value={<Money value={i.averageCost} currency={cur} />}
-              sub={`Per unit. Costed ${i.costingMethod === "AVERAGE" ? "at weighted average" : i.costingMethod === "FIFO" ? "first in, first out" : "by batch"}`}
+              sub={`Per unit. Costed ${i.costingMethod === "AVERAGE" ? "at weighted average" : i.costingMethod === "FIFO" ? "first in, first out" : i.costingMethod === "STANDARD" ? "at standard" : "by batch"}`}
             />
             <Stat
               label="Stock value"
@@ -135,6 +136,7 @@ export default function StockItemPage() {
             />
           ) : null}
           <CostLayersCard i={i} cur={cur} />
+          <StandardCostCard i={i} orgId={orgId} cur={cur} onDone={done} />
           <WarehouseStockCard
             i={i}
             orgId={orgId}
@@ -221,7 +223,9 @@ function Record({
     : (fallback ?? "");
   const needsCost =
     kind === "RECEIPT" ||
-    (kind === "ADJUSTMENT" && /^0(\.0+)?$/.test(i.onHand));
+    (kind === "ADJUSTMENT" &&
+      i.costingMethod !== "STANDARD" &&
+      /^0(\.0+)?$/.test(i.onHand));
   const m = useMutation({
     mutationFn: () =>
       api<{ number: string; item: StockItemDetail }>(
@@ -310,7 +314,14 @@ function Record({
           )}
         </Field>
         {needsCost ? (
-          <Field label="Unit cost">
+          <Field
+            label={i.costingMethod === "STANDARD" ? "Unit cost paid" : "Unit cost"}
+            hint={
+              i.costingMethod === "STANDARD"
+                ? `Stock goes in at the standard ${i.standardCost}; the difference is a variance`
+                : undefined
+            }
+          >
             {(p) => (
               <Input
                 {...p}
@@ -320,6 +331,10 @@ function Record({
                 required={kind === "RECEIPT"}
               />
             )}
+          </Field>
+        ) : i.costingMethod === "STANDARD" ? (
+          <Field label="At standard cost">
+            {(p) => <Input {...p} value={i.standardCost ?? ""} readOnly />}
           </Field>
         ) : i.costingMethod === "AVERAGE" ? (
           <Field label="At average cost">
@@ -462,7 +477,13 @@ function Settings({
 }) {
   const [reorder, setReorder] = useState(i.reorderLevel ?? "");
   const [method, setMethod] = useState<CostingMethod>(i.costingMethod);
+  const [std, setStd] = useState({ standardCost: i.standardCost ?? "", varianceAccountId: i.varianceAccountId ?? "" });
   const empty = /^0(\.0+)?$/.test(i.onHand);
+  const expense = useQuery({
+    queryKey: ["inventory-accounts", orgId],
+    queryFn: () => api<InventoryAccounts>(`/v1/orgs/${orgId}/inventory/accounts`),
+  }).data?.expense ?? [];
+  const varianceId = std.varianceAccountId || (expense.find((a) => /variance/i.test(a.name)) ?? expense[0])?.id || "";
   const save = useMutation({
     mutationFn: (body: Record<string, unknown>) =>
       api<StockItemDetail>(`/v1/orgs/${orgId}/inventory/items/${i.id}`, {
@@ -505,7 +526,11 @@ function Settings({
         className="mt-4 flex flex-wrap items-end gap-3 border-t border-line pt-4"
         onSubmit={(e) => {
           e.preventDefault();
-          save.mutate({ costingMethod: method });
+          save.mutate(
+            method === "STANDARD"
+              ? { costingMethod: method, standardCost: std.standardCost.trim() || null, varianceAccountId: varianceId || null }
+              : { costingMethod: method },
+          );
         }}
       >
         <Field
@@ -527,13 +552,33 @@ function Settings({
             </Select>
           )}
         </Field>
+        {method === "STANDARD" && empty ? (
+          <>
+            <Field label="Standard cost per unit">
+              {(p) => (
+                <Input {...p} inputMode="decimal" value={std.standardCost} onChange={(e) => setStd({ ...std, standardCost: e.target.value })} />
+              )}
+            </Field>
+            <Field label="Variance account">
+              {(p) => (
+                <Select {...p} value={varianceId} onChange={(e) => setStd({ ...std, varianceAccountId: e.target.value })}>
+                  {expense.map((a) => (
+                    <option key={a.id} value={a.id}>
+                      {a.code} {a.name}
+                    </option>
+                  ))}
+                </Select>
+              )}
+            </Field>
+          </>
+        ) : null}
         <Button
           type="submit"
           variant="secondary"
-          disabled={!empty || method === i.costingMethod}
+          disabled={!empty || (method === i.costingMethod && method !== "STANDARD")}
           loading={save.isPending && save.variables && "costingMethod" in save.variables}
         >
-          Change method
+          {method === i.costingMethod ? "Save costing" : "Change method"}
         </Button>
       </form>
       <div className="mt-4 border-t border-line pt-4">
@@ -626,6 +671,16 @@ function Movements({
                 {m.counted ? (
                   <span className="block text-xs text-fg-faint">
                     Counted {m.counted}
+                  </span>
+                ) : null}
+                {m.paidUnitCost && m.variance ? (
+                  <span className="block text-xs text-fg-faint">
+                    Paid {m.paidUnitCost} a unit · variance {m.variance}
+                  </span>
+                ) : null}
+                {m.revaluation ? (
+                  <span className="block text-xs text-fg-faint">
+                    {m.revaluation.from} to {m.revaluation.to}
                   </span>
                 ) : null}
                 {m.batch ? (

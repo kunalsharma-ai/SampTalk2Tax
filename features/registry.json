@@ -18068,9 +18068,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/standard-costing.ts",
+        "packages/accounting-engine/test/standard-costing.test.ts",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/api/test/standard-costing.e2e.test.ts",
+        "apps/web/e2e/standard-costing-flow.test.mjs",
+        "apps/web/src/components/inventory/standard-cost.tsx",
+        "docs/INVENTORY.md"
+      ],
+      "notes": "Standard costing: stock carried at standard; receipts post purchase price variance to the item's variance account; issues at standard; revising the standard revalues stock on hand (reversible); landed costs and vendor/customer return differences go to the variance account; variance totals on the item page."
     },
     {
       "id": "INV-012",

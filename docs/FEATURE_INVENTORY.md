@@ -712,7 +712,7 @@ Part 20 · M6 · priority P3 · depends on: GL, PROC
 | INV-008 |  | capability | Inventory write-offs | Tested |
 | INV-009 |  | capability | Landed costs | Tested |
 | INV-010 |  | capability | Batch costing | Tested |
-| INV-011 |  | capability | Standard costing | Not started |
+| INV-011 |  | capability | Standard costing | Tested |
 | INV-012 |  | capability | Weighted average costing | Tested |
 | INV-013 |  | capability | FIFO where supported | Tested |
 | INV-014 |  | capability | Manufacturing cost accounting | Not started |
