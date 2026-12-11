@@ -153,3 +153,20 @@ organisation's own records (no AI, nothing changes):
 - API: the requisition detail carries `insights` (`ProcurementInsightsService`).
 - Tests: `packages/accounting-engine/test/procurement-insights.test.ts`,
   `apps/api/test/procurement-insights.e2e.test.ts`, `apps/web/e2e/requisition-insights-flow.test.mjs`.
+
+# Procurement savings and repeat purchases (PROC-026, PROC-027)
+
+Purchases, Procurement savings reads posted bills of the last 365 days (before tax, converted at each
+bill's rate) and groups their lines into items: the same account and the same kind of item by
+description (as for possible duplicates).
+
+- **Price differences between vendors**: each item bought from more than one vendor, every vendor's
+  average and last unit price, and the saving: what was paid above the lowest unit price any vendor
+  charged for it. A guide for the next quote, not a promise: quality and terms can differ.
+- **Expected repeat purchases**: items bought on three or more different days; the median gap between
+  purchases, the median quantity, and the next expected date (overdue when it has passed).
+
+- Engine: `packages/accounting-engine/src/procurement-savings.ts` (`procurementSavings`).
+- API: `GET /v1/orgs/:orgId/procurement/savings` (purchases.read).
+- Tests: `packages/accounting-engine/test/procurement-savings.test.ts`,
+  `apps/api/test/procurement-savings.e2e.test.ts`, `apps/web/e2e/procurement-savings-flow.test.mjs`.

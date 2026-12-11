@@ -1,3 +1,4 @@
+import { ProcurementInsightsService } from "./procurement-insights.service";
 import { Controller, Get, Query } from "@nestjs/common";
 import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { z } from "zod";
@@ -30,5 +31,19 @@ export class CommitmentsController {
     @Query(new ZodPipe(Query_)) q: z.infer<typeof Query_>,
   ) {
     return this.budget.overview(org, q.fiscalYear);
+  }
+}
+
+/** Savings from lower vendor prices and expected repeat purchases (PROC-026/027). Read only. */
+@ApiTags("procurement")
+@ApiBearerAuth()
+@Controller("v1/orgs/:orgId/procurement/savings")
+export class ProcurementSavingsController {
+  constructor(private readonly insights: ProcurementInsightsService) {}
+
+  @Get()
+  @RequirePermission("purchases.read")
+  savings(@CurrentOrg() org: OrgContext) {
+    return this.insights.savings(org);
   }
 }

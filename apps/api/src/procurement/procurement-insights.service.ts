@@ -1,9 +1,12 @@
+import { accounts } from "../db/collections/chart";
 import { Injectable } from "@nestjs/common";
 import {
   D,
   DUPLICATE_WINDOW_DAYS,
   minorUnits,
   possibleDuplicates,
+  procurementSavings,
+  type BilledLine,
   purchaseOrderRef,
   requisitionEstimate,
   SUPPLIER_HISTORY_DAYS,
@@ -51,12 +54,10 @@ export class ProcurementInsightsService {
     const histFrom = back(today, SUPPLIER_HISTORY_DAYS);
 
     const [reqs, orders, bills] = await Promise.all([
-      this.store
-        .collection(purchaseRequisitions)
-        .find({
-          status: { $in: ["DRAFT", "SUBMITTED", "APPROVED"] },
-          createdAt: { $gte: new Date(`${dupFrom}T00:00:00Z`) },
-        }),
+      this.store.collection(purchaseRequisitions).find({
+        status: { $in: ["DRAFT", "SUBMITTED", "APPROVED"] },
+        createdAt: { $gte: new Date(`${dupFrom}T00:00:00Z`) },
+      }),
       this.prisma.purchaseOrder.findMany({
         where: {
           orgId: org.id,
@@ -198,6 +199,98 @@ export class ProcurementInsightsService {
           line: lineName.get(p.lineId) ?? "",
         })),
       })),
+    };
+  }
+
+  /** Savings from buying at the lowest price, and repeat purchases (PROC-026, PROC-027). */
+  async savings(org: Org, today = todayIso()) {
+    const scale = minorUnits(org.functionalCurrency);
+    const from = back(today, SUPPLIER_HISTORY_DAYS);
+    const bills = await this.prisma.document.findMany({
+      where: {
+        orgId: org.id,
+        kind: "BILL",
+        status: "POSTED",
+        issueDate: { gte: toDbDate(from) },
+      },
+      select: {
+        id: true,
+        contactId: true,
+        issueDate: true,
+        exchangeRate: true,
+        lines: {
+          select: {
+            description: true,
+            accountId: true,
+            quantity: true,
+            unitPrice: true,
+          },
+        },
+      },
+      orderBy: { issueDate: "desc" },
+      take: 2000,
+    });
+    const vendorIds = [...new Set(bills.map((b) => b.contactId))];
+    const vendors = new Map(
+      (vendorIds.length
+        ? await this.prisma.contact.findMany({
+            where: { orgId: org.id, id: { in: vendorIds } },
+            select: { id: true, name: true },
+          })
+        : []
+      ).map((c) => [c.id, c.name]),
+    );
+    const lines: BilledLine[] = bills.flatMap((b) =>
+      b.lines
+        .filter((l) => l.description)
+        .map((l) => ({
+          billId: b.id,
+          vendorId: b.contactId,
+          vendorName: vendors.get(b.contactId) ?? "Vendor",
+          date: fromDbDate(b.issueDate),
+          description: l.description!,
+          accountId: l.accountId,
+          quantity: l.quantity.toString(),
+          unitPrice: new D(l.unitPrice.toString())
+            .times(b.exchangeRate.toString())
+            .toFixed(),
+        })),
+    );
+    const items = procurementSavings(lines, today, scale);
+    const chart = items.length
+      ? ((await this.store
+          .collection(accounts)
+          .find({
+            id: { $in: [...new Set(items.map((i) => i.accountId))] },
+          })) as unknown as { id: string; code: string; name: string }[])
+      : [];
+    const acc = new Map(
+      chart.map((a) => [a.id, { code: a.code, name: a.name }]),
+    );
+    const soon = back(today, -30);
+    const withAccount = items.map((i) => ({
+      ...i,
+      account: acc.get(i.accountId) ?? { code: "", name: "Account" },
+    }));
+    return {
+      currency: org.functionalCurrency,
+      from,
+      to: today,
+      summary: {
+        saving: items
+          .reduce((t, i) => t.plus(i.saving), new D(0))
+          .toFixed(scale),
+        itemsWithSaving: items.filter((i) => new D(i.saving).gt(0)).length,
+        repeatItems: items.filter((i) => i.repeat).length,
+        dueSoon: items.filter((i) => i.repeat && i.repeat.nextExpected <= soon)
+          .length,
+      },
+      savings: withAccount.filter((i) => new D(i.saving).gt(0)),
+      repeats: withAccount
+        .filter((i) => i.repeat)
+        .sort((a, b) =>
+          a.repeat!.nextExpected.localeCompare(b.repeat!.nextExpected),
+        ),
     };
   }
 }
