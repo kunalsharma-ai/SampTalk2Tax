@@ -184,3 +184,4 @@ export * from './procurement-budget';
 export * from './procurement-approvals';
 export * from './contract-renewals';
 export * from './procurement-insights';
+export * from './procurement-savings';

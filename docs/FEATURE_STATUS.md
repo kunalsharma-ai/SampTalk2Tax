@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 397 |
+| Not started | 395 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 25 |
-| Tested | 867 |
+| Tested | 869 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -30,7 +30,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
 | Payroll and workforce finance | M3 | 34 | 20 | 14 |
-| Procurement and spend management | M2 | 30 | 9 | 21 |
+| Procurement and spend management | M2 | 30 | 7 | 23 |
 | Expense management | M2 | 27 | 1 | 26 |
 | Treasury management | M6 | 28 | 21 | 7 |
 | Financial planning and analysis | M4 | 35 | 22 | 13 |
@@ -3539,6 +3539,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Evidence:
   - apps/api/test/financial-dependencies.e2e.test.ts
   - apps/web/e2e/financial-dependencies-flow.test.mjs
+
+### PROC-026 — Procurement savings recommendations
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Procurement savings recommendations: items bought from several vendors at different prices in the last year, with the saving at the lowest unit price. From posted bills, no AI.
+- Evidence:
+  - packages/accounting-engine/src/procurement-savings.ts
+  - packages/accounting-engine/test/procurement-savings.test.ts
+  - apps/api/src/procurement/procurement-insights.service.ts
+  - apps/api/test/procurement-savings.e2e.test.ts
+  - apps/web/e2e/procurement-savings-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-027 — Purchase demand forecasting
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Purchase demand forecasting: items bought on 3+ days in the last year, median gap and quantity, next expected purchase date and overdue flag. Rule-based, no AI.
+- Evidence:
+  - packages/accounting-engine/src/procurement-savings.ts
+  - packages/accounting-engine/test/procurement-savings.test.ts
+  - apps/api/src/procurement/procurement-insights.service.ts
+  - apps/api/test/procurement-savings.e2e.test.ts
+  - apps/web/e2e/procurement-savings-flow.test.mjs
+  - docs/PROCUREMENT.md
 
 ### PROC-028 — Duplicate procurement detection
 

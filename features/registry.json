@@ -9624,9 +9624,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-savings.ts",
+        "packages/accounting-engine/test/procurement-savings.test.ts",
+        "apps/api/src/procurement/procurement-insights.service.ts",
+        "apps/api/test/procurement-savings.e2e.test.ts",
+        "apps/web/e2e/procurement-savings-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Procurement savings recommendations: items bought from several vendors at different prices in the last year, with the saving at the lowest unit price. From posted bills, no AI."
     },
     {
       "id": "PROC-027",
@@ -9649,9 +9656,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-savings.ts",
+        "packages/accounting-engine/test/procurement-savings.test.ts",
+        "apps/api/src/procurement/procurement-insights.service.ts",
+        "apps/api/test/procurement-savings.e2e.test.ts",
+        "apps/web/e2e/procurement-savings-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Purchase demand forecasting: items bought on 3+ days in the last year, median gap and quantity, next expected purchase date and overdue flag. Rule-based, no AI."
     },
     {
       "id": "PROC-028",

@@ -265,6 +265,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Read the cautions first, then the points with the largest savings. Paid above first price is what the price rises cost you; the best other vendor is the lowest latest price another vendor billed for the same item.',
     where: 'Purchases, Supplier negotiation. The scorecard grade comes from Vendor performance. Nothing here changes the books.',
   },
+  'purchases/savings': {
+    what: 'Items bought from more than one vendor at different prices over the last year, with what buying every purchase at the lowest unit price would have saved, and items bought regularly with when the next purchase is due.',
+    how: 'Use the lowest price as a starting point when asking vendors for quotes, and plan repeat purchases before they are urgent. Check quality and terms before moving a supplier: the saving is a guide, not a promise.',
+    where: 'Purchases. Needs the purchases read permission. Worked out from posted bills of the last 365 days, before tax, in your currency; the same item means the same account and at least half the describing words in common. No AI; nothing changes.',
+  },
   'purchases/commitments': {
     what: 'Money promised before it is spent, against the approved budget: issued purchase orders not yet billed (before tax) and approved requisitions not yet ordered (at their estimate), with what is already posted and what is left on each account.',
     how: 'Choose the fiscal year. Accounts nearly or over budget need attention before more is ordered. Approving a requisition that takes an account over its budget needs a note saying why.',
