@@ -20,6 +20,7 @@ Talk2Tax's screens are built from two shared packages:
 | `presetRange`, `presetFor`, `DATE_PRESETS` | `date-range.ts` | The pure date arithmetic behind the date selector |
 | `EmptyState`, `LoadingState`, `ErrorState` | `surface.tsx`, `states.tsx` | What a list shows when it has nothing (DS-025), while it loads (placeholder rows, `role="status"`, still under reduced motion, DS-026) and when loading failed (the server's reason and Try again, `role="alert"`, DS-027) |
 | `Dialog` | `dialog.tsx` | Modal dialogs on Radix, focus-trapped |
+| `NotificationCenter` (apps/web) | `components/notification-center.tsx` | The bell in the header: unread count (red when something is critical) and a panel of the person's tasks, approvals they can give and active alerts, from `GET /v1/orgs/:orgId/notifications`; Mark all as seen is kept per person (DS-019/020) |
 | `SectionHelpContext`, `SectionHelpSlot` | `help.tsx` | The (i) help beside page and card titles |
 
 ## Rules

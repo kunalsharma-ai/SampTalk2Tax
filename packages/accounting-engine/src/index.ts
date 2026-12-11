@@ -152,6 +152,7 @@ export * from './trip-costs';
 export * from './supplier-statements';
 export * from './bank-feeds';
 export * from './bank-providers';
+export * from './notification-center';
 export * from './expense-receipt-files';
 export * from './expense-categories';
 export * from './missing-receipts';

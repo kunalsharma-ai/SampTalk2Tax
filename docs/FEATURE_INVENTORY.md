@@ -1594,14 +1594,14 @@ Part 46 · M1 · priority P1 · depends on: none
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
 | DS-001 |  | rule | Create a reusable design system | Not started |
-| DS-002 |  | capability | Navigation sidebar | Not started |
+| DS-002 |  | capability | Navigation sidebar | Tested |
 | DS-003 |  | capability | Command palette | Tested |
-| DS-004 |  | capability | Global search | Not started |
+| DS-004 |  | capability | Global search | Tested |
 | DS-005 |  | capability | Dashboard cards | Not started |
 | DS-006 |  | capability | Financial KPI cards | Not started |
 | DS-007 |  | capability | Data tables | Tested |
 | DS-008 |  | capability | Advanced filters | Tested |
-| DS-009 |  | capability | Charts | Not started |
+| DS-009 |  | capability | Charts | Tested |
 | DS-010 |  | capability | Financial calculators | Not started |
 | DS-011 |  | capability | Date selectors | Tested |
 | DS-012 |  | capability | Currency selectors | Tested |
@@ -1609,14 +1609,14 @@ Part 46 · M1 · priority P1 · depends on: none
 | DS-014 |  | capability | Approval dialogs | Implemented |
 | DS-015 |  | capability | AI recommendation cards | Not started |
 | DS-016 |  | capability | Agent status indicators | Not started |
-| DS-017 |  | capability | Workflow builders | Not started |
+| DS-017 |  | capability | Workflow builders | Tested |
 | DS-018 |  | capability | Document viewers | Not started |
-| DS-019 |  | capability | Notification center | Not started |
-| DS-020 |  | capability | Financial alerts | Not started |
-| DS-021 |  | capability | Audit timeline | Not started |
-| DS-022 |  | capability | Scenario controls | Not started |
-| DS-023 |  | capability | Report builders | Not started |
-| DS-024 |  | capability | Form components | Not started |
+| DS-019 |  | capability | Notification center | Tested |
+| DS-020 |  | capability | Financial alerts | Tested |
+| DS-021 |  | capability | Audit timeline | Tested |
+| DS-022 |  | capability | Scenario controls | Tested |
+| DS-023 |  | capability | Report builders | Tested |
+| DS-024 |  | capability | Form components | Tested |
 | DS-025 |  | capability | Empty states | Tested |
 | DS-026 |  | capability | Loading states | Tested |
 | DS-027 |  | capability | Error states | Tested |

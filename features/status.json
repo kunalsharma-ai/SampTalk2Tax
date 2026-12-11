@@ -11001,6 +11001,102 @@
         "docs/DESIGN_SYSTEM.md"
       ],
       "notes": "Error states: ErrorState with the server's reason and Try again (role=alert); used on invoice and bill lists."
+    },
+    "DS-019": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/notification-center.ts",
+        "packages/accounting-engine/test/notification-center.test.ts",
+        "apps/api/src/notifications/notifications.service.ts",
+        "apps/api/test/notifications.e2e.test.ts",
+        "apps/web/src/components/notification-center.tsx",
+        "apps/web/e2e/notifications-flow.test.mjs",
+        "docs/DESIGN_SYSTEM.md"
+      ],
+      "notes": "Bell in the header with the unread count (red when something is critical); its panel lists the person's open tasks, approvals they can give now and active critical/warning alerts, each read with their own permissions, newest first, with links to each record; Mark all as seen is kept per person (notification_reads), and anything newer counts as unread again. Refreshes every minute."
+    },
+    "DS-020": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/notification-center.ts",
+        "packages/accounting-engine/test/notification-center.test.ts",
+        "apps/api/src/notifications/notifications.service.ts",
+        "apps/api/test/notifications.e2e.test.ts",
+        "apps/web/src/components/notification-center.tsx",
+        "apps/web/e2e/notifications-flow.test.mjs",
+        "docs/DESIGN_SYSTEM.md"
+      ],
+      "notes": "Financial alerts reach people through the notification center: active critical and warning alerts with their summary, ranked with overdue tasks (critical) and waiting approvals; the Alerts page keeps the full list and rules."
+    },
+    "DS-002": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/shell.tsx",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/expenses-flow.test.mjs"
+      ],
+      "notes": "Sidebar from lib/nav.ts filtered by role, country, plan, flags and the organisation's modules; collapsible on small screens; translated labels."
+    },
+    "DS-004": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/command-palette.tsx",
+        "apps/web/test/palette.test.ts",
+        "apps/web/e2e/command-palette-flow.test.mjs"
+      ],
+      "notes": "Global search is the command palette (Ctrl+K / ⌘K or Search in the header) over pages, records and actions (see DS-003)."
+    },
+    "DS-009": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/test/charts.test.ts",
+        "apps/web/e2e/visual-accessibility.test.mjs",
+        "docs/VISUAL_ACCESSIBILITY.md"
+      ],
+      "notes": "Charts (recharts and SVG) share tokens, carry role=img/group with a label naming their table, and show their figures in a table; keyboard and reduced-motion behaviour tested."
+    },
+    "DS-017": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/orgs/[orgId]/automations",
+        "apps/web/e2e/automations-flow.test.mjs",
+        "apps/web/e2e/automations-branches.test.mjs"
+      ],
+      "notes": "Workflow builder: Governance → Automations builds a workflow from a trigger, conditions, branches and actions, tests it and keeps versions."
+    },
+    "DS-021": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/transaction-history.tsx",
+        "apps/web/e2e/transaction-history-flow.test.mjs"
+      ],
+      "notes": "Audit timeline: the transaction history card on documents, payments, journals and claims tells each record's story from the audit trail, with each event's hash checked."
+    },
+    "DS-022": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/orgs/[orgId]/planning/twin",
+        "apps/web/e2e/twin-flow.test.mjs"
+      ],
+      "notes": "Scenario controls: the digital twin's driver sliders and inputs (volume, price, costs, timing) replay the model as they change."
+    },
+    "DS-023": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/report-designer",
+        "apps/web/e2e/report-designer-flow.test.mjs",
+        "docs/REPORT_DESIGNER.md"
+      ],
+      "notes": "Report builder: Reports → Report designer builds reports from rows, columns and formulas over the ledger, with templates and versions."
+    },
+    "DS-024": {
+      "status": "Tested",
+      "evidence": [
+        "packages/ui/src/form.tsx",
+        "apps/web/e2e/accessibility.test.mjs"
+      ],
+      "notes": "Form components: Input, Textarea, Select and Field (label, hint and error wired for screen readers) used by every form; the accessibility suite checks forms with axe."
     }
   }
 }
