@@ -1,4 +1,4 @@
-import type { HTMLAttributes, TdHTMLAttributes, ThHTMLAttributes } from 'react';
+import type { HTMLAttributes, ReactNode, TdHTMLAttributes, ThHTMLAttributes } from 'react';
 import { cn } from './cn';
 import { tx } from './text';
 
@@ -22,4 +22,19 @@ export function Td({ className, numeric, ...props }: TdHTMLAttributes<HTMLTableC
 }
 export function Tr({ className, ...props }: HTMLAttributes<HTMLTableRowElement>) {
   return <tr className={cn('transition-colors hover:bg-surface-hover/60', className)} {...props} />;
+}
+
+/**
+ * A column heading that sorts the table (DS-007). `direction` is the current order when this
+ * column is the one sorted by; screen readers hear it through aria-sort.
+ */
+export function SortableTh({ children, numeric, direction, onSort, className }: { children: ReactNode; numeric?: boolean; direction: 'ascending' | 'descending' | null; onSort: () => void; className?: string }) {
+  return (
+    <th scope="col" aria-sort={direction ?? 'none'} className={cn('border-b border-line px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wide text-fg-muted', numeric && 'text-right', className)}>
+      <button type="button" onClick={onSort} className={cn('inline-flex items-center gap-1 uppercase hover:text-fg', direction && 'text-fg')}>
+        {tx(children)}
+        <span aria-hidden="true">{direction === 'ascending' ? '↑' : direction === 'descending' ? '↓' : '↕'}</span>
+      </button>
+    </th>
+  );
 }

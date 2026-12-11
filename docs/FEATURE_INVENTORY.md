@@ -1599,11 +1599,11 @@ Part 46 · M1 · priority P1 · depends on: none
 | DS-004 |  | capability | Global search | Not started |
 | DS-005 |  | capability | Dashboard cards | Not started |
 | DS-006 |  | capability | Financial KPI cards | Not started |
-| DS-007 |  | capability | Data tables | Not started |
-| DS-008 |  | capability | Advanced filters | Not started |
+| DS-007 |  | capability | Data tables | Tested |
+| DS-008 |  | capability | Advanced filters | Tested |
 | DS-009 |  | capability | Charts | Not started |
 | DS-010 |  | capability | Financial calculators | Not started |
-| DS-011 |  | capability | Date selectors | Not started |
+| DS-011 |  | capability | Date selectors | Tested |
 | DS-012 |  | capability | Currency selectors | Tested |
 | DS-013 |  | capability | Multi-company selectors | Not started |
 | DS-014 |  | capability | Approval dialogs | Implemented |
@@ -1617,9 +1617,9 @@ Part 46 · M1 · priority P1 · depends on: none
 | DS-022 |  | capability | Scenario controls | Not started |
 | DS-023 |  | capability | Report builders | Not started |
 | DS-024 |  | capability | Form components | Not started |
-| DS-025 |  | capability | Empty states | Not started |
-| DS-026 |  | capability | Loading states | Not started |
-| DS-027 |  | capability | Error states | Not started |
+| DS-025 |  | capability | Empty states | Tested |
+| DS-026 |  | capability | Loading states | Tested |
+| DS-027 |  | capability | Error states | Tested |
 | DS-028 | Motion Design | rule | Use animation to improve comprehension | Not started |
 | DS-029 | Motion Design | capability | Cash movement animation | Not started |
 | DS-030 | Motion Design | capability | Financial chart transitions | Not started |
