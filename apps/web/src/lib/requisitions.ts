@@ -69,6 +69,12 @@ export interface RequisitionDetail {
   purchaseOrder: { id: string; reference: string; status: string } | null;
   cancelReason: string | null;
   overBudgetApproved: boolean;
+  approval: {
+    needed: number;
+    seniorNeeded: boolean;
+    summary: string;
+    given: { name: string; at: string; note: string | null }[];
+  };
   budgetCheck: RequisitionBudgetCheck | null;
   can: { edit: boolean; decide: boolean; buy: boolean; cancel: boolean };
 }
@@ -163,4 +169,11 @@ export interface Commitments {
     amount: string;
     account: { code: string; name: string };
   }[];
+}
+
+export interface ProcurementPolicy {
+  secondApprovalFrom: string | null;
+  seniorApprovalFrom: string | null;
+  currency: string;
+  can: { manage: boolean };
 }

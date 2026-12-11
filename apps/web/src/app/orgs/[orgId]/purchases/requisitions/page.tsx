@@ -26,6 +26,7 @@ import { date } from "@/lib/format";
 import { today } from "@/lib/loans";
 import { useOrg } from "@/lib/org";
 import {
+  type ProcurementPolicy,
   REQUISITION_STATUS,
   type RequisitionDetail,
   type RequisitionList,
@@ -77,6 +78,7 @@ export default function RequisitionsPage() {
       />
       <ErrorAlert title="Could not load requisitions" error={q.error} />
       {adding ? <NewRequisition orgId={orgId} /> : null}
+      <ApprovalLevels orgId={orgId} />
       {r ? (
         <>
           <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -358,6 +360,106 @@ function NewRequisition({ orgId }: { orgId: string }) {
           </Button>
         </div>
       </form>
+    </Card>
+  );
+}
+
+function ApprovalLevels({ orgId }: { orgId: string }) {
+  const qc = useQueryClient();
+  const q = useQuery({
+    queryKey: ["procurement-policy", orgId],
+    queryFn: () =>
+      api<ProcurementPolicy>(`/v1/orgs/${orgId}/procurement/approval-policy`),
+  });
+  const [f, setF] = useState<{ second: string; senior: string } | null>(null);
+  const m = useMutation({
+    mutationFn: (v: { second: string; senior: string }) =>
+      api<ProcurementPolicy>(`/v1/orgs/${orgId}/procurement/approval-policy`, {
+        method: "PUT",
+        body: {
+          secondApprovalFrom: v.second.replace(/,/g, "").trim() || null,
+          seniorApprovalFrom: v.senior.replace(/,/g, "").trim() || null,
+        },
+      }),
+    onSuccess: (p) => {
+      qc.setQueryData(["procurement-policy", orgId], p);
+      setF(null);
+    },
+  });
+  const p = q.data;
+  if (!p) return null;
+  const words = (v: string | null, what: string) =>
+    v ? (
+      <>
+        {what} from <Money value={v} currency={p.currency} />
+      </>
+    ) : (
+      <>{what}: never</>
+    );
+  return (
+    <Card className="mb-4 p-4">
+      <CardHeader
+        title="Approval levels"
+        description="Larger requisitions can need a second, different approver, and an owner or admin for the final approval. A requisition keeps the levels it was sent with."
+      />
+      {f ? (
+        <form
+          className="mt-3 flex flex-wrap items-end gap-3"
+          onSubmit={(e) => {
+            e.preventDefault();
+            m.mutate(f);
+          }}
+        >
+          <Field label="Second approver from (empty for never)">
+            {(x) => (
+              <Input
+                {...x}
+                inputMode="decimal"
+                value={f.second}
+                onChange={(e) => setF({ ...f, second: e.target.value })}
+              />
+            )}
+          </Field>
+          <Field label="Owner or admin from (empty for never)">
+            {(x) => (
+              <Input
+                {...x}
+                inputMode="decimal"
+                value={f.senior}
+                onChange={(e) => setF({ ...f, senior: e.target.value })}
+              />
+            )}
+          </Field>
+          <Button type="submit" loading={m.isPending}>
+            Save levels
+          </Button>
+          <Button type="button" variant="ghost" onClick={() => setF(null)}>
+            Cancel
+          </Button>
+          <div className="basis-full">
+            <ErrorAlert title="Levels not saved" error={m.error} />
+          </div>
+        </form>
+      ) : (
+        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+          <span>{words(p.secondApprovalFrom, "Second approver")}</span>
+          <span>{words(p.seniorApprovalFrom, "Owner or admin approval")}</span>
+          {p.can.manage ? (
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() =>
+                setF({
+                  second: p.secondApprovalFrom ?? "",
+                  senior: p.seniorApprovalFrom ?? "",
+                })
+              }
+            >
+              Change levels
+            </Button>
+          ) : null}
+        </div>
+      )}
     </Card>
   );
 }

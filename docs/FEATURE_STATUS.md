@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 402 |
+| Not started | 401 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 25 |
-| Tested | 862 |
+| Tested | 863 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -30,7 +30,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
 | Payroll and workforce finance | M3 | 34 | 20 | 14 |
-| Procurement and spend management | M2 | 30 | 14 | 16 |
+| Procurement and spend management | M2 | 30 | 13 | 17 |
 | Expense management | M2 | 27 | 1 | 26 |
 | Treasury management | M6 | 28 | 21 | 7 |
 | Financial planning and analysis | M4 | 35 | 22 | 13 |
@@ -3399,6 +3399,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/vendor-contracts.e2e.test.ts
   - apps/web/e2e/vendor-contracts-flow.test.mjs
   - docs/VENDOR_CONTRACTS.md
+
+### PROC-008 — Approval hierarchies
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Approval hierarchy for requisitions: a second, different approver from one estimated total and an owner or admin for the final approval from another; fixed when sent; set by org.manage, audited.
+- Evidence:
+  - packages/accounting-engine/src/procurement-approvals.ts
+  - packages/accounting-engine/test/procurement-approvals.test.ts
+  - apps/api/src/procurement/requisitions.service.ts
+  - apps/api/test/procurement-approvals.e2e.test.ts
+  - apps/web/e2e/approval-levels-flow.test.mjs
+  - docs/PROCUREMENT.md
 
 ### PROC-009 — Procurement budgets
 

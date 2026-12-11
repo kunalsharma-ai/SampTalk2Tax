@@ -352,7 +352,7 @@ Part 11 · M2 · priority P2 · depends on: GL, WFLOW
 | PROC-005 |  | capability | Quotation comparison | Tested |
 | PROC-006 |  | capability | Purchase orders | Tested |
 | PROC-007 |  | capability | Purchase contracts | Tested |
-| PROC-008 |  | capability | Approval hierarchies | Not started |
+| PROC-008 |  | capability | Approval hierarchies | Tested |
 | PROC-009 |  | capability | Procurement budgets | Tested |
 | PROC-010 |  | capability | Goods receipts | Tested |
 | PROC-011 |  | capability | Service receipts | Not started |

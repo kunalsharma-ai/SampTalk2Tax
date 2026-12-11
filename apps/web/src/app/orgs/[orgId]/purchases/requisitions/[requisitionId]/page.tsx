@@ -196,6 +196,7 @@ export default function RequisitionPage() {
                 </p>
               </Card>
             ) : null}
+            {r.status !== "DRAFT" ? <Approvals r={r} /> : null}
             {r.can.buy ? (
               <RequestQuotes r={r} base={base} onDone={done} />
             ) : null}
@@ -900,6 +901,46 @@ function BudgetCheck({
           ))}
         </tbody>
       </Table>
+    </Card>
+  );
+}
+
+function Approvals({ r }: { r: RequisitionDetail }) {
+  const a = r.approval;
+  return (
+    <Card className="p-4">
+      <CardHeader title="Approvals on this requisition" description={a.summary} />
+      <ol
+        className="mt-3 flex flex-col gap-2 text-sm"
+        aria-label="Approvals given"
+      >
+        {Array.from({ length: a.needed }, (_, i) => {
+          const g = a.given[i];
+          const label =
+            a.needed > 1
+              ? i === 0
+                ? "First approval"
+                : `Second approval${a.seniorNeeded ? " (owner or admin)" : ""}`
+              : `Approval${a.seniorNeeded ? " (owner or admin)" : ""}`;
+          return (
+            <li key={i} className="flex flex-wrap items-center gap-2">
+              <Badge tone={g ? "positive" : "neutral"}>
+                {g
+                  ? "Given"
+                  : r.status === "SUBMITTED"
+                    ? "Waiting"
+                    : "Not given"}
+              </Badge>
+              <span>
+                {label}
+                {g
+                  ? `: ${g.name}, ${date(g.at.slice(0, 10))}${g.note ? `, "${g.note}"` : ""}`
+                  : ""}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
     </Card>
   );
 }

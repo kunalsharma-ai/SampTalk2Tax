@@ -43,6 +43,11 @@ export interface PurchaseRequisitionDoc {
   decidedById: string | null;
   decidedAt: Date | null;
   decisionNote: string | null;
+  /** Approvals given so far (PROC-008); the last one approves it. */
+  approvals?: { userId: string; at: Date; note: string | null }[];
+  /** Fixed when sent for approval, from the organisation's procurement policy. */
+  approvalsNeeded?: number;
+  seniorNeeded?: boolean;
   /** Approved although it took an account over its budget (the note says why). */
   overBudgetApproved?: boolean;
   /** The request for quotation, once sent. */
@@ -142,4 +147,33 @@ export const requisitionQuotes = defineCollection<RequisitionQuoteDoc>({
       unique: true,
     },
   ],
+});
+
+/** The organisation's approval hierarchy for requisitions (PROC-008): one document per organisation. */
+export interface ProcurementPolicyDoc {
+  id: string;
+  orgId: string;
+  /** From this estimated total two different people approve; null = one approval. */
+  secondApprovalFrom: string | null;
+  /** From this estimated total the final approval is an owner's or admin's; null = any approver. */
+  seniorApprovalFrom: string | null;
+  updatedById: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const AMOUNT = "^[0-9]{1,15}(\\.[0-9]{1,2})?$";
+
+export const procurementPolicies = defineCollection<ProcurementPolicyDoc>({
+  name: "procurement_policies",
+  scope: "tenant",
+  schema: {
+    bsonType: "object",
+    required: ["orgId", "updatedById", "createdAt", "updatedAt"],
+    properties: {
+      secondApprovalFrom: { bsonType: ["string", "null"], pattern: AMOUNT },
+      seniorApprovalFrom: { bsonType: ["string", "null"], pattern: AMOUNT },
+    },
+  },
+  indexes: [{ key: { orgId: 1 }, name: "org_unique", unique: true }],
 });
