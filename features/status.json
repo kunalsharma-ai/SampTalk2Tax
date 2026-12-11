@@ -10911,6 +10911,30 @@
         "docs/BANK_CONNECTIONS.md"
       ],
       "notes": "Banking → Bank connections: the organisation's own GoCardless Bank Account Data keys (checked with the provider, sealed, rotatable), bank picker by country, consent link (90 days; details, balances, transactions), back from the bank the connection is checked, each account at the bank (last 4 digits only) feeds one of the organisation's bank accounts in the same currency, Get transactions pulls booked transactions into the account as unmatched lines with the bank-feed checks (never twice, nothing on or before the last reconciliation). Tested end to end against a local stand-in for the provider's API; waiting on real provider keys for a live check."
+    },
+    "DS-015": {
+      "status": "Tested",
+      "evidence": [
+        "packages/ui/src/ai.tsx",
+        "apps/web/src/app/orgs/[orgId]/banking/[accountId]/ai/page.tsx",
+        "apps/web/e2e/bank-ai-flow.test.mjs",
+        "docs/AI_INDICATORS.md"
+      ],
+      "notes": "Shared AI recommendation card: AI mark, confidence in words, proposal, reason, checks against the books (failures announced), what the model saw, and the person's actions with a note that nothing changes until a person accepts. Used for the bank reconciliation agent's suggestions."
+    },
+    "DS-016": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-status.ts",
+        "packages/accounting-engine/test/agent-status.test.ts",
+        "apps/api/src/ai-control/ai-control.service.ts",
+        "apps/api/test/agent-status.e2e.test.ts",
+        "packages/ui/src/ai.tsx",
+        "apps/web/src/components/agent-status.tsx",
+        "apps/web/e2e/agent-status-flow.test.mjs",
+        "docs/AI_INDICATORS.md"
+      ],
+      "notes": "Each AI agent's status (stopped, not set up, off, limit reached, working, waiting for you, recent failures, ready) from the checks it runs before calling the model, running tasks, waiting proposals and failures in the last 24 hours. Strip in the AI control center; each agent's page shows its own. Readable by every member; no usage or cost."
     }
   }
 }

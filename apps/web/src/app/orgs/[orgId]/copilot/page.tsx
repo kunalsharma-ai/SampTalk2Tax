@@ -13,6 +13,7 @@ import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
 import { CopilotAction, CopilotConversation, CopilotConversationSummary, CopilotMessage, CopilotStatus, redactedSummary, STARTERS, when } from '@/lib/copilot';
 import { useOrg } from '@/lib/org';
+import { AgentStatusChip } from '@/components/agent-status';
 
 const MAX_CHARS = 4000;
 
@@ -135,11 +136,14 @@ function Copilot() {
         title="Copilot"
         description="Ask questions about your books in plain language, typed or spoken. The copilot reads your posted records (reports, KPIs, cash flow, budgets, alerts, compliance) and shows which ones each answer came from. It can only propose a task or an alert update, and nothing happens until you confirm it."
         actions={
-          s?.configured && s.enabled && s.canChange ? (
-            <Button variant="ghost" size="sm" loading={toggle.isPending} onClick={() => toggle.mutate(false)}>
-              Turn off for the organisation
-            </Button>
-          ) : null
+          <>
+            <AgentStatusChip agent="COPILOT" />
+            {s?.configured && s.enabled && s.canChange ? (
+              <Button variant="ghost" size="sm" loading={toggle.isPending} onClick={() => toggle.mutate(false)}>
+                Turn off for the organisation
+              </Button>
+            ) : null}
+          </>
         }
       />
       <ErrorAlert title="Could not load the copilot" error={status.error} />

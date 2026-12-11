@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 469 |
+| Not started | 467 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 22 |
-| Tested | 798 |
+| Tested | 800 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -65,7 +65,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
 | Navigation structure | M1 | 48 | 31 | 17 |
-| Design system | M1 | 36 | 33 | 3 |
+| Design system | M1 | 36 | 31 | 5 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
 ## Features with progress and evidence
@@ -11662,6 +11662,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Status: **Implemented**
 - Evidence:
   - apps/web/src/components/approvals/approval-card.tsx
+
+### DS-015 — AI recommendation cards
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Shared AI recommendation card: AI mark, confidence in words, proposal, reason, checks against the books (failures announced), what the model saw, and the person's actions with a note that nothing changes until a person accepts. Used for the bank reconciliation agent's suggestions.
+- Evidence:
+  - packages/ui/src/ai.tsx
+  - apps/web/src/app/orgs/[orgId]/banking/[accountId]/ai/page.tsx
+  - apps/web/e2e/bank-ai-flow.test.mjs
+  - docs/AI_INDICATORS.md
+
+### DS-016 — Agent status indicators
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Each AI agent's status (stopped, not set up, off, limit reached, working, waiting for you, recent failures, ready) from the checks it runs before calling the model, running tasks, waiting proposals and failures in the last 24 hours. Strip in the AI control center; each agent's page shows its own. Readable by every member; no usage or cost.
+- Evidence:
+  - packages/accounting-engine/src/agent-status.ts
+  - packages/accounting-engine/test/agent-status.test.ts
+  - apps/api/src/ai-control/ai-control.service.ts
+  - apps/api/test/agent-status.e2e.test.ts
+  - packages/ui/src/ai.tsx
+  - apps/web/src/components/agent-status.tsx
+  - apps/web/e2e/agent-status-flow.test.mjs
+  - docs/AI_INDICATORS.md
 
 ### RULE-001 — Do not create fake functional buttons
 

@@ -6,3 +6,4 @@ export * from './table';
 export * from './dialog';
 export * from './help';
 export * from './text';
+export * from './ai';
