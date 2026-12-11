@@ -66,6 +66,12 @@ body {
   to { opacity: 1; }
 }
 .t2t-page-enter { animation: t2t-enter 0.24s ease-out both; }
+/* Loading placeholders (DS-026) pulse gently; they stand still when motion is reduced. */
+@keyframes t2t-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.t2t-skeleton { animation: t2t-pulse 1.4s ease-in-out infinite; }
 html[data-motion='reduced'] *,
 html[data-motion='reduced'] *::before,
 html[data-motion='reduced'] *::after {
