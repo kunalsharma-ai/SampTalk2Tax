@@ -203,7 +203,7 @@ export default function MySignaturePage() {
             ) : (
               <p className="text-sm text-fg-muted">No signature saved yet.</p>
             )}
-            <p className="mt-3 text-[11px] leading-4 text-fg-faint">An electronic signature with a recorded hash of each signed invoice. Aadhaar eSign and DSC signing need a licensed provider and are not connected yet.</p>
+            <p className="mt-3 text-caption leading-4 text-fg-faint">An electronic signature with a recorded hash of each signed invoice. Aadhaar eSign and DSC signing need a licensed provider and are not connected yet.</p>
           </Card>
         </div>
       ) : null}

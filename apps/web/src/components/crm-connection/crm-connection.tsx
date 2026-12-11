@@ -291,7 +291,7 @@ export function CrmWebhooksCard({ orgId }: { orgId: string }) {
                 <label key={ev.event} className="flex items-center gap-2 text-sm">
                   <input type="checkbox" checked={form.events.includes(ev.event)} onChange={(e) => setForm({ ...form, events: e.target.checked ? [...form.events, ev.event] : form.events.filter((x) => x !== ev.event) })} />
                   <span>{ev.label}</span>
-                  <code className="font-mono text-[11px] text-fg-faint">{ev.event}</code>
+                  <code className="font-mono text-caption text-fg-faint">{ev.event}</code>
                 </label>
               ))}
             </div>

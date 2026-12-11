@@ -291,7 +291,7 @@ function Copilot() {
                 </Button>
               </div>
             </div>
-            {voice.supported ? <p className="mt-1 text-[11px] text-fg-faint">Spoken questions are turned into text by your browser (in Chrome and Edge, by the browser maker&rsquo;s speech service). Talk2Tax receives only the text.</p> : null}
+            {voice.supported ? <p className="mt-1 text-caption text-fg-faint">Spoken questions are turned into text by your browser (in Chrome and Edge, by the browser maker&rsquo;s speech service). Talk2Tax receives only the text.</p> : null}
           </form>
         </Card>
       </div>
@@ -316,7 +316,7 @@ function Question({ m }: { m: CopilotMessage }) {
     <div className="flex justify-end">
       <div className="max-w-[85%] whitespace-pre-wrap rounded-[var(--t2t-radius-lg)] bg-surface-hover px-4 py-2 text-sm" role="group" aria-label="Question">
         {m.text}
-        <div className="mt-1 text-right text-[11px] text-fg-faint">
+        <div className="mt-1 text-right text-caption text-fg-faint">
           {m.channel === 'VOICE' ? 'Spoken · ' : ''}
           {when(m.createdAt)}
         </div>
@@ -395,7 +395,7 @@ function Answer({ m, orgId, onRetry, canRetry }: { m: CopilotMessage; orgId: str
         </div>
       ) : null}
       {m.status === 'COMPLETE' ? (
-        <p className="mt-2 text-[11px] text-fg-faint">
+        <p className="mt-2 text-caption text-fg-faint">
           {when(m.completedAt ?? m.createdAt)} · {m.servedModel}
           {m.usage ? ` · ${m.usage.inputTokens.toLocaleString('en-IN')} tokens in, ${m.usage.outputTokens.toLocaleString('en-IN')} out` : ''}
           {m.sources.length === 0 ? (

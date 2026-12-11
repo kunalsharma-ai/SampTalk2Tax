@@ -4,6 +4,9 @@
 @source "../../../../packages/ui/src";
 
 @theme inline {
+  /* Type scale below Tailwind's text-xs (DASH-022): micro for badges and keyboard hints, caption for table headers and chart notes. */
+  --text-micro: 10px;
+  --text-caption: 11px;
   --color-bg: var(--t2t-bg);
   --color-surface: var(--t2t-surface);
   --color-surface-raised: var(--t2t-surface-raised);

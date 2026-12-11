@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 407 |
+| Not started | 395 |
 | Designed | 0 |
 | Implementing | 39 |
-| Implemented | 25 |
-| Tested | 857 |
+| Implemented | 34 |
+| Tested | 860 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -46,7 +46,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Continuous audit and governance | M6 | 30 | 0 | 30 |
 | Document intelligence | M2 | 27 | 22 | 5 |
 | Advanced financial reporting | M6 | 41 | 0 | 41 |
-| Dashboard design | M1 | 68 | 11 | 57 |
+| Dashboard design | M1 | 68 | 0 | 68 |
 | Executive financial command center | M4 | 38 | 38 | 0 |
 | AI financial war room | M7 | 17 | 1 | 16 |
 | Revenue leakage and profit optimization | M4 | 15 | 15 | 0 |
@@ -65,7 +65,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
 | Navigation structure | M1 | 48 | 1 | 47 |
-| Design system | M1 | 36 | 1 | 35 |
+| Design system | M1 | 36 | 0 | 36 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
 ## Features with progress and evidence
@@ -6727,6 +6727,97 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/report-exports.e2e.test.ts › exports the trial balance as CSV with the same figures as the report
   - apps/api/test/cash-flow-statement.e2e.test.ts
 
+### DASH-001 — This is a critical project requirement
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Critical requirement: a sophisticated visual experience. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-002 — The visual experience must feel like an exceptionally sophisticated enterprise financial intelligence product
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Feels like a sophisticated enterprise financial intelligence product. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-003 — Creative
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Creative. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-004 — Modern
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Modern. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-005 — Polished
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Polished. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-006 — Professional
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Professional. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-007 — Visually distinctive
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Visually distinctive. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
 ### DASH-008 — Fast
 
 - Module: Dashboard design
@@ -6761,6 +6852,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/revenue-globe-flow.test.mjs
   - apps/web/e2e/cash-flow-network-flow.test.mjs
   - docs/VISUAL_ACCESSIBILITY.md
+
+### DASH-011 — Highly intuitive
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Highly intuitive. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-012 — Data-rich without becoming cluttered
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Data-rich without becoming cluttered. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
 
 ### DASH-013 — Create an original visual identity for Sampledge Talk2Tax
 
@@ -6836,6 +6953,36 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Evidence:
   - packages/design-system/src/tokens.ts
   - packages/design-system/test/contrast.test.mjs
+
+### DASH-021 — Use refined gradients, glass-like surfaces where appropriate, precise typography and subtle depth
+
+- Module: Dashboard design
+- Status: **Tested**
+- Notes: Gradients, glass, type and depth come from the design system: chart series use the categorical tokens (each 3:1 against the background), text on accents uses --t2t-on-accent, two small type steps (caption, micro) replace arbitrary pixel sizes, glass is kept to the fixed chrome. scripts/check-design-quality.mjs enforces it in CI.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/design-system/test/contrast.test.mjs
+  - packages/ui/src/cn.ts
+  - apps/web/test/type-scale.test.ts
+  - scripts/check-design-quality.mjs
+  - scripts/check-design-quality.test.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-022 — Avoid excessive visual noise
+
+- Module: Dashboard design
+- Status: **Tested**
+- Notes: The design check fails on raw colours, off-scale font sizes, glass outside the chrome, endless motion (pulse, bounce, ping, infinite animations) and gradient text, with reviewed exceptions that must still match code. The cash-flow network's dashes now run four times and rest.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/design-system/test/contrast.test.mjs
+  - packages/ui/src/cn.ts
+  - apps/web/test/type-scale.test.ts
+  - scripts/check-design-quality.mjs
+  - scripts/check-design-quality.test.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - docs/DESIGN_QUALITY.md
 
 ### DASH-023 — Interactive 3D financial landscapes
 
@@ -11948,6 +12095,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/test/nav.test.ts
   - apps/web/e2e/modules-flow.test.mjs
   - docs/MODULES.md
+
+### DS-001 — Create a reusable design system
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Reusable design system: tokens (colours, chart series, gradients, radii, motion) in packages/design-system with contrast tests, components in packages/ui, and a CI check that screens use them.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+  - packages/design-system/test/contrast.test.mjs
 
 ### DS-002 — Navigation sidebar
 

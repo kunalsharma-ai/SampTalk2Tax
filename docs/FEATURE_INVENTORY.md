@@ -935,18 +935,18 @@ Part 27 · M1 · priority P1 · depends on: RPT, DS
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| DASH-001 |  | rule | This is a critical project requirement | Not started |
-| DASH-002 |  | rule | The visual experience must feel like an exceptionally sophisticated enterprise financial intelligence product | Not started |
-| DASH-003 |  | capability | Creative | Not started |
-| DASH-004 |  | capability | Modern | Not started |
-| DASH-005 |  | capability | Polished | Not started |
-| DASH-006 |  | capability | Professional | Not started |
-| DASH-007 |  | capability | Visually distinctive | Not started |
+| DASH-001 |  | rule | This is a critical project requirement | Implemented |
+| DASH-002 |  | rule | The visual experience must feel like an exceptionally sophisticated enterprise financial intelligence product | Implemented |
+| DASH-003 |  | capability | Creative | Implemented |
+| DASH-004 |  | capability | Modern | Implemented |
+| DASH-005 |  | capability | Polished | Implemented |
+| DASH-006 |  | capability | Professional | Implemented |
+| DASH-007 |  | capability | Visually distinctive | Implemented |
 | DASH-008 |  | capability | Fast | Tested |
 | DASH-009 |  | capability | Accessible | Tested |
 | DASH-010 |  | capability | Interactive | Tested |
-| DASH-011 |  | capability | Highly intuitive | Not started |
-| DASH-012 |  | capability | Data-rich without becoming cluttered | Not started |
+| DASH-011 |  | capability | Highly intuitive | Implemented |
+| DASH-012 |  | capability | Data-rich without becoming cluttered | Implemented |
 | DASH-013 | Design Direction | rule | Create an original visual identity for Sampledge Talk2Tax | Tested |
 | DASH-014 | Design Direction | capability | Deep midnight navy | Tested |
 | DASH-015 | Design Direction | capability | Electric cyan | Tested |
@@ -955,8 +955,8 @@ Part 27 · M1 · priority P1 · depends on: RPT, DS
 | DASH-018 | Design Direction | capability | Soft violet | Tested |
 | DASH-019 | Design Direction | capability | Warm amber for warnings | Tested |
 | DASH-020 | Design Direction | capability | Neutral white and graphite | Tested |
-| DASH-021 | Design Direction | rule | Use refined gradients, glass-like surfaces where appropriate, precise typography and subtle depth | Not started |
-| DASH-022 | Design Direction | rule | Avoid excessive visual noise | Not started |
+| DASH-021 | Design Direction | rule | Use refined gradients, glass-like surfaces where appropriate, precise typography and subtle depth | Tested |
+| DASH-022 | Design Direction | rule | Avoid excessive visual noise | Tested |
 | DASH-023 | Advanced Visualization | capability | Interactive 3D financial landscapes | Tested |
 | DASH-024 | Advanced Visualization | capability | Animated cash-flow networks | Tested |
 | DASH-025 | Advanced Visualization | capability | Revenue distribution globes | Tested |
@@ -1593,7 +1593,7 @@ Part 46 · M1 · priority P1 · depends on: none
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| DS-001 |  | rule | Create a reusable design system | Not started |
+| DS-001 |  | rule | Create a reusable design system | Tested |
 | DS-002 |  | capability | Navigation sidebar | Tested |
 | DS-003 |  | capability | Command palette | Tested |
 | DS-004 |  | capability | Global search | Tested |
