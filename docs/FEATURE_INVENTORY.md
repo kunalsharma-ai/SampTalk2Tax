@@ -1571,7 +1571,7 @@ Part 45 · M1 · priority P1 · depends on: DS
 | NAV-031 |  | capability | Fraud and Risk | Tested |
 | NAV-032 |  | capability | Compliance | Tested |
 | NAV-033 |  | capability | Audit | Implemented |
-| NAV-034 |  | capability | Documents | Not started |
+| NAV-034 |  | capability | Documents | Tested |
 | NAV-035 |  | capability | AI Agent Workforce | Implemented |
 | NAV-036 |  | capability | Automation Studio | Implementing |
 | NAV-037 |  | capability | Financial Recovery | Tested |
@@ -1594,29 +1594,29 @@ Part 46 · M1 · priority P1 · depends on: none
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
 | DS-001 |  | rule | Create a reusable design system | Not started |
-| DS-002 |  | capability | Navigation sidebar | Not started |
+| DS-002 |  | capability | Navigation sidebar | Tested |
 | DS-003 |  | capability | Command palette | Tested |
-| DS-004 |  | capability | Global search | Not started |
-| DS-005 |  | capability | Dashboard cards | Not started |
-| DS-006 |  | capability | Financial KPI cards | Not started |
+| DS-004 |  | capability | Global search | Tested |
+| DS-005 |  | capability | Dashboard cards | Tested |
+| DS-006 |  | capability | Financial KPI cards | Tested |
 | DS-007 |  | capability | Data tables | Tested |
 | DS-008 |  | capability | Advanced filters | Tested |
-| DS-009 |  | capability | Charts | Not started |
-| DS-010 |  | capability | Financial calculators | Not started |
+| DS-009 |  | capability | Charts | Tested |
+| DS-010 |  | capability | Financial calculators | Tested |
 | DS-011 |  | capability | Date selectors | Tested |
 | DS-012 |  | capability | Currency selectors | Tested |
-| DS-013 |  | capability | Multi-company selectors | Not started |
+| DS-013 |  | capability | Multi-company selectors | Tested |
 | DS-014 |  | capability | Approval dialogs | Implemented |
 | DS-015 |  | capability | AI recommendation cards | Not started |
 | DS-016 |  | capability | Agent status indicators | Not started |
-| DS-017 |  | capability | Workflow builders | Not started |
-| DS-018 |  | capability | Document viewers | Not started |
-| DS-019 |  | capability | Notification center | Not started |
-| DS-020 |  | capability | Financial alerts | Not started |
-| DS-021 |  | capability | Audit timeline | Not started |
-| DS-022 |  | capability | Scenario controls | Not started |
-| DS-023 |  | capability | Report builders | Not started |
-| DS-024 |  | capability | Form components | Not started |
+| DS-017 |  | capability | Workflow builders | Tested |
+| DS-018 |  | capability | Document viewers | Tested |
+| DS-019 |  | capability | Notification center | Tested |
+| DS-020 |  | capability | Financial alerts | Tested |
+| DS-021 |  | capability | Audit timeline | Tested |
+| DS-022 |  | capability | Scenario controls | Tested |
+| DS-023 |  | capability | Report builders | Tested |
+| DS-024 |  | capability | Form components | Tested |
 | DS-025 |  | capability | Empty states | Tested |
 | DS-026 |  | capability | Loading states | Tested |
 | DS-027 |  | capability | Error states | Tested |

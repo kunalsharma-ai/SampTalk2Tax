@@ -37764,9 +37764,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/src/attachments/attachments.service.ts",
+        "apps/api/test/documents-library.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/documents/page.tsx",
+        "apps/web/src/components/document-viewer.tsx",
+        "apps/web/e2e/documents-library-flow.test.mjs",
+        "docs/DOCUMENTS.md"
+      ],
+      "notes": "Overview → Documents: every file in use across the books (newest version, removed files left out), only on records the caller may see, searchable by file or record name, filtered by file type and record type, each opened in the document viewer with a link to its record."
     },
     {
       "id": "NAV-035",
@@ -38214,9 +38221,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/shell.tsx",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/expenses-flow.test.mjs"
+      ],
+      "notes": "Sidebar from lib/nav.ts filtered by role, country, plan, flags and the organisation's modules; collapsible on small screens; translated labels."
     },
     {
       "id": "DS-003",
@@ -38263,9 +38275,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/command-palette.tsx",
+        "apps/web/test/palette.test.ts",
+        "apps/web/e2e/command-palette-flow.test.mjs"
+      ],
+      "notes": "Global search is the command palette (Ctrl+K / ⌘K or Search in the header) over pages, records and actions (see DS-003)."
     },
     {
       "id": "DS-005",
@@ -38285,9 +38301,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/kpi-trend.ts",
+        "packages/accounting-engine/test/kpi-trend.test.ts",
+        "packages/ui/src/kpi.tsx",
+        "apps/web/src/app/orgs/[orgId]/page.tsx",
+        "apps/web/e2e/kpi-cards-flow.test.mjs"
+      ],
+      "notes": "Dashboard cards: Stat for balances and KpiCard for this month's revenue, expenses, net income and month-end cash, each with its move against last month and a line of the year so far."
     },
     {
       "id": "DS-006",
@@ -38307,9 +38329,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/kpi-trend.ts",
+        "packages/accounting-engine/test/kpi-trend.test.ts",
+        "packages/ui/src/kpi.tsx",
+        "apps/web/src/app/orgs/[orgId]/page.tsx",
+        "apps/web/e2e/kpi-cards-flow.test.mjs"
+      ],
+      "notes": "Financial KPI cards: decimal change and percentage against the previous period (engine kpiTrend), coloured by whether the move is good news for that measure (expenses down is green), written out for screen readers; nothing to compare in the first month of a financial year."
     },
     {
       "id": "DS-007",
@@ -38393,9 +38421,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/test/charts.test.ts",
+        "apps/web/e2e/visual-accessibility.test.mjs",
+        "docs/VISUAL_ACCESSIBILITY.md"
+      ],
+      "notes": "Charts (recharts and SVG) share tokens, carry role=img/group with a label naming their table, and show their figures in a table; keyboard and reduced-motion behaviour tested."
     },
     {
       "id": "DS-010",
@@ -38415,9 +38447,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/calculators.ts",
+        "packages/accounting-engine/test/calculators.test.ts",
+        "apps/web/src/app/orgs/[orgId]/planning/calculators/page.tsx",
+        "apps/web/e2e/financial-calculators-flow.test.mjs",
+        "docs/FINANCIAL_CALCULATORS.md"
+      ],
+      "notes": "Planning → Financial calculators: loan instalments (EMI) with the full repayment schedule, tax on a price (inclusive or exclusive), margin and markup (from a price or a wanted margin), and break-even units. Exact decimals rounded to the organisation's currency; impossible figures show a reason instead of a result. Nothing is written to the books."
     },
     {
       "id": "DS-011",
@@ -38494,9 +38532,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/org-switcher.tsx",
+        "apps/web/src/lib/org-switch.ts",
+        "apps/web/test/org-switch.test.ts",
+        "apps/web/e2e/org-switcher-flow.test.mjs",
+        "docs/ORG_SWITCHER.md"
+      ],
+      "notes": "Searchable organisation switcher in the header: country, currency, role, data region, and what would stop the person working there for each organisation; real before demonstrations; keyboard combobox; switching keeps the section but never a record or period."
     },
     {
       "id": "DS-014",
@@ -38584,9 +38628,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/orgs/[orgId]/automations",
+        "apps/web/e2e/automations-flow.test.mjs",
+        "apps/web/e2e/automations-branches.test.mjs"
+      ],
+      "notes": "Workflow builder: Governance → Automations builds a workflow from a trigger, conditions, branches and actions, tests it and keeps versions."
     },
     {
       "id": "DS-018",
@@ -38606,9 +38654,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/document-viewer.tsx",
+        "apps/web/src/components/attachments.tsx",
+        "apps/web/e2e/documents-library-flow.test.mjs",
+        "docs/DOCUMENTS.md"
+      ],
+      "notes": "Document viewer for PDFs (pdf.js, page by page, XFA off) and images: zoom, actual size, rotate, download, link to the record. Used on the Documents page and on every record's Attachments card."
     },
     {
       "id": "DS-019",
@@ -38628,9 +38681,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/notification-center.ts",
+        "packages/accounting-engine/test/notification-center.test.ts",
+        "apps/api/src/notifications/notifications.service.ts",
+        "apps/api/test/notifications.e2e.test.ts",
+        "apps/web/src/components/notification-center.tsx",
+        "apps/web/e2e/notifications-flow.test.mjs",
+        "docs/DESIGN_SYSTEM.md"
+      ],
+      "notes": "Bell in the header with the unread count (red when something is critical); its panel lists the person's open tasks, approvals they can give now and active critical/warning alerts, each read with their own permissions, newest first, with links to each record; Mark all as seen is kept per person (notification_reads), and anything newer counts as unread again. Refreshes every minute."
     },
     {
       "id": "DS-020",
@@ -38650,9 +38711,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/notification-center.ts",
+        "packages/accounting-engine/test/notification-center.test.ts",
+        "apps/api/src/notifications/notifications.service.ts",
+        "apps/api/test/notifications.e2e.test.ts",
+        "apps/web/src/components/notification-center.tsx",
+        "apps/web/e2e/notifications-flow.test.mjs",
+        "docs/DESIGN_SYSTEM.md"
+      ],
+      "notes": "Financial alerts reach people through the notification center: active critical and warning alerts with their summary, ranked with overdue tasks (critical) and waiting approvals; the Alerts page keeps the full list and rules."
     },
     {
       "id": "DS-021",
@@ -38672,9 +38741,12 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/transaction-history.tsx",
+        "apps/web/e2e/transaction-history-flow.test.mjs"
+      ],
+      "notes": "Audit timeline: the transaction history card on documents, payments, journals and claims tells each record's story from the audit trail, with each event's hash checked."
     },
     {
       "id": "DS-022",
@@ -38694,9 +38766,12 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/orgs/[orgId]/planning/twin",
+        "apps/web/e2e/twin-flow.test.mjs"
+      ],
+      "notes": "Scenario controls: the digital twin's driver sliders and inputs (volume, price, costs, timing) replay the model as they change."
     },
     {
       "id": "DS-023",
@@ -38716,9 +38791,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/report-designer",
+        "apps/web/e2e/report-designer-flow.test.mjs",
+        "docs/REPORT_DESIGNER.md"
+      ],
+      "notes": "Report builder: Reports → Report designer builds reports from rows, columns and formulas over the ledger, with templates and versions."
     },
     {
       "id": "DS-024",
@@ -38738,9 +38817,12 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/ui/src/form.tsx",
+        "apps/web/e2e/accessibility.test.mjs"
+      ],
+      "notes": "Form components: Input, Textarea, Select and Field (label, hint and error wired for screen readers) used by every form; the accessibility suite checks forms with axe."
     },
     {
       "id": "DS-025",
