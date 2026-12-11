@@ -365,14 +365,14 @@ Part 11 · M2 · priority P2 · depends on: GL, WFLOW
 | PROC-018 |  | capability | Spend categorization | Not started |
 | PROC-019 |  | capability | Procurement policy enforcement | Tested |
 | PROC-020 |  | capability | Budget availability checks | Tested |
-| PROC-021 | AI Procurement | capability | Supplier recommendations | Not started |
+| PROC-021 | AI Procurement | capability | Supplier recommendations | Tested |
 | PROC-022 | AI Procurement | capability | Quote comparison intelligence | Not started |
 | PROC-023 | AI Procurement | capability | Spend anomaly detection | Not started |
 | PROC-024 | AI Procurement | capability | Contract risk analysis | Not started |
 | PROC-025 | AI Procurement | capability | Supplier concentration risk | Tested |
 | PROC-026 | AI Procurement | capability | Procurement savings recommendations | Not started |
 | PROC-027 | AI Procurement | capability | Purchase demand forecasting | Not started |
-| PROC-028 | AI Procurement | capability | Duplicate procurement detection | Not started |
+| PROC-028 | AI Procurement | capability | Duplicate procurement detection | Tested |
 | PROC-029 | AI Procurement | capability | Intelligent sourcing suggestions | Not started |
 | PROC-030 | AI Procurement | capability | Contract renewal alerts | Tested |
 

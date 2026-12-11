@@ -366,6 +366,7 @@ import { DepositsService } from './deposits/deposits.service';
 import { InventoryService } from './inventory/inventory.service';
 import { RequisitionsService } from './procurement/requisitions.service';
 import { ProcurementBudgetService } from './procurement/procurement-budget.service';
+import { ProcurementInsightsService } from './procurement/procurement-insights.service';
 import { CrmService } from './crm/crm.service';
 import { SalesOrdersService } from './sales-orders/sales-orders.service';
 import { ProFormaController } from './sales-orders/pro-forma.controller';
@@ -832,6 +833,7 @@ export class AppModule {
         InventoryService,
         RequisitionsService,
         ProcurementBudgetService,
+        ProcurementInsightsService,
         CrmService,
         CustomerInsightsService,
         RevenueForecastService,

@@ -9489,9 +9489,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-insights.ts",
+        "packages/accounting-engine/test/procurement-insights.test.ts",
+        "apps/api/src/procurement/procurement-insights.service.ts",
+        "apps/api/test/procurement-insights.e2e.test.ts",
+        "apps/web/e2e/requisition-insights-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Supplier recommendations on a requisition: vendors who billed similar items in the last year, by items supplied, lowest last price, recency, with reasons. From the books, no AI."
     },
     {
       "id": "PROC-022",
@@ -9667,9 +9674,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-insights.ts",
+        "packages/accounting-engine/test/procurement-insights.test.ts",
+        "apps/api/src/procurement/procurement-insights.service.ts",
+        "apps/api/test/procurement-insights.e2e.test.ts",
+        "apps/web/e2e/requisition-insights-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Duplicate procurement detection: requisitions, open purchase orders and posted bills in the last 90 days with the same kind of item on the same account. Rule-based word matching, no AI."
     },
     {
       "id": "PROC-029",

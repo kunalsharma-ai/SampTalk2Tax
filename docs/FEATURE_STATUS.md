@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 367 |
+| Not started | 365 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 24 |
-| Tested | 898 |
+| Tested | 900 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -30,7 +30,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
 | Payroll and workforce finance | M3 | 34 | 20 | 14 |
-| Procurement and spend management | M2 | 30 | 11 | 19 |
+| Procurement and spend management | M2 | 30 | 9 | 21 |
 | Expense management | M2 | 27 | 0 | 27 |
 | Treasury management | M6 | 28 | 21 | 7 |
 | Financial planning and analysis | M4 | 35 | 22 | 13 |
@@ -3518,6 +3518,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/commitments-flow.test.mjs
   - docs/PROCUREMENT.md
 
+### PROC-021 — Supplier recommendations
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Supplier recommendations on a requisition: vendors who billed similar items in the last year, by items supplied, lowest last price, recency, with reasons. From the books, no AI.
+- Evidence:
+  - packages/accounting-engine/src/procurement-insights.ts
+  - packages/accounting-engine/test/procurement-insights.test.ts
+  - apps/api/src/procurement/procurement-insights.service.ts
+  - apps/api/test/procurement-insights.e2e.test.ts
+  - apps/web/e2e/requisition-insights-flow.test.mjs
+  - docs/PROCUREMENT.md
+
 ### PROC-025 — Supplier concentration risk
 
 - Module: Procurement and spend management
@@ -3526,6 +3539,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Evidence:
   - apps/api/test/financial-dependencies.e2e.test.ts
   - apps/web/e2e/financial-dependencies-flow.test.mjs
+
+### PROC-028 — Duplicate procurement detection
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Duplicate procurement detection: requisitions, open purchase orders and posted bills in the last 90 days with the same kind of item on the same account. Rule-based word matching, no AI.
+- Evidence:
+  - packages/accounting-engine/src/procurement-insights.ts
+  - packages/accounting-engine/test/procurement-insights.test.ts
+  - apps/api/src/procurement/procurement-insights.service.ts
+  - apps/api/test/procurement-insights.e2e.test.ts
+  - apps/web/e2e/requisition-insights-flow.test.mjs
+  - docs/PROCUREMENT.md
 
 ### PROC-030 — Contract renewal alerts
 
