@@ -34,3 +34,11 @@ test('status and accent colours meet 3:1 for non-text UI on surfaces', () => {
     assert.ok(ratio(v(c), v('surface')) >= 3, `${c}: ${ratio(v(c), v('surface')).toFixed(2)}`);
   }
 });
+
+test('categorical chart colours stand out from the surface (3:1 for graphics)', () => {
+  const ts = readFileSync(new URL('../src/tokens.ts', import.meta.url), 'utf8');
+  const block = /export const categorical = \{([\s\S]*?)\n\} as const;/.exec(ts)[1];
+  const hexes = block.match(/#[0-9a-f]{6}/gi);
+  assert.ok(hexes.length >= 6);
+  for (const h of hexes) assert.ok(ratio(h, v('surface')) >= 3, `${h}: ${ratio(h, v('surface')).toFixed(2)}`);
+});

@@ -1,5 +1,5 @@
 'use client';
-import { chartSeries } from '@talk2tax/design-system';
+import { categorical, chartCursor, chartSeries, onAccent } from '@talk2tax/design-system';
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Sankey, Tooltip, Treemap, XAxis, YAxis } from 'recharts';
 import { money } from '@/lib/format';
 import { isMotionReduced } from '@/lib/motion';
@@ -24,7 +24,7 @@ export interface Visuals {
 const reduced = () => isMotionReduced();
 const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
 const TIP = { background: 'var(--t2t-surface-raised)', border: '1px solid var(--t2t-border)', borderRadius: 10, fontSize: 12 };
-const STEP_FILL: Record<WaterfallStep['kind'], string> = { START: chartSeries[0], SUBTOTAL: chartSeries[1], UP: chartSeries[2], DOWN: '#f87171' };
+const STEP_FILL: Record<WaterfallStep['kind'], string> = { START: chartSeries[0], SUBTOTAL: chartSeries[1], UP: chartSeries[2], DOWN: categorical.red };
 export const monthLabel = (m: string) => new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' });
 
 /**
@@ -44,7 +44,7 @@ export function WaterfallChart({ steps, currency, onPick }: { steps: WaterfallSt
           <CartesianGrid stroke="var(--t2t-border)" strokeDasharray="3 3" vertical={false} />
           <XAxis dataKey="label" stroke="var(--t2t-text-faint)" tickLine={false} axisLine={false} fontSize={11} interval={0} angle={-20} textAnchor="end" height={48} />
           <YAxis stroke="var(--t2t-text-faint)" tickLine={false} axisLine={false} fontSize={12} tickFormatter={(v) => compact.format(v)} width={56} />
-          <Tooltip cursor={{ fill: 'rgba(14,165,233,0.08)' }} contentStyle={TIP} formatter={(_v, _n, item) => [money((item.payload as { step: WaterfallStep }).step.amount, currency), (item.payload as { step: WaterfallStep }).step.label]} labelFormatter={() => ''} />
+          <Tooltip cursor={{ fill: chartCursor }} contentStyle={TIP} formatter={(_v, _n, item) => [money((item.payload as { step: WaterfallStep }).step.amount, currency), (item.payload as { step: WaterfallStep }).step.label]} labelFormatter={() => ''} />
           <Bar dataKey="base" stackId="w" fill="transparent" isAnimationActive={false} />
           <Bar dataKey="size" stackId="w" radius={[4, 4, 4, 4]} isAnimationActive={!reduced()} animationDuration={700} cursor="pointer" onClick={(d) => onPick((d as unknown as { payload: { step: WaterfallStep } }).payload.step)}>
             {rows.map((r) => <Cell key={r.step.key} fill={STEP_FILL[r.step.kind]} />)}
@@ -55,7 +55,7 @@ export function WaterfallChart({ steps, currency, onPick }: { steps: WaterfallSt
   );
 }
 
-const NODE_FILL: Record<SankeyNode['kind'], string> = { REVENUE: chartSeries[0], INCOME: chartSeries[1], GROUP: chartSeries[3], EXPENSE: chartSeries[4], PROFIT: chartSeries[2], LOSS: '#f87171' };
+const NODE_FILL: Record<SankeyNode['kind'], string> = { REVENUE: chartSeries[0], INCOME: chartSeries[1], GROUP: chartSeries[3], EXPENSE: chartSeries[4], PROFIT: chartSeries[2], LOSS: categorical.red };
 
 /** Where the period's income came from and where it went. Choosing an account opens its ledger. */
 export function IncomeSankeyChart({ sankey, currency, onPick }: { sankey: Visuals['sankey']; currency: string; onPick: (n: SankeyNode) => void }) {
@@ -136,8 +136,8 @@ export function SpendTreemap({ treemap, currency, onOpen }: { treemap: Visuals['
         <rect x={p.x} y={p.y} width={p.width} height={p.height} fill={fill} fillOpacity={0.75} stroke="var(--t2t-surface)" strokeWidth={2} rx={4} />
         {p.width > 70 && p.height > 30 ? (
           <>
-            <text x={p.x + 6} y={p.y + 16} fontSize={11} fill="#0b1220" fontWeight={600}>{p.name.length > p.width / 7 ? `${p.name.slice(0, Math.floor(p.width / 7) - 1)}…` : p.name}</text>
-            <text x={p.x + 6} y={p.y + 30} fontSize={10} fill="#0b1220">{p.share}%</text>
+            <text x={p.x + 6} y={p.y + 16} fontSize={11} fill={onAccent} fontWeight={600}>{p.name.length > p.width / 7 ? `${p.name.slice(0, Math.floor(p.width / 7) - 1)}…` : p.name}</text>
+            <text x={p.x + 6} y={p.y + 30} fontSize={10} fill={onAccent}>{p.share}%</text>
           </>
         ) : null}
       </g>

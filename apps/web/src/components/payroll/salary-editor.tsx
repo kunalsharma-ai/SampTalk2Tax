@@ -28,7 +28,7 @@ export function SalaryEditor({ value, onChange }: { value: ComponentDraft[]; onC
   const wages = total.minus(excluded).plus(addedBack);
   return (
     <div className="flex flex-col gap-2">
-      <div className="hidden grid-cols-[6rem_1fr_11rem_8rem_2rem] gap-2 text-[11px] font-medium uppercase tracking-wide text-fg-muted sm:grid">
+      <div className="hidden grid-cols-[6rem_1fr_11rem_8rem_2rem] gap-2 text-caption font-medium uppercase tracking-wide text-fg-muted sm:grid">
         <span>Code</span><span>Component</span><span>PF/ESI</span><span className="text-right">Monthly (₹)</span><span />
       </div>
       {value.map((c, i) => (

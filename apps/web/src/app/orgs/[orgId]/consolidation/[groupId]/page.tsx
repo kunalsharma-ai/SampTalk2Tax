@@ -111,7 +111,7 @@ function Worksheet({ r }: { r: ConsolidationReport }) {
           <thead>
             <tr>
               <Th>Account</Th>
-              {r.entities.map((e) => <Th key={e.id} numeric>{e.name}{e.currency !== c ? <span className="block text-[10px] font-normal normal-case text-fg-faint">{e.currency} → {c}</span> : null}</Th>)}
+              {r.entities.map((e) => <Th key={e.id} numeric>{e.name}{e.currency !== c ? <span className="block text-micro font-normal normal-case text-fg-faint">{e.currency} → {c}</span> : null}</Th>)}
               <Th numeric>Eliminations</Th>
               <Th numeric>Adjustments</Th>
               <Th numeric>Consolidated</Th>

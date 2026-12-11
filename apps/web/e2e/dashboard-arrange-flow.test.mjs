@@ -75,7 +75,7 @@ test('an owner arranges a dashboard by dragging metrics and widgets, or with the
 
   await page.goto(`${WEB}/orgs/${orgId}/reports/dashboards/${d.id}`);
   await page.getByRole('region', { name: 'Revenue', exact: true }).getByText('₹2,50,000.00').waitFor();
-  await page.getByRole('button', { name: 'Arrange' }).click();
+  await page.getByRole('button', { name: 'Arrange', exact: true }).click();
   await page.getByText('Metrics to drag', { exact: true }).waitFor();
   const status = page.getByTestId('arrange-status');
 

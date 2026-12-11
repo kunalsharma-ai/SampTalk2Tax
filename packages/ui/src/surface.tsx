@@ -1,9 +1,9 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import { cn } from './cn';
 import { SectionHelpSlot } from './help';
 import { tx } from './text';
 
-export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {
   return <div className={cn('rounded-[var(--t2t-radius-lg)] border border-line bg-surface shadow-[var(--t2t-shadow)]', className)} {...props} />;
 }
 
@@ -38,7 +38,7 @@ const tones: Record<Tone, string> = {
 };
 
 export function Badge({ tone = 'neutral', children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
-  return <span className={cn('inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium', tones[tone], className)}>{children}</span>;
+  return <span className={cn('inline-flex items-center rounded-full border px-2 py-0.5 text-caption font-medium', tones[tone], className)}>{children}</span>;
 }
 
 export function Alert({ tone = 'negative', title, children }: { tone?: Tone; title?: string; children?: ReactNode }) {
