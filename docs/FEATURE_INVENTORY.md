@@ -356,7 +356,7 @@ Part 11 · M2 · priority P2 · depends on: GL, WFLOW
 | PROC-009 |  | capability | Procurement budgets | Tested |
 | PROC-010 |  | capability | Goods receipts | Tested |
 | PROC-011 |  | capability | Service receipts | Not started |
-| PROC-012 |  | capability | Purchase returns | Not started |
+| PROC-012 |  | capability | Purchase returns | Tested |
 | PROC-013 |  | capability | Supplier scorecards | Tested |
 | PROC-014 |  | capability | Vendor onboarding | Tested |
 | PROC-015 |  | capability | Contract renewals | Tested |

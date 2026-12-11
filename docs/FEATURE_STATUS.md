@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 395 |
+| Not started | 394 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 25 |
-| Tested | 869 |
+| Tested | 870 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -30,7 +30,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
 | Payroll and workforce finance | M3 | 34 | 20 | 14 |
-| Procurement and spend management | M2 | 30 | 7 | 23 |
+| Procurement and spend management | M2 | 30 | 6 | 24 |
 | Expense management | M2 | 27 | 1 | 26 |
 | Treasury management | M6 | 28 | 21 | 7 |
 | Financial planning and analysis | M4 | 35 | 22 | 13 |
@@ -3435,6 +3435,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/purchase-orders.e2e.test.ts
   - apps/web/e2e/purchase-orders-flow.test.mjs
   - docs/PURCHASE_ORDERS_AND_MATCHING.md
+
+### PROC-012 — Purchase returns
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Purchase returns: goods sent back from a purchase order's receipts lower what is kept and left to bill; billed goods get a draft vendor credit at the order price.
+- Evidence:
+  - packages/accounting-engine/src/purchase-returns.ts
+  - apps/api/src/purchase-orders/purchase-returns.service.ts
+  - apps/api/test/purchase-returns.e2e.test.ts
+  - apps/web/e2e/purchase-returns-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/purchases/returns/page.tsx
+  - docs/PROCUREMENT.md
 
 ### PROC-013 — Supplier scorecards
 

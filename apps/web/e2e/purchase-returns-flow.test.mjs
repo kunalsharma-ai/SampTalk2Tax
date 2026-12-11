@@ -78,6 +78,7 @@ test("returning billed goods from a purchase order prepares a vendor credit", as
   const B = `/v1/orgs/${base.split("/orgs/")[1]}`;
   const accounts = await must(call(owner, `${B}/accounts`));
   const acc = (code) =>
+    (accounts.accounts ?? accounts).find((a) => a.code === code).id;
   const y = Number(T.slice(0, 4));
   for (const fiscalYear of [y - 1, y, y + 1])
     await call(owner, `${B}/periods/fiscal-years`, { fiscalYear });
@@ -149,7 +150,7 @@ test("returning billed goods from a purchase order prepares a vendor credit", as
   );
   assert.match(
     await owner.locator("main").innerText(),
-    /Credits to post\s*1/,
+    /Credits to post\s*1/i,
   );
   if (SHOTS)
     await owner.screenshot({

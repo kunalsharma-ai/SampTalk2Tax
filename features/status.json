@@ -11687,6 +11687,18 @@
         "docs/PROCUREMENT.md"
       ],
       "notes": "Purchase demand forecasting: items bought on 3+ days in the last year, median gap and quantity, next expected purchase date and overdue flag. Rule-based, no AI."
+    },
+    "PROC-012": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/purchase-returns.ts",
+        "apps/api/src/purchase-orders/purchase-returns.service.ts",
+        "apps/api/test/purchase-returns.e2e.test.ts",
+        "apps/web/e2e/purchase-returns-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/purchases/returns/page.tsx",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Purchase returns: goods sent back from a purchase order's receipts lower what is kept and left to bill; billed goods get a draft vendor credit at the order price."
     }
   }
 }
