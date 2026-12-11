@@ -1597,8 +1597,8 @@ Part 46 · M1 · priority P1 · depends on: none
 | DS-002 |  | capability | Navigation sidebar | Not started |
 | DS-003 |  | capability | Command palette | Tested |
 | DS-004 |  | capability | Global search | Not started |
-| DS-005 |  | capability | Dashboard cards | Not started |
-| DS-006 |  | capability | Financial KPI cards | Not started |
+| DS-005 |  | capability | Dashboard cards | Tested |
+| DS-006 |  | capability | Financial KPI cards | Tested |
 | DS-007 |  | capability | Data tables | Not started |
 | DS-008 |  | capability | Advanced filters | Not started |
 | DS-009 |  | capability | Charts | Not started |

@@ -10911,6 +10911,28 @@
         "docs/BANK_CONNECTIONS.md"
       ],
       "notes": "Banking → Bank connections: the organisation's own GoCardless Bank Account Data keys (checked with the provider, sealed, rotatable), bank picker by country, consent link (90 days; details, balances, transactions), back from the bank the connection is checked, each account at the bank (last 4 digits only) feeds one of the organisation's bank accounts in the same currency, Get transactions pulls booked transactions into the account as unmatched lines with the bank-feed checks (never twice, nothing on or before the last reconciliation). Tested end to end against a local stand-in for the provider's API; waiting on real provider keys for a live check."
+    },
+    "DS-005": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/kpi-trend.ts",
+        "packages/accounting-engine/test/kpi-trend.test.ts",
+        "packages/ui/src/kpi.tsx",
+        "apps/web/src/app/orgs/[orgId]/page.tsx",
+        "apps/web/e2e/kpi-cards-flow.test.mjs"
+      ],
+      "notes": "Dashboard cards: Stat for balances and KpiCard for this month's revenue, expenses, net income and month-end cash, each with its move against last month and a line of the year so far."
+    },
+    "DS-006": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/kpi-trend.ts",
+        "packages/accounting-engine/test/kpi-trend.test.ts",
+        "packages/ui/src/kpi.tsx",
+        "apps/web/src/app/orgs/[orgId]/page.tsx",
+        "apps/web/e2e/kpi-cards-flow.test.mjs"
+      ],
+      "notes": "Financial KPI cards: decimal change and percentage against the previous period (engine kpiTrend), coloured by whether the move is good news for that measure (expenses down is green), written out for screen readers; nothing to compare in the first month of a financial year."
     }
   }
 }

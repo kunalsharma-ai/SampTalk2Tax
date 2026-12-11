@@ -38159,9 +38159,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/kpi-trend.ts",
+        "packages/accounting-engine/test/kpi-trend.test.ts",
+        "packages/ui/src/kpi.tsx",
+        "apps/web/src/app/orgs/[orgId]/page.tsx",
+        "apps/web/e2e/kpi-cards-flow.test.mjs"
+      ],
+      "notes": "Dashboard cards: Stat for balances and KpiCard for this month's revenue, expenses, net income and month-end cash, each with its move against last month and a line of the year so far."
     },
     {
       "id": "DS-006",
@@ -38181,9 +38187,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/kpi-trend.ts",
+        "packages/accounting-engine/test/kpi-trend.test.ts",
+        "packages/ui/src/kpi.tsx",
+        "apps/web/src/app/orgs/[orgId]/page.tsx",
+        "apps/web/e2e/kpi-cards-flow.test.mjs"
+      ],
+      "notes": "Financial KPI cards: decimal change and percentage against the previous period (engine kpiTrend), coloured by whether the move is good news for that measure (expenses down is green), written out for screen readers; nothing to compare in the first month of a financial year."
     },
     {
       "id": "DS-007",
