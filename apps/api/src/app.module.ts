@@ -424,6 +424,8 @@ import { WorkflowRunnerService } from './workflows/workflow-runner.service';
 import { WorkflowsController } from './workflows/workflows.controller';
 import { WorkflowsService } from './workflows/workflows.service';
 import { WithholdingController } from './withholding/withholding.controller';
+import { CisController } from './cis/cis.controller';
+import { CisService } from './cis/cis.service';
 import { WithholdingService } from './withholding/withholding.service';
 
 /**
@@ -527,6 +529,7 @@ export class AppModule {
         DemoOrganisationSummaryController,
         ModulesController,
         ReminderSequencesController,
+        CisController,
         RoleDashboardsController,
         RiskMonitorController,
         BankFeedsController,
@@ -740,6 +743,7 @@ export class AppModule {
         DemoOrganisationsService,
         ModulesService,
         ReminderSequencesService,
+        CisService,
         ReminderSequencesRunnerService,
         RoleDashboardsService,
         RiskMonitorService,

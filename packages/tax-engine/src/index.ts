@@ -22,6 +22,7 @@ export * from './india/audit-preparation';
 export * from './india/reverse-charge';
 export * from './india/tax-explanations';
 export * from './uk/vat-return';
+export * from './uk/cis';
 export * from './sg/gst-f5';
 export * from './au/gst-bas';
 export * from './ca/gst-hst';
