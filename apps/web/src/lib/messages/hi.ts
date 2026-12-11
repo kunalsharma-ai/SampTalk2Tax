@@ -549,4 +549,17 @@ export const hi: Record<string, string> = {
   'Remove filter': 'फ़िल्टर हटाएँ',
   Loading: 'लोड हो रहा है',
   'Issue date': 'जारी करने की तारीख़',
+  // Notification center (DS-019)
+  Notifications: 'सूचनाएँ',
+  'Notifications, {n} unread': 'सूचनाएँ, {n} बिना पढ़ी',
+  'Mark all as seen': 'सब देखी हुई मानें',
+  'Nothing needs your attention right now.': 'अभी किसी चीज़ पर आपका ध्यान ज़रूरी नहीं है।',
+  Unread: 'बिना पढ़ी',
+  Task: 'काम',
+  Approval: 'मंज़ूरी',
+  Critical: 'गंभीर',
+  'Needs attention': 'ध्यान दें',
+  'For information': 'जानकारी के लिए',
+  'Could not load notifications': 'सूचनाएँ लोड नहीं हो सकीं',
+  'Loading notifications': 'सूचनाएँ लोड हो रही हैं',
 };
