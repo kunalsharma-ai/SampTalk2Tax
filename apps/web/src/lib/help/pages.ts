@@ -134,6 +134,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Talk the plan through with the customer, then Set up plan: keep the suggested instalments or choose another number and the first due date, and agree it. Record receipts against the invoices as usual; they pay the instalments in order. Cancel a broken plan with the reason and agree a new one if needed.',
     where: 'Sales. Anyone who can see sales sees plans; agreeing and cancelling need the collections permission. Plans do not change the invoices or the books; they are kept as a record and every change is audited. No AI model is used.',
   },
+  'sales/payment-reminders': {
+    what: 'Payment reminders emailed in stages as invoices get older: friendly from 3 days overdue, firm from 15 and final from 30 unless you change them. Each customer gets one email at a time, at the highest stage reached, listing everything overdue. Replies are recorded here, and a promise to pay holds reminders until its date.',
+    how: 'Check the stages and their emails, tick Send reminders automatically and save, or use Send now. Record what customers say back. Disputed invoices are left out, and customers who opted out of email are skipped.',
+    where: 'Sales. Needs the collections permission and a mail server (Settings, Integrations). Every saved sequence, reminder and reply is audited; reminders do not change the invoices or the books, and no AI model is used.',
+  },
   'sales/payment-predictions': {
     what: 'Every open invoice with the day it is likely to be paid, the chance it is paid late and the reasons, worked out from how each customer has paid before; and how accurate the same method has been on invoices already paid.',
     how: 'Start at the top: the riskiest invoices come first. Filter by band to see only very late ones, open the invoice or customer to chase it, and read the reasons to see what drives each prediction. Customers with little history lean on your organisation\'s average.',

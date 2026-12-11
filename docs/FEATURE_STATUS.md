@@ -1095,7 +1095,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 - Module: Accounts receivable
 - Status: **Implementing**
-- Notes: Slice 1 of AR: customers, invoices, credit notes, receipts, allocation, statements, ageing. Quotes, orders, recurring billing, reminders, write-offs and the AI items are not started.
+- Notes: Umbrella for receivables. Customers, invoices, credit notes, receipts, allocation, statements, ageing, quotes, orders, recurring and contract billing, payment links, disputes, write-offs, payment plans, predictions, collection priorities and staged payment reminders with reply tracking (AR-024) are built. Left: AR-011 automatic card or mandate collection needs a payment gateway account; AR-024/AR-035 wait on a live mail and AI check.
 - Evidence:
   - apps/api/test/sales-purchases.e2e.test.ts
   - apps/web/e2e/sales-flow.test.mjs
@@ -1393,13 +1393,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 - Module: Accounts receivable
 - Status: **Integration pending**
-- Notes: Collection reminders as an automation: "An invoice is overdue" (N days after the due date, still not fully paid) can email the customer and give a task, once per invoice. Waiting on a real SMTP server for a live check. Also AI-drafted reminders with human approval on the Collections page (AR-035). No reminder sequences, escalation by age or tracking of replies yet.
+- Notes: Collection reminders as an automation: "An invoice is overdue" can email the customer and give a task, once per invoice. Reminder sequences (Sales → Payment reminders): up to 5 stages by days overdue (friendly 3, firm 15, final 30 by default) with editable subject and email and placeholders; one email per customer at the highest stage reached listing every overdue invoice not in dispute; each stage once per invoice; sent hourly in the background when turned on (REMINDER_SEQUENCE_RUNNER_INTERVAL_SECONDS, lease per organisation) or with Send now; opted-out customers and customers without email are skipped; customer replies recorded (promise to pay, dispute, already paid, other), a promise holds reminders until its date and is shown kept or broken. Tested end to end against a local SMTP stand-in; waiting on a real SMTP server for a live check. AI-drafted reminders with human approval are on the Collections page (AR-035).
 - Evidence:
   - apps/api/test/workflow-schedules.e2e.test.ts
   - apps/web/e2e/automations-schedule-email.test.mjs
   - docs/WORKFLOW_AUTOMATIONS.md
   - apps/api/test/collections.e2e.test.ts
   - apps/web/e2e/collections-flow.test.mjs
+  - apps/api/test/reminder-sequences.e2e.test.ts
+  - apps/web/e2e/payment-reminders-flow.test.mjs
+  - packages/accounting-engine/test/reminder-sequence.test.ts
+  - docs/REMINDER_SEQUENCES.md
 
 ### AR-025 — Dispute management
 
