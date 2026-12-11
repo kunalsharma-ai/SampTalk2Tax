@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 406 |
+| Not started | 402 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 25 |
-| Tested | 858 |
+| Tested | 862 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -30,7 +30,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
 | Payroll and workforce finance | M3 | 34 | 20 | 14 |
-| Procurement and spend management | M2 | 30 | 18 | 12 |
+| Procurement and spend management | M2 | 30 | 14 | 16 |
 | Expense management | M2 | 27 | 1 | 26 |
 | Treasury management | M6 | 28 | 21 | 7 |
 | Financial planning and analysis | M4 | 35 | 22 | 13 |
@@ -3400,6 +3400,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/vendor-contracts-flow.test.mjs
   - docs/VENDOR_CONTRACTS.md
 
+### PROC-009 — Procurement budgets
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Procurement budgets: the approved budget per account and fiscal year, less posted spend and purchase commitments, on Purchase commitments.
+- Evidence:
+  - packages/accounting-engine/src/procurement-budget.ts
+  - packages/accounting-engine/test/procurement-budget.test.ts
+  - apps/api/src/procurement/procurement-budget.service.ts
+  - apps/api/test/commitments.e2e.test.ts
+  - apps/web/e2e/commitments-flow.test.mjs
+  - docs/PROCUREMENT.md
+
 ### PROC-010 — Goods receipts
 
 - Module: Procurement and spend management
@@ -3439,6 +3452,45 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/vendor-spend.e2e.test.ts
   - apps/web/e2e/vendor-spend-flow.test.mjs
   - docs/VENDOR_SPEND.md
+
+### PROC-017 — Purchase commitments
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Purchase commitments: issued orders still to bill (net, by quantity not on posted bills) and approved requisitions not yet ordered, by account and fiscal year.
+- Evidence:
+  - packages/accounting-engine/src/procurement-budget.ts
+  - packages/accounting-engine/test/procurement-budget.test.ts
+  - apps/api/src/procurement/procurement-budget.service.ts
+  - apps/api/test/commitments.e2e.test.ts
+  - apps/web/e2e/commitments-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-019 — Procurement policy enforcement
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Procurement policy enforcement: approving a requisition over budget needs a note, recorded with the budget check in the audit trail; requesters never approve their own (PROC-001).
+- Evidence:
+  - packages/accounting-engine/src/procurement-budget.ts
+  - packages/accounting-engine/test/procurement-budget.test.ts
+  - apps/api/src/procurement/procurement-budget.service.ts
+  - apps/api/test/commitments.e2e.test.ts
+  - apps/web/e2e/commitments-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-020 — Budget availability checks
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Budget availability checks on each requisition before approval: available before and after per account, over / nearly spent / no budget.
+- Evidence:
+  - packages/accounting-engine/src/procurement-budget.ts
+  - packages/accounting-engine/test/procurement-budget.test.ts
+  - apps/api/src/procurement/procurement-budget.service.ts
+  - apps/api/test/commitments.e2e.test.ts
+  - apps/web/e2e/commitments-flow.test.mjs
+  - docs/PROCUREMENT.md
 
 ### PROC-025 — Supplier concentration risk
 

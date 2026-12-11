@@ -265,6 +265,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Read the cautions first, then the points with the largest savings. Paid above first price is what the price rises cost you; the best other vendor is the lowest latest price another vendor billed for the same item.',
     where: 'Purchases, Supplier negotiation. The scorecard grade comes from Vendor performance. Nothing here changes the books.',
   },
+  'purchases/commitments': {
+    what: 'Money promised before it is spent, against the approved budget: issued purchase orders not yet billed (before tax) and approved requisitions not yet ordered (at their estimate), with what is already posted and what is left on each account.',
+    how: 'Choose the fiscal year. Accounts nearly or over budget need attention before more is ordered. Approving a requisition that takes an account over its budget needs a note saying why.',
+    where: 'Purchases. Needs the purchases read permission. Orders count in the year of the expected delivery, requisitions in the year they are needed. Uses the approved budget version from Planning, Budgets. Nothing here changes the books.',
+  },
   'purchases/requisitions': {
     what: 'Requests to buy something before anyone orders it: what is needed, how many, the estimated cost, when, and why. Each goes to an approver, then to vendors for quotes, and becomes a purchase order once a quote is awarded.',
     how: 'Use Ask to buy to say what you need; it is sent for approval straight away. Someone other than you must approve it. Open a requisition to follow it through quotes and the order.',

@@ -53,3 +53,36 @@ back if the order cannot be created, so two buyers cannot order the same requisi
 
 Approval hierarchies by amount (PROC-008), procurement budgets and budget availability checks
 (PROC-009, PROC-020) and a vendor-facing quote form are separate features.
+
+# Purchase commitments and budget checks
+
+PROC-009, PROC-017, PROC-019, PROC-020. Money is committed before it is spent. For each account and
+fiscal year, Talk2Tax adds up:
+
+| Figure | What counts |
+|---|---|
+| Budget | The approved budget version for the year (Planning, Budgets), all twelve months. |
+| Posted | Posted revenue and expense movements in the year, as on Budget vs actual. |
+| Ordered | Issued purchase orders: each line's net amount (before tax) in proportion to the quantity not yet on a posted bill. Draft orders, closed and cancelled orders commit nothing. An order counts in the year of its expected delivery date, or its order date. |
+| Requisitioned | Approved requisitions not yet ordered, at their estimate, in the year they are needed. |
+| Available | Budget less posted, ordered and requisitioned. Negative when over. |
+
+States: within budget, nearly spent (90% or more used), over budget, or no budget for the account.
+A posted bill against an order moves the amount from ordered to posted, so nothing is counted twice.
+
+## Budget check on requisitions
+
+A requisition waiting for approval shows a budget check for the fiscal year of its needed-by date:
+for each account, available before and after this requisition. Approving one that takes any account
+over its budget is refused (409 `OVER_BUDGET_NOTE_REQUIRED`) unless the approver writes a note.
+With a note it is approved, marked "Approved over budget", and the check is kept with the
+`requisition.approved` audit event. Rejecting never needs the budget. Accounts with no budget line
+are shown but never block.
+
+- Engine: `packages/accounting-engine/src/procurement-budget.ts` (`budgetAvailability`,
+  `openLineValue`, `requisitionBudgetCheck`).
+- API: `GET /v1/orgs/:orgId/procurement/commitments?fiscalYear=` (purchases.read); the requisition
+  detail carries `budgetCheck` and `overBudgetApproved`.
+- Web: Purchases, Purchase commitments (`/purchases/commitments`); the Budget check card on a requisition.
+- Tests: `packages/accounting-engine/test/procurement-budget.test.ts`,
+  `apps/api/test/commitments.e2e.test.ts`, `apps/web/e2e/commitments-flow.test.mjs`.

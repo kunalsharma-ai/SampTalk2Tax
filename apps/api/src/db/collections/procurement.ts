@@ -43,6 +43,8 @@ export interface PurchaseRequisitionDoc {
   decidedById: string | null;
   decidedAt: Date | null;
   decisionNote: string | null;
+  /** Approved although it took an account over its budget (the note says why). */
+  overBudgetApproved?: boolean;
   /** The request for quotation, once sent. */
   quoteRequests: QuoteRequest[];
   respondBy: Date | null;

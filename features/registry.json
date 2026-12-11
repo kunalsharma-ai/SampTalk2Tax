@@ -9131,9 +9131,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-budget.ts",
+        "packages/accounting-engine/test/procurement-budget.test.ts",
+        "apps/api/src/procurement/procurement-budget.service.ts",
+        "apps/api/test/commitments.e2e.test.ts",
+        "apps/web/e2e/commitments-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Procurement budgets: the approved budget per account and fiscal year, less posted spend and purchase commitments, on Purchase commitments."
     },
     {
       "id": "PROC-010",
@@ -9347,9 +9354,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-budget.ts",
+        "packages/accounting-engine/test/procurement-budget.test.ts",
+        "apps/api/src/procurement/procurement-budget.service.ts",
+        "apps/api/test/commitments.e2e.test.ts",
+        "apps/web/e2e/commitments-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Purchase commitments: issued orders still to bill (net, by quantity not on posted bills) and approved requisitions not yet ordered, by account and fiscal year."
     },
     {
       "id": "PROC-018",
@@ -9397,9 +9411,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-budget.ts",
+        "packages/accounting-engine/test/procurement-budget.test.ts",
+        "apps/api/src/procurement/procurement-budget.service.ts",
+        "apps/api/test/commitments.e2e.test.ts",
+        "apps/web/e2e/commitments-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Procurement policy enforcement: approving a requisition over budget needs a note, recorded with the budget check in the audit trail; requesters never approve their own (PROC-001)."
     },
     {
       "id": "PROC-020",
@@ -9422,9 +9443,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-budget.ts",
+        "packages/accounting-engine/test/procurement-budget.test.ts",
+        "apps/api/src/procurement/procurement-budget.service.ts",
+        "apps/api/test/commitments.e2e.test.ts",
+        "apps/web/e2e/commitments-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Budget availability checks on each requisition before approval: available before and after per account, over / nearly spent / no budget."
     },
     {
       "id": "PROC-021",

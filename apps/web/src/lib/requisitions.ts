@@ -68,6 +68,8 @@ export interface RequisitionDetail {
   awardedQuoteId: string | null;
   purchaseOrder: { id: string; reference: string; status: string } | null;
   cancelReason: string | null;
+  overBudgetApproved: boolean;
+  budgetCheck: RequisitionBudgetCheck | null;
   can: { edit: boolean; decide: boolean; buy: boolean; cancel: boolean };
 }
 
@@ -85,3 +87,80 @@ export const REQUISITION_STATUS: Record<
   ORDERED: { label: "Ordered", tone: "positive" },
   CANCELLED: { label: "Cancelled", tone: "neutral" },
 };
+
+export type BudgetState = "NO_BUDGET" | "WITHIN" | "NEAR" | "OVER";
+
+export const BUDGET_STATE: Record<
+  BudgetState,
+  { label: string; tone: "neutral" | "positive" | "warning" | "negative" }
+> = {
+  NO_BUDGET: { label: "No budget", tone: "neutral" },
+  WITHIN: { label: "Within budget", tone: "positive" },
+  NEAR: { label: "Nearly spent", tone: "warning" },
+  OVER: { label: "Over budget", tone: "negative" },
+};
+
+export interface RequisitionBudgetCheck {
+  fiscalYear: number;
+  overBudget: boolean;
+  summary: string;
+  budget: { id: string; name: string; version: number } | null;
+  lines: {
+    accountId: string;
+    account: { id: string; code: string; name: string } | null;
+    requested: string;
+    availableBefore: string | null;
+    availableAfter: string | null;
+    state: BudgetState;
+    overBy: string | null;
+  }[];
+}
+
+export interface CommitmentAccount {
+  accountId: string;
+  account: { id: string; code: string; name: string };
+  budget: string | null;
+  actual: string;
+  ordered: string;
+  requisitioned: string;
+  committed: string;
+  available: string | null;
+  usedPercent: string | null;
+  state: BudgetState;
+}
+
+export interface Commitments {
+  currency: string;
+  fiscalYear: number;
+  currentFiscalYear: number;
+  years: number[];
+  from: string;
+  to: string;
+  budget: { id: string; name: string; version: number } | null;
+  totals: {
+    ordered: string;
+    requisitioned: string;
+    committed: string;
+    over: number;
+    near: number;
+  };
+  accounts: CommitmentAccount[];
+  orders: {
+    orderId: string;
+    reference: string;
+    vendor: string;
+    date: string;
+    accountId: string;
+    amount: string;
+    account: { code: string; name: string };
+  }[];
+  requisitions: {
+    requisitionId: string;
+    number: string;
+    title: string;
+    date: string;
+    accountId: string;
+    amount: string;
+    account: { code: string; name: string };
+  }[];
+}

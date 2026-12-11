@@ -31,6 +31,7 @@ import { nextCounter } from "../db/counters";
 import { PurchaseOrdersService } from "../purchase-orders/purchase-orders.service";
 import { SalesOrg } from "../sales-orders/sales-orders.service";
 import { MailerService } from "../workflows/email";
+import { ProcurementBudgetService } from "./procurement-budget.service";
 
 export interface RequisitionInput {
   title: string;
@@ -86,6 +87,7 @@ export class RequisitionsService {
     private readonly audit: AuditService,
     private readonly orders: PurchaseOrdersService,
     private readonly mailer: MailerService,
+    private readonly budget: ProcurementBudgetService,
   ) {}
 
   private scale(org: SalesOrg) {
@@ -296,11 +298,31 @@ export class RequisitionsService {
     const note = input.note?.trim() || null;
     if (input.decision === "REJECT" && !note)
       this.invalid(["Say why it is rejected"]);
+    // PROC-019/020: approving over the budget is allowed, but only with a reason on record.
+    const check =
+      input.decision === "APPROVE"
+        ? await this.budget.checkRequisition(org, r)
+        : null;
+    if (check?.overBudget && !note)
+      throw new DomainError(
+        "OVER_BUDGET_NOTE_REQUIRED",
+        `${check.summary} Add a note before approving.`,
+        HttpStatus.CONFLICT,
+        {
+          issues: check.lines
+            .filter((l) => l.state === "OVER")
+            .map(
+              (l) =>
+                `${l.account ? `${l.account.code} ${l.account.name}` : "An account"} goes ${l.overBy} over its budget`,
+            ),
+        },
+      );
     await this.transition(r, {
       status: input.decision === "APPROVE" ? "APPROVED" : "REJECTED",
       decidedById: actorId,
       decidedAt: new Date(),
       decisionNote: note,
+      overBudgetApproved: !!check?.overBudget,
     });
     await this.log(
       org.id,
@@ -309,7 +331,24 @@ export class RequisitionsService {
         ? "requisition.approved"
         : "requisition.rejected",
       id,
-      { number: r.number, note },
+      {
+        number: r.number,
+        note,
+        ...(check
+          ? {
+              budget: {
+                fiscalYear: check.fiscalYear,
+                overBudget: check.overBudget,
+                lines: check.lines.map((l) => ({
+                  accountId: l.accountId,
+                  requested: l.requested,
+                  availableBefore: l.availableBefore,
+                  state: l.state,
+                })),
+              },
+            }
+          : {}),
+      },
     );
     return this.get(org, actorId, id);
   }
@@ -732,6 +771,10 @@ export class RequisitionsService {
         ? { id: order.id, reference: order.reference, status: order.status }
         : null,
       cancelReason: r.cancelReason,
+      overBudgetApproved: !!r.overBudgetApproved,
+      budgetCheck: ["DRAFT", "SUBMITTED", "APPROVED"].includes(r.status)
+        ? await this.budget.checkRequisition(org, r)
+        : null,
       can: this.can(org, r, userId),
     };
   }
