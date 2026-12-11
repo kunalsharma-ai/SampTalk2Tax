@@ -148,7 +148,6 @@ describe("valuation with work in progress", () => {
           onHand: "4",
           value: "419.40",
           reorderLevel: null,
-          status: "ACTIVE",
         },
       ],
       new Map([
