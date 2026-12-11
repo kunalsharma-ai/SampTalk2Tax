@@ -1605,7 +1605,7 @@ Part 46 · M1 · priority P1 · depends on: none
 | DS-010 |  | capability | Financial calculators | Not started |
 | DS-011 |  | capability | Date selectors | Tested |
 | DS-012 |  | capability | Currency selectors | Tested |
-| DS-013 |  | capability | Multi-company selectors | Not started |
+| DS-013 |  | capability | Multi-company selectors | Tested |
 | DS-014 |  | capability | Approval dialogs | Implemented |
 | DS-015 |  | capability | AI recommendation cards | Not started |
 | DS-016 |  | capability | Agent status indicators | Not started |
