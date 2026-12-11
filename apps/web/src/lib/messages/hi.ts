@@ -549,4 +549,9 @@ export const hi: Record<string, string> = {
   'Remove filter': 'फ़िल्टर हटाएँ',
   Loading: 'लोड हो रहा है',
   'Issue date': 'जारी करने की तारीख़',
+  'Agents and people': 'एजेंट और लोग',
+  'A person reviews': 'एक व्यक्ति जाँचता है',
+  'Sent to customers': 'ग्राहकों को भेजा गया',
+  'Recorded in the books': 'खातों में दर्ज',
+  'Posted to the books': 'खातों में पोस्ट किया गया',
 };

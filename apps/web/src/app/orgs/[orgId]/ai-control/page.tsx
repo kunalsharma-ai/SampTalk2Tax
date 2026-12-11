@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, Badge, Button, Card, CardHeader, Field, Input, Stat, Table, Td, Textarea, Th, Tr, cn } from '@talk2tax/ui';
 import Link from 'next/link';
 import { useState } from 'react';
+import { AgentCollaboration } from '@/components/agent-collaboration';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
@@ -99,6 +100,8 @@ export default function AiControlPage() {
             <Stat label="Running now" value={v.totals.running} />
             <Stat label="Waiting for a person" value={v.totals.waiting} tone={v.totals.waiting ? 'warning' : 'neutral'} sub={`Proposals, last ${v.accuracyDays} days`} />
           </div>
+
+          <AgentCollaboration agents={v.agents} days={v.accuracyDays} />
 
           <ul className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             {v.agents.map((a) => (

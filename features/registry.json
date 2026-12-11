@@ -38966,9 +38966,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/lib/ai-control.ts",
+        "apps/web/test/agent-handoffs.test.ts",
+        "apps/web/src/components/agent-collaboration.tsx",
+        "apps/web/e2e/ai-control-flow.test.mjs",
+        "docs/AGENT_COLLABORATION.md"
+      ],
+      "notes": "AI control center → Agents and people: each agent's work drawn as hand-offs from the agent's proposals to the person who decides and on to the books or a customer, with counts; work in hand flows along the lane (three passes, still under reduced motion); each lane is read out as a sentence."
     },
     {
       "id": "DS-034",
