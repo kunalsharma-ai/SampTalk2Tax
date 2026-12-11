@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 356 |
+| Not started | 355 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 24 |
-| Tested | 909 |
+| Tested | 910 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -39,7 +39,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
-| Inventory, manufacturing and service finance | M6 | 21 | 15 | 6 |
+| Inventory, manufacturing and service finance | M6 | 21 | 14 | 7 |
 | Project financial management | M6 | 33 | 33 | 0 |
 | CRM and finance integration | M6 | 13 | 2 | 11 |
 | Financial fraud and risk intelligence | M4 | 19 | 14 | 5 |
@@ -5963,6 +5963,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/src/inventory/inventory.service.ts
   - apps/api/test/inventory.e2e.test.ts
   - apps/web/e2e/inventory-flow.test.mjs
+  - docs/INVENTORY.md
+
+### INV-004 — Warehouse accounting
+
+- Module: Inventory, manufacturing and service finance
+- Status: **Tested**
+- Notes: Warehouses with stock held and valued at the item's average cost; movements recorded per warehouse; transfers between warehouses (nothing posts); archive only when empty.
+- Evidence:
+  - packages/accounting-engine/src/warehouse-stock.ts
+  - packages/accounting-engine/test/warehouse-stock.test.ts
+  - apps/api/src/inventory/warehouses.service.ts
+  - apps/api/test/warehouses.e2e.test.ts
+  - apps/web/e2e/warehouses-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/inventory/warehouses/page.tsx
   - docs/INVENTORY.md
 
 ### INV-005 — Cost of goods sold

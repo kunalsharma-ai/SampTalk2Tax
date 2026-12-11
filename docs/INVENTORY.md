@@ -48,3 +48,25 @@ Audit actions: `stock_item.created`, `stock_item.updated`, `stock_movement.poste
 ## Not yet
 
 Bills and invoices do not move stock yet (receipts and issues are recorded on the item); purchase and sales returns (INV-006/007), warehouses (INV-004), landed costs (INV-009), batch, standard and FIFO costing (INV-010/011/013) and manufacturing (INV-014 onward) are not built.
+
+## Warehouses (INV-004)
+
+Stock can be held in warehouses (Inventory, Warehouses: a godown, shop or depot, each with a code
+and name). The item keeps one weighted average cost across the organisation; each warehouse holds
+a quantity, and its stock is valued at that average. Values by warehouse add up to the item's
+value exactly (the rounding difference goes to the largest holding).
+
+- Receipts, issues, write-offs and stock counts can name a warehouse (`warehouseId` on
+  `POST /inventory/items/:id/movements`). Issues and write-offs cannot take out more than that
+  warehouse holds; a count is the quantity counted there, and the difference posts as before.
+- Stock recorded without a warehouse (including everything recorded before warehouses were set
+  up) is held "not in a warehouse" and can be moved into one.
+- `POST /inventory/items/:id/transfers` moves stock between warehouses (ST-000001 series). No
+  value changes, so nothing posts to the ledger. A transfer can be cancelled while the receiving
+  warehouse still holds the stock.
+- A warehouse can be archived only when it holds nothing; an archived warehouse takes no new stock.
+- Reversing the latest movement is refused if it would leave its warehouse with less than nothing.
+- `GET /inventory/warehouses` lists warehouses with items held and value; `GET
+  /inventory/warehouses/:id` lists its items; the item page shows stock by warehouse and transfers.
+Records: `warehouses`, `stock_transfers` (migration 20270331100000); rules:
+`packages/accounting-engine/src/warehouse-stock.ts`.

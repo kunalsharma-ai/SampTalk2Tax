@@ -19,6 +19,7 @@ import {
 } from "../auth/decorators";
 import { openApi, ZodPipe } from "../common/zod";
 import { InventoryService } from "./inventory.service";
+import { WarehousesService } from "./warehouses.service";
 
 const id = z.string().uuid("Not a stock item id");
 const date = z
@@ -78,6 +79,7 @@ const MovementBody = z
     counterAccountId: z.string().uuid("Choose the other account").nullish(),
     reference: text(60),
     note: text(500),
+    warehouseId: z.string().uuid("Choose a warehouse").nullish(),
   })
   .strict();
 const ReverseBody = z
@@ -186,5 +188,98 @@ export class InventoryController {
     @Body(new ZodPipe(ReverseBody)) b: z.infer<typeof ReverseBody>,
   ) {
     return this.inventory.reverseLatest(org, user.id, itemId, b);
+  }
+}
+
+const WarehouseBody = z
+  .object({
+    code: z.string().trim().min(1, "Give the warehouse a code").max(40, "Keep the code under 40 characters"),
+    name: z.string().trim().min(1, "Give the warehouse a name").max(200, "Keep the name under 200 characters"),
+    address: text(500),
+  })
+  .strict();
+const WarehouseChangeBody = z
+  .object({
+    name: z.string().trim().max(200, "Keep the name under 200 characters").optional(),
+    address: text(500),
+    status: z.enum(["ACTIVE", "ARCHIVED"]).optional(),
+  })
+  .strict();
+const TransferBody = z
+  .object({
+    fromWarehouseId: z.string().uuid("Choose where the stock is").nullable(),
+    toWarehouseId: z.string().uuid("Choose where the stock goes"),
+    quantity,
+    date,
+    note: text(500),
+  })
+  .strict();
+const CancelBody = z.object({ reason: z.string().trim().min(1, "Say why the transfer is being cancelled").max(500, "Keep it under 500 characters") }).strict();
+const wid = z.string().uuid("Not a warehouse id");
+
+/** Warehouses and transfers between them (INV-004). */
+@ApiTags("inventory")
+@ApiBearerAuth()
+@Controller("v1/orgs/:orgId/inventory")
+export class WarehousesController {
+  constructor(private readonly warehouses: WarehousesService) {}
+
+  @Get("warehouses")
+  @RequirePermission("journals.read")
+  list(@CurrentOrg() org: OrgContext) {
+    return this.warehouses.list(org);
+  }
+
+  @Get("warehouses/:id")
+  @RequirePermission("journals.read")
+  get(@CurrentOrg() org: OrgContext, @Param("id", new ZodPipe(wid)) warehouseId: string) {
+    return this.warehouses.get(org, warehouseId);
+  }
+
+  @Post("warehouses")
+  @RequirePermission("accounts.manage")
+  @ApiBody({ schema: openApi(WarehouseBody) })
+  create(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Body(new ZodPipe(WarehouseBody)) b: z.infer<typeof WarehouseBody>) {
+    return this.warehouses.create(org, user.id, b);
+  }
+
+  @Put("warehouses/:id")
+  @RequirePermission("accounts.manage")
+  @ApiBody({ schema: openApi(WarehouseChangeBody) })
+  update(
+    @CurrentOrg() org: OrgContext,
+    @CurrentUser() user: AuthUser,
+    @Param("id", new ZodPipe(wid)) warehouseId: string,
+    @Body(new ZodPipe(WarehouseChangeBody)) b: z.infer<typeof WarehouseChangeBody>,
+  ) {
+    return this.warehouses.update(org, user.id, warehouseId, b);
+  }
+
+  /** Move stock of an item between warehouses; nothing posts, the value moves with it. */
+  @Post("items/:id/transfers")
+  @RequirePermission("journals.post")
+  @ApiBody({ schema: openApi(TransferBody) })
+  transfer(
+    @CurrentOrg() org: OrgContext,
+    @CurrentUser() user: AuthUser,
+    @Param("id", new ZodPipe(id)) itemId: string,
+    @Body(new ZodPipe(TransferBody)) b: z.infer<typeof TransferBody>,
+  ) {
+    return this.warehouses.transfer(org, user.id, itemId, b);
+  }
+
+  @Post("items/:id/transfers/:transferId/cancel")
+  @HttpCode(200)
+  @RequirePermission("journals.post")
+  @ApiBody({ schema: openApi(CancelBody) })
+  async cancel(
+    @CurrentOrg() org: OrgContext,
+    @CurrentUser() user: AuthUser,
+    @Param("id", new ZodPipe(id)) itemId: string,
+    @Param("transferId", new ZodPipe(z.string().uuid("Not a transfer id"))) transferId: string,
+    @Body(new ZodPipe(CancelBody)) b: z.infer<typeof CancelBody>,
+  ) {
+    await this.warehouses.cancelTransfer(org, user.id, itemId, transferId, b.reason);
+    return { ok: true };
   }
 }

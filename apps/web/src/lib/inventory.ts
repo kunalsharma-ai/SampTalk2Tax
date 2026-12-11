@@ -46,12 +46,59 @@ export interface StockMovement {
   reversalEntryId: string | null;
   by: string | null;
   canReverse: boolean;
+  /** Where it was recorded (INV-004); null = not in a warehouse. */
+  warehouse: string | null;
+}
+
+export interface WarehouseHolding {
+  warehouseId: string | null;
+  warehouse: string;
+  code: string;
+  quantity: string;
+  value: string;
+}
+
+export interface StockTransfer {
+  id: string;
+  number: string;
+  date: string;
+  from: { id: string | null; name: string };
+  to: { id: string; name: string };
+  quantity: string;
+  note: string | null;
+  cancelled: boolean;
+  cancelReason: string | null;
+  by: string | null;
+}
+
+export interface Warehouse {
+  id: string;
+  code: string;
+  name: string;
+  address: string | null;
+  status: "ACTIVE" | "ARCHIVED";
+  items: number;
+  value: string;
+}
+
+export interface WarehouseList {
+  warehouses: Warehouse[];
+  notInWarehouse: { items: number; value: string };
+  totalValue: string;
+  can: { manage: boolean; move: boolean };
+}
+
+export interface WarehouseDetail extends Omit<Warehouse, "items"> {
+  items: { itemId: string; code: string; name: string; unit: string; quantity: string; value: string }[];
+  can: { manage: boolean; move: boolean };
 }
 
 export interface StockItemDetail extends StockItemSummary {
   can: { manageItems: boolean; move: boolean };
   accounts: { inventory: Choice; cogs: Choice };
   movements: StockMovement[];
+  warehouses: WarehouseHolding[];
+  transfers: StockTransfer[];
 }
 
 export interface InventoryAccounts {

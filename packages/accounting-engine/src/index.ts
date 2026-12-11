@@ -187,4 +187,5 @@ export * from './procurement-insights';
 export * from './procurement-savings';
 export * from './purchase-returns';
 export * from './inventory';
+export * from './warehouse-stock';
 export * from './agent-status';

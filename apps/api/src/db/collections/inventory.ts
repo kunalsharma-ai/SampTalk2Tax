@@ -81,6 +81,8 @@ export interface StockMovementDoc {
   counted: string | null;
   onHandAfter: string;
   valueAfter: string;
+  /** The warehouse the stock went into or came out of (INV-004); null = not in a warehouse. */
+  warehouseId?: string | null;
   /** The other side of the entry: source of a receipt, cost of sales, write-off or count difference. */
   counterAccountId: string;
   reference: string | null;
@@ -135,5 +137,69 @@ export const stockMovements = defineCollection<StockMovementDoc>({
       name: "org_item_date",
     },
     { key: { orgId: 1, date: 1 }, name: "org_date" },
+    { key: { orgId: 1, warehouseId: 1, itemId: 1 }, name: "org_warehouse_item" },
+  ],
+});
+
+/** A place stock is held (INV-004). */
+export interface WarehouseDoc {
+  id: string;
+  orgId: string;
+  code: string;
+  codeKey: string;
+  name: string;
+  address: string | null;
+  status: "ACTIVE" | "ARCHIVED";
+  createdById: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export const warehouses = defineCollection<WarehouseDoc>({
+  name: "warehouses",
+  scope: "tenant",
+  schema: {
+    bsonType: "object",
+    required: ["orgId", "code", "codeKey", "name", "status", "createdById", "createdAt", "updatedAt"],
+    properties: {
+      code: { bsonType: "string", minLength: 1, maxLength: 40 },
+      name: { bsonType: "string", minLength: 1, maxLength: 200 },
+      status: { enum: ["ACTIVE", "ARCHIVED"] },
+    },
+  },
+  indexes: [{ key: { orgId: 1, codeKey: 1 }, name: "org_code", unique: true }],
+});
+
+/** Stock moved between warehouses: no value changes, so nothing posts to the ledger. */
+export interface StockTransferDoc {
+  id: string;
+  orgId: string;
+  /** ST-000001, per organisation. */
+  number: string;
+  itemId: string;
+  /** Null: stock that was not in a warehouse. */
+  fromWarehouseId: string | null;
+  toWarehouseId: string;
+  quantity: string;
+  date: Date;
+  note: string | null;
+  cancelledAt: Date | null;
+  cancelReason: string | null;
+  createdById: string;
+  createdAt: Date;
+}
+
+export const stockTransfers = defineCollection<StockTransferDoc>({
+  name: "stock_transfers",
+  scope: "tenant",
+  decimals: ["quantity"],
+  schema: {
+    bsonType: "object",
+    required: ["orgId", "number", "itemId", "toWarehouseId", "quantity", "date", "createdById", "createdAt"],
+    properties: { number: { bsonType: "string", pattern: "^ST-[0-9]{6}$" } },
+  },
+  indexes: [
+    { key: { orgId: 1, number: 1 }, name: "org_number", unique: true },
+    { key: { orgId: 1, itemId: 1, date: 1 }, name: "org_item_date" },
   ],
 });
