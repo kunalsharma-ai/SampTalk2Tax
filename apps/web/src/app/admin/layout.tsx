@@ -44,7 +44,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         <div className="flex h-14 items-center gap-2 px-1">
           <Link href="/" aria-label="Talk2Tax home"><Logo size="md" /></Link>
         </div>
-        <p className="mt-6 px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-fg-faint">Platform administration</p>
+        <p className="mt-6 px-3 text-micro font-semibold uppercase tracking-[0.18em] text-fg-faint">Platform administration</p>
         <nav aria-label="Platform administration" className="mt-2">
           <ul className="flex flex-wrap gap-0.5 lg:flex-col">
             {NAV.map((i) => {

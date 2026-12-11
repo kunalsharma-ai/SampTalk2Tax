@@ -22,6 +22,7 @@ export const MODULES: readonly ModuleInfo[] = [
   { key: 'Overview', label: 'Overview', description: 'Dashboard, copilot, alerts, approvals and your tasks.', required: true, countries: [] },
   { key: 'Sales', label: 'Sales', description: 'Leads, quotations, orders, invoices, receipts, contracts and collections.', required: false, countries: [] },
   { key: 'Purchases', label: 'Purchases', description: 'Vendors, purchase orders, bills, payments and supplier checks.', required: false, countries: [] },
+  { key: 'Inventory', label: 'Inventory', description: 'Stock items, receipts, issues, write-offs and counts at weighted average cost, and stock valuation against the ledger.', required: false, countries: [] },
   { key: 'Banking', label: 'Banking', description: 'Bank accounts, statements, feeds and reconciliation.', required: false, countries: [] },
   { key: 'Expenses', label: 'Expenses', description: 'Employee expense claims, trips, company cards and receipts.', required: false, countries: [] },
   { key: 'Payroll', label: 'Payroll', description: 'Employees, salary structures, pay runs, statutory dues and leave.', required: false, countries: ['IN'] },
@@ -69,6 +70,9 @@ export function suggestHiddenModules(profile: Pick<SetupProfile, 'industry' | 's
   }
   if (profile.industry && LIGHT_PURCHASING.includes(profile.industry) && profile.size === 'MICRO') {
     out.push({ key: 'Planning', reason: 'A small service business can start with the books and reports, and add budgets and forecasts later.' });
+  }
+  if (profile.industry && LIGHT_PURCHASING.includes(profile.industry)) {
+    out.push({ key: 'Inventory', reason: 'A services or software business usually holds no stock; turn Inventory on if you start selling goods.' });
   }
   return out;
 }

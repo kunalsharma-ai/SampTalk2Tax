@@ -278,7 +278,7 @@ function ColumnsEditor({ columns, onChange }: { columns: ColumnConfig[]; onChang
           <li key={c.key} className="flex items-center gap-2">
             <input type="checkbox" aria-label={`Show column ${c.key}`} className="accent-[var(--t2t-accent)]" checked={c.visible} disabled={c.key === 'DESCRIPTION'} onChange={(e) => onChange(columns.map((x) => (x.key === c.key ? { ...x, visible: e.target.checked } : x)))} />
             <Input aria-label={`Label for column ${c.key}`} className="h-8" value={c.label} maxLength={40} onChange={(e) => onChange(columns.map((x) => (x.key === c.key ? { ...x, label: e.target.value } : x)))} />
-            <span className="w-20 shrink-0 text-[11px] text-fg-faint">{c.key.replace('_', ' ').toLowerCase()}</span>
+            <span className="w-20 shrink-0 text-caption text-fg-faint">{c.key.replace('_', ' ').toLowerCase()}</span>
             <Button type="button" size="sm" variant="ghost" aria-label={`Move column ${c.key} up`} disabled={i === 0} onClick={() => move(i, -1)}>↑</Button>
             <Button type="button" size="sm" variant="ghost" aria-label={`Move column ${c.key} down`} disabled={i === COLUMN_KEYS.length - 1} onClick={() => move(i, 1)}>↓</Button>
           </li>

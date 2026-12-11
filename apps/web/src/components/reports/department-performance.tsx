@@ -1,5 +1,5 @@
 'use client';
-import { chartSeries } from '@talk2tax/design-system';
+import { categorical, chartCursor, chartSeries } from '@talk2tax/design-system';
 import { Table, Td, Th, Tr } from '@talk2tax/ui';
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Money } from '@/components/money';
@@ -37,7 +37,7 @@ export interface DepartmentPerformance {
 const reduced = () => isMotionReduced();
 const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
 const TIP = { background: 'var(--t2t-surface-raised)', border: '1px solid var(--t2t-border)', borderRadius: 10, fontSize: 12 };
-const LINE_COLOURS = [...chartSeries, '#f472b6', '#fb923c', '#a3e635'];
+const LINE_COLOURS = [...chartSeries, categorical.pink, categorical.orange, categorical.lime];
 
 /** Revenue, spending and profit side by side for each department. Floats only place the bars; the ranking table has the figures. */
 export function DepartmentBars({ rows, currency }: { rows: DepartmentRow[]; currency: string }) {
@@ -50,7 +50,7 @@ export function DepartmentBars({ rows, currency }: { rows: DepartmentRow[]; curr
           <CartesianGrid stroke="var(--t2t-border)" strokeDasharray="3 3" vertical={false} />
           <XAxis dataKey="name" stroke="var(--t2t-text-faint)" tickLine={false} axisLine={false} fontSize={11} interval={0} />
           <YAxis stroke="var(--t2t-text-faint)" tickLine={false} axisLine={false} fontSize={12} tickFormatter={(v) => compact.format(v)} width={56} />
-          <Tooltip cursor={{ fill: 'rgba(14,165,233,0.08)' }} contentStyle={TIP} formatter={(_v, name, item) => [money((item.payload as { raw: DepartmentRow }).raw[field[name as keyof typeof field]], currency), name]} />
+          <Tooltip cursor={{ fill: chartCursor }} contentStyle={TIP} formatter={(_v, name, item) => [money((item.payload as { raw: DepartmentRow }).raw[field[name as keyof typeof field]], currency), name]} />
           <Legend wrapperStyle={{ fontSize: 12, color: 'var(--t2t-text-muted)' }} />
           <Bar dataKey="revenue" name="Revenue" fill={chartSeries[0]} radius={[4, 4, 0, 0]} maxBarSize={28} isAnimationActive={!reduced()} />
           <Bar dataKey="expenses" name="Spending" fill={chartSeries[4]} radius={[4, 4, 0, 0]} maxBarSize={28} isAnimationActive={!reduced()} />

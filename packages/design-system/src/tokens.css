@@ -17,6 +17,11 @@
   --t2t-accent: #5eead4;
   --t2t-accent-strong: #0ea5e9;
   --t2t-violet: #a78bfa;
+  /* Text on the accent colours and the action gradient (primary buttons). */
+  --t2t-on-accent: #050a18;
+  --t2t-action-glow: rgba(14, 165, 233, 0.65);
+  /* The soft band a chart draws under the pointer. */
+  --t2t-chart-cursor: rgba(14, 165, 233, 0.08);
   --t2t-positive: #34d399;
   --t2t-warning: #fbbf24;
   --t2t-negative: #fb7185;

@@ -1,5 +1,5 @@
 'use client';
-import { chartSeries } from '@talk2tax/design-system';
+import { categorical, chartSeries } from '@talk2tax/design-system';
 import { CartesianGrid, Legend, Line, LineChart, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { isMotionReduced } from '@/lib/motion';
 
@@ -33,11 +33,11 @@ export interface RiskMonitor {
 }
 
 export const LEVEL: Record<RiskLevel, { label: string; tone: 'positive' | 'neutral' | 'warning' | 'negative'; colour: string }> = {
-  CLEAR: { label: 'Clear', tone: 'positive', colour: '#34d399' },
-  LOW: { label: 'Low', tone: 'neutral', colour: '#38bdf8' },
-  ELEVATED: { label: 'Elevated', tone: 'warning', colour: '#fbbf24' },
-  HIGH: { label: 'High', tone: 'negative', colour: '#fb923c' },
-  SEVERE: { label: 'Severe', tone: 'negative', colour: '#f87171' },
+  CLEAR: { label: 'Clear', tone: 'positive', colour: categorical.emerald },
+  LOW: { label: 'Low', tone: 'neutral', colour: categorical.sky },
+  ELEVATED: { label: 'Elevated', tone: 'warning', colour: categorical.amber },
+  HIGH: { label: 'High', tone: 'negative', colour: categorical.orange },
+  SEVERE: { label: 'Severe', tone: 'negative', colour: categorical.red },
 };
 const BANDS: [number, number, RiskLevel][] = [[0, 25, 'LOW'], [25, 50, 'ELEVATED'], [50, 75, 'HIGH'], [75, 100, 'SEVERE']];
 
