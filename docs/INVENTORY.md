@@ -70,3 +70,25 @@ value exactly (the rounding difference goes to the largest holding).
   /inventory/warehouses/:id` lists its items; the item page shows stock by warehouse and transfers.
 Records: `warehouses`, `stock_transfers` (migration 20270331100000); rules:
 `packages/accounting-engine/src/warehouse-stock.ts`.
+
+## Landed costs (INV-009)
+
+Freight, customs duty, insurance and handling paid to bring stock in are part of its cost
+(Inventory, Landed costs; `POST /inventory/landed-costs`). A landed cost names what it is, the
+amount, where it was paid from or is owed (a payable, accrual, bank or cash account), and the
+stock receipts it relates to, spread over them by value or by quantity. The shares add up to the
+amount exactly.
+
+- Each receipt's share is a LANDED_COST movement on its item (no quantity), posting Dr inventory
+  for the part still on hand and Cr the account paid from, so the item's value and average cost
+  rise.
+- Under weighted average cost the units of a receipt cannot be told apart, so when the item holds
+  less than the receipt's quantity, the share is split by how much is still on hand; the rest is
+  posted Dr cost of sales. When nothing is on hand, all of it goes to cost of sales.
+- A landed cost cannot be dated before its receipts or before an item's latest movement; reversed
+  receipts and other movements are refused.
+- The movements of one landed cost share a batch number (LC-000001); each can be reversed like any
+  latest movement. `GET /inventory/landed-costs` lists batches; `GET /inventory/landed-costs/receipts`
+  lists receipts of the last 120 days with what was already added to each.
+Rules: `packages/accounting-engine/src/landed-costs.ts`; migration 20270401100000 lets stock
+movements be landed costs.

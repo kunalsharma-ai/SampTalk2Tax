@@ -70,7 +70,8 @@ export interface StockMovementDoc {
   itemId: string;
   /** SM-000001, per organisation. */
   number: string;
-  kind: "RECEIPT" | "ISSUE" | "WRITE_OFF" | "ADJUSTMENT";
+  /** LANDED_COST (INV-009): freight, duty and the like added to a receipt's stock; no quantity. */
+  kind: "RECEIPT" | "ISSUE" | "WRITE_OFF" | "ADJUSTMENT" | "LANDED_COST";
   date: Date;
   /** Signed: more stock is positive. */
   quantity: string;
@@ -81,6 +82,16 @@ export interface StockMovementDoc {
   counted: string | null;
   onHandAfter: string;
   valueAfter: string;
+  /** LANDED_COST: the batch (LC-000001), the receipt it adds to and how its share was split. */
+  landedCost?: {
+    batch: string;
+    receiptId: string;
+    receiptNumber: string;
+    basis: "VALUE" | "QUANTITY";
+    share: string;
+    toCostOfSales: string;
+    description: string;
+  } | null;
   /** The warehouse the stock went into or came out of (INV-004); null = not in a warehouse. */
   warehouseId?: string | null;
   /** The other side of the entry: source of a receipt, cost of sales, write-off or count difference. */
@@ -127,7 +138,7 @@ export const stockMovements = defineCollection<StockMovementDoc>({
     ],
     properties: {
       number: { bsonType: "string", pattern: "^SM-[0-9]{6}$" },
-      kind: { enum: ["RECEIPT", "ISSUE", "WRITE_OFF", "ADJUSTMENT"] },
+      kind: { enum: ["RECEIPT", "ISSUE", "WRITE_OFF", "ADJUSTMENT", "LANDED_COST"] },
     },
   },
   indexes: [

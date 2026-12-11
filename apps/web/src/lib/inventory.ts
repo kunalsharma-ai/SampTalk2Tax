@@ -26,10 +26,13 @@ export interface StockItemList {
   can: { manageItems: boolean; move: boolean };
 }
 
+/** Movement kinds as listed, including landed costs (INV-009), which are posted from their own page. */
+export type ListedMovementKind = StockMovementKind | "LANDED_COST";
+
 export interface StockMovement {
   id: string;
   number: string;
-  kind: StockMovementKind;
+  kind: ListedMovementKind;
   date: string;
   quantity: string;
   unitCost: string;
@@ -138,6 +141,44 @@ export const MOVEMENT_KIND: Record<StockMovementKind, string> = {
   WRITE_OFF: "Write-off",
   ADJUSTMENT: "Stock count",
 };
+
+export const LISTED_KIND: Record<ListedMovementKind, string> = {
+  ...MOVEMENT_KIND,
+  LANDED_COST: "Landed cost",
+};
+
+export interface LandedCostReceipt {
+  id: string;
+  number: string;
+  date: string;
+  item: { id: string; code: string; name: string; unit: string };
+  quantity: string;
+  value: string;
+  reference: string | null;
+  landedSoFar: string;
+}
+
+export interface LandedCostBatch {
+  batch: string;
+  date: string;
+  description: string;
+  basis: "VALUE" | "QUANTITY";
+  reference: string | null;
+  total: string;
+  toStock: string;
+  toCostOfSales: string;
+  reversed: boolean;
+  lines: {
+    movementId: string;
+    number: string;
+    item: { id: string; code: string; name: string };
+    receiptNumber: string;
+    share: string;
+    toStock: string;
+    toCostOfSales: string;
+    reversed: boolean;
+  }[];
+}
 
 /** What each movement posts, for the form. */
 export const MOVEMENT_HELP: Record<StockMovementKind, string> = {
