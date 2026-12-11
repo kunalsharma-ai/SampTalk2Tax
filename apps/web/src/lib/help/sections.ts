@@ -826,5 +826,6 @@ export const SECTION_HELP: Record<string, Help> = {
   'Background runners': { what: 'Jobs that run on a schedule and when they last ran.', how: 'Late runners need attention.' },
   'Requests per minute': { what: 'Traffic over the last hour.', how: 'Look for spikes.' },
   Routes: { what: 'The slowest and busiest routes.', how: 'Investigate slow ones.' },
+  'Agents and people': { what: 'How each AI agent’s work passes to a person and on to the books or a customer, with the counts from the last few days.', how: 'A lane that moves has work in hand: open the agent’s page to decide what is waiting.' },
   'Files in use': { what: 'The newest version of each file attached to a record you may see, newest first.', how: 'Click a file name to read it in the viewer; click the record to go to it.' },
 };

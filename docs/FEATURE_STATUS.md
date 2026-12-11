@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 410 |
+| Not started | 409 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 25 |
-| Tested | 854 |
+| Tested | 855 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -65,7 +65,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
 | Navigation structure | M1 | 48 | 1 | 47 |
-| Design system | M1 | 36 | 4 | 32 |
+| Design system | M1 | 36 | 3 | 33 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
 ## Features with progress and evidence
@@ -12294,6 +12294,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/automations/[workflowId]/page.tsx
   - apps/web/e2e/automations-flow.test.mjs
   - docs/MOTION.md
+
+### DS-033 — Agent collaboration visualization
+
+- Module: Design system
+- Status: **Tested**
+- Notes: AI control center → Agents and people: each agent's work drawn as hand-offs from the agent's proposals to the person who decides and on to the books or a customer, with counts; work in hand flows along the lane (three passes, still under reduced motion); each lane is read out as a sentence.
+- Evidence:
+  - apps/web/src/lib/ai-control.ts
+  - apps/web/test/agent-handoffs.test.ts
+  - apps/web/src/components/agent-collaboration.tsx
+  - apps/web/e2e/ai-control-flow.test.mjs
+  - docs/AGENT_COLLABORATION.md
 
 ### DS-034 — Financial scenario updates
 

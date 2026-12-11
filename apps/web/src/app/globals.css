@@ -72,6 +72,12 @@ body {
   50% { opacity: 1; }
 }
 .t2t-skeleton { animation: t2t-pulse 1.4s ease-in-out infinite; }
+/* Agent collaboration (DS-033): work in hand flows from the agent towards the person and the books, three times, then rests. */
+@keyframes t2t-handoff {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+.t2t-handoff { animation: t2t-handoff 1.6s ease-in-out 3 both; }
 /*
  * Motion that explains (DS-028..036). Each animation answers a question: what just arrived (a new
  * risk alert slides in and glows once), where a figure came from (a drill-down opens from its
