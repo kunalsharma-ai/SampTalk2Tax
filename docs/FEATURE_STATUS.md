@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 419 |
+| Not started | 418 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 25 |
-| Tested | 845 |
+| Tested | 846 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -65,7 +65,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
 | Navigation structure | M1 | 48 | 1 | 47 |
-| Design system | M1 | 36 | 13 | 23 |
+| Design system | M1 | 36 | 12 | 24 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
 ## Features with progress and evidence
@@ -12083,6 +12083,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Evidence:
   - apps/web/src/components/ledger/currency-rate.tsx
   - apps/web/e2e/fx-documents-flow.test.mjs
+
+### DS-013 — Multi-company selectors
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Searchable organisation switcher in the header: country, currency, role, data region, and what would stop the person working there for each organisation; real before demonstrations; keyboard combobox; switching keeps the section but never a record or period.
+- Evidence:
+  - apps/web/src/components/org-switcher.tsx
+  - apps/web/src/lib/org-switch.ts
+  - apps/web/test/org-switch.test.ts
+  - apps/web/e2e/org-switcher-flow.test.mjs
+  - docs/ORG_SWITCHER.md
 
 ### DS-014 — Approval dialogs
 

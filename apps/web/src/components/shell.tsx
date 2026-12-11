@@ -1,7 +1,7 @@
 'use client';
 import { Badge, cn, tx } from '@talk2tax/ui';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useCallback, useState, type ReactNode } from 'react';
 import { signOut } from '@/lib/api';
 import { dateTime, setOrganisationTimeZone } from '@/lib/format';
@@ -16,6 +16,7 @@ import type { DataRegion, SubscriptionAccess } from '@/lib/types';
 import { useAnnouncements, useMeWithRole } from '@/lib/admin';
 import { useOrgFlags, useOrgModules } from '@/lib/operations';
 import { MaintenanceBanner } from './maintenance-banner';
+import { OrgSwitcher } from './org-switcher';
 import { PageHelp } from './help';
 import { TwoStepSignInCard } from './two-step-sign-in';
 
@@ -23,7 +24,6 @@ export function Shell({ children }: { children: ReactNode }) {
   const { org, orgId, isLoading } = useOrg();
   const orgs = useOrgs();
   const pathname = usePathname();
-  const router = useRouter();
   const [open, setOpen] = useState(false);
   const t = useT();
   const me = useMeWithRole();
@@ -87,24 +87,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <button className="rounded p-2 text-fg-muted hover:text-fg lg:hidden" onClick={() => setOpen((v) => !v)} aria-label={t('Toggle navigation')} aria-expanded={open}>
             ☰
           </button>
-          <label className="sr-only" htmlFor="org-switch">
-            {t('Organisation')}
-          </label>
-          <select
-            id="org-switch"
-            className="min-w-0 max-w-[55vw] truncate rounded-[var(--t2t-radius-md)] border border-line bg-surface px-3 py-1.5 text-sm text-fg"
-            value={orgId}
-            onChange={(e) => (e.target.value === '__new' ? router.push('/onboarding') : e.target.value === '__demo' ? router.push('/onboarding/demo') : router.push(`/orgs/${e.target.value}`))}
-          >
-            {(orgs.data ?? []).map((o) => (
-              <option key={o.id} value={o.id}>
-                {o.dataRegion && !o.dataRegion.here ? `${o.name} (${o.dataRegion.name})` : o.name}
-              </option>
-            ))}
-            {org?.viaSupport ? <option value={org.id}>{org.name}</option> : null}
-            <option value="__new">{t('+ New organisation…')}</option>
-            <option value="__demo">{t('+ Demonstration organisation…')}</option>
-          </select>
+          <OrgSwitcher orgs={orgs.data ?? []} current={org} />
           <span className="hidden items-center gap-2 sm:flex">
             {org ? <Badge tone="violet">{t(org.role)}</Badge> : null}
             {org?.isDemo ? (

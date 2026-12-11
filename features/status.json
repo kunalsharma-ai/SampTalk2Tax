@@ -11423,6 +11423,17 @@
         "docs/DOCUMENTS.md"
       ],
       "notes": "Document viewer for PDFs (pdf.js, page by page, XFA off) and images: zoom, actual size, rotate, download, link to the record. Used on the Documents page and on every record's Attachments card."
+    },
+    "DS-013": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/org-switcher.tsx",
+        "apps/web/src/lib/org-switch.ts",
+        "apps/web/test/org-switch.test.ts",
+        "apps/web/e2e/org-switcher-flow.test.mjs",
+        "docs/ORG_SWITCHER.md"
+      ],
+      "notes": "Searchable organisation switcher in the header: country, currency, role, data region, and what would stop the person working there for each organisation; real before demonstrations; keyboard combobox; switching keeps the section but never a record or period."
     }
   }
 }
