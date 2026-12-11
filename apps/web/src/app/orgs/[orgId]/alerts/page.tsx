@@ -11,6 +11,7 @@ import { ACTION_LABEL, ago, AREAS, BAND, dateTime, evidenceHref, SEVERITY, STATU
 import { api } from '@/lib/api';
 import { useOrg } from '@/lib/org';
 import { can } from '@/lib/types';
+import { useArrivals } from '@/components/moving-money';
 
 export default function AlertsPage() {
   return (
@@ -42,6 +43,8 @@ function Alerts() {
       void qc.invalidateQueries({ queryKey: ['alert', orgId] });
     },
   });
+  // New alerts from a check run slide in and glow once (DS-031); switching views starts afresh.
+  const arrived = useArrivals(q.data?.alerts.map((x) => x.id), view);
   if (!org) return null;
   const d = q.data;
   const c = d?.currency ?? org.functionalCurrency;
@@ -111,7 +114,7 @@ function Alerts() {
           </div>
           {shown.length ? (
             <ul className="flex flex-col gap-2" aria-label="Alerts">
-              {shown.map((a) => <AlertRow key={a.id} a={a} currency={c} onOpen={() => go({ alert: a.id })} />)}
+              {shown.map((a) => <AlertRow key={a.id} a={a} currency={c} isNew={arrived.has(a.id)} onOpen={() => go({ alert: a.id })} />)}
             </ul>
           ) : (
             <Card>
@@ -146,10 +149,10 @@ function ScanLine({ scan, justRan }: { scan: Scan | null; justRan: boolean }) {
   );
 }
 
-function AlertRow({ a, currency, onOpen }: { a: Alert; currency: string; onOpen: () => void }) {
+function AlertRow({ a, currency, onOpen, isNew }: { a: Alert; currency: string; onOpen: () => void; isNew?: boolean }) {
   const s = SEVERITY[a.severity];
   return (
-    <li>
+    <li className={isNew ? 't2t-alert-new' : undefined} data-new={isNew ? 'true' : undefined}>
       <button
         type="button"
         onClick={onOpen}

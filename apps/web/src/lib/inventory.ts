@@ -1,0 +1,105 @@
+import type { StockMovementKind } from "@talk2tax/accounting-engine";
+
+export type { StockMovementKind };
+export type Choice = { id: string; code: string; name: string };
+
+/** Inventory finance (NAV-025): the shapes the inventory API returns. */
+export interface StockItemSummary {
+  id: string;
+  code: string;
+  name: string;
+  unit: string;
+  onHand: string;
+  value: string;
+  averageCost: string;
+  reorderLevel: string | null;
+  belowReorder: boolean;
+  status: "ACTIVE" | "ARCHIVED";
+  inventoryAccountId: string;
+  cogsAccountId: string;
+  lastMovementDate: string | null;
+}
+
+export interface StockItemList {
+  items: StockItemSummary[];
+  totals: { value: string; count: number; belowReorder: number };
+  can: { manageItems: boolean; move: boolean };
+}
+
+export interface StockMovement {
+  id: string;
+  number: string;
+  kind: StockMovementKind;
+  date: string;
+  quantity: string;
+  unitCost: string;
+  value: string;
+  counted: string | null;
+  onHandAfter: string;
+  valueAfter: string;
+  counterAccount: Choice;
+  reference: string | null;
+  note: string | null;
+  entryId: string | null;
+  reversed: boolean;
+  reversedOn: string | null;
+  reversalEntryId: string | null;
+  by: string | null;
+  canReverse: boolean;
+}
+
+export interface StockItemDetail extends StockItemSummary {
+  can: { manageItems: boolean; move: boolean };
+  accounts: { inventory: Choice; cogs: Choice };
+  movements: StockMovement[];
+}
+
+export interface InventoryAccounts {
+  inventory: Choice[];
+  cogs: Choice[];
+  source: (Choice & { type: string })[];
+  expense: Choice[];
+}
+
+export interface InventoryValuation {
+  asOf: string;
+  items: {
+    id: string;
+    code: string;
+    name: string;
+    onHand: string;
+    value: string;
+    averageCost: string;
+    belowReorder: boolean;
+  }[];
+  total: string;
+  accounts: {
+    accountId: string;
+    code: string;
+    name: string;
+    stockValue: string;
+    ledgerBalance: string;
+    difference: string;
+    agrees: boolean;
+  }[];
+  agrees: boolean;
+}
+
+export const MOVEMENT_KIND: Record<StockMovementKind, string> = {
+  RECEIPT: "Receipt",
+  ISSUE: "Issue",
+  WRITE_OFF: "Write-off",
+  ADJUSTMENT: "Stock count",
+};
+
+/** What each movement posts, for the form. */
+export const MOVEMENT_HELP: Record<StockMovementKind, string> = {
+  RECEIPT:
+    "Stock bought or brought in, at the cost of one unit. Posts Dr inventory, Cr the account it came from (a payable, an accrual for goods not yet billed, the bank, or opening equity).",
+  ISSUE:
+    "Stock sold or used, at the average cost. Posts Dr cost of sales, Cr inventory.",
+  WRITE_OFF:
+    "Stock lost, damaged or obsolete, at the average cost. Posts Dr the expense you choose, Cr inventory.",
+  ADJUSTMENT:
+    "Enter the quantity counted. The difference is posted at the average cost against the expense you choose: a shortfall is a cost, stock found reduces it.",
+};

@@ -42,7 +42,7 @@ export function TwinCashChart({ actual, series, currency, label, withTable }: { 
         <ComposedChart data={rows} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
           <CartesianGrid stroke="var(--t2t-border)" strokeDasharray="3 3" vertical={false} />
           {firstProjected && lastProjected ? (
-            <ReferenceArea x1={firstProjected} x2={lastProjected} fill="var(--t2t-violet, #8b5cf6)" fillOpacity={0.06} label={{ value: 'Hypothetical', position: 'insideTopLeft', fill: 'var(--t2t-text-muted)', fontSize: 11 }} />
+            <ReferenceArea x1={firstProjected} x2={lastProjected} fill="var(--t2t-violet)" fillOpacity={0.06} label={{ value: 'Hypothetical', position: 'insideTopLeft', fill: 'var(--t2t-text-muted)', fontSize: 11 }} />
           ) : null}
           <XAxis dataKey="month" stroke="var(--t2t-text-faint)" tickLine={false} axisLine={false} fontSize={12} tickFormatter={monthLabel} minTickGap={24} />
           <YAxis stroke="var(--t2t-text-faint)" tickLine={false} axisLine={false} fontSize={12} tickFormatter={(v) => compact.format(v)} width={64} domain={['auto', 'auto']} />

@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Card, CardHeader, EmptyState, Field, Input, Table, Td, Th, Tr } from '@talk2tax/ui';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { Money } from '@/components/money';
 import { IncomeSankeyChart, monthLabel, SpendHeatmap, SpendTreemap, type SankeyNode, type Visuals, WaterfallChart, type WaterfallStep } from '@/components/reports/financial-visuals';
@@ -11,6 +11,7 @@ import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
 import { today } from '@/lib/format';
 import { useOrg } from '@/lib/org';
+import { isMotionReduced } from '@/lib/motion';
 
 const shift = (month: string, by: number) => {
   const m = Number(month.slice(5, 7)) - 1 + by; // not money
@@ -33,6 +34,11 @@ export default function FinancialVisualsPage() {
   const [to, setTo] = useState(() => today().slice(0, 7));
   const [from, setFrom] = useState(() => shift(today().slice(0, 7), -11));
   const [pick, setPick] = useState<Pick | null>(null);
+  // Drill-down (DS-035): the accounts behind a figure open from it and are brought into view.
+  const drill = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (pick) drill.current?.scrollIntoView({ behavior: isMotionReduced() ? 'auto' : 'smooth', block: 'nearest' });
+  }, [pick]);
   const q = useQuery({ queryKey: ['visuals', orgId, from, to], queryFn: () => api<Visuals>(`/v1/orgs/${orgId}/reports/visuals?from=${from}&to=${to}`), enabled: /^\d{4}-\d{2}$/.test(from) && /^\d{4}-\d{2}$/.test(to) });
   if (!org) return null;
   const v = q.data;
@@ -80,7 +86,7 @@ export default function FinancialVisualsPage() {
             </Table>
           </Card>
           {pick ? (
-            <Card role="region" aria-label="Accounts behind the figure" className="xl:col-span-2">
+            <Card key={pick.title} ref={drill} role="region" aria-label="Accounts behind the figure" className="t2t-drill-in xl:col-span-2">
               <CardHeader title="Accounts behind the figure" description={`${pick.title}, ${monthLabel(v.from)} to ${monthLabel(v.to)}. Open an account to see every entry.`} />
               <Table aria-label={`Accounts in ${pick.title}`}>
                 <thead><Tr><Th>Account</Th><Th numeric>Amount</Th></Tr></thead>
