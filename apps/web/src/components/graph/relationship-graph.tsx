@@ -1,19 +1,20 @@
 'use client';
+import { categorical } from '@talk2tax/design-system';
 import { useState, type KeyboardEvent } from 'react';
 import { type GraphNeighbourhood, type GraphNodeType, NODE_TYPE_LABEL, relationLabel } from '@/lib/graph';
 import { GRAPH_SIZE, type PlacedEdge, radialLayout } from '@/lib/graph-layout';
 
 export const NODE_COLOUR: Record<GraphNodeType, string> = {
-  CONTACT: '#38bdf8',
-  DOCUMENT: '#818cf8',
-  PAYMENT: '#34d399',
-  JOURNAL: '#a78bfa',
-  ACCOUNT: '#22d3ee',
-  PROJECT: '#f472b6',
-  DEPARTMENT: '#fb7185',
-  LOAN: '#fbbf24',
-  ASSET: '#a3e635',
-  ALERT: '#f87171',
+  CONTACT: categorical.sky,
+  DOCUMENT: categorical.indigo,
+  PAYMENT: categorical.emerald,
+  JOURNAL: categorical.violet,
+  ACCOUNT: categorical.cyan,
+  PROJECT: categorical.pink,
+  DEPARTMENT: categorical.rose,
+  LOAN: categorical.amber,
+  ASSET: categorical.lime,
+  ALERT: categorical.red,
 };
 
 const { width: W, height: H } = GRAPH_SIZE;

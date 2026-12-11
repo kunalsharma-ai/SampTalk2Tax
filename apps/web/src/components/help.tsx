@@ -52,7 +52,7 @@ export function HelpTip({ help, title, kind = 'section', className }: { help: He
         onClick={() => setOpen((o) => !o)}
         className={cn(
           'inline-flex shrink-0 items-center justify-center rounded-full border border-line font-serif italic leading-none text-fg-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent',
-          kind === 'page' ? 'h-5 w-5 text-[12px]' : 'h-4 w-4 text-[10px]',
+          kind === 'page' ? 'h-5 w-5 text-xs' : 'h-4 w-4 text-micro',
           open && 'border-accent bg-accent/10 text-accent',
         )}
       >
@@ -74,7 +74,7 @@ export function HelpTip({ help, title, kind = 'section', className }: { help: He
           {rows.map(([label, text]) =>
             text ? (
               <span key={label} className="mt-3 block">
-                <span className="block text-[11px] font-semibold uppercase tracking-wide text-fg-faint">{t(label)}</span>
+                <span className="block text-caption font-semibold uppercase tracking-wide text-fg-faint">{t(label)}</span>
                 <span className="mt-0.5 block leading-relaxed text-fg-muted">{t(text)}</span>
               </span>
             ) : null,
