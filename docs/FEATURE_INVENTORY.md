@@ -1620,15 +1620,15 @@ Part 46 · M1 · priority P1 · depends on: none
 | DS-025 |  | capability | Empty states | Tested |
 | DS-026 |  | capability | Loading states | Tested |
 | DS-027 |  | capability | Error states | Tested |
-| DS-028 | Motion Design | rule | Use animation to improve comprehension | Not started |
-| DS-029 | Motion Design | capability | Cash movement animation | Not started |
-| DS-030 | Motion Design | capability | Financial chart transitions | Not started |
-| DS-031 | Motion Design | capability | Risk alert transitions | Not started |
-| DS-032 | Motion Design | capability | Workflow execution visualization | Not started |
+| DS-028 | Motion Design | rule | Use animation to improve comprehension | Tested |
+| DS-029 | Motion Design | capability | Cash movement animation | Tested |
+| DS-030 | Motion Design | capability | Financial chart transitions | Tested |
+| DS-031 | Motion Design | capability | Risk alert transitions | Tested |
+| DS-032 | Motion Design | capability | Workflow execution visualization | Tested |
 | DS-033 | Motion Design | capability | Agent collaboration visualization | Tested |
-| DS-034 | Motion Design | capability | Financial scenario updates | Not started |
-| DS-035 | Motion Design | capability | Interactive drill-down transitions | Not started |
-| DS-036 | Motion Design | rule | Avoid decorative animation that interferes with accounting work | Not started |
+| DS-034 | Motion Design | capability | Financial scenario updates | Tested |
+| DS-035 | Motion Design | capability | Interactive drill-down transitions | Tested |
+| DS-036 | Motion Design | rule | Avoid decorative animation that interferes with accounting work | Tested |
 
 ## Absolute quality rules
 
