@@ -36903,9 +36903,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/role-dashboards-admin-flow.test.mjs"
+      ],
+      "notes": "Overview → Dashboard and Reports → Role dashboards (executive and board views) and Executive report. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-004",
@@ -37010,9 +37015,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Sales group: invoices, receipts, ageing, collections, disputes, payment links, predictions and the rest of receivables. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-008",
@@ -37034,9 +37043,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Purchases group: bills, payments, ageing, schedules, batches, vendor checks and the rest of payables. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-009",
@@ -37058,9 +37071,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Banking group: bank accounts, feeds, bank connections, unusual activity, reconciliation exceptions, cash forecast, treasury, loans, fixed deposits. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-010",
@@ -37109,9 +37126,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Tax group, filtered by the organisation's country (GST/TDS for India; VAT and CIS for the UK; GST/BAS/HST/VAT 201/UStVA/US sales tax for their countries). Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-012",
@@ -37133,9 +37154,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Payroll group (pay runs, employees, leave, bonus, settings) for countries whose payroll module exists (India today). Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-013",
@@ -37157,9 +37182,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Expenses group: claims, reports, trips, company cards, receipts, categories, risk, forecasts, budgets, reconciliation, routing, evidence; employees see their own items. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-014",
@@ -37181,9 +37210,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Implemented",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Procurement pages live in Purchases: purchase orders, vendor onboarding, supplier negotiation, vendor contracts, bill exceptions. No separate Procurement section; requisitions, RFQs and the other PROC features are not built yet."
     },
     {
       "id": "NAV-015",
@@ -37205,9 +37238,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Banking → Treasury (cash by currency), Loans and Fixed deposits. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-016",
@@ -37229,9 +37266,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Planning group: Virtual CFO, budgets, forecasts, digital twin, recovery, disasters, impact, opportunities, decision memory. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-017",
@@ -37253,9 +37294,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Planning → Budgets and Budget vs actual. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-018",
@@ -37277,9 +37322,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Planning → Cash-flow forecast and Forecast lab; Sales → Revenue forecast; Expenses → Expense forecast; Tax → Tax forecast. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-019",
@@ -37301,9 +37350,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/twin-flow.test.mjs"
+      ],
+      "notes": "Planning → Digital twin (scenarios, surface). Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-020",
@@ -37325,9 +37379,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/war-room-flow.test.mjs"
+      ],
+      "notes": "The war room opens from each digital twin scenario (Planning → Digital twin → scenario). Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-021",
@@ -37349,9 +37408,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Implemented",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Accounting → Departments and projects (dimensions on lines) and Reports → Profit by department / Department performance. No project workspace with budgets, billing or profitability yet."
     },
     {
       "id": "NAV-022",
@@ -37400,9 +37463,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Sales → Customers, Customer onboarding, insights and behaviour. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-024",
@@ -37424,9 +37491,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Purchases → Vendors, Vendor onboarding, performance, risk, tax checks, contracts. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-025",
@@ -37499,9 +37570,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/consolidation-flow.test.mjs"
+      ],
+      "notes": "Organisation switcher in the header for people in several organisations, and Reports → Group consolidation. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-028",
@@ -37523,9 +37599,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/consolidation-flow.test.mjs"
+      ],
+      "notes": "Reports → Group consolidation. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-029",
@@ -37573,9 +37654,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Reports group: reporting studio, dashboards, role dashboards, financial visuals, timeline, landscape, revenue globe, KPIs, report designer, scheduled reports. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-031",
@@ -37597,9 +37682,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Reports → Risk monitor; Purchases → Payment fraud checks, Vendor risk, Unusual bills; Banking → Unusual bank activity; Expenses → Unusual expenses. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-032",
@@ -37621,9 +37710,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Tax → Compliance calendar, Compliance documents, Deadline risk, Regulatory changes; Governance → controls, internal audit and audit evidence. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-033",
@@ -37702,9 +37795,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Implemented",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Governance → AI control center, AI activity and AI performance cover the assistant and background AI work. No workforce of separately managed agents yet (most AGENT features not started)."
     },
     {
       "id": "NAV-036",
@@ -37754,9 +37851,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/recovery-flow.test.mjs"
+      ],
+      "notes": "Planning → Recovery planner. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-038",
@@ -37778,9 +37880,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/benchmarking-flow.test.mjs"
+      ],
+      "notes": "Planning → Benchmarking, shown once the benchmarking flag is on for the organisation. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-039",
@@ -37835,9 +37942,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Governance → Subscription and Usage. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-041",
@@ -37859,9 +37970,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Governance → Organisation setup, Team and roles, Modules, Integrations, Payment gateways, Approval rules, Data retention, Communication policy, Single sign-on, Access rules. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-042",
@@ -37913,9 +38028,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/platform-admin-flow.test.mjs"
+      ],
+      "notes": "Security for an organisation: Governance → Single sign-on, Access rules, AI control center, Segregation of duties, Audit trail; two-step sign-in in the account. Platform side: Admin → Security alerts, Encryption keys, File scanning, Backups. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-044",
@@ -37965,9 +38085,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/platform-admin-flow.test.mjs",
+        "apps/web/e2e/platform-dashboard-flow.test.mjs"
+      ],
+      "notes": "Platform admin (header link for platform staff): organisations, people, plans, subscriptions, invoices, payments, coupons, contracts, flags, announcements, maintenance, support, security, backups, system health. Every link in the menu is opened by the navigation sweep browser test as an Indian and a UK owner, with no failed request or console error."
     },
     {
       "id": "NAV-046",
@@ -38095,9 +38221,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/shell.tsx",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/expenses-flow.test.mjs"
+      ],
+      "notes": "Sidebar from lib/nav.ts filtered by role, country, plan, flags and the organisation's modules; collapsible on small screens; translated labels."
     },
     {
       "id": "DS-003",
@@ -38144,9 +38275,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/command-palette.tsx",
+        "apps/web/test/palette.test.ts",
+        "apps/web/e2e/command-palette-flow.test.mjs"
+      ],
+      "notes": "Global search is the command palette (Ctrl+K / ⌘K or Search in the header) over pages, records and actions (see DS-003)."
     },
     {
       "id": "DS-005",
@@ -38166,9 +38301,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/kpi-trend.ts",
+        "packages/accounting-engine/test/kpi-trend.test.ts",
+        "packages/ui/src/kpi.tsx",
+        "apps/web/src/app/orgs/[orgId]/page.tsx",
+        "apps/web/e2e/kpi-cards-flow.test.mjs"
+      ],
+      "notes": "Dashboard cards: Stat for balances and KpiCard for this month's revenue, expenses, net income and month-end cash, each with its move against last month and a line of the year so far."
     },
     {
       "id": "DS-006",
@@ -38188,9 +38329,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/kpi-trend.ts",
+        "packages/accounting-engine/test/kpi-trend.test.ts",
+        "packages/ui/src/kpi.tsx",
+        "apps/web/src/app/orgs/[orgId]/page.tsx",
+        "apps/web/e2e/kpi-cards-flow.test.mjs"
+      ],
+      "notes": "Financial KPI cards: decimal change and percentage against the previous period (engine kpiTrend), coloured by whether the move is good news for that measure (expenses down is green), written out for screen readers; nothing to compare in the first month of a financial year."
     },
     {
       "id": "DS-007",
@@ -38210,9 +38357,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/ui/src/filters.tsx",
+        "packages/ui/src/states.tsx",
+        "packages/ui/src/date-range.ts",
+        "packages/ui/src/table.tsx",
+        "apps/web/src/components/ledger/documents-list.tsx",
+        "apps/api/test/document-filters.e2e.test.ts",
+        "apps/web/test/date-range.test.ts",
+        "apps/web/e2e/document-filters-flow.test.mjs",
+        "docs/DESIGN_SYSTEM.md"
+      ],
+      "notes": "Data tables: shared Table (keyboard-scrollable) and SortableTh with aria-sort; invoice and bill lists sort by number, date, due date and total on the server and page after filtering."
     },
     {
       "id": "DS-008",
@@ -38232,9 +38389,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/ui/src/filters.tsx",
+        "packages/ui/src/states.tsx",
+        "packages/ui/src/date-range.ts",
+        "packages/ui/src/table.tsx",
+        "apps/web/src/components/ledger/documents-list.tsx",
+        "apps/api/test/document-filters.e2e.test.ts",
+        "apps/web/test/date-range.test.ts",
+        "apps/web/e2e/document-filters-flow.test.mjs",
+        "docs/DESIGN_SYSTEM.md"
+      ],
+      "notes": "Advanced filters: FilterBar with search, extra fields and a removable chip per filter in force; invoice and bill lists filter by words in number/reference/contact, issue dates and a total range, kept in the URL."
     },
     {
       "id": "DS-009",
@@ -38254,9 +38421,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/test/charts.test.ts",
+        "apps/web/e2e/visual-accessibility.test.mjs",
+        "docs/VISUAL_ACCESSIBILITY.md"
+      ],
+      "notes": "Charts (recharts and SVG) share tokens, carry role=img/group with a label naming their table, and show their figures in a table; keyboard and reduced-motion behaviour tested."
     },
     {
       "id": "DS-010",
@@ -38276,9 +38447,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/calculators.ts",
+        "packages/accounting-engine/test/calculators.test.ts",
+        "apps/web/src/app/orgs/[orgId]/planning/calculators/page.tsx",
+        "apps/web/e2e/financial-calculators-flow.test.mjs",
+        "docs/FINANCIAL_CALCULATORS.md"
+      ],
+      "notes": "Planning → Financial calculators: loan instalments (EMI) with the full repayment schedule, tax on a price (inclusive or exclusive), margin and markup (from a price or a wanted margin), and break-even units. Exact decimals rounded to the organisation's currency; impossible figures show a reason instead of a result. Nothing is written to the books."
     },
     {
       "id": "DS-011",
@@ -38298,9 +38475,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/ui/src/filters.tsx",
+        "packages/ui/src/states.tsx",
+        "packages/ui/src/date-range.ts",
+        "packages/ui/src/table.tsx",
+        "apps/web/src/components/ledger/documents-list.tsx",
+        "apps/api/test/document-filters.e2e.test.ts",
+        "apps/web/test/date-range.test.ts",
+        "apps/web/e2e/document-filters-flow.test.mjs",
+        "docs/DESIGN_SYSTEM.md"
+      ],
+      "notes": "Date selectors: DateRangeField with presets (this/last month, quarter and financial year following the organisation's first month, last 30/90 days) and custom from/to."
     },
     {
       "id": "DS-012",
@@ -38435,9 +38622,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/orgs/[orgId]/automations",
+        "apps/web/e2e/automations-flow.test.mjs",
+        "apps/web/e2e/automations-branches.test.mjs"
+      ],
+      "notes": "Workflow builder: Governance → Automations builds a workflow from a trigger, conditions, branches and actions, tests it and keeps versions."
     },
     {
       "id": "DS-018",
@@ -38484,9 +38675,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/notification-center.ts",
+        "packages/accounting-engine/test/notification-center.test.ts",
+        "apps/api/src/notifications/notifications.service.ts",
+        "apps/api/test/notifications.e2e.test.ts",
+        "apps/web/src/components/notification-center.tsx",
+        "apps/web/e2e/notifications-flow.test.mjs",
+        "docs/DESIGN_SYSTEM.md"
+      ],
+      "notes": "Bell in the header with the unread count (red when something is critical); its panel lists the person's open tasks, approvals they can give now and active critical/warning alerts, each read with their own permissions, newest first, with links to each record; Mark all as seen is kept per person (notification_reads), and anything newer counts as unread again. Refreshes every minute."
     },
     {
       "id": "DS-020",
@@ -38506,9 +38705,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/notification-center.ts",
+        "packages/accounting-engine/test/notification-center.test.ts",
+        "apps/api/src/notifications/notifications.service.ts",
+        "apps/api/test/notifications.e2e.test.ts",
+        "apps/web/src/components/notification-center.tsx",
+        "apps/web/e2e/notifications-flow.test.mjs",
+        "docs/DESIGN_SYSTEM.md"
+      ],
+      "notes": "Financial alerts reach people through the notification center: active critical and warning alerts with their summary, ranked with overdue tasks (critical) and waiting approvals; the Alerts page keeps the full list and rules."
     },
     {
       "id": "DS-021",
@@ -38528,9 +38735,12 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/transaction-history.tsx",
+        "apps/web/e2e/transaction-history-flow.test.mjs"
+      ],
+      "notes": "Audit timeline: the transaction history card on documents, payments, journals and claims tells each record's story from the audit trail, with each event's hash checked."
     },
     {
       "id": "DS-022",
@@ -38550,9 +38760,12 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/orgs/[orgId]/planning/twin",
+        "apps/web/e2e/twin-flow.test.mjs"
+      ],
+      "notes": "Scenario controls: the digital twin's driver sliders and inputs (volume, price, costs, timing) replay the model as they change."
     },
     {
       "id": "DS-023",
@@ -38572,9 +38785,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/components/report-designer",
+        "apps/web/e2e/report-designer-flow.test.mjs",
+        "docs/REPORT_DESIGNER.md"
+      ],
+      "notes": "Report builder: Reports → Report designer builds reports from rows, columns and formulas over the ledger, with templates and versions."
     },
     {
       "id": "DS-024",
@@ -38594,9 +38811,12 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/ui/src/form.tsx",
+        "apps/web/e2e/accessibility.test.mjs"
+      ],
+      "notes": "Form components: Input, Textarea, Select and Field (label, hint and error wired for screen readers) used by every form; the accessibility suite checks forms with axe."
     },
     {
       "id": "DS-025",
@@ -38616,9 +38836,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/ui/src/filters.tsx",
+        "packages/ui/src/states.tsx",
+        "packages/ui/src/date-range.ts",
+        "packages/ui/src/table.tsx",
+        "apps/web/src/components/ledger/documents-list.tsx",
+        "apps/api/test/document-filters.e2e.test.ts",
+        "apps/web/test/date-range.test.ts",
+        "apps/web/e2e/document-filters-flow.test.mjs",
+        "docs/DESIGN_SYSTEM.md"
+      ],
+      "notes": "Empty states: EmptyState used across lists; filtered lists say no records match these filters."
     },
     {
       "id": "DS-026",
@@ -38638,9 +38868,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/ui/src/filters.tsx",
+        "packages/ui/src/states.tsx",
+        "packages/ui/src/date-range.ts",
+        "packages/ui/src/table.tsx",
+        "apps/web/src/components/ledger/documents-list.tsx",
+        "apps/api/test/document-filters.e2e.test.ts",
+        "apps/web/test/date-range.test.ts",
+        "apps/web/e2e/document-filters-flow.test.mjs",
+        "docs/DESIGN_SYSTEM.md"
+      ],
+      "notes": "Loading states: LoadingState placeholder rows announced to screen readers, still under reduced motion; used on invoice and bill lists."
     },
     {
       "id": "DS-027",
@@ -38660,9 +38900,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/ui/src/filters.tsx",
+        "packages/ui/src/states.tsx",
+        "packages/ui/src/date-range.ts",
+        "packages/ui/src/table.tsx",
+        "apps/web/src/components/ledger/documents-list.tsx",
+        "apps/api/test/document-filters.e2e.test.ts",
+        "apps/web/test/date-range.test.ts",
+        "apps/web/e2e/document-filters-flow.test.mjs",
+        "docs/DESIGN_SYSTEM.md"
+      ],
+      "notes": "Error states: ErrorState with the server's reason and Try again (role=alert); used on invoice and bill lists."
     },
     {
       "id": "DS-028",

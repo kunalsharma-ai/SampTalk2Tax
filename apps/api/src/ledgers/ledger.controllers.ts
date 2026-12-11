@@ -7,7 +7,7 @@ import { AuthUser, CurrentOrg, CurrentUser, OrgContext, RequirePermission } from
 import { todayIso } from '../common/dates';
 import { decimalString, isoDate, openApi, ZodPipe } from '../common/zod';
 import { OrganizationsService } from '../organizations/organizations.service';
-import { DocumentsService } from './documents.service';
+import { DOCUMENT_SORTS, DocumentsService } from './documents.service';
 import { SubledgerService } from './subledger.service';
 
 const Line = z.object({
@@ -59,6 +59,13 @@ function schemas(ledger: Ledger) {
       contactId: z.uuid().optional(),
       limit: z.coerce.number().int().min(1).max(200).default(50),
       offset: z.coerce.number().int().min(0).default(0),
+      // Advanced filters (DS-008): words in the number, reference or contact name; issue dates; total range; order.
+      search: z.string().trim().max(100).optional(),
+      from: isoDate.optional(),
+      to: isoDate.optional(),
+      minTotal: decimalString.optional(),
+      maxTotal: decimalString.optional(),
+      sort: z.enum(DOCUMENT_SORTS).default('newest'),
     }),
     Allocation: z.array(z.object({ documentId: z.uuid(), amount: decimalString })).max(200),
     PaymentBody: z.object({

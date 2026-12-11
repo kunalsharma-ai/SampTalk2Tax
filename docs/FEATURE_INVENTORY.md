@@ -1540,49 +1540,49 @@ Part 45 · M1 · priority P1 · depends on: DS
 |---|---|---|---|---|
 | NAV-001 |  | rule | Create a premium sidebar and global navigation system | Tested |
 | NAV-002 |  | capability | Overview | Implemented |
-| NAV-003 |  | capability | Executive Command Center | Not started |
+| NAV-003 |  | capability | Executive Command Center | Tested |
 | NAV-004 |  | capability | AI Finance Copilot | Integration pending |
 | NAV-005 |  | capability | Accounting | Implemented |
 | NAV-006 |  | capability | General Ledger | Implemented |
-| NAV-007 |  | capability | Accounts Receivable | Not started |
-| NAV-008 |  | capability | Accounts Payable | Not started |
-| NAV-009 |  | capability | Banking | Not started |
+| NAV-007 |  | capability | Accounts Receivable | Tested |
+| NAV-008 |  | capability | Accounts Payable | Tested |
+| NAV-009 |  | capability | Banking | Tested |
 | NAV-010 |  | capability | Reconciliation | Implemented |
-| NAV-011 |  | capability | Taxation | Not started |
-| NAV-012 |  | capability | Payroll | Not started |
-| NAV-013 |  | capability | Expenses | Not started |
-| NAV-014 |  | capability | Procurement | Not started |
-| NAV-015 |  | capability | Treasury | Not started |
-| NAV-016 |  | capability | Financial Planning | Not started |
-| NAV-017 |  | capability | Budgets | Not started |
-| NAV-018 |  | capability | Forecasting | Not started |
-| NAV-019 |  | capability | Financial Digital Twin | Not started |
-| NAV-020 |  | capability | Financial War Room | Not started |
-| NAV-021 |  | capability | Projects | Not started |
+| NAV-011 |  | capability | Taxation | Tested |
+| NAV-012 |  | capability | Payroll | Tested |
+| NAV-013 |  | capability | Expenses | Tested |
+| NAV-014 |  | capability | Procurement | Implemented |
+| NAV-015 |  | capability | Treasury | Tested |
+| NAV-016 |  | capability | Financial Planning | Tested |
+| NAV-017 |  | capability | Budgets | Tested |
+| NAV-018 |  | capability | Forecasting | Tested |
+| NAV-019 |  | capability | Financial Digital Twin | Tested |
+| NAV-020 |  | capability | Financial War Room | Tested |
+| NAV-021 |  | capability | Projects | Implemented |
 | NAV-022 |  | capability | Contracts | Tested |
-| NAV-023 |  | capability | Customers | Not started |
-| NAV-024 |  | capability | Vendors | Not started |
+| NAV-023 |  | capability | Customers | Tested |
+| NAV-024 |  | capability | Vendors | Tested |
 | NAV-025 |  | capability | Inventory Finance | Not started |
 | NAV-026 |  | capability | Fixed Assets | Implemented |
-| NAV-027 |  | capability | Multi-Entity Finance | Not started |
-| NAV-028 |  | capability | Financial Consolidation | Not started |
+| NAV-027 |  | capability | Multi-Entity Finance | Tested |
+| NAV-028 |  | capability | Financial Consolidation | Tested |
 | NAV-029 |  | capability | Reports | Implemented |
-| NAV-030 |  | capability | Business Intelligence | Not started |
-| NAV-031 |  | capability | Fraud and Risk | Not started |
-| NAV-032 |  | capability | Compliance | Not started |
+| NAV-030 |  | capability | Business Intelligence | Tested |
+| NAV-031 |  | capability | Fraud and Risk | Tested |
+| NAV-032 |  | capability | Compliance | Tested |
 | NAV-033 |  | capability | Audit | Implemented |
 | NAV-034 |  | capability | Documents | Tested |
-| NAV-035 |  | capability | AI Agent Workforce | Not started |
+| NAV-035 |  | capability | AI Agent Workforce | Implemented |
 | NAV-036 |  | capability | Automation Studio | Implementing |
-| NAV-037 |  | capability | Financial Recovery | Not started |
-| NAV-038 |  | capability | Financial Benchmarking | Not started |
+| NAV-037 |  | capability | Financial Recovery | Tested |
+| NAV-038 |  | capability | Financial Benchmarking | Tested |
 | NAV-039 |  | capability | Integrations | Tested |
-| NAV-040 |  | capability | Subscription Management | Not started |
-| NAV-041 |  | capability | Organization Settings | Not started |
+| NAV-040 |  | capability | Subscription Management | Tested |
+| NAV-041 |  | capability | Organization Settings | Tested |
 | NAV-042 |  | capability | User Management | Tested |
-| NAV-043 |  | capability | Security Center | Not started |
+| NAV-043 |  | capability | Security Center | Tested |
 | NAV-044 |  | capability | Support | Tested |
-| NAV-045 |  | capability | Super Admin | Not started |
+| NAV-045 |  | capability | Super Admin | Tested |
 | NAV-046 |  | rule | Use nested navigation and progressive disclosure | Implemented |
 | NAV-047 |  | rule | Do not overwhelm users by showing all modules simultaneously | Implemented |
 | NAV-048 |  | rule | Allow organizations to enable only the modules relevant to them | Tested |
@@ -1594,32 +1594,32 @@ Part 46 · M1 · priority P1 · depends on: none
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
 | DS-001 |  | rule | Create a reusable design system | Not started |
-| DS-002 |  | capability | Navigation sidebar | Not started |
+| DS-002 |  | capability | Navigation sidebar | Tested |
 | DS-003 |  | capability | Command palette | Tested |
-| DS-004 |  | capability | Global search | Not started |
-| DS-005 |  | capability | Dashboard cards | Not started |
-| DS-006 |  | capability | Financial KPI cards | Not started |
-| DS-007 |  | capability | Data tables | Not started |
-| DS-008 |  | capability | Advanced filters | Not started |
-| DS-009 |  | capability | Charts | Not started |
-| DS-010 |  | capability | Financial calculators | Not started |
-| DS-011 |  | capability | Date selectors | Not started |
+| DS-004 |  | capability | Global search | Tested |
+| DS-005 |  | capability | Dashboard cards | Tested |
+| DS-006 |  | capability | Financial KPI cards | Tested |
+| DS-007 |  | capability | Data tables | Tested |
+| DS-008 |  | capability | Advanced filters | Tested |
+| DS-009 |  | capability | Charts | Tested |
+| DS-010 |  | capability | Financial calculators | Tested |
+| DS-011 |  | capability | Date selectors | Tested |
 | DS-012 |  | capability | Currency selectors | Tested |
 | DS-013 |  | capability | Multi-company selectors | Not started |
 | DS-014 |  | capability | Approval dialogs | Implemented |
 | DS-015 |  | capability | AI recommendation cards | Not started |
 | DS-016 |  | capability | Agent status indicators | Not started |
-| DS-017 |  | capability | Workflow builders | Not started |
+| DS-017 |  | capability | Workflow builders | Tested |
 | DS-018 |  | capability | Document viewers | Tested |
-| DS-019 |  | capability | Notification center | Not started |
-| DS-020 |  | capability | Financial alerts | Not started |
-| DS-021 |  | capability | Audit timeline | Not started |
-| DS-022 |  | capability | Scenario controls | Not started |
-| DS-023 |  | capability | Report builders | Not started |
-| DS-024 |  | capability | Form components | Not started |
-| DS-025 |  | capability | Empty states | Not started |
-| DS-026 |  | capability | Loading states | Not started |
-| DS-027 |  | capability | Error states | Not started |
+| DS-019 |  | capability | Notification center | Tested |
+| DS-020 |  | capability | Financial alerts | Tested |
+| DS-021 |  | capability | Audit timeline | Tested |
+| DS-022 |  | capability | Scenario controls | Tested |
+| DS-023 |  | capability | Report builders | Tested |
+| DS-024 |  | capability | Form components | Tested |
+| DS-025 |  | capability | Empty states | Tested |
+| DS-026 |  | capability | Loading states | Tested |
+| DS-027 |  | capability | Error states | Tested |
 | DS-028 | Motion Design | rule | Use animation to improve comprehension | Not started |
 | DS-029 | Motion Design | capability | Cash movement animation | Not started |
 | DS-030 | Motion Design | capability | Financial chart transitions | Not started |
