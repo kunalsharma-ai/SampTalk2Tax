@@ -715,9 +715,9 @@ Part 20 · M6 · priority P3 · depends on: GL, PROC
 | INV-011 |  | capability | Standard costing | Tested |
 | INV-012 |  | capability | Weighted average costing | Tested |
 | INV-013 |  | capability | FIFO where supported | Tested |
-| INV-014 |  | capability | Manufacturing cost accounting | Not started |
-| INV-015 |  | capability | Work-in-progress accounting | Not started |
-| INV-016 |  | capability | Bill of materials cost tracking | Not started |
+| INV-014 |  | capability | Manufacturing cost accounting | Tested |
+| INV-015 |  | capability | Work-in-progress accounting | Tested |
+| INV-016 |  | capability | Bill of materials cost tracking | Tested |
 | INV-017 |  | capability | Job costing | Not started |
 | INV-018 |  | capability | Service costing | Not started |
 | INV-019 |  | capability | Project costing | Not started |

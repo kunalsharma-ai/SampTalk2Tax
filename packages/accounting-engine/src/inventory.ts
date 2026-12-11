@@ -179,7 +179,9 @@ export interface InventoryValuation {
   /** Per inventory account: stock value against the ledger balance at the same date. */
   accounts: {
     accountId: string;
+    /** Stock items plus any work in progress held in the account. */
     stockValue: string;
+    workInProgress: string;
     ledgerBalance: string;
     difference: string;
     agrees: boolean;
@@ -196,6 +198,8 @@ export function inventoryValuation(
   items: readonly ValuationItem[],
   ledger: ReadonlyMap<string, string>,
   scale: number,
+  /** INV-015: work in progress by account (production orders' balances), held alongside stock. */
+  workInProgress: ReadonlyMap<string, string> = new Map(),
 ): InventoryValuation {
   const rows = items.map((i) => ({
     ...i,
@@ -210,6 +214,8 @@ export function inventoryValuation(
       i.inventoryAccountId,
       (byAccount.get(i.inventoryAccountId) ?? new D(0)).plus(i.value),
     );
+  for (const [id, w] of workInProgress)
+    byAccount.set(id, (byAccount.get(id) ?? new D(0)).plus(w));
   for (const id of ledger.keys())
     if (!byAccount.has(id)) byAccount.set(id, new D(0));
   const accounts = [...byAccount.entries()].map(([accountId, stock]) => {
@@ -218,6 +224,7 @@ export function inventoryValuation(
     return {
       accountId,
       stockValue: stock.toFixed(scale),
+      workInProgress: new D(workInProgress.get(accountId) ?? "0").toFixed(scale),
       ledgerBalance: bal.toFixed(scale),
       difference: diff.toFixed(scale),
       agrees: diff.isZero(),

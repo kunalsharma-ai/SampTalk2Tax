@@ -181,6 +181,8 @@ export interface InventoryValuation {
     code: string;
     name: string;
     stockValue: string;
+    /** INV-015: production orders' work in progress held in the account (included in stockValue). */
+    workInProgress?: string;
     ledgerBalance: string;
     difference: string;
     agrees: boolean;

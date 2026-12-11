@@ -27,7 +27,7 @@ import { AuditService } from "../audit/audit.service";
 import { fromDbDate, todayIso, toDbDate } from "../common/dates";
 import { DocumentStoreService } from "../common/document-store.service";
 import { DomainError } from "../common/errors";
-import { PrismaService } from "../common/prisma.service";
+import { PrismaService, type Tx } from "../common/prisma.service";
 import { accounts } from "../db/collections/chart";
 import { users } from "../db/collections/identity";
 import {
@@ -37,6 +37,7 @@ import {
   stockMovements,
   warehouses,
 } from "../db/collections/inventory";
+import { productionOrders } from "../db/collections/manufacturing";
 import { nextCounter } from "../db/counters";
 import { inventorySettings } from "../db/collections/inventory-settings";
 import { lineSums, postedBetween } from "../db/ledger-queries";
@@ -394,8 +395,33 @@ export class InventoryService {
     id: string,
     input: MovementInput,
   ) {
+    const result = await this.prisma.$transaction((tx) =>
+      this.moveInTx(tx, org, actorId, id, input),
+    );
+    return { ...result, item: await this.getItem(org, id) };
+  }
+
+  /**
+   * Records a movement inside the caller's transaction. Production orders (INV-014/015) pass
+   * `production`: materials are issued to, and finished goods received from, the order's
+   * work-in-progress account, and the movement carries the order.
+   */
+  async moveInTx(
+    tx: Tx,
+    org: InventoryOrg,
+    actorId: string,
+    id: string,
+    input: MovementInput,
+    production?: {
+      orderId: string;
+      number: string;
+      wipAccountId: string;
+      /** RECEIPT of finished goods: the exact cost taken out of work in progress. */
+      value?: string;
+    },
+  ) {
     const scale = this.scale(org);
-    const result = await this.prisma.$transaction(async (tx) => {
+    {
       await holdLock(`stock:${id}`);
       const item = await this.find(id);
       const errors: string[] = [];
@@ -435,12 +461,17 @@ export class InventoryService {
         new D(input.unitCost.trim()).isZero()
       )
         errors.push("A receipt needs a unit cost above zero");
-      const counterId =
-        input.kind === "ISSUE"
+      const counterId = production
+        ? production.wipAccountId
+        : input.kind === "ISSUE"
           ? input.counterAccountId || item.cogsAccountId
           : input.counterAccountId;
       const chart = await this.chart([counterId, item.inventoryAccountId]);
-      if (input.kind === "RECEIPT")
+      if (production) {
+        if (production.wipAccountId === item.inventoryAccountId)
+          errors.push(`${item.code} is kept in the work-in-progress account itself; give it its own inventory account`);
+        this.check(chart, counterId, RULES.inventory, "The work-in-progress account must be an inventory asset account", errors);
+      } else if (input.kind === "RECEIPT")
         this.check(
           chart,
           counterId,
@@ -489,13 +520,21 @@ export class InventoryService {
           const sr = standardReceipt(r.quantity.toFixed(), input.unitCost!.trim(), std.toFixed(), scale);
           paidUnitCost = new D(input.unitCost!.trim()).toFixed();
           r.value = sr.stock;
-          variance = sr.variance;
+          variance = production?.value ? new D(production.value).minus(sr.stock) : sr.variance;
         } else if (r.quantity.lt(0)) {
           r.value = standardOutflow(item, r.quantity.negated().toFixed(), std.toFixed(), scale).negated();
         } else {
           r.value = std.times(r.quantity).toDecimalPlaces(scale);
         }
         r.unitCost = std;
+        r.after = {
+          onHand: new D(item.onHand).plus(r.quantity),
+          value: new D(item.value).plus(r.value),
+        };
+      }
+      if (production?.value && input.kind === "RECEIPT" && !std) {
+        // Finished goods carry exactly what left work in progress, not unit cost × quantity.
+        r.value = new D(production.value);
         r.after = {
           onHand: new D(item.onHand).plus(r.quantity),
           value: new D(item.value).plus(r.value),
@@ -522,7 +561,9 @@ export class InventoryService {
       }
       const n = `SM-${String(await nextCounter(tx, org.id, "doc:STOCK_MOVEMENT")).padStart(6, "0")}`;
       const abs = r.value.abs().toFixed(scale);
-      const label = `${n} ${KIND_LABEL[input.kind].toLowerCase()}: ${item.code} ${item.name}`;
+      const label = production
+        ? `${n} ${input.kind === "ISSUE" ? "issued to" : "finished on"} ${production.number}: ${item.code} ${item.name}`
+        : `${n} ${KIND_LABEL[input.kind].toLowerCase()}: ${item.code} ${item.name}`;
       let entry: { id: string; entryNumber: number } | null = null;
       if (!r.value.isZero()) {
         const inventorySide = {
@@ -613,6 +654,7 @@ export class InventoryService {
           paidUnitCost,
           reference: input.reference?.trim() || null,
           note: input.note?.trim() || null,
+          productionOrderId: production?.orderId ?? null,
           entryId: entry?.id ?? null,
           reversedAt: null,
           reversedOn: null,
@@ -643,9 +685,8 @@ export class InventoryService {
           variance: variance ? variance.toFixed(scale) : null,
         },
       });
-      return { movementId, number: n };
-    });
-    return { ...result, item: await this.getItem(org, id) };
+      return { movementId, number: n, value: r.value.toFixed(scale), unitCost: r.unitCost.toFixed(Math.max(scale, 4)), variance: variance ? variance.toFixed(scale) : null };
+    }
   }
 
   /** Checks the standard cost and variance account of a standard-costed item (INV-011). */
@@ -801,6 +842,11 @@ export class InventoryService {
       const m = live[0];
       if (!m)
         this.invalid(["There is no movement to reverse"], "NOTHING_TO_REVERSE");
+      if (m.productionOrderId)
+        this.invalid(
+          ["This movement belongs to a production order; record a return or correction on the order instead"],
+          "PRODUCTION_MOVEMENT",
+        );
       if (input.date < fromDbDate(m.date))
         this.invalid([`Date the reversal on or after ${fromDbDate(m.date)}`]);
       const back = {
@@ -1035,6 +1081,16 @@ export class InventoryService {
         value: p.value.plus(m.value),
       });
     }
+    // Work in progress on production orders (INV-015) sits in inventory accounts too.
+    const wip = new Map<string, string>();
+    for (const o of await this.store.collection(productionOrders).find({})) {
+      let bal = new D(wip.get(o.wipAccountId) ?? "0");
+      for (const e of o.events) {
+        if (e.date > at) continue;
+        bal = e.kind === "ISSUE" || e.kind === "CONVERSION" ? bal.plus(e.value) : bal.minus(e.value);
+      }
+      if (!bal.isZero() || wip.has(o.wipAccountId)) wip.set(o.wipAccountId, bal.toFixed(scale));
+    }
     const chartRows = (await this.store
       .collection(accounts)
       .find(
@@ -1081,6 +1137,7 @@ export class InventoryService {
         ),
       ledger,
       scale,
+      wip,
     );
     const chart = await this.chart(accountIds);
     return {
@@ -1090,6 +1147,7 @@ export class InventoryService {
         const c = chart.get(a.accountId);
         return { ...a, code: c?.code ?? "", name: c?.name ?? "" };
       }),
+      workInProgress: [...wip.values()].reduce((t, x) => t.plus(x), new D(0)).toFixed(scale),
       quantityScale: QUANTITY_SCALE,
     };
   }

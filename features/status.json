@@ -12295,6 +12295,47 @@
         "docs/INDUSTRY_CONFIGURATION.md"
       ],
       "notes": "Per-industry starting configuration (11 industries): default costing method for new stock items, industry accounts added through the chart service (codes in use reported, not overwritten), modules on/off, workflow notes; applied part by part by owners/admins and audited."
+    },
+    "INV-014": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/manufacturing.ts",
+        "packages/accounting-engine/test/manufacturing.test.ts",
+        "apps/api/src/manufacturing/manufacturing.service.ts",
+        "apps/api/test/manufacturing.e2e.test.ts",
+        "apps/web/e2e/manufacturing-flow.test.mjs",
+        "docs/MANUFACTURING.md",
+        "apps/web/src/app/orgs/[orgId]/inventory/production/[orderId]/page.tsx"
+      ],
+      "notes": "Manufacturing cost accounting: production orders issue materials at each component's own cost, absorb labour and overhead from chosen accounts, finish goods at the actual cost built up (standard items at standard with the difference to the variance account), usage variances against the bill, closing sends what is left to a production variance account."
+    },
+    "INV-015": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/manufacturing.ts",
+        "packages/accounting-engine/test/manufacturing.test.ts",
+        "apps/api/src/manufacturing/manufacturing.service.ts",
+        "apps/api/test/manufacturing.e2e.test.ts",
+        "apps/web/e2e/manufacturing-flow.test.mjs",
+        "docs/MANUFACTURING.md",
+        "apps/api/src/inventory/inventory.service.ts",
+        "apps/web/src/app/orgs/[orgId]/inventory/production/page.tsx"
+      ],
+      "notes": "Work-in-progress accounting: a WIP inventory account per order; issues and conversion Dr WIP, completions Cr WIP (partial in proportion to units still planned, final takes the rest), close to variance; the stock valuation counts WIP so the WIP account agrees with the ledger."
+    },
+    "INV-016": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/manufacturing.ts",
+        "packages/accounting-engine/test/manufacturing.test.ts",
+        "apps/api/src/manufacturing/manufacturing.service.ts",
+        "apps/api/test/manufacturing.e2e.test.ts",
+        "apps/web/e2e/manufacturing-flow.test.mjs",
+        "docs/MANUFACTURING.md",
+        "apps/web/src/app/orgs/[orgId]/inventory/boms/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/inventory/boms/[bomId]/page.tsx"
+      ],
+      "notes": "Bills of materials: components with scrap allowance and labour/overhead per batch, versioned per item, cost rolled up from current component costs for any quantity; single level."
     }
   }
 }
