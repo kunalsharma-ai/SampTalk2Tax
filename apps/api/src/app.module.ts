@@ -280,7 +280,7 @@ import { InvoiceTemplatesService } from './invoice-templates/invoice-templates.s
 import { LoansController } from './loans/loans.controller';
 import { DepositsController } from './deposits/deposits.controller';
 import { InventoryController } from './inventory/inventory.controller';
-import { RequisitionsController } from './procurement/requisitions.controller';
+import { RequisitionsController, ProcurementPolicyController } from './procurement/requisitions.controller';
 import { CommitmentsController } from './procurement/commitments.controller';
 import { CrmController } from './crm/crm.controller';
 import { CustomerInsightsController } from './crm/customer-insights.controller';
@@ -596,6 +596,7 @@ export class AppModule {
         DepositsController,
         InventoryController,
         RequisitionsController,
+        ProcurementPolicyController,
         CommitmentsController,
         CrmController,
         CustomerInsightsController,

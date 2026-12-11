@@ -82,6 +82,8 @@ export const hi: Record<string, string> = {
   'Vendor contracts': 'विक्रेता अनुबंध',
   'Purchase requisitions': 'खरीद अनुरोध',
   'Purchase commitments': 'खरीद प्रतिबद्धताएँ',
+  'Approval levels': 'स्वीकृति स्तर',
+  'Approvals on this requisition': 'इस अनुरोध पर स्वीकृतियाँ',
   'Budget check': 'बजट जाँच',
   'Budget left by account': 'खाते के अनुसार बचा बजट',
   'Still to bill on orders': 'ऑर्डर पर बिल होना बाकी',

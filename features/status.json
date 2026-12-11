@@ -12003,6 +12003,18 @@
         "docs/PROCUREMENT.md"
       ],
       "notes": "Budget availability checks on each requisition before approval: available before and after per account, over / nearly spent / no budget."
+    },
+    "PROC-008": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-approvals.ts",
+        "packages/accounting-engine/test/procurement-approvals.test.ts",
+        "apps/api/src/procurement/requisitions.service.ts",
+        "apps/api/test/procurement-approvals.e2e.test.ts",
+        "apps/web/e2e/approval-levels-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Approval hierarchy for requisitions: a second, different approver from one estimated total and an owner or admin for the final approval from another; fixed when sent; set by org.manage, audited."
     }
   }
 }

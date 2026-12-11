@@ -86,3 +86,26 @@ are shown but never block.
 - Web: Purchases, Purchase commitments (`/purchases/commitments`); the Budget check card on a requisition.
 - Tests: `packages/accounting-engine/test/procurement-budget.test.ts`,
   `apps/api/test/commitments.e2e.test.ts`, `apps/web/e2e/commitments-flow.test.mjs`.
+
+# Approval levels (PROC-008)
+
+An organisation can set, on Purchase requisitions, Approval levels:
+
+- **Second approver from** an estimated total: two different people with the approve permission must
+  approve. The first approval keeps the requisition waiting (`requisition.first_approval` in the
+  audit trail); the second approves it.
+- **Owner or admin from** an estimated total: the final approval must come from an owner or admin.
+  With two approvals, the first may come from any approver.
+
+The levels a requisition needs are fixed when it is sent for approval, so a later change does not
+move a requisition already waiting. The person who asked never approves; nobody approves twice. Any
+approver can reject, also after a first approval. Only someone who manages the organisation
+(`org.manage`) changes the levels; each change is audited (`procurement_policy.changed`).
+
+- Engine: `packages/accounting-engine/src/procurement-approvals.ts` (`requisitionApprovalRule`,
+  `requisitionApprovalStep`, `procurementPolicyIssues`).
+- Data: `procurement_policies` (one per organisation, migration `20270329100000_procurement_policies`);
+  requisitions carry `approvals`, `approvalsNeeded`, `seniorNeeded`.
+- API: `GET/PUT /v1/orgs/:orgId/procurement/approval-policy`; the requisition detail carries `approval`.
+- Tests: `packages/accounting-engine/test/procurement-approvals.test.ts`,
+  `apps/api/test/procurement-approvals.e2e.test.ts`, `apps/web/e2e/approval-levels-flow.test.mjs`.

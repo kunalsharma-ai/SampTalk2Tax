@@ -8,6 +8,10 @@ import {
   requisitionEstimate,
   requisitionIssues,
   requisitionRefusal,
+  procurementPolicyIssues,
+  requisitionApprovalRule,
+  requisitionApprovalStep,
+  type ProcurementApprovalPolicy,
   type RequisitionAction,
   type RequisitionLineInput,
 } from "@talk2tax/accounting-engine";
@@ -21,6 +25,7 @@ import { PrismaService } from "../common/prisma.service";
 import { accounts } from "../db/collections/chart";
 import { users } from "../db/collections/identity";
 import {
+  procurementPolicies,
   PurchaseRequisitionDoc,
   purchaseRequisitions,
   requisitionQuotes,
@@ -118,7 +123,8 @@ export class RequisitionsService {
         !!r &&
         r.status === "SUBMITTED" &&
         hasPermission(org.role, "approvals.decide") &&
-        r.requestedById !== userId,
+        r.requestedById !== userId &&
+        !(r.approvals ?? []).some((a) => a.userId === userId),
       buy: !!r && r.status === "APPROVED" && buyer,
       cancel:
         !!r &&
@@ -276,7 +282,17 @@ export class RequisitionsService {
       );
     if (fromDbDate(r.neededBy) < todayIso())
       this.invalid(["The date it is needed by has passed: change it first"]);
-    await this.transition(r, { status: "SUBMITTED", submittedAt: new Date() });
+    const rule = requisitionApprovalRule(
+      await this.policy(org.id),
+      r.estimatedTotal,
+    );
+    await this.transition(r, {
+      status: "SUBMITTED",
+      submittedAt: new Date(),
+      approvals: [],
+      approvalsNeeded: rule.approvalsNeeded,
+      seniorNeeded: rule.seniorNeeded,
+    });
     await this.log(org.id, actorId, "requisition.submitted", id, {
       number: r.number,
       estimatedTotal: r.estimatedTotal,
@@ -295,6 +311,23 @@ export class RequisitionsService {
     const self = requisitionDeciderIssue(r.requestedById, actorId);
     if (self)
       throw new DomainError("OWN_REQUISITION", self, HttpStatus.FORBIDDEN);
+    // PROC-008: the hierarchy fixed when it was sent for approval.
+    const given = r.approvals ?? [];
+    const step = requisitionApprovalStep(
+      {
+        requestedById: r.requestedById,
+        approvals: given,
+        approvalsNeeded: r.approvalsNeeded ?? 1,
+        seniorNeeded: r.seniorNeeded ?? false,
+      },
+      { id: actorId, senior: ["OWNER", "ADMIN"].includes(org.role) },
+    );
+    if (input.decision === "APPROVE" && step.refusal)
+      throw new DomainError(
+        "APPROVAL_NOT_ALLOWED",
+        step.refusal,
+        HttpStatus.FORBIDDEN,
+      );
     const note = input.note?.trim() || null;
     if (input.decision === "REJECT" && !note)
       this.invalid(["Say why it is rejected"]);
@@ -317,19 +350,33 @@ export class RequisitionsService {
             ),
         },
       );
-    await this.transition(r, {
-      status: input.decision === "APPROVE" ? "APPROVED" : "REJECTED",
-      decidedById: actorId,
-      decidedAt: new Date(),
-      decisionNote: note,
-      overBudgetApproved: !!check?.overBudget,
-    });
+    const now = new Date();
+    const approvals =
+      input.decision === "APPROVE"
+        ? [...given, { userId: actorId, at: now, note }]
+        : given;
+    const partly = input.decision === "APPROVE" && !step.final;
+    await this.transition(
+      r,
+      partly
+        ? { approvals, overBudgetApproved: !!check?.overBudget }
+        : {
+            status: input.decision === "APPROVE" ? "APPROVED" : "REJECTED",
+            approvals,
+            decidedById: actorId,
+            decidedAt: now,
+            decisionNote: note,
+            overBudgetApproved: !!check?.overBudget,
+          },
+    );
     await this.log(
       org.id,
       actorId,
-      input.decision === "APPROVE"
-        ? "requisition.approved"
-        : "requisition.rejected",
+      partly
+        ? "requisition.first_approval"
+        : input.decision === "APPROVE"
+          ? "requisition.approved"
+          : "requisition.rejected",
       id,
       {
         number: r.number,
@@ -603,18 +650,16 @@ export class RequisitionsService {
       );
       orderId = order.id;
     } catch (e) {
-      await this.store
-        .collection(purchaseRequisitions)
-        .updateOne(
-          { id, status: "ORDERED", updatedAt: claimed.updatedAt },
-          {
-            $set: {
-              status: "APPROVED",
-              awardedQuoteId: null,
-              updatedAt: new Date(),
-            },
+      await this.store.collection(purchaseRequisitions).updateOne(
+        { id, status: "ORDERED", updatedAt: claimed.updatedAt },
+        {
+          $set: {
+            status: "APPROVED",
+            awardedQuoteId: null,
+            updatedAt: new Date(),
           },
-        );
+        },
+      );
       throw e;
     }
     await this.store
@@ -709,11 +754,9 @@ export class RequisitionsService {
     const names = await this.names(
       [r.requestedById, r.decidedById].filter((x): x is string => !!x),
     );
-    const chart = (await this.store
-      .collection(accounts)
-      .find({
-        id: { $in: [...new Set(r.lines.map((l) => l.accountId))] },
-      })) as unknown as Acc[];
+    const chart = (await this.store.collection(accounts).find({
+      id: { $in: [...new Set(r.lines.map((l) => l.accountId))] },
+    })) as unknown as Acc[];
     const acc = new Map(chart.map((a) => [a.id, a]));
     const est = requisitionEstimate(r.lines, scale);
     const order = r.purchaseOrderId
@@ -772,11 +815,109 @@ export class RequisitionsService {
         : null,
       cancelReason: r.cancelReason,
       overBudgetApproved: !!r.overBudgetApproved,
+      approval: await this.approvalOut(org.id, r),
       budgetCheck: ["DRAFT", "SUBMITTED", "APPROVED"].includes(r.status)
         ? await this.budget.checkRequisition(org, r)
         : null,
       can: this.can(org, r, userId),
     };
+  }
+
+  private async approvalOut(orgId: string, r: PurchaseRequisitionDoc) {
+    const waiting = r.status === "DRAFT";
+    const rule = waiting
+      ? requisitionApprovalRule(await this.policy(orgId), r.estimatedTotal)
+      : requisitionApprovalRule(
+          {
+            secondApprovalFrom: (r.approvalsNeeded ?? 1) > 1 ? "0.01" : null,
+            seniorApprovalFrom: r.seniorNeeded ? "0.01" : null,
+          },
+          r.estimatedTotal,
+        );
+    const given = r.approvals ?? [];
+    const names = await this.names(given.map((a) => a.userId));
+    return {
+      needed: rule.approvalsNeeded,
+      seniorNeeded: rule.seniorNeeded,
+      summary: rule.summary,
+      given: given.map((a) => ({
+        name: names.get(a.userId) ?? "Former member",
+        at: a.at,
+        note: a.note,
+      })),
+    };
+  }
+
+  // ------------------------------------------------------------------ approval hierarchy (PROC-008)
+
+  async policy(orgId: string): Promise<ProcurementApprovalPolicy | null> {
+    const p = await this.store
+      .collection(procurementPolicies)
+      .findOne({ orgId });
+    return p
+      ? {
+          secondApprovalFrom: p.secondApprovalFrom,
+          seniorApprovalFrom: p.seniorApprovalFrom,
+        }
+      : null;
+  }
+
+  async policyOut(org: SalesOrg) {
+    const p = await this.policy(org.id);
+    return {
+      secondApprovalFrom: p?.secondApprovalFrom ?? null,
+      seniorApprovalFrom: p?.seniorApprovalFrom ?? null,
+      currency: org.functionalCurrency,
+      can: { manage: hasPermission(org.role, "org.manage") },
+    };
+  }
+
+  async setPolicy(
+    org: SalesOrg,
+    actorId: string,
+    input: ProcurementApprovalPolicy,
+  ) {
+    const next = {
+      secondApprovalFrom: input.secondApprovalFrom?.trim() || null,
+      seniorApprovalFrom: input.seniorApprovalFrom?.trim() || null,
+    };
+    const issues = procurementPolicyIssues(next);
+    if (issues.length) this.invalid(issues, "INVALID_POLICY");
+    const before = await this.policy(org.id);
+    const now = new Date();
+    const col = this.store.collection(procurementPolicies);
+    const done = await col.updateOne(
+      { orgId: org.id },
+      { $set: { ...next, updatedById: actorId, updatedAt: now } },
+    );
+    if (!done.matched) {
+      try {
+        await col.insertOne({
+          orgId: org.id,
+          ...next,
+          updatedById: actorId,
+          createdAt: now,
+          updatedAt: now,
+        });
+      } catch (e) {
+        if (!isDuplicateKeyError(e)) throw e;
+        await col.updateOne(
+          { orgId: org.id },
+          { $set: { ...next, updatedById: actorId, updatedAt: now } },
+        );
+      }
+    }
+    await this.prisma.$transaction((tx) =>
+      this.audit.append(tx, {
+        orgId: org.id,
+        actorId,
+        action: "procurement_policy.changed",
+        entityType: "procurement_policy",
+        entityId: org.id,
+        data: { before, after: next },
+      }),
+    );
+    return this.policyOut(org);
   }
 
   /** Accounts a line may be charged to, for the form. */

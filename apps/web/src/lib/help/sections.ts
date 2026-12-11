@@ -481,6 +481,8 @@ export const SECTION_HELP: Record<string, Help> = {
   'Budget left by account': { what: 'For each account with a budget or a commitment: the budget, what is posted, what is ordered and requisitioned, and what is left.', how: 'Nearly spent means 90% or more is posted or committed.' },
   'Still to bill on orders': { what: 'Issued purchase orders with something left to bill, by account, before tax.', how: 'Close an order that will not be delivered in full to release what it commits.' },
   'Approved requisitions': { what: 'Requisitions approved but not yet ordered, at their estimate.', how: 'Award a quote to turn one into a purchase order, or cancel it to release the money.' },
+  'Approval levels': { what: 'When a requisition needs a second, different approver, and when the final approval must come from an owner or admin, by its estimated total.', how: 'Only someone who manages the organisation changes the levels. A requisition keeps the levels it was sent with.' },
+  'Approvals on this requisition': { what: 'The approvals this requisition needs and those given so far, with who gave them and their note.', how: 'The person who asked never approves, and nobody approves twice.' },
   'Requisitions': { what: 'Every purchase requisition with its status, estimate and who asked.', how: 'Open one to approve it, ask for quotes or order.' },
   'Ask to buy': { what: 'A new request to buy something, sent for approval as soon as you save it.', how: 'Give each line a quantity and an estimated unit price; the approver sees the total.' },
   'What is asked for': { what: 'The lines of the requisition with their estimated cost.', how: 'Quotes are compared line by line against these.' },

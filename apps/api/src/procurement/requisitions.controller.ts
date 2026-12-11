@@ -272,3 +272,36 @@ export class RequisitionsController {
     return this.requisitions.award(org, user.id, rid, b);
   }
 }
+
+const amount = z.string().trim().max(20, "Enter an amount").nullish();
+const PolicyBody = z
+  .object({ secondApprovalFrom: amount, seniorApprovalFrom: amount })
+  .strict();
+
+/** The approval hierarchy for requisitions (PROC-008). */
+@ApiTags("procurement")
+@ApiBearerAuth()
+@Controller("v1/orgs/:orgId/procurement/approval-policy")
+export class ProcurementPolicyController {
+  constructor(private readonly requisitions: RequisitionsService) {}
+
+  @Get()
+  @RequirePermission("purchases.read")
+  get(@CurrentOrg() org: OrgContext) {
+    return this.requisitions.policyOut(org);
+  }
+
+  @Put()
+  @RequirePermission("org.manage")
+  @ApiBody({ schema: openApi(PolicyBody) })
+  set(
+    @CurrentOrg() org: OrgContext,
+    @CurrentUser() user: AuthUser,
+    @Body(new ZodPipe(PolicyBody)) b: z.infer<typeof PolicyBody>,
+  ) {
+    return this.requisitions.setPolicy(org, user.id, {
+      secondApprovalFrom: b.secondApprovalFrom ?? null,
+      seniorApprovalFrom: b.seniorApprovalFrom ?? null,
+    });
+  }
+}
