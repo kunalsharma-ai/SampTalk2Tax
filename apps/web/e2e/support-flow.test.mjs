@@ -91,7 +91,11 @@ test('an owner asks for help and lets support read the books for a while', async
   await agent.getByRole('link', { name: 'Open the books, read-only' }).click();
   await agent.waitForURL(new RegExp(`/orgs/${orgId}$`));
   await agent.getByTestId('support-access-banner').waitFor();
+  // Wait for the accounts the page asked for (the API logs the read before answering): the nav
+  // also says "Cash", so seeing the word alone does not mean the books were read yet.
+  const read = agent.waitForResponse((r) => new URL(r.url()).pathname.endsWith(`/v1/orgs/${orgId}/accounts`) && r.request().method() === 'GET');
   await agent.goto(`${WEB}/orgs/${orgId}/accounts`);
+  assert.equal((await read).status(), 200);
   await agent.getByText('Cash', { exact: false }).first().waitFor();
   const write = await agent.evaluate(async (id) => (await fetch(`/api/t2t/v1/orgs/${id}/accounts`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-t2t-csrf': '1' }, body: JSON.stringify({ code: '9999', name: 'x', type: 'EXPENSE' }) })).json(), orgId);
   assert.equal(write.error, 'SUPPORT_READ_ONLY');
