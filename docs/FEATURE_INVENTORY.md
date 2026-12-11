@@ -359,7 +359,7 @@ Part 11 · M2 · priority P2 · depends on: GL, WFLOW
 | PROC-012 |  | capability | Purchase returns | Not started |
 | PROC-013 |  | capability | Supplier scorecards | Tested |
 | PROC-014 |  | capability | Vendor onboarding | Tested |
-| PROC-015 |  | capability | Contract renewals | Not started |
+| PROC-015 |  | capability | Contract renewals | Tested |
 | PROC-016 |  | capability | Procurement analytics | Tested |
 | PROC-017 |  | capability | Purchase commitments | Tested |
 | PROC-018 |  | capability | Spend categorization | Not started |
@@ -374,7 +374,7 @@ Part 11 · M2 · priority P2 · depends on: GL, WFLOW
 | PROC-027 | AI Procurement | capability | Purchase demand forecasting | Not started |
 | PROC-028 | AI Procurement | capability | Duplicate procurement detection | Not started |
 | PROC-029 | AI Procurement | capability | Intelligent sourcing suggestions | Not started |
-| PROC-030 | AI Procurement | capability | Contract renewal alerts | Not started |
+| PROC-030 | AI Procurement | capability | Contract renewal alerts | Tested |
 
 ## Expense management
 

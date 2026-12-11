@@ -109,3 +109,28 @@ approver can reject, also after a first approval. Only someone who manages the o
 - API: `GET/PUT /v1/orgs/:orgId/procurement/approval-policy`; the requisition detail carries `approval`.
 - Tests: `packages/accounting-engine/test/procurement-approvals.test.ts`,
   `apps/api/test/procurement-approvals.e2e.test.ts`, `apps/web/e2e/approval-levels-flow.test.mjs`.
+
+# Contract renewals and renewal alerts (PROC-015, PROC-030)
+
+A vendor contract ([VENDOR_CONTRACTS.md](VENDOR_CONTRACTS.md)) is due for renewal from 60 days
+before its last day. Purchases, Contract renewals lists contracts due, and those that ended in the
+last 90 days with no renewal and no decision ("ended without renewal": bills from then on are no
+longer checked against agreed prices).
+
+- **Renew** (purchases.manage): a new contract from the day after the end to the date given, with
+  every contract price changed by a percentage (rounded to 2 places), the same items-only setting,
+  and payment terms, spend cap, title and vendor reference kept unless changed. The new contract
+  records which one it renews; the old one shows "Renewed by". A contract is renewed once;
+  terminated contracts cannot be renewed. Audit: `vendor_contract.renewed` with each price from and to.
+- **Not renewing** (purchases.manage): a reason is recorded on the contract; it stops showing as due
+  or lapsed. Audit: `vendor_contract.not_renewing`.
+- **Alert** `CONTRACT_RENEWAL` (Alerts, area Leakage, setting "Warn from" 7 to 180 days, default 60):
+  a warning for a contract ending within the window, critical once it has ended without a decision;
+  clears when it is renewed or not renewing is recorded.
+
+- Engine: `packages/accounting-engine/src/contract-renewals.ts` (`vendorRenewalState`,
+  `onVendorRenewalList`, `renewedPrices`, `vendorRenewalIssues`, `renewalStart`).
+- API: `GET /purchases/vendor-contracts/renewals`, `POST /purchases/vendor-contracts/:id/renew`,
+  `POST /purchases/vendor-contracts/:id/not-renewing`; contract detail carries `renewal`.
+- Tests: `packages/accounting-engine/test/contract-renewals.test.ts`,
+  `apps/api/test/contract-renewals.e2e.test.ts`, `apps/web/e2e/contract-renewals-flow.test.mjs`.

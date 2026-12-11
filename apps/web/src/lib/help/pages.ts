@@ -285,6 +285,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Record a contract from the vendor\'s signed terms. Start with the High findings: billed above contract prices is what to claim back as a vendor credit. Open a contract to see its findings bill by bill.',
     where: 'Purchases. Needs the purchases read permission; recording and terminating need purchases manage. Checked from posted bills; items match by HSN/SAC code, or by description. Nothing here changes the books, and no vendor is contacted.',
   },
+  'purchases/vendor-contracts/renewals': {
+    what: 'Vendor contracts ending in the next 60 days with no renewal and no decision, and those that ended in the last 90 days without one, with what was already decided for contracts still running.',
+    how: 'Open a contract to renew it (a new contract from the day after it ends, every price changed by the percentage you give) or record why it will not be renewed. Turn on the Vendor contract renewal check in Alerts to be told in time.',
+    where: 'Purchases. Needs the purchases read permission; renewing and recording a decision need purchases manage. Renewals and decisions are kept in the audit trail.',
+  },
   'purchases/vendor-contracts/new': {
     what: 'Records a vendor contract: the vendor, its term, payment terms in days, an optional spend cap and the agreed unit prices.',
     how: 'Give each item its HSN/SAC code where the bills carry one, else its description as the bills write it. Tick "Contract items only" when the vendor may bill nothing else. A vendor can have one contract at a time; terms cannot be changed afterwards, so terminate and record a new one.',

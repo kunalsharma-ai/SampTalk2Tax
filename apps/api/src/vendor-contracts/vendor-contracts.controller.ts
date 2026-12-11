@@ -21,6 +21,18 @@ const CreateBody = z
     note: z.string().max(1000).nullish(),
   })
   .strict();
+const RenewBody = z
+  .object({
+    endDate: isoDate,
+    changePercent: z.string().trim().max(8).nullish(),
+    title: z.string().trim().max(200).nullish(),
+    vendorReference: z.string().trim().max(100).nullish(),
+    paymentTermsDays: z.number().int().min(0).max(365).nullish(),
+    spendCap: amount.nullish(),
+    note: z.string().max(1000).nullish(),
+  })
+  .strict();
+const NotRenewingBody = z.object({ reason: z.string().trim().min(1, 'Say why it will not be renewed').max(1000) }).strict();
 const TerminateBody = z.object({ reason: z.string().trim().min(1, 'Say why the contract is terminated').max(1000), date: isoDate.optional() }).strict();
 
 @ApiTags('vendor contracts')
@@ -36,6 +48,13 @@ export class VendorContractsController {
     return this.contracts.list(org);
   }
 
+  /** Contracts due for a renewal decision, or ended lately without one (PROC-015/030). */
+  @Get('renewals')
+  @RequirePermission('purchases.read')
+  renewals(@CurrentOrg() org: OrgContext) {
+    return this.contracts.renewals(org);
+  }
+
   @Get(':contractId')
   @RequirePermission('purchases.read')
   get(@CurrentOrg() org: OrgContext, @Param('contractId', new ZodPipe(id)) contractId: string) {
@@ -48,6 +67,23 @@ export class VendorContractsController {
   @ApiBody({ schema: openApi(CreateBody) })
   create(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Body(new ZodPipe(CreateBody)) body: z.infer<typeof CreateBody>) {
     return this.contracts.create(org, user, body);
+  }
+
+  /** Renew: a new contract from the day after this one ends, prices changed by a percentage. */
+  @Post(':contractId/renew')
+  @RequirePermission('purchases.manage')
+  @ApiBody({ schema: openApi(RenewBody) })
+  renew(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Param('contractId', new ZodPipe(id)) contractId: string, @Body(new ZodPipe(RenewBody)) body: z.infer<typeof RenewBody>) {
+    return this.contracts.renew(org, user, contractId, body);
+  }
+
+  /** Record that the contract will not be renewed. */
+  @Post(':contractId/not-renewing')
+  @HttpCode(200)
+  @RequirePermission('purchases.manage')
+  @ApiBody({ schema: openApi(NotRenewingBody) })
+  notRenewing(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Param('contractId', new ZodPipe(id)) contractId: string, @Body(new ZodPipe(NotRenewingBody)) body: z.infer<typeof NotRenewingBody>) {
+    return this.contracts.notRenewing(org, user, contractId, body);
   }
 
   /** End a contract early; bills after the date count as outside its term. */
