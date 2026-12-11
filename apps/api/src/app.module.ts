@@ -405,7 +405,8 @@ import { TaxScenariosService } from './tax-scenarios/tax-scenarios.service';
 import { VendorContractsController } from './vendor-contracts/vendor-contracts.controller';
 import { VendorContractsService } from './vendor-contracts/vendor-contracts.service';
 import { RetainersService } from './sales-orders/retainers.service';
-import { BillExceptionsController, BillMatchController, PurchaseOrdersController } from './purchase-orders/purchase-orders.controller';
+import { BillExceptionsController, BillMatchController, PurchaseOrdersController, PurchaseReturnsController } from './purchase-orders/purchase-orders.controller';
+import { PurchaseReturnsService } from './purchase-orders/purchase-returns.service';
 import { BillExceptionsService } from './purchase-orders/bill-exceptions.service';
 import { PurchaseOrdersService } from './purchase-orders/purchase-orders.service';
 import { DimensionsController } from './dimensions/dimensions.controller';
@@ -644,6 +645,7 @@ export class AppModule {
     PurchaseOrdersController,
     BillMatchController,
     BillExceptionsController,
+    PurchaseReturnsController,
         VendorBankDetailsController,
         InvoiceTemplatesController,
         InvoicePrintController,
@@ -883,6 +885,7 @@ export class AppModule {
     InternationalPaymentsService,
     PurchaseOrdersService,
     BillExceptionsService,
+    PurchaseReturnsService,
         JournalTemplatesRunnerService,
         RetentionRunnerService,
         RecurringBillsService,

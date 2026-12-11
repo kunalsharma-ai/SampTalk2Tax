@@ -177,3 +177,68 @@ export const procurementPolicies = defineCollection<ProcurementPolicyDoc>({
   },
   indexes: [{ key: { orgId: 1 }, name: "org_unique", unique: true }],
 });
+
+/** Goods sent back to the vendor from a purchase order's receipts (PROC-012). */
+export interface PurchaseReturnLine {
+  orderLineId: string;
+  lineNo: number;
+  quantity: string;
+  /** The part already billed on posted bills, credited by the vendor credit. */
+  creditQuantity: string;
+}
+
+export interface PurchaseReturnDoc {
+  id: string;
+  orgId: string;
+  /** Per organisation: RTN-0001. */
+  number: number;
+  orderId: string;
+  vendorId: string;
+  returnDate: Date;
+  reason: "DAMAGED" | "WRONG_ITEM" | "QUALITY" | "EXCESS" | "OTHER";
+  note: string | null;
+  lines: PurchaseReturnLine[];
+  /** At the order's prices, tax included. */
+  value: string;
+  /** The draft vendor credit for the billed part, when there was one. */
+  vendorCreditId: string | null;
+  status: "RECORDED" | "CANCELLED";
+  createdById: string;
+  createdAt: Date;
+  cancelledById: string | null;
+  cancelledAt: Date | null;
+  cancelReason: string | null;
+}
+
+export const purchaseReturns = defineCollection<PurchaseReturnDoc>({
+  name: "purchase_returns",
+  scope: "tenant",
+  decimals: ["value", "lines[].quantity", "lines[].creditQuantity"],
+  schema: {
+    bsonType: "object",
+    required: [
+      "orgId",
+      "number",
+      "orderId",
+      "vendorId",
+      "returnDate",
+      "reason",
+      "lines",
+      "value",
+      "status",
+      "createdById",
+      "createdAt",
+    ],
+    properties: {
+      number: { bsonType: "int", minimum: 1 },
+      reason: { enum: ["DAMAGED", "WRONG_ITEM", "QUALITY", "EXCESS", "OTHER"] },
+      status: { enum: ["RECORDED", "CANCELLED"] },
+      lines: { bsonType: "array", minItems: 1, maxItems: 200 },
+    },
+  },
+  indexes: [
+    { key: { orgId: 1, number: 1 }, name: "org_number", unique: true },
+    { key: { orgId: 1, orderId: 1 }, name: "org_order" },
+    { key: { orgId: 1, "lines.orderLineId": 1 }, name: "org_order_line" },
+  ],
+});
