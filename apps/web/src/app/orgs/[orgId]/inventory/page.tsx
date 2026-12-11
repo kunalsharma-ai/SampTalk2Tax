@@ -169,11 +169,15 @@ function NewItem({ orgId }: { orgId: string }) {
     inventoryAccountId: "",
     cogsAccountId: "",
     costingMethod: "AVERAGE",
+    standardCost: "",
+    varianceAccountId: "",
   });
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) =>
     setF((x) => ({ ...x, [k]: e.target.value }));
   const inv = f.inventoryAccountId || accounts.data?.inventory[0]?.id || "";
   const cogs = f.cogsAccountId || accounts.data?.cogs[0]?.id || "";
+  const expense = accounts.data?.expense ?? [];
+  const variance = f.varianceAccountId || (expense.find((a) => /variance/i.test(a.name)) ?? expense[0])?.id || "";
   const m = useMutation({
     mutationFn: () =>
       api<StockItemDetail>(`/v1/orgs/${orgId}/inventory/items`, {
@@ -186,6 +190,9 @@ function NewItem({ orgId }: { orgId: string }) {
           inventoryAccountId: inv,
           cogsAccountId: cogs,
           costingMethod: f.costingMethod,
+          ...(f.costingMethod === "STANDARD"
+            ? { standardCost: f.standardCost.trim() || null, varianceAccountId: variance || null }
+            : {}),
         },
       }),
     onSuccess: (i) => {
@@ -289,6 +296,24 @@ function NewItem({ orgId }: { orgId: string }) {
             </Select>
           )}
         </Field>
+        {f.costingMethod === "STANDARD" ? (
+          <>
+            <Field label="Standard cost per unit">
+              {(p) => <Input {...p} inputMode="decimal" value={f.standardCost} onChange={set("standardCost")} required />}
+            </Field>
+            <Field label="Variance account" hint="Where paying above or below standard is posted">
+              {(p) => (
+                <Select {...p} value={variance} onChange={set("varianceAccountId")}>
+                  {expense.map((a) => (
+                    <option key={a.id} value={a.id}>
+                      {a.code} {a.name}
+                    </option>
+                  ))}
+                </Select>
+              )}
+            </Field>
+          </>
+        ) : null}
         <div className="md:col-span-3">
           <ErrorAlert title="Item not added" error={m.error} />
         </div>

@@ -50,7 +50,9 @@ const ItemBody = z
     inventoryAccountId: z.string().uuid("Choose the inventory account"),
     cogsAccountId: z.string().uuid("Choose the cost of sales account"),
     reorderLevel: quantity.nullish(),
-    costingMethod: z.enum(["AVERAGE", "FIFO", "BATCH"], { message: "Choose average, FIFO or batch costing" }).optional(),
+    costingMethod: z.enum(["AVERAGE", "FIFO", "BATCH", "STANDARD"], { message: "Choose average, FIFO, batch or standard costing" }).optional(),
+    standardCost: z.string().trim().max(24, "Use a cost like 125.50").nullish(),
+    varianceAccountId: z.string().uuid("Choose the variance account").nullish(),
   })
   .strict();
 const ItemChangeBody = z
@@ -71,7 +73,9 @@ const ItemChangeBody = z
       .optional(),
     reorderLevel: quantity.nullish(),
     status: z.enum(["ACTIVE", "ARCHIVED"]).optional(),
-    costingMethod: z.enum(["AVERAGE", "FIFO", "BATCH"], { message: "Choose average, FIFO or batch costing" }).optional(),
+    costingMethod: z.enum(["AVERAGE", "FIFO", "BATCH", "STANDARD"], { message: "Choose average, FIFO, batch or standard costing" }).optional(),
+    standardCost: z.string().trim().max(24, "Use a cost like 125.50").nullish(),
+    varianceAccountId: z.string().uuid("Choose the variance account").nullish(),
   })
   .strict();
 const MovementBody = z
@@ -85,6 +89,13 @@ const MovementBody = z
     note: text(500),
     warehouseId: z.string().uuid("Choose a warehouse").nullish(),
     batch: text(40),
+  })
+  .strict();
+const StandardBody = z
+  .object({
+    standardCost: z.string().trim().max(24, "Use a cost like 125.50"),
+    date,
+    reason: z.string().trim().min(1, "Say why the standard cost is changing").max(500, "Keep it under 500 characters"),
   })
   .strict();
 const ReverseBody = z
@@ -193,6 +204,20 @@ export class InventoryController {
     @Body(new ZodPipe(ReverseBody)) b: z.infer<typeof ReverseBody>,
   ) {
     return this.inventory.reverseLatest(org, user.id, itemId, b);
+  }
+
+  /** Revise a standard-costed item's standard cost (INV-011); stock on hand is revalued. */
+  @Post("items/:id/standard-cost")
+  @HttpCode(200)
+  @RequirePermission("journals.post")
+  @ApiBody({ schema: openApi(StandardBody) })
+  reviseStandard(
+    @CurrentOrg() org: OrgContext,
+    @CurrentUser() user: AuthUser,
+    @Param("id", new ZodPipe(id)) itemId: string,
+    @Body(new ZodPipe(StandardBody)) b: z.infer<typeof StandardBody>,
+  ) {
+    return this.inventory.reviseStandard(org, user.id, itemId, b);
   }
 }
 

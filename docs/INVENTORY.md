@@ -47,7 +47,7 @@ Audit actions: `stock_item.created`, `stock_item.updated`, `stock_movement.poste
 
 ## Not yet
 
-Bills and invoices do not move stock yet (receipts and issues are recorded on the item); standard costing (INV-011) and manufacturing (INV-014 onward) are not built.
+Bills and invoices do not move stock yet (receipts and issues are recorded on the item); manufacturing (INV-014 onward) is not built.
 
 ## Warehouses (INV-004)
 
@@ -144,3 +144,29 @@ How it works:
 Not built: LIFO (not allowed under Ind AS 2 or IFRS), expiry dates on batches, and batch tracking
 on items costed at weighted average. Rules: `packages/accounting-engine/src/cost-layers.ts`;
 migration 20270403100000 adds the costing method to stock items.
+
+## Standard costing (INV-011)
+
+An item can be costed at **standard** (`costingMethod: "STANDARD"` with `standardCost` and a
+`varianceAccountId`, an expense account such as "Purchase Price Variance"). Its stock is always
+carried at standard cost × quantity:
+
+- **Receipts** go into stock at standard; the source is credited with what was paid; the
+  difference is a purchase price variance (Dr the variance account when paid above standard, Cr when
+  below). The movement keeps the unit cost paid (`paidUnitCost`) and the variance.
+- **Issues, write-offs and counts** move stock at standard; a count that finds more needs no unit
+  cost. When the last stock leaves, all its value leaves with it.
+- **Revising the standard** (`POST /inventory/items/:id/standard-cost` with the new cost, date and
+  reason) revalues the stock on hand: a REVALUATION movement (no quantity) posts Dr inventory, Cr
+  variance when the standard rises and the reverse when it falls. It can be reversed while it is the
+  latest movement, which puts the old standard back. With nothing on hand the standard simply
+  changes; with stock on hand it cannot be changed through the item settings.
+- **Landed costs** on a standard item go wholly to the variance account (the stock stays at
+  standard). A **return to the vendor** credits the payable at the price paid and takes stock out at
+  standard; a **customer return** comes back at standard, and any difference from the cost it was
+  issued at goes to the variance account.
+- The item page shows the standard, adverse, favourable and net variances posted.
+
+Variances are not yet split into price and usage variances (that needs manufacturing, INV-014).
+Rules: `packages/accounting-engine/src/standard-costing.ts`; migration 20270404100000 lets items be
+standard-costed and movements be revaluations.

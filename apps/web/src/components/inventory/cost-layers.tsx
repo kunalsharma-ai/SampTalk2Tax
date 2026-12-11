@@ -15,7 +15,7 @@ export function CostLayersCard({
   i: StockItemDetail;
   cur: string;
 }) {
-  if (i.costingMethod === "AVERAGE") return null;
+  if (i.costingMethod !== "FIFO" && i.costingMethod !== "BATCH") return null;
   return (
     <Card className="mt-4 overflow-x-auto">
       <div className="p-4 pb-0">

@@ -181,15 +181,19 @@ export class LandedCostsService {
         const i = items.get(r.itemId)!;
         // FIFO and batch items (INV-010/013): the share stays in stock in proportion to what is left
         // of the receipt's own layer; average items by what is on hand.
-        const split =
-          this.costing.methodOf(i) === "AVERAGE"
+        // Standard items (INV-011): stock stays at standard, so all of it is a purchase price variance.
+        const method = this.costing.methodOf(i);
+        const standard = method === "STANDARD";
+        const split = standard
+          ? { toStock: new D(0), toCostOfSales: s.share }
+          : method === "AVERAGE"
             ? landedCostSplit(s.share, r.quantity, i.onHand, scale)
             : landedCostLayerSplit(s.share, (await this.costing.layers(i)).find((l) => l.id === r.id) ?? null, scale);
         const n = `SM-${String(await nextCounter(tx, org.id, "doc:STOCK_MOVEMENT")).padStart(6, "0")}`;
         const label = `${n} landed cost ${batch} (${description}) on ${r.number}: ${i.code} ${i.name}`;
         const lines = [
           ...(split.toStock.gt(0) ? [{ accountId: i.inventoryAccountId, debit: split.toStock.toFixed(scale), description: `${description} on ${r.number}` }] : []),
-          ...(split.toCostOfSales.gt(0) ? [{ accountId: i.cogsAccountId, debit: split.toCostOfSales.toFixed(scale), description: `${description} on ${r.number}, goods already sold` }] : []),
+          ...(split.toCostOfSales.gt(0) ? [{ accountId: standard ? i.varianceAccountId! : i.cogsAccountId, debit: split.toCostOfSales.toFixed(scale), description: standard ? `${description} on ${r.number}, above standard cost` : `${description} on ${r.number}, goods already sold` }] : []),
           { accountId: counter!.id, credit: s.share.toFixed(scale), description: input.reference?.trim() ? `${label} (${input.reference.trim()})` : label },
         ];
         const entry = await this.journals.postSystemEntry(tx, org, { id: actorId }, { date: input.date, source: "INVENTORY", memo: label, reference: n, lines });
@@ -229,6 +233,7 @@ export class LandedCostsService {
             description,
           },
           warehouseId: null,
+          variance: standard ? s.share.toFixed(scale) : null,
           createdById: actorId,
           createdAt: new Date(),
         });

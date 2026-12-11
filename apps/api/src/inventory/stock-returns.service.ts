@@ -2,6 +2,7 @@ import { HttpStatus, Injectable, NotFoundException } from "@nestjs/common";
 import {
   D,
   drawFromLayers,
+  standardOutflow,
   minorUnits,
   stockReturnIssues,
   stockReturnValue,
@@ -89,7 +90,26 @@ export class StockReturnsService {
       const method = this.costing.methodOf(item);
       let draws: { layerId: string; quantity: string; value: string }[] | null = null;
       let batch: string | null = null;
-      if (method !== "AVERAGE" && input.kind === "VENDOR") {
+      const layered = method === "FIFO" || method === "BATCH";
+      // Standard items (INV-011): stock moves at standard; the difference from what was paid (vendor
+      // return) or what was charged to cost of sales (customer return) goes to the variance account.
+      let variance: InstanceType<typeof D> | null = null;
+      if (method === "STANDARD") {
+        const std = new D(item.standardCost ?? "0");
+        const q = v.quantity.abs();
+        if (input.kind === "VENDOR") {
+          const out = standardOutflow(item, q.toFixed(), std.toFixed(), scale);
+          v.counter = new D(src.paidUnitCost ?? src.unitCost).times(q).toDecimalPlaces(scale);
+          v.stock = out.negated();
+          v.costOfSales = out.minus(v.counter);
+          variance = v.costOfSales;
+        } else {
+          v.stock = std.times(q).toDecimalPlaces(scale);
+          variance = v.counter.minus(v.stock);
+        }
+      }
+      const diffAccount = method === "STANDARD" ? item.varianceAccountId! : item.cogsAccountId;
+      if (layered && input.kind === "VENDOR") {
         const d = drawFromLayers(await this.costing.layers(item), v.quantity.abs().toFixed(), scale, { method: "LAYER", layerId: src.id });
         if (d.issues.length) this.invalid(d.issues);
         draws = d.draws;
@@ -97,7 +117,7 @@ export class StockReturnsService {
         v.costOfSales = d.value.minus(v.counter);
         batch = src.batch ?? null;
       }
-      if (method !== "AVERAGE" && input.kind === "CUSTOMER") {
+      if (layered && input.kind === "CUSTOMER") {
         const first = src.draws?.[0];
         const from = first ? await this.store.collection(stockMovements).findById(first.layerId) : null;
         batch = from?.batch ?? src.batch ?? null;
@@ -111,12 +131,14 @@ export class StockReturnsService {
         input.kind === "CUSTOMER"
           ? [
               { accountId: item.inventoryAccountId, debit: abs(v.stock), description: `${v.quantity.toFixed()} ${item.unit} ${item.code} back` },
+              ...(variance?.gt(0) ? [{ accountId: diffAccount, debit: abs(variance), description: `${label}: issued above standard` }] : []),
+              ...(variance?.lt(0) ? [{ accountId: diffAccount, credit: abs(variance), description: `${label}: issued below standard` }] : []),
               { accountId: src.counterAccountId, credit: abs(v.counter), description: desc },
             ]
           : [
               { accountId: src.counterAccountId, debit: abs(v.counter), description: desc },
-              ...(v.costOfSales.gt(0) ? [{ accountId: item.cogsAccountId, debit: abs(v.costOfSales), description: `${label}: rest of the stock value` }] : []),
-              ...(v.costOfSales.lt(0) ? [{ accountId: item.cogsAccountId, credit: abs(v.costOfSales), description: `${label}: received cost above the stock value` }] : []),
+              ...(v.costOfSales.gt(0) ? [{ accountId: diffAccount, debit: abs(v.costOfSales), description: `${label}: rest of the stock value` }] : []),
+              ...(v.costOfSales.lt(0) ? [{ accountId: diffAccount, credit: abs(v.costOfSales), description: `${label}: received cost above the stock value` }] : []),
               { accountId: item.inventoryAccountId, credit: abs(v.stock), description: `${v.quantity.abs().toFixed()} ${item.unit} ${item.code} out` },
             ];
       const nonZero = lines.filter((l) => new D("debit" in l ? (l.debit as string) : (l as { credit: string }).credit).gt(0));
@@ -149,6 +171,7 @@ export class StockReturnsService {
         warehouseId: warehouse?.id ?? null,
         batch,
         draws,
+        variance: variance ? variance.toFixed(scale) : null,
         createdById: actorId,
         createdAt: new Date(),
       });
