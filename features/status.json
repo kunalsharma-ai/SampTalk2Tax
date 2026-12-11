@@ -435,34 +435,49 @@
       "notes": "Sidebar, org switcher and global search (Ctrl+K command palette over pages and records, DS-003) exist. The palette also starts actions (New invoice, New bill, Record a payment, New journal entry and ten more) that the person's role and plan allow."
     },
     "NAV-002": {
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src"
-      ]
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Overview: dashboard, copilot, alerts, approvals, my tasks, documents; every page opened by the navigation sweep for an Indian and a UK organisation."
     },
     "NAV-005": {
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src"
-      ]
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Accounting: chart of accounts, journals, periods, fixed assets, consolidation and more; every page opened by the navigation sweep."
     },
     "NAV-006": {
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src"
-      ]
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "General ledger pages (journals, journal templates, general ledger report, ledger replay) opened by the navigation sweep; ledger flows in ledger-flow and journals tests."
     },
     "NAV-029": {
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src"
-      ]
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Reports section with the reporting studio and every statement and analysis page; opened by the navigation sweep."
     },
     "NAV-033": {
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src"
-      ]
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Governance audit pages (audit trail, internal audit, evidence, findings, samples, ledger replay, segregation of duties, controls); opened by the navigation sweep."
     },
     "NAV-042": {
       "status": "Tested",
@@ -476,17 +491,23 @@
       "notes": "Invite links (token hash stored, 7 days, only the invited email can accept, one use), new link and revoke, role changes within what the actor may grant, removing members, and at least one owner kept (service and trigger). Talk2Tax does not send email; the inviter shares the link."
     },
     "NAV-046": {
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src"
-      ]
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Nested navigation: groups that open and close, a command palette and module settings; the sweep follows every link a role and country sees."
     },
     "NAV-047": {
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src"
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts",
+        "apps/web/e2e/modules-flow.test.mjs"
       ],
-      "notes": "Sidebar only shows modules that exist today."
+      "notes": "Sidebar shows only modules that exist and that the organisation keeps on (Settings → Modules, NAV-048); modules-flow turns groups off and on."
     },
     "PERF-017": {
       "status": "Tested",
@@ -1147,11 +1168,13 @@
       ]
     },
     "NAV-010": {
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src/components/shell.tsx",
-        "apps/web/src/components/banking"
-      ]
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
+      ],
+      "notes": "Reconciliation: bank reconciliation, reconciliation exceptions and account reconciliations; opened by the navigation sweep and covered by their own flows."
     },
     "DOC-001": {
       "status": "Implementing",
@@ -1279,10 +1302,13 @@
       "notes": "Human approval before posting: sales and purchase documents by amount (approval rules), manual journals by amount (approved by someone else, for the draft exactly as it is), payment batches and AI-proposed close adjustments. Not held: pay runs and journals from template schedules."
     },
     "DS-014": {
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src/components/approvals/approval-card.tsx"
-      ]
+        "apps/web/src/components/approvals/approval-card.tsx",
+        "apps/web/e2e/approvals-flow.test.mjs",
+        "apps/web/e2e/journal-approvals-flow.test.mjs"
+      ],
+      "notes": "Approval dialogs: submit with a note, approve or reject with a reason in a dialog; documents and journals."
     },
     "EXP-002": {
       "status": "Tested",
@@ -2602,12 +2628,13 @@
       "notes": "Straight-line and written-down-value depreciation by month, posted once a month as one journal (catching up missed months), reversible latest first; schedules per asset. Not tested against a published depreciation schedule (for example Companies Act Schedule II rates); no separate tax-book (Income Tax Act block) depreciation."
     },
     "NAV-026": {
-      "status": "Implemented",
+      "status": "Tested",
       "evidence": [
-        "apps/web/src/components/shell.tsx",
-        "apps/web/src/app/orgs/[orgId]/fixed-assets"
+        "apps/web/e2e/navigation-sweep.test.mjs",
+        "apps/web/src/lib/nav.ts",
+        "apps/web/test/nav.test.ts"
       ],
-      "notes": "Accounting → Fixed assets: register, add or change an asset, asset detail with schedule and disposal, depreciation runs."
+      "notes": "Accounting → Fixed assets: register, add or change an asset, asset detail with schedule and disposal, depreciation runs; opened by the navigation sweep."
     },
     "ENT-016": {
       "status": "Tested",
@@ -11521,6 +11548,26 @@
         "docs/INVENTORY.md"
       ],
       "notes": "Weighted average costing in the engine (applyStockMovement): last unit out takes all remaining value."
+    },
+    "EXP-001": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/e2e/expenses-flow.test.mjs",
+        "apps/web/e2e/expense-trips-flow.test.mjs",
+        "apps/web/e2e/expense-policy-flow.test.mjs",
+        "apps/web/e2e/expense-categorization-flow.test.mjs",
+        "apps/web/e2e/expense-risk-flow.test.mjs"
+      ],
+      "notes": "Umbrella: every EXP feature (EXP-002..027) is built and tested: claims, receipts read from photos, cards, trips, policies, categories, risk, reconciliation, routing and evidence."
+    },
+    "UX-001": {
+      "status": "Tested",
+      "evidence": [
+        "apps/web/src/app/onboarding",
+        "apps/web/e2e/ledger-flow.test.mjs",
+        "apps/web/e2e/modules-flow.test.mjs"
+      ],
+      "notes": "Umbrella: onboarding features UX-002..022 are built and tested (organisation setup, setup assistant, data import, demo organisations, modules). UX-013 bank connections waits on live provider keys."
     }
   }
 }

@@ -382,7 +382,7 @@ Part 12 · M2 · priority P1 · depends on: GL, WFLOW, DOC
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| EXP-001 |  | rule | Build a Ramp-style modern expense experience while maintaining original design and implementation | Not started |
+| EXP-001 |  | rule | Build a Ramp-style modern expense experience while maintaining original design and implementation | Tested |
 | EXP-002 |  | capability | Employee expense submissions | Tested |
 | EXP-003 |  | capability | Mobile receipt capture | Tested |
 | EXP-004 |  | capability | OCR | Tested |
@@ -1272,7 +1272,7 @@ Part 36 · M1 · priority P1 · depends on: DS
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| UX-001 |  | rule | Create an exceptionally smooth onboarding experience | Not started |
+| UX-001 |  | rule | Create an exceptionally smooth onboarding experience | Tested |
 | UX-002 | Onboarding Wizard | capability | Create organization | Tested |
 | UX-003 | Onboarding Wizard | capability | Select country | Tested |
 | UX-004 | Onboarding Wizard | capability | Select industry | Tested |
@@ -1539,15 +1539,15 @@ Part 45 · M1 · priority P1 · depends on: DS
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
 | NAV-001 |  | rule | Create a premium sidebar and global navigation system | Tested |
-| NAV-002 |  | capability | Overview | Implemented |
+| NAV-002 |  | capability | Overview | Tested |
 | NAV-003 |  | capability | Executive Command Center | Tested |
 | NAV-004 |  | capability | AI Finance Copilot | Integration pending |
-| NAV-005 |  | capability | Accounting | Implemented |
-| NAV-006 |  | capability | General Ledger | Implemented |
+| NAV-005 |  | capability | Accounting | Tested |
+| NAV-006 |  | capability | General Ledger | Tested |
 | NAV-007 |  | capability | Accounts Receivable | Tested |
 | NAV-008 |  | capability | Accounts Payable | Tested |
 | NAV-009 |  | capability | Banking | Tested |
-| NAV-010 |  | capability | Reconciliation | Implemented |
+| NAV-010 |  | capability | Reconciliation | Tested |
 | NAV-011 |  | capability | Taxation | Tested |
 | NAV-012 |  | capability | Payroll | Tested |
 | NAV-013 |  | capability | Expenses | Tested |
@@ -1563,14 +1563,14 @@ Part 45 · M1 · priority P1 · depends on: DS
 | NAV-023 |  | capability | Customers | Tested |
 | NAV-024 |  | capability | Vendors | Tested |
 | NAV-025 |  | capability | Inventory Finance | Tested |
-| NAV-026 |  | capability | Fixed Assets | Implemented |
+| NAV-026 |  | capability | Fixed Assets | Tested |
 | NAV-027 |  | capability | Multi-Entity Finance | Tested |
 | NAV-028 |  | capability | Financial Consolidation | Tested |
-| NAV-029 |  | capability | Reports | Implemented |
+| NAV-029 |  | capability | Reports | Tested |
 | NAV-030 |  | capability | Business Intelligence | Tested |
 | NAV-031 |  | capability | Fraud and Risk | Tested |
 | NAV-032 |  | capability | Compliance | Tested |
-| NAV-033 |  | capability | Audit | Implemented |
+| NAV-033 |  | capability | Audit | Tested |
 | NAV-034 |  | capability | Documents | Tested |
 | NAV-035 |  | capability | AI Agent Workforce | Implemented |
 | NAV-036 |  | capability | Automation Studio | Implementing |
@@ -1583,8 +1583,8 @@ Part 45 · M1 · priority P1 · depends on: DS
 | NAV-043 |  | capability | Security Center | Tested |
 | NAV-044 |  | capability | Support | Tested |
 | NAV-045 |  | capability | Super Admin | Tested |
-| NAV-046 |  | rule | Use nested navigation and progressive disclosure | Implemented |
-| NAV-047 |  | rule | Do not overwhelm users by showing all modules simultaneously | Implemented |
+| NAV-046 |  | rule | Use nested navigation and progressive disclosure | Tested |
+| NAV-047 |  | rule | Do not overwhelm users by showing all modules simultaneously | Tested |
 | NAV-048 |  | rule | Allow organizations to enable only the modules relevant to them | Tested |
 
 ## Design system
@@ -1606,7 +1606,7 @@ Part 46 · M1 · priority P1 · depends on: none
 | DS-011 |  | capability | Date selectors | Tested |
 | DS-012 |  | capability | Currency selectors | Tested |
 | DS-013 |  | capability | Multi-company selectors | Tested |
-| DS-014 |  | capability | Approval dialogs | Implemented |
+| DS-014 |  | capability | Approval dialogs | Tested |
 | DS-015 |  | capability | AI recommendation cards | Not started |
 | DS-016 |  | capability | Agent status indicators | Not started |
 | DS-017 |  | capability | Workflow builders | Tested |

@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 411 |
+| Not started | 409 |
 | Designed | 0 |
 | Implementing | 39 |
-| Implemented | 25 |
-| Tested | 853 |
+| Implemented | 15 |
+| Tested | 865 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -31,7 +31,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Global taxation engine | M3 | 54 | 0 | 54 |
 | Payroll and workforce finance | M3 | 34 | 20 | 14 |
 | Procurement and spend management | M2 | 30 | 30 | 0 |
-| Expense management | M2 | 27 | 1 | 26 |
+| Expense management | M2 | 27 | 0 | 27 |
 | Treasury management | M6 | 28 | 21 | 7 |
 | Financial planning and analysis | M4 | 35 | 22 | 13 |
 | Financial digital twin | M7 | 28 | 1 | 27 |
@@ -55,7 +55,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Internationalization | M8 | 16 | 0 | 16 |
 | Integration marketplace | M6 | 50 | 41 | 9 |
 | Security and enterprise governance | M1 | 38 | 0 | 38 |
-| User experience and onboarding | M1 | 22 | 1 | 21 |
+| User experience and onboarding | M1 | 22 | 0 | 22 |
 | Accounting data migration | M6 | 20 | 20 | 0 |
 | Subscription and monetization engine | M9 | 32 | 2 | 30 |
 | Platform super admin | M9 | 22 | 5 | 17 |
@@ -3316,6 +3316,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Notes: Every rate is cited to its source in the engine and on the settings page, but the rules have not been reviewed by a payroll professional; that review is required before real use.
 - Evidence:
   - docs/PAYROLL_INDIA.md
+
+### EXP-001 — Build a Ramp-style modern expense experience while maintaining original design and implementation
+
+- Module: Expense management
+- Status: **Tested**
+- Notes: Umbrella: every EXP feature (EXP-002..027) is built and tested: claims, receipts read from photos, cards, trips, policies, categories, risk, reconciliation, routing and evidence.
+- Evidence:
+  - apps/web/e2e/expenses-flow.test.mjs
+  - apps/web/e2e/expense-trips-flow.test.mjs
+  - apps/web/e2e/expense-policy-flow.test.mjs
+  - apps/web/e2e/expense-categorization-flow.test.mjs
+  - apps/web/e2e/expense-risk-flow.test.mjs
 
 ### EXP-002 — Employee expense submissions
 
@@ -9247,6 +9259,16 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/ai-safety-flow.test.mjs
   - docs/AI_CONTROL_CENTER.md
 
+### UX-001 — Create an exceptionally smooth onboarding experience
+
+- Module: User experience and onboarding
+- Status: **Tested**
+- Notes: Umbrella: onboarding features UX-002..022 are built and tested (organisation setup, setup assistant, data import, demo organisations, modules). UX-013 bank connections waits on live provider keys.
+- Evidence:
+  - apps/web/src/app/onboarding
+  - apps/web/e2e/ledger-flow.test.mjs
+  - apps/web/e2e/modules-flow.test.mjs
+
 ### UX-002 — Create organization
 
 - Module: User experience and onboarding
@@ -11565,9 +11587,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### NAV-002 — Overview
 
 - Module: Navigation structure
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: Overview: dashboard, copilot, alerts, approvals, my tasks, documents; every page opened by the navigation sweep for an Indian and a UK organisation.
 - Evidence:
-  - apps/web/src
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-003 — Executive Command Center
 
@@ -11596,16 +11621,22 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### NAV-005 — Accounting
 
 - Module: Navigation structure
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: Accounting: chart of accounts, journals, periods, fixed assets, consolidation and more; every page opened by the navigation sweep.
 - Evidence:
-  - apps/web/src
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-006 — General Ledger
 
 - Module: Navigation structure
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: General ledger pages (journals, journal templates, general ledger report, ledger replay) opened by the navigation sweep; ledger flows in ledger-flow and journals tests.
 - Evidence:
-  - apps/web/src
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-007 — Accounts Receivable
 
@@ -11640,10 +11671,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### NAV-010 — Reconciliation
 
 - Module: Navigation structure
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: Reconciliation: bank reconciliation, reconciliation exceptions and account reconciliations; opened by the navigation sweep and covered by their own flows.
 - Evidence:
-  - apps/web/src/components/shell.tsx
-  - apps/web/src/components/banking
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-011 — Taxation
 
@@ -11805,11 +11838,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### NAV-026 — Fixed Assets
 
 - Module: Navigation structure
-- Status: **Implemented**
-- Notes: Accounting → Fixed assets: register, add or change an asset, asset detail with schedule and disposal, depreciation runs.
+- Status: **Tested**
+- Notes: Accounting → Fixed assets: register, add or change an asset, asset detail with schedule and disposal, depreciation runs; opened by the navigation sweep.
 - Evidence:
-  - apps/web/src/components/shell.tsx
-  - apps/web/src/app/orgs/[orgId]/fixed-assets
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-027 — Multi-Entity Finance
 
@@ -11836,9 +11870,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### NAV-029 — Reports
 
 - Module: Navigation structure
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: Reports section with the reporting studio and every statement and analysis page; opened by the navigation sweep.
 - Evidence:
-  - apps/web/src
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-030 — Business Intelligence
 
@@ -11873,9 +11910,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### NAV-033 — Audit
 
 - Module: Navigation structure
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: Governance audit pages (audit trail, internal audit, evidence, findings, samples, ledger replay, segregation of duties, controls); opened by the navigation sweep.
 - Evidence:
-  - apps/web/src
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-034 — Documents
 
@@ -12015,17 +12055,23 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### NAV-046 — Use nested navigation and progressive disclosure
 
 - Module: Navigation structure
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: Nested navigation: groups that open and close, a command palette and module settings; the sweep follows every link a role and country sees.
 - Evidence:
-  - apps/web/src
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
 
 ### NAV-047 — Do not overwhelm users by showing all modules simultaneously
 
 - Module: Navigation structure
-- Status: **Implemented**
-- Notes: Sidebar only shows modules that exist today.
+- Status: **Tested**
+- Notes: Sidebar shows only modules that exist and that the organisation keeps on (Settings → Modules, NAV-048); modules-flow turns groups off and on.
 - Evidence:
-  - apps/web/src
+  - apps/web/e2e/navigation-sweep.test.mjs
+  - apps/web/src/lib/nav.ts
+  - apps/web/test/nav.test.ts
+  - apps/web/e2e/modules-flow.test.mjs
 
 ### NAV-048 — Allow organizations to enable only the modules relevant to them
 
@@ -12193,9 +12239,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### DS-014 — Approval dialogs
 
 - Module: Design system
-- Status: **Implemented**
+- Status: **Tested**
+- Notes: Approval dialogs: submit with a note, approve or reject with a reason in a dialog; documents and journals.
 - Evidence:
   - apps/web/src/components/approvals/approval-card.tsx
+  - apps/web/e2e/approvals-flow.test.mjs
+  - apps/web/e2e/journal-approvals-flow.test.mjs
 
 ### DS-017 — Workflow builders
 
