@@ -281,6 +281,7 @@ import { LoansController } from './loans/loans.controller';
 import { DepositsController } from './deposits/deposits.controller';
 import { InventoryController } from './inventory/inventory.controller';
 import { RequisitionsController } from './procurement/requisitions.controller';
+import { CommitmentsController } from './procurement/commitments.controller';
 import { CrmController } from './crm/crm.controller';
 import { CustomerInsightsController } from './crm/customer-insights.controller';
 import { CustomerInsightsService } from './crm/customer-insights.service';
@@ -364,6 +365,7 @@ import { LoansService } from './loans/loans.service';
 import { DepositsService } from './deposits/deposits.service';
 import { InventoryService } from './inventory/inventory.service';
 import { RequisitionsService } from './procurement/requisitions.service';
+import { ProcurementBudgetService } from './procurement/procurement-budget.service';
 import { CrmService } from './crm/crm.service';
 import { SalesOrdersService } from './sales-orders/sales-orders.service';
 import { ProFormaController } from './sales-orders/pro-forma.controller';
@@ -594,6 +596,7 @@ export class AppModule {
         DepositsController,
         InventoryController,
         RequisitionsController,
+        CommitmentsController,
         CrmController,
         CustomerInsightsController,
         RevenueForecastController,
@@ -827,6 +830,7 @@ export class AppModule {
         DepositsService,
         InventoryService,
         RequisitionsService,
+        ProcurementBudgetService,
         CrmService,
         CustomerInsightsService,
         RevenueForecastService,

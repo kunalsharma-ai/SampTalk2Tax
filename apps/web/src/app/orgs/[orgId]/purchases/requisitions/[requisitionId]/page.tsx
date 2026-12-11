@@ -25,7 +25,12 @@ import { api } from "@/lib/api";
 import { date } from "@/lib/format";
 import { today } from "@/lib/loans";
 import { useOrg } from "@/lib/org";
-import { REQUISITION_STATUS, type RequisitionDetail } from "@/lib/requisitions";
+import {
+  BUDGET_STATE,
+  REQUISITION_STATUS,
+  type RequisitionBudgetCheck,
+  type RequisitionDetail,
+} from "@/lib/requisitions";
 
 type Done = (r: RequisitionDetail) => void;
 const plusDays = (iso: string, n: number) =>
@@ -160,11 +165,29 @@ export default function RequisitionPage() {
               </tbody>
             </Table>
           </Card>
+          {r.budgetCheck ? (
+            <BudgetCheck check={r.budgetCheck} cur={cur} />
+          ) : null}
+          {r.overBudgetApproved ? (
+            <div className="mb-4">
+              <Alert tone="warning" title="Approved over budget">
+                {r.decidedBy ?? "The approver"} approved it although it takes an
+                account over its budget
+                {r.decisionNote ? `: ${r.decisionNote}` : "."}
+              </Alert>
+            </div>
+          ) : null}
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             {r.status === "DRAFT" && r.can.edit ? (
               <Submit base={base} onDone={done} />
             ) : null}
-            {r.can.decide ? <Decide base={base} onDone={done} /> : null}
+            {r.can.decide ? (
+              <Decide
+                base={base}
+                onDone={done}
+                overBudget={!!r.budgetCheck?.overBudget}
+              />
+            ) : null}
             {r.status === "SUBMITTED" && !r.can.decide ? (
               <Card className="p-4">
                 <p className="text-sm text-fg-muted">
@@ -249,7 +272,15 @@ function Submit({ base, onDone }: { base: string; onDone: Done }) {
   );
 }
 
-function Decide({ base, onDone }: { base: string; onDone: Done }) {
+function Decide({
+  base,
+  onDone,
+  overBudget,
+}: {
+  base: string;
+  onDone: Done;
+  overBudget: boolean;
+}) {
   const [note, setNote] = useState("");
   const m = useMutation({
     mutationFn: (decision: "APPROVE" | "REJECT") =>
@@ -263,10 +294,16 @@ function Decide({ base, onDone }: { base: string; onDone: Done }) {
     <Card className="p-4">
       <CardHeader
         title="Approve or reject"
-        description="Approving lets a buyer ask vendors for quotes and order. Say why when you reject it."
+        description={
+          overBudget
+            ? "This takes an account over its budget: say why it should still be bought before approving."
+            : "Approving lets a buyer ask vendors for quotes and order. Say why when you reject it."
+        }
       />
       <div className="mt-3 flex flex-wrap items-end gap-3">
-        <Field label="Note">
+        <Field
+          label={overBudget ? "Note (needed to approve over budget)" : "Note"}
+        >
           {(p) => (
             <Input
               {...p}
@@ -778,5 +815,91 @@ function Cancel({ base, onDone }: { base: string; onDone: Done }) {
         <ErrorAlert title="Not cancelled" error={m.error} />
       </div>
     </form>
+  );
+}
+
+function BudgetCheck({
+  check,
+  cur,
+}: {
+  check: RequisitionBudgetCheck;
+  cur: string;
+}) {
+  const { orgId } = useOrg();
+  return (
+    <Card className="mb-4 overflow-x-auto">
+      <div className="p-4 pb-0">
+        <CardHeader
+          title="Budget check"
+          description={`Against the approved FY${check.fiscalYear} budget${check.budget ? ` (${check.budget.name})` : ""}, after what is posted, ordered and already approved.`}
+        />
+      </div>
+      <div className="px-4 pt-3">
+        <Alert
+          tone={
+            check.overBudget
+              ? "warning"
+              : check.lines.every((l) => l.state === "NO_BUDGET")
+                ? "neutral"
+                : "positive"
+          }
+          title={check.summary}
+        >
+          <Link
+            className="text-accent underline"
+            href={`/orgs/${orgId}/purchases/commitments?fiscalYear=${check.fiscalYear}`}
+          >
+            See every commitment for FY{check.fiscalYear}
+          </Link>
+        </Alert>
+      </div>
+      <Table aria-label="Budget check">
+        <thead>
+          <tr>
+            <Th>Account</Th>
+            <Th numeric>This requisition</Th>
+            <Th numeric>Available before</Th>
+            <Th numeric>Available after</Th>
+            <Th>Budget</Th>
+          </tr>
+        </thead>
+        <tbody>
+          {check.lines.map((l) => (
+            <Tr key={l.accountId}>
+              <Td className="text-sm">
+                {l.account ? `${l.account.code} ${l.account.name}` : "Account"}
+              </Td>
+              <Td numeric>
+                <Money value={l.requested} currency={cur} />
+              </Td>
+              <Td numeric>
+                {l.availableBefore !== null ? (
+                  <Money value={l.availableBefore} currency={cur} />
+                ) : (
+                  "—"
+                )}
+              </Td>
+              <Td numeric>
+                {l.availableAfter !== null ? (
+                  <Money value={l.availableAfter} currency={cur} />
+                ) : (
+                  "—"
+                )}
+              </Td>
+              <Td>
+                <Badge tone={BUDGET_STATE[l.state].tone}>
+                  {BUDGET_STATE[l.state].label}
+                </Badge>
+                {l.overBy ? (
+                  <span className="ml-2 text-sm text-negative">
+                    by <Money value={l.overBy} currency={cur} />
+                  </span>
+                ) : null}
+              </Td>
+            </Tr>
+          ))}
+        </tbody>
+      </Table>
+    </Card>
   );
 }

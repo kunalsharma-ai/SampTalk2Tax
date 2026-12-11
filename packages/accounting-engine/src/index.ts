@@ -180,5 +180,6 @@ export * from './demo-profiles';
 export * from './modules';
 export * from './reminder-sequence';
 export * from './procurement';
+export * from './procurement-budget';
 export * from './inventory';
 export * from './agent-status';

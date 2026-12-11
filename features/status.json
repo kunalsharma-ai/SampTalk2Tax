@@ -11955,6 +11955,54 @@
         "apps/web/e2e/financial-dependencies-flow.test.mjs"
       ],
       "notes": "Supplier concentration risk is covered by financial dependencies (largest vendors share of purchases)."
+    },
+    "PROC-009": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-budget.ts",
+        "packages/accounting-engine/test/procurement-budget.test.ts",
+        "apps/api/src/procurement/procurement-budget.service.ts",
+        "apps/api/test/commitments.e2e.test.ts",
+        "apps/web/e2e/commitments-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Procurement budgets: the approved budget per account and fiscal year, less posted spend and purchase commitments, on Purchase commitments."
+    },
+    "PROC-017": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-budget.ts",
+        "packages/accounting-engine/test/procurement-budget.test.ts",
+        "apps/api/src/procurement/procurement-budget.service.ts",
+        "apps/api/test/commitments.e2e.test.ts",
+        "apps/web/e2e/commitments-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Purchase commitments: issued orders still to bill (net, by quantity not on posted bills) and approved requisitions not yet ordered, by account and fiscal year."
+    },
+    "PROC-019": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-budget.ts",
+        "packages/accounting-engine/test/procurement-budget.test.ts",
+        "apps/api/src/procurement/procurement-budget.service.ts",
+        "apps/api/test/commitments.e2e.test.ts",
+        "apps/web/e2e/commitments-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Procurement policy enforcement: approving a requisition over budget needs a note, recorded with the budget check in the audit trail; requesters never approve their own (PROC-001)."
+    },
+    "PROC-020": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/procurement-budget.ts",
+        "packages/accounting-engine/test/procurement-budget.test.ts",
+        "apps/api/src/procurement/procurement-budget.service.ts",
+        "apps/api/test/commitments.e2e.test.ts",
+        "apps/web/e2e/commitments-flow.test.mjs",
+        "docs/PROCUREMENT.md"
+      ],
+      "notes": "Budget availability checks on each requisition before approval: available before and after per account, over / nearly spent / no budget."
     }
   }
 }

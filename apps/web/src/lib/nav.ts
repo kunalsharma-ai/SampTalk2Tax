@@ -64,6 +64,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { href: '/purchases/vendor-risk', label: 'Vendor risk' },
       { href: '/purchases/negotiation', label: 'Supplier negotiation', perm: 'purchases.read' },
       { href: '/purchases/requisitions', label: 'Purchase requisitions', perm: 'purchases.read' },
+      { href: '/purchases/commitments', label: 'Purchase commitments', perm: 'purchases.read' },
       { href: '/purchases/vendor-contracts', label: 'Vendor contracts', perm: 'purchases.read' },
       { href: '/purchases/payment-fraud', label: 'Payment fraud checks', perm: 'reports.read' },
       { href: '/purchases/vendor-invoices', label: 'Vendor invoices' },
