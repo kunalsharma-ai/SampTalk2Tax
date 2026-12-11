@@ -48,7 +48,7 @@ export default function FeatureGuidePage() {
                     <dl className="mt-2 grid gap-2 text-sm sm:grid-cols-3">
                       {([['What it is for', i.help!.what], ['How to use it', i.help!.how], ['Where it fits', i.help!.where]] as const).map(([label, text]) => (
                         <div key={label}>
-                          <dt className="text-[11px] font-semibold uppercase tracking-wide text-fg-faint">{t(label)}</dt>
+                          <dt className="text-caption font-semibold uppercase tracking-wide text-fg-faint">{t(label)}</dt>
                           <dd className="mt-0.5 leading-relaxed text-fg-muted">{t(text)}</dd>
                         </div>
                       ))}

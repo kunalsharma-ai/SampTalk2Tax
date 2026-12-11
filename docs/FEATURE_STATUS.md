@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 409 |
+| Not started | 386 |
 | Designed | 0 |
 | Implementing | 39 |
-| Implemented | 15 |
-| Tested | 865 |
+| Implemented | 24 |
+| Tested | 879 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -46,7 +46,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Continuous audit and governance | M6 | 30 | 0 | 30 |
 | Document intelligence | M2 | 27 | 22 | 5 |
 | Advanced financial reporting | M6 | 41 | 0 | 41 |
-| Dashboard design | M1 | 68 | 11 | 57 |
+| Dashboard design | M1 | 68 | 0 | 68 |
 | Executive financial command center | M4 | 38 | 38 | 0 |
 | AI financial war room | M7 | 17 | 1 | 16 |
 | Revenue leakage and profit optimization | M4 | 15 | 15 | 0 |
@@ -65,7 +65,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Demonstration data | M1 | 21 | 0 | 21 |
 | Additional differentiating innovations | M7 | 18 | 0 | 18 |
 | Navigation structure | M1 | 48 | 0 | 48 |
-| Design system | M1 | 36 | 12 | 24 |
+| Design system | M1 | 36 | 0 | 36 |
 | Absolute quality rules | All | 20 | 0 | 20 |
 
 ## Features with progress and evidence
@@ -6817,6 +6817,97 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/report-exports.e2e.test.ts › exports the trial balance as CSV with the same figures as the report
   - apps/api/test/cash-flow-statement.e2e.test.ts
 
+### DASH-001 — This is a critical project requirement
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Critical requirement: a sophisticated visual experience. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-002 — The visual experience must feel like an exceptionally sophisticated enterprise financial intelligence product
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Feels like a sophisticated enterprise financial intelligence product. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-003 — Creative
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Creative. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-004 — Modern
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Modern. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-005 — Polished
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Polished. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-006 — Professional
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Professional. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-007 — Visually distinctive
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Visually distinctive. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
 ### DASH-008 — Fast
 
 - Module: Dashboard design
@@ -6851,6 +6942,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/revenue-globe-flow.test.mjs
   - apps/web/e2e/cash-flow-network-flow.test.mjs
   - docs/VISUAL_ACCESSIBILITY.md
+
+### DASH-011 — Highly intuitive
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Highly intuitive. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-012 — Data-rich without becoming cluttered
+
+- Module: Dashboard design
+- Status: **Implemented**
+- Notes: Data-rich without becoming cluttered. A matter of judgement that no test can settle. What backs it: one design system (tokens and components), the design-quality check in CI, visual-regression references, the accessibility suite and the motion rules. Kunal's review decides when it is met.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
 
 ### DASH-013 — Create an original visual identity for Sampledge Talk2Tax
 
@@ -6926,6 +7043,36 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Evidence:
   - packages/design-system/src/tokens.ts
   - packages/design-system/test/contrast.test.mjs
+
+### DASH-021 — Use refined gradients, glass-like surfaces where appropriate, precise typography and subtle depth
+
+- Module: Dashboard design
+- Status: **Tested**
+- Notes: Gradients, glass, type and depth come from the design system: chart series use the categorical tokens (each 3:1 against the background), text on accents uses --t2t-on-accent, two small type steps (caption, micro) replace arbitrary pixel sizes, glass is kept to the fixed chrome. scripts/check-design-quality.mjs enforces it in CI.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/design-system/test/contrast.test.mjs
+  - packages/ui/src/cn.ts
+  - apps/web/test/type-scale.test.ts
+  - scripts/check-design-quality.mjs
+  - scripts/check-design-quality.test.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - docs/DESIGN_QUALITY.md
+
+### DASH-022 — Avoid excessive visual noise
+
+- Module: Dashboard design
+- Status: **Tested**
+- Notes: The design check fails on raw colours, off-scale font sizes, glass outside the chrome, endless motion (pulse, bounce, ping, infinite animations) and gradient text, with reviewed exceptions that must still match code. The cash-flow network's dashes now run four times and rest.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/design-system/test/contrast.test.mjs
+  - packages/ui/src/cn.ts
+  - apps/web/test/type-scale.test.ts
+  - scripts/check-design-quality.mjs
+  - scripts/check-design-quality.test.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - docs/DESIGN_QUALITY.md
 
 ### DASH-023 — Interactive 3D financial landscapes
 
@@ -12089,6 +12236,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/modules-flow.test.mjs
   - docs/MODULES.md
 
+### DS-001 — Create a reusable design system
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Reusable design system: tokens (colours, chart series, gradients, radii, motion) in packages/design-system with contrast tests, components in packages/ui, and a CI check that screens use them.
+- Evidence:
+  - packages/design-system/src/tokens.ts
+  - packages/ui/src/index.ts
+  - scripts/check-design-quality.mjs
+  - apps/web/e2e/visual-regression.test.mjs
+  - apps/web/e2e/accessibility.test.mjs
+  - docs/DESIGN_QUALITY.md
+  - packages/design-system/test/contrast.test.mjs
+
 ### DS-002 — Navigation sidebar
 
 - Module: Design system
@@ -12246,6 +12407,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/approvals-flow.test.mjs
   - apps/web/e2e/journal-approvals-flow.test.mjs
 
+### DS-015 — AI recommendation cards
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Shared AI recommendation card: AI mark, confidence in words, proposal, reason, checks against the books (failures announced), what the model saw, and the person's actions with a note that nothing changes until a person accepts. Used for the bank reconciliation agent's suggestions.
+- Evidence:
+  - packages/ui/src/ai.tsx
+  - apps/web/src/app/orgs/[orgId]/banking/[accountId]/ai/page.tsx
+  - apps/web/e2e/bank-ai-flow.test.mjs
+  - docs/AI_INDICATORS.md
+
+### DS-016 — Agent status indicators
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Each AI agent's status (stopped, not set up, off, limit reached, working, waiting for you, recent failures, ready) from the checks it runs before calling the model, running tasks, waiting proposals and failures in the last 24 hours. Strip in the AI control center; each agent's page shows its own. Readable by every member; no usage or cost.
+- Evidence:
+  - packages/accounting-engine/src/agent-status.ts
+  - packages/accounting-engine/test/agent-status.test.ts
+  - apps/api/src/ai-control/ai-control.service.ts
+  - apps/api/test/agent-status.e2e.test.ts
+  - packages/ui/src/ai.tsx
+  - apps/web/src/components/agent-status.tsx
+  - apps/web/e2e/agent-status-flow.test.mjs
+  - docs/AI_INDICATORS.md
+
 ### DS-017 — Workflow builders
 
 - Module: Design system
@@ -12379,6 +12566,109 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/test/date-range.test.ts
   - apps/web/e2e/document-filters-flow.test.mjs
   - docs/DESIGN_SYSTEM.md
+
+### DS-028 — Use animation to improve comprehension
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Animation is used only to explain a change (what arrived, where a figure came from, which way it moved, how far a process got) and always follows the person's motion setting; under reduced motion everything ends at once.
+- Evidence:
+  - apps/web/src/app/globals.css
+  - apps/web/src/lib/motion.ts
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - apps/web/e2e/motion-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-029 — Cash movement animation
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Cash flows run along their routes in the cash-flow network; bank cash forecast balances count to their new values and tint the way they moved. Still under reduced motion.
+- Evidence:
+  - apps/web/src/components/reports/cash-flow-network.tsx
+  - apps/web/e2e/cash-flow-network-flow.test.mjs
+  - apps/web/src/components/moving-money.tsx
+  - apps/web/src/app/orgs/[orgId]/banking/cash-movements/page.tsx
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-030 — Financial chart transitions
+
+- Module: Design system
+- Status: **Tested**
+- Notes: Every chart series grows into new values and stands still under reduced motion; a unit test fails any chart series that ignores the setting.
+- Evidence:
+  - apps/web/test/chart-motion.test.ts
+  - apps/web/src/components/period-chart.tsx
+  - docs/MOTION.md
+
+### DS-031 — Risk alert transitions
+
+- Module: Design system
+- Status: **Tested**
+- Notes: A new risk alert found by a check run slides in and glows once; alerts already there, and alerts on a fresh visit, stay still.
+- Evidence:
+  - apps/web/src/app/orgs/[orgId]/alerts/page.tsx
+  - apps/web/src/components/moving-money.tsx
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-032 — Workflow execution visualization
+
+- Module: Design system
+- Status: **Tested**
+- Notes: A workflow run drawn as a path from its trigger through its conditions to each action, steps appearing in order with what happened to each; a waiting step pulses.
+- Evidence:
+  - apps/web/src/lib/workflows.ts
+  - apps/web/test/workflow-path.test.ts
+  - apps/web/src/app/orgs/[orgId]/automations/[workflowId]/page.tsx
+  - apps/web/e2e/automations-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-033 — Agent collaboration visualization
+
+- Module: Design system
+- Status: **Tested**
+- Notes: AI control center → Agents and people: each agent's work drawn as hand-offs from the agent's proposals to the person who decides and on to the books or a customer, with counts; work in hand flows along the lane (three passes, still under reduced motion); each lane is read out as a sentence.
+- Evidence:
+  - apps/web/src/lib/ai-control.ts
+  - apps/web/test/agent-handoffs.test.ts
+  - apps/web/src/components/agent-collaboration.tsx
+  - apps/web/e2e/ai-control-flow.test.mjs
+  - docs/AGENT_COLLABORATION.md
+
+### DS-034 — Financial scenario updates
+
+- Module: Design system
+- Status: **Tested**
+- Notes: A digital-twin scenario's headline figures count to their new values and tint up or down as drivers change, settling on the exact decimal; at once under reduced motion.
+- Evidence:
+  - apps/web/src/components/moving-money.tsx
+  - apps/web/src/components/twin/scenario-builder.tsx
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-035 — Interactive drill-down transitions
+
+- Module: Design system
+- Status: **Tested**
+- Notes: The accounts behind a waterfall figure open from it and are scrolled into view (smoothly unless motion is reduced).
+- Evidence:
+  - apps/web/src/app/orgs/[orgId]/reports/visuals/page.tsx
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - apps/web/e2e/financial-visuals-flow.test.mjs
+  - docs/MOTION.md
+
+### DS-036 — Avoid decorative animation that interferes with accounting work
+
+- Module: Design system
+- Status: **Tested**
+- Notes: No decorative or looping motion on working screens; nothing moves while a person types; in-between figures are display only; all motion ends at once when reduced.
+- Evidence:
+  - apps/web/src/app/globals.css
+  - apps/web/e2e/motion-transitions-flow.test.mjs
+  - apps/web/test/chart-motion.test.ts
+  - docs/MOTION.md
 
 ### RULE-001 — Do not create fake functional buttons
 

@@ -180,3 +180,4 @@ export * from './demo-profiles';
 export * from './modules';
 export * from './reminder-sequence';
 export * from './inventory';
+export * from './agent-status';

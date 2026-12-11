@@ -1,5 +1,5 @@
 'use client';
-import { chartSeries } from '@talk2tax/design-system';
+import { chartCursor, chartSeries } from '@talk2tax/design-system';
 import { Area, Bar, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { money } from '@/lib/format';
 import type { ForecastBand, ForecastMonth } from '@/lib/revenue-forecast';
@@ -39,7 +39,7 @@ export function ForecastChart({ months, currency, actualSoFar, bands, level }: {
           <XAxis dataKey="label" stroke="var(--t2t-text-faint)" tickLine={false} axisLine={false} fontSize={12} />
           <YAxis stroke="var(--t2t-text-faint)" tickLine={false} axisLine={false} fontSize={12} tickFormatter={(v) => compact.format(v)} width={56} />
           <Tooltip
-            cursor={{ fill: 'rgba(14,165,233,0.08)' }}
+            cursor={{ fill: chartCursor }}
             contentStyle={{ background: 'var(--t2t-surface-raised)', border: '1px solid var(--t2t-border)', borderRadius: 10, fontSize: 12 }}
             formatter={(v, name, item) => {
               const raw = (item.payload as { raw: ForecastMonth }).raw;

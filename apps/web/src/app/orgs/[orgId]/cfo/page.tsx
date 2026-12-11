@@ -13,6 +13,7 @@ import { date } from '@/lib/format';
 import { useOrg } from '@/lib/org';
 import { monthLabel } from '@/lib/twin';
 import { can } from '@/lib/types';
+import { AgentStatusChip } from '@/components/agent-status';
 
 export default function CfoPage() {
   return (
@@ -54,7 +55,7 @@ function Cfo() {
   };
   return (
     <>
-      <PageHeader title="Virtual CFO" description="Financial health, analysis and recommendations worked out from your posted books. Every figure shows where it came from, how it was calculated and how sure it is." />
+      <PageHeader title="Virtual CFO" description="Financial health, analysis and recommendations worked out from your posted books. Every figure shows where it came from, how it was calculated and how sure it is." actions={<AgentStatusChip agent="CFO" />} />
       <ErrorAlert title="Could not work out the assessment" error={a.error ?? reports.error} />
       {d ? (
         <div className="space-y-4">
