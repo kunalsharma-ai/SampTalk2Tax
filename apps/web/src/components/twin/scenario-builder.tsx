@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { Money } from '@/components/money';
+import { MovingMoney } from '@/components/moving-money';
 import { api } from '@/lib/api';
 import { dimLabel, lineChoices, useDimensions, type DimensionValue } from '@/lib/dimensions';
 import { DRIVER_ORDER, DRIVERS, monthLabel, shiftYm, type Driver, type DriverKind, type Scenario, type TwinRun, type TwinSuggestion } from '@/lib/twin';
@@ -158,11 +159,11 @@ export function ScenarioBuilder({
           {r ? (
             <>
               <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 2xl:grid-cols-5">
-                <Stat label={`Revenue, ${horizonMonths} months`} value={<Money value={r.projection.totals.revenue} currency={c} className="text-lg" />} sub="Hypothetical" />
-                <Stat label="Net profit" value={<Money value={r.projection.totals.netProfit} currency={c} signed className="text-lg" />} sub={r.projection.totals.netMarginPercent ? `${r.projection.totals.netMarginPercent}% margin` : undefined} tone={r.projection.totals.netProfit.startsWith('-') ? 'negative' : 'positive'} />
-                <Stat label="Cash at the end" value={<Money value={r.projection.closingCash} currency={c} signed className="text-lg" />} sub={`From ${new Intl.NumberFormat('en-IN').format(Number(r.projection.openingCash))} now`} tone="violet" />
-                <Stat label="Lowest cash" value={<Money value={r.projection.minimumCash.amount} currency={c} signed className="text-lg" />} sub={monthLabel(r.projection.minimumCash.month)} tone={r.projection.cashNegativeFrom ? 'negative' : 'neutral'} />
-                <Stat label="Cash to raise" value={<Money value={r.projection.cashRequired} currency={c} className="text-lg" />} sub={r.projection.cashNegativeFrom ? `Runs out in ${monthLabel(r.projection.cashNegativeFrom)}` : 'To stay above the minimum balance'} tone={Number(r.projection.cashRequired) > 0 ? 'warning' : 'positive'} />
+                <Stat label={`Revenue, ${horizonMonths} months`} value={<MovingMoney value={r.projection.totals.revenue} currency={c} className="text-lg" />} sub="Hypothetical" />
+                <Stat label="Net profit" value={<MovingMoney value={r.projection.totals.netProfit} currency={c} signed className="text-lg" />} sub={r.projection.totals.netMarginPercent ? `${r.projection.totals.netMarginPercent}% margin` : undefined} tone={r.projection.totals.netProfit.startsWith('-') ? 'negative' : 'positive'} />
+                <Stat label="Cash at the end" value={<MovingMoney value={r.projection.closingCash} currency={c} signed className="text-lg" />} sub={`From ${new Intl.NumberFormat('en-IN').format(Number(r.projection.openingCash))} now`} tone="violet" />
+                <Stat label="Lowest cash" value={<MovingMoney value={r.projection.minimumCash.amount} currency={c} signed className="text-lg" />} sub={monthLabel(r.projection.minimumCash.month)} tone={r.projection.cashNegativeFrom ? 'negative' : 'neutral'} />
+                <Stat label="Cash to raise" value={<MovingMoney value={r.projection.cashRequired} currency={c} className="text-lg" />} sub={r.projection.cashNegativeFrom ? `Runs out in ${monthLabel(r.projection.cashNegativeFrom)}` : 'To stay above the minimum balance'} tone={Number(r.projection.cashRequired) > 0 ? 'warning' : 'positive'} />
               </div>
               <Card className="p-4">
                 <CardHeader title="Cash at each month end" description="Solid: actual, from the books. Dashed: hypothetical, with no change and with this scenario." />

@@ -1,9 +1,9 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import { cn } from './cn';
 import { SectionHelpSlot } from './help';
 import { tx } from './text';
 
-export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {
   return <div className={cn('rounded-[var(--t2t-radius-lg)] border border-line bg-surface shadow-[var(--t2t-shadow)]', className)} {...props} />;
 }
 
