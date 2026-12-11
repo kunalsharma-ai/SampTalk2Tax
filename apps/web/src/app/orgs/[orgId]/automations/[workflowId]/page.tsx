@@ -255,9 +255,9 @@ function RunPath({ run }: { run: Run }) {
           <li key={st.key} className="t2t-step-in flex items-start" style={{ animationDelay: `${i * 90}ms` }} aria-label={`${st.label}: ${st.detail}`} data-state={st.state}>
             {i > 0 ? <span aria-hidden className={cn('mt-[9px] h-0.5 w-6 sm:w-10', steps[i - 1]!.state === 'done' ? 'bg-positive/60' : 'bg-line')} /> : null}
             <span className="flex w-28 flex-col items-center text-center">
-              <span aria-hidden className={cn('flex h-5 w-5 items-center justify-center rounded-full border-2 text-[10px] font-bold text-white', look.dot)}>{look.mark}</span>
+              <span aria-hidden className={cn('flex h-5 w-5 items-center justify-center rounded-full border-2 text-micro font-bold text-white', look.dot)}>{look.mark}</span>
               <span className="mt-1 text-xs font-medium">{st.label}</span>
-              <span className={cn('text-[11px]', look.text)}>{st.detail}</span>
+              <span className={cn('text-caption', look.text)}>{st.detail}</span>
             </span>
           </li>
         );

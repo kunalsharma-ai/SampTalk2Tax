@@ -18,7 +18,7 @@ export function ConfidenceBadge({ level }: { level: Confidence }) {
 /** The mark that says something came from AI, so it is never mistaken for a figure from the books. */
 export function AiMark({ children = 'AI suggestion' }: { children?: string }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-violet/30 bg-violet/10 px-2 py-0.5 text-[11px] font-medium text-violet">
+    <span className="inline-flex items-center gap-1 rounded-full border border-violet/30 bg-violet/10 px-2 py-0.5 text-caption font-medium text-violet">
       <svg aria-hidden viewBox="0 0 16 16" className="h-3 w-3" fill="currentColor">
         <path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6z" />
       </svg>

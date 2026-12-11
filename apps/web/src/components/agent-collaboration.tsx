@@ -38,12 +38,12 @@ export function AgentCollaboration({ agents, days }: { agents: AiAgentView[]; da
                       </span>
                     ) : null}
                     <span className={cn('flex min-w-0 shrink-0 flex-col rounded-[var(--t2t-radius-md)] border px-3 py-1.5', NODE[s.who])}>
-                      <span className="text-[10px] font-semibold uppercase tracking-wide">{WHO[s.who]}</span>
+                      <span className="text-micro font-semibold uppercase tracking-wide">{WHO[s.who]}</span>
                       <span className="text-xs font-medium text-fg">
                         {s.label}
                         {s.count != null ? <span className="num ml-1">{s.count}</span> : null}
                       </span>
-                      <span className="text-[11px] text-fg-muted">{s.detail}</span>
+                      <span className="text-caption text-fg-muted">{s.detail}</span>
                     </span>
                   </Fragment>
                 ))}
