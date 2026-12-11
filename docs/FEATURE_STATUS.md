@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 394 |
+| Not started | 388 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 25 |
-| Tested | 870 |
+| Tested | 876 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -30,7 +30,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
 | Payroll and workforce finance | M3 | 34 | 20 | 14 |
-| Procurement and spend management | M2 | 30 | 6 | 24 |
+| Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 1 | 26 |
 | Treasury management | M6 | 28 | 21 | 7 |
 | Financial planning and analysis | M4 | 35 | 22 | 13 |
@@ -3436,6 +3436,23 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/purchase-orders-flow.test.mjs
   - docs/PURCHASE_ORDERS_AND_MATCHING.md
 
+### PROC-011 — Service receipts
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Service receipts use goods receipts (AP-016): a service line on a purchase order is confirmed delivered by recording the units delivered (hours, visits, months) on a receipt, and three-way matching bills only what was confirmed.
+- Evidence:
+  - packages/accounting-engine/src/purchase-orders.ts
+  - packages/accounting-engine/test/purchase-orders.test.ts
+  - apps/api/src/db/guards
+  - apps/api/src/db/constraints/catalog.json
+  - apps/api/src/purchase-orders/purchase-orders.service.ts
+  - apps/api/src/purchase-orders/matching.ts
+  - apps/api/test/purchase-orders.e2e.test.ts
+  - apps/web/e2e/purchase-orders-flow.test.mjs
+  - docs/PURCHASE_ORDERS_AND_MATCHING.md
+  - apps/web/src/app/orgs/[orgId]/purchases/orders/[orderId]/page.tsx
+
 ### PROC-012 — Purchase returns
 
 - Module: Procurement and spend management
@@ -3505,6 +3522,28 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/commitments-flow.test.mjs
   - docs/PROCUREMENT.md
 
+### PROC-018 — Spend categorization
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Spend is categorised by account: bill lines are coded from the vendor's history (AP-026, AP-020) and spend is reported by vendor and account (RPT-016). Rule-based, no AI.
+- Evidence:
+  - packages/accounting-engine/src/expense-categorization.ts
+  - packages/accounting-engine/test/expense-categorization.test.ts
+  - apps/api/src/expense-categorization/expense-categorization.service.ts
+  - apps/api/test/expense-categorization.e2e.test.ts
+  - apps/web/src/components/purchases/bill-coding.tsx
+  - apps/web/e2e/expense-categorization-flow.test.mjs
+  - docs/EXPENSE_CATEGORIZATION.md
+  - apps/web/src/components/ledger/document-form.tsx
+  - packages/accounting-engine/src/vendor-spend.ts
+  - packages/accounting-engine/test/vendor-spend.test.ts
+  - apps/api/src/reports/reports.service.ts
+  - apps/api/test/vendor-spend.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/reports/vendor-spend/page.tsx
+  - apps/web/e2e/vendor-spend-flow.test.mjs
+  - docs/VENDOR_SPEND.md
+
 ### PROC-019 — Procurement policy enforcement
 
 - Module: Procurement and spend management
@@ -3542,6 +3581,53 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/src/procurement/procurement-insights.service.ts
   - apps/api/test/procurement-insights.e2e.test.ts
   - apps/web/e2e/requisition-insights-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-022 — Quote comparison intelligence
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Quote comparison (compareQuotations in procurement.ts): lines covered, total, lead time and validity, with a recommended quote; awarding another needs a reason. Rule-based, no AI.
+- Evidence:
+  - packages/accounting-engine/src/procurement.ts
+  - packages/accounting-engine/test/procurement.test.ts
+  - apps/api/test/requisitions.e2e.test.ts
+  - apps/web/e2e/requisitions-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-023 — Spend anomaly detection
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Spend anomalies are the unusual-bill checks (AP-031: amounts and lines against the vendor's earlier bills, bank detail changes) with reviews; bill exceptions against purchase orders are AP-035. Rule-based, no AI.
+- Evidence:
+  - packages/accounting-engine/src/bill-checks.ts + test/bill-checks.test.ts
+  - apps/api/src/bill-checks; MongoDB collection bill_check_reviews
+  - /v1/orgs/:orgId/purchases/bill-checks (+ /:documentId, /:documentId/review)
+  - apps/api/test/bill-checks.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/purchases/bill-checks, bill page Unusual bill checks card
+  - apps/web/e2e/bill-checks-flow.test.mjs
+  - docs/BILL_CHECKS.md
+
+### PROC-024 — Contract risk analysis
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Contract risk: spend over the cap, billing outside the term or price, and renewals due or lapsed (AP-032, PROC-015/030). Rule-based, no AI.
+- Evidence:
+  - packages/accounting-engine/src/contract-compliance.ts
+  - packages/accounting-engine/test/contract-compliance.test.ts
+  - apps/api/src/vendor-contracts/vendor-contracts.service.ts
+  - apps/api/test/vendor-contracts.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/purchases/vendor-contracts/page.tsx
+  - apps/web/src/app/orgs/[orgId]/purchases/vendor-contracts/new/page.tsx
+  - apps/web/src/app/orgs/[orgId]/purchases/vendor-contracts/[contractId]/page.tsx
+  - apps/web/e2e/vendor-contracts-flow.test.mjs
+  - docs/VENDOR_CONTRACTS.md
+  - packages/accounting-engine/src/contract-renewals.ts
+  - packages/accounting-engine/test/contract-renewals.test.ts
+  - apps/api/test/contract-renewals.e2e.test.ts
+  - apps/web/e2e/contract-renewals-flow.test.mjs
   - docs/PROCUREMENT.md
 
 ### PROC-025 — Supplier concentration risk
@@ -3584,6 +3670,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Module: Procurement and spend management
 - Status: **Tested**
 - Notes: Duplicate procurement detection: requisitions, open purchase orders and posted bills in the last 90 days with the same kind of item on the same account. Rule-based word matching, no AI.
+- Evidence:
+  - packages/accounting-engine/src/procurement-insights.ts
+  - packages/accounting-engine/test/procurement-insights.test.ts
+  - apps/api/src/procurement/procurement-insights.service.ts
+  - apps/api/test/procurement-insights.e2e.test.ts
+  - apps/web/e2e/requisition-insights-flow.test.mjs
+  - docs/PROCUREMENT.md
+
+### PROC-029 — Intelligent sourcing suggestions
+
+- Module: Procurement and spend management
+- Status: **Tested**
+- Notes: Sourcing suggestions: vendors who billed similar items, ranked by items covered, lowest last price and recency (PROC-021). Rule-based, no AI.
 - Evidence:
   - packages/accounting-engine/src/procurement-insights.ts
   - packages/accounting-engine/test/procurement-insights.test.ts

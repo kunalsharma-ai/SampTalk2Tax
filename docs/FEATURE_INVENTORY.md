@@ -355,25 +355,25 @@ Part 11 · M2 · priority P2 · depends on: GL, WFLOW
 | PROC-008 |  | capability | Approval hierarchies | Tested |
 | PROC-009 |  | capability | Procurement budgets | Tested |
 | PROC-010 |  | capability | Goods receipts | Tested |
-| PROC-011 |  | capability | Service receipts | Not started |
+| PROC-011 |  | capability | Service receipts | Tested |
 | PROC-012 |  | capability | Purchase returns | Tested |
 | PROC-013 |  | capability | Supplier scorecards | Tested |
 | PROC-014 |  | capability | Vendor onboarding | Tested |
 | PROC-015 |  | capability | Contract renewals | Tested |
 | PROC-016 |  | capability | Procurement analytics | Tested |
 | PROC-017 |  | capability | Purchase commitments | Tested |
-| PROC-018 |  | capability | Spend categorization | Not started |
+| PROC-018 |  | capability | Spend categorization | Tested |
 | PROC-019 |  | capability | Procurement policy enforcement | Tested |
 | PROC-020 |  | capability | Budget availability checks | Tested |
 | PROC-021 | AI Procurement | capability | Supplier recommendations | Tested |
-| PROC-022 | AI Procurement | capability | Quote comparison intelligence | Not started |
-| PROC-023 | AI Procurement | capability | Spend anomaly detection | Not started |
-| PROC-024 | AI Procurement | capability | Contract risk analysis | Not started |
+| PROC-022 | AI Procurement | capability | Quote comparison intelligence | Tested |
+| PROC-023 | AI Procurement | capability | Spend anomaly detection | Tested |
+| PROC-024 | AI Procurement | capability | Contract risk analysis | Tested |
 | PROC-025 | AI Procurement | capability | Supplier concentration risk | Tested |
 | PROC-026 | AI Procurement | capability | Procurement savings recommendations | Tested |
 | PROC-027 | AI Procurement | capability | Purchase demand forecasting | Tested |
 | PROC-028 | AI Procurement | capability | Duplicate procurement detection | Tested |
-| PROC-029 | AI Procurement | capability | Intelligent sourcing suggestions | Not started |
+| PROC-029 | AI Procurement | capability | Intelligent sourcing suggestions | Tested |
 | PROC-030 | AI Procurement | capability | Contract renewal alerts | Tested |
 
 ## Expense management
