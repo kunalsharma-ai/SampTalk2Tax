@@ -279,6 +279,7 @@ import { InvoicePrintController, InvoiceTemplatesController, SignaturesControlle
 import { InvoiceTemplatesService } from './invoice-templates/invoice-templates.service';
 import { LoansController } from './loans/loans.controller';
 import { DepositsController } from './deposits/deposits.controller';
+import { RequisitionsController } from './procurement/requisitions.controller';
 import { CrmController } from './crm/crm.controller';
 import { CustomerInsightsController } from './crm/customer-insights.controller';
 import { CustomerInsightsService } from './crm/customer-insights.service';
@@ -360,6 +361,7 @@ import { ReportSchedulesRunnerService } from './report-schedules/report-schedule
 import { ReportSchedulesService } from './report-schedules/report-schedules.service';
 import { LoansService } from './loans/loans.service';
 import { DepositsService } from './deposits/deposits.service';
+import { RequisitionsService } from './procurement/requisitions.service';
 import { CrmService } from './crm/crm.service';
 import { SalesOrdersService } from './sales-orders/sales-orders.service';
 import { ProFormaController } from './sales-orders/pro-forma.controller';
@@ -588,6 +590,7 @@ export class AppModule {
         DeferralsController,
         LoansController,
         DepositsController,
+        RequisitionsController,
         CrmController,
         CustomerInsightsController,
         RevenueForecastController,
@@ -819,6 +822,7 @@ export class AppModule {
         DeferralsService,
         LoansService,
         DepositsService,
+        RequisitionsService,
         CrmService,
         CustomerInsightsService,
         RevenueForecastService,

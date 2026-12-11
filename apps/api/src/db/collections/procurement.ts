@@ -1,0 +1,143 @@
+import { defineCollection } from "@talk2tax/document-db";
+
+/**
+ * Purchase requisitions and the quotes vendors send for them (PROC-001..005). A requisition asks
+ * to buy; someone other than the asker approves it; quotes are requested and recorded; the one
+ * awarded becomes a draft purchase order.
+ */
+export interface RequisitionLine {
+  id: string;
+  description: string;
+  quantity: string;
+  unit: string | null;
+  estimatedUnitPrice: string;
+  accountId: string;
+}
+
+export interface QuoteRequest {
+  vendorId: string;
+  /** Where it was emailed, or null when it was only recorded (no address, or email not set up). */
+  emailedTo: string | null;
+  emailError: string | null;
+}
+
+export interface PurchaseRequisitionDoc {
+  id: string;
+  orgId: string;
+  /** PR-000001, per organisation. */
+  number: string;
+  title: string;
+  justification: string | null;
+  neededBy: Date;
+  lines: RequisitionLine[];
+  estimatedTotal: string;
+  status:
+    | "DRAFT"
+    | "SUBMITTED"
+    | "APPROVED"
+    | "REJECTED"
+    | "ORDERED"
+    | "CANCELLED";
+  requestedById: string;
+  submittedAt: Date | null;
+  decidedById: string | null;
+  decidedAt: Date | null;
+  decisionNote: string | null;
+  /** The request for quotation, once sent. */
+  quoteRequests: QuoteRequest[];
+  respondBy: Date | null;
+  awardedQuoteId: string | null;
+  purchaseOrderId: string | null;
+  cancelReason: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export const purchaseRequisitions = defineCollection<PurchaseRequisitionDoc>({
+  name: "purchase_requisitions",
+  scope: "tenant",
+  decimals: [
+    "estimatedTotal",
+    "lines[].quantity",
+    "lines[].estimatedUnitPrice",
+  ],
+  schema: {
+    bsonType: "object",
+    required: [
+      "orgId",
+      "number",
+      "title",
+      "neededBy",
+      "lines",
+      "estimatedTotal",
+      "status",
+      "requestedById",
+      "quoteRequests",
+      "createdAt",
+      "updatedAt",
+    ],
+    properties: {
+      number: { bsonType: "string", pattern: "^PR-[0-9]{6}$" },
+      title: { bsonType: "string", minLength: 1, maxLength: 200 },
+      status: {
+        enum: [
+          "DRAFT",
+          "SUBMITTED",
+          "APPROVED",
+          "REJECTED",
+          "ORDERED",
+          "CANCELLED",
+        ],
+      },
+      lines: { bsonType: "array", minItems: 1, maxItems: 100 },
+    },
+  },
+  indexes: [
+    { key: { orgId: 1, number: 1 }, name: "org_number", unique: true },
+    { key: { orgId: 1, status: 1, neededBy: 1 }, name: "org_status_needed" },
+    { key: { orgId: 1, requestedById: 1 }, name: "org_requester" },
+  ],
+});
+
+/** A vendor's quote for a requisition: a unit price for each line it covers. */
+export interface RequisitionQuoteDoc {
+  id: string;
+  orgId: string;
+  requisitionId: string;
+  vendorId: string;
+  receivedOn: Date;
+  validUntil: Date;
+  leadTimeDays: number;
+  reference: string | null;
+  lines: { lineId: string; unitPrice: string }[];
+  createdById: string;
+  createdAt: Date;
+}
+
+export const requisitionQuotes = defineCollection<RequisitionQuoteDoc>({
+  name: "requisition_quotes",
+  scope: "tenant",
+  decimals: ["lines[].unitPrice"],
+  schema: {
+    bsonType: "object",
+    required: [
+      "orgId",
+      "requisitionId",
+      "vendorId",
+      "receivedOn",
+      "validUntil",
+      "leadTimeDays",
+      "lines",
+      "createdById",
+      "createdAt",
+    ],
+    properties: { leadTimeDays: { bsonType: "int", minimum: 0, maximum: 365 } },
+  },
+  indexes: [
+    {
+      key: { orgId: 1, requisitionId: 1, vendorId: 1 },
+      name: "org_requisition_vendor",
+      unique: true,
+    },
+  ],
+});

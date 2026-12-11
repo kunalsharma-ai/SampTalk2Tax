@@ -265,6 +265,16 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Read the cautions first, then the points with the largest savings. Paid above first price is what the price rises cost you; the best other vendor is the lowest latest price another vendor billed for the same item.',
     where: 'Purchases, Supplier negotiation. The scorecard grade comes from Vendor performance. Nothing here changes the books.',
   },
+  'purchases/requisitions': {
+    what: 'Requests to buy something before anyone orders it: what is needed, how many, the estimated cost, when, and why. Each goes to an approver, then to vendors for quotes, and becomes a purchase order once a quote is awarded.',
+    how: 'Use Ask to buy to say what you need; it is sent for approval straight away. Someone other than you must approve it. Open a requisition to follow it through quotes and the order.',
+    where: 'Purchases. Needs the purchases read permission; asking, quoting and ordering need purchases manage, approving needs approvals decide. Nothing is posted to the books until the purchase order is billed.',
+  },
+  'purchases/requisitions/[id]': {
+    what: 'One requisition: its lines and estimate, the approval, the vendors asked for quotes, the quotes they sent and the comparison that recommends one.',
+    how: 'After approval, ask vendors for quotes (vendors with an email address get it by email), record each quote as it arrives and award one. Awarding a quote that is not the recommended one needs a reason. Awarding creates a draft purchase order for that vendor at the quoted prices.',
+    where: 'Purchases, Purchase requisitions. The approver cannot be the person who asked. The award, the reason and the purchase order are kept in the audit trail.',
+  },
   'purchases/vendor-contracts': {
     what: 'Every vendor contract on record with its term, payment terms, spend cap and price list, and every posted bill that breaks one. High: a unit price above the contract price, or spend taking the contract over its cap. Medium: a bill due sooner than the contract\'s payment terms, or billed after the contract ended with no other contract covering it. Low: an item not on the price list of a "contract items only" contract.',
     how: 'Record a contract from the vendor\'s signed terms. Start with the High findings: billed above contract prices is what to claim back as a vendor credit. Open a contract to see its findings bill by bill.',
