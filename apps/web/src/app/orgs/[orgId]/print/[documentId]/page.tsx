@@ -114,7 +114,7 @@ export default function PrintInvoicePage() {
                 <img src={sig.current.imageDataUrl} alt={`Signature of ${sig.current.signerName}`} className="max-h-16 rounded border border-line bg-white p-1" />
                 <div className="text-fg">{sig.current.signerName}{sig.current.designation ? `, ${sig.current.designation}` : ''}</div>
                 <div className="text-xs text-fg-muted">Signed {date(sig.current.signedAt.slice(0, 10))} at {sig.current.signedAt.slice(11, 16)} UTC by {sig.current.signedByName}</div>
-                <div className="break-all font-mono text-[11px] text-fg-faint" title="SHA-256 of the invoice's number, dates, customer, lines and totals when it was signed">Hash {sig.current.contentHash}</div>
+                <div className="break-all font-mono text-caption text-fg-faint" title="SHA-256 of the invoice's number, dates, customer, lines and totals when it was signed">Hash {sig.current.contentHash}</div>
                 {sig.verification ? <p className="text-xs text-fg-muted">{sig.verification.message}</p> : null}
                 {canSign && d.document.status === 'POSTED' ? (
                   withdrawing ? (
@@ -150,7 +150,7 @@ export default function PrintInvoicePage() {
                 </ul>
               </details>
             ) : null}
-            <p className="mt-3 text-[11px] leading-4 text-fg-faint">This is an electronic signature with tamper evidence. Aadhaar eSign or a DSC (digital signature certificate) needs a licensed signing provider and is not connected yet.</p>
+            <p className="mt-3 text-caption leading-4 text-fg-faint">This is an electronic signature with tamper evidence. Aadhaar eSign or a DSC (digital signature certificate) needs a licensed signing provider and is not connected yet.</p>
           </Card>
         </div>
       </div>

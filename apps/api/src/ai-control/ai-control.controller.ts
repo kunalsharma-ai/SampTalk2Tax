@@ -33,6 +33,13 @@ export class AiControlController {
     return this.control.overview({ orgId: org.id, role: org.role });
   }
 
+  /** Agent status indicators (DS-016): each agent's state for any member; no usage, cost or settings. */
+  @Get('status')
+  @RequirePermission('org.read')
+  status(@CurrentOrg() org: OrgContext) {
+    return this.control.status(org.id);
+  }
+
   /** Turn one agent on or off, and set its monthly token budget (null for none). */
   @Put('agents/:agent')
   @RequirePermission('org.manage')

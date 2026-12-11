@@ -36,6 +36,10 @@ export interface VendorContractDoc {
   terminatedById: string | null;
   terminatedAt: Date | null;
   terminateReason: string | null;
+  /** The contract this one renews (PROC-015), set when it was recorded as a renewal. */
+  renewsContractId?: string | null;
+  /** A decision not to renew, recorded before or after the end. */
+  renewalDecision?: { decision: 'NOT_RENEWING'; reason: string; byId: string; at: Date } | null;
 }
 
 const FIXED = ['number', 'contactId', 'title', 'vendorReference', 'startDate', 'endDate', 'currency', 'paymentTermsDays', 'spendCap', 'itemsOnly', 'prices', 'note', 'createdById', 'createdAt'] as const;

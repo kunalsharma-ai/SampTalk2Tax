@@ -1,5 +1,5 @@
 'use client';
-import { chartSeries } from '@talk2tax/design-system';
+import { categorical, chartCursor, chartSeries, palette } from '@talk2tax/design-system';
 import { Bar, Brush, CartesianGrid, ComposedChart, Legend, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { money } from '@/lib/format';
 import { isMotionReduced } from '@/lib/motion';
@@ -69,7 +69,7 @@ export function TimelineChart({ t, window: [lo, hi], onWindow, onPick, picked }:
           <XAxis dataKey="label" stroke="var(--t2t-text-faint)" tickLine={false} axisLine={false} fontSize={11} minTickGap={12} />
           <YAxis stroke="var(--t2t-text-faint)" tickLine={false} axisLine={false} fontSize={12} tickFormatter={(v) => compact.format(v)} width={56} />
           <Tooltip
-            cursor={{ fill: 'rgba(14,165,233,0.08)' }}
+            cursor={{ fill: chartCursor }}
             contentStyle={TIP}
             formatter={(_v, name, item) => {
               const b = (item.payload as { b: TimelineBucket }).b;
@@ -83,11 +83,11 @@ export function TimelineChart({ t, window: [lo, hi], onWindow, onPick, picked }:
           />
           <Legend wrapperStyle={{ fontSize: 12, color: 'var(--t2t-text-muted)' }} />
           <ReferenceLine y={0} stroke="var(--t2t-border)" />
-          {t.buckets.filter((b) => b.deadlines > 0).map((b) => <ReferenceLine key={`d-${b.start}`} x={bucketLabel(b, t.size)} stroke="#f59e0b" strokeDasharray="2 3" />)}
+          {t.buckets.filter((b) => b.deadlines > 0).map((b) => <ReferenceLine key={`d-${b.start}`} x={bucketLabel(b, t.size)} stroke={palette.amber[500]} strokeDasharray="2 3" />)}
           {todayBucket ? <ReferenceLine x={bucketLabel(todayBucket, t.size)} stroke="var(--t2t-accent)" label={{ value: 'Today', position: 'insideTopRight', fontSize: 11, fill: 'var(--t2t-accent)' }} /> : null}
           {picked ? <ReferenceLine x={bucketLabel({ start: picked }, t.size)} stroke="var(--t2t-text-muted)" strokeWidth={2} /> : null}
           <Bar dataKey="cashIn" name="Cash in" stackId="c" fill={chartSeries[2]} maxBarSize={24} cursor="pointer" isAnimationActive={!reduced()} />
-          <Bar dataKey="cashOut" name="Cash out" stackId="c" fill="#f87171" maxBarSize={24} cursor="pointer" isAnimationActive={!reduced()} />
+          <Bar dataKey="cashOut" name="Cash out" stackId="c" fill={categorical.red} maxBarSize={24} cursor="pointer" isAnimationActive={!reduced()} />
           <Line dataKey="balance" name="Cash balance" stroke={chartSeries[0]} strokeWidth={2} dot={false} type="linear" connectNulls={false} isAnimationActive={!reduced()} />
           {rows.length > 1 ? <Brush dataKey="label" height={22} travellerWidth={8} stroke="var(--t2t-accent)" fill="var(--t2t-surface)" startIndex={lo} endIndex={hi} onChange={(w) => { if (typeof w.startIndex === 'number' && typeof w.endIndex === 'number') onWindow([w.startIndex, w.endIndex]); }} /> : null}
         </ComposedChart>

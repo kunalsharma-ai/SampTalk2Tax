@@ -4,7 +4,10 @@ import type { SalesContact, SalesLine } from './sales-orders';
 export type { MatchMode, PurchaseOrderState, PurchaseOrderStatus };
 
 export interface PurchaseOrderLine extends SalesLine {
+  /** Kept: received on goods receipts, less what was returned to the vendor. */
   received: string;
+  /** Sent back to the vendor (purchase returns). */
+  returned: string;
   /** On posted bills. */
   billed: string;
   /** On draft bills, not yet posted (reserved: not offered again by Make bill). */

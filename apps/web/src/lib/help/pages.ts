@@ -265,10 +265,40 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Read the cautions first, then the points with the largest savings. Paid above first price is what the price rises cost you; the best other vendor is the lowest latest price another vendor billed for the same item.',
     where: 'Purchases, Supplier negotiation. The scorecard grade comes from Vendor performance. Nothing here changes the books.',
   },
+  'purchases/savings': {
+    what: 'Items bought from more than one vendor at different prices over the last year, with what buying every purchase at the lowest unit price would have saved, and items bought regularly with when the next purchase is due.',
+    how: 'Use the lowest price as a starting point when asking vendors for quotes, and plan repeat purchases before they are urgent. Check quality and terms before moving a supplier: the saving is a guide, not a promise.',
+    where: 'Purchases. Needs the purchases read permission. Worked out from posted bills of the last 365 days, before tax, in your currency; the same item means the same account and at least half the describing words in common. No AI; nothing changes.',
+  },
+  'purchases/returns': {
+    what: 'Goods sent back to vendors from what purchase orders received: when, why, their value at the order price, and the vendor credit for goods that were already billed.',
+    how: 'Record a return on the purchase order with Return goods. What is kept on the order falls, so less is left to bill. Post the draft vendor credit once the vendor agrees; a return billed without a credit needs one raised.',
+    where: 'Purchases. Needs the purchases read permission; recording and cancelling need purchases manage. Nothing posts until the vendor credit is posted. A return cannot be cancelled once its credit is posted; void the credit first.',
+  },
+  'purchases/commitments': {
+    what: 'Money promised before it is spent, against the approved budget: issued purchase orders not yet billed (before tax) and approved requisitions not yet ordered (at their estimate), with what is already posted and what is left on each account.',
+    how: 'Choose the fiscal year. Accounts nearly or over budget need attention before more is ordered. Approving a requisition that takes an account over its budget needs a note saying why.',
+    where: 'Purchases. Needs the purchases read permission. Orders count in the year of the expected delivery, requisitions in the year they are needed. Uses the approved budget version from Planning, Budgets. Nothing here changes the books.',
+  },
+  'purchases/requisitions': {
+    what: 'Requests to buy something before anyone orders it: what is needed, how many, the estimated cost, when, and why. Each goes to an approver, then to vendors for quotes, and becomes a purchase order once a quote is awarded.',
+    how: 'Use Ask to buy to say what you need; it is sent for approval straight away. Someone other than you must approve it. Open a requisition to follow it through quotes and the order.',
+    where: 'Purchases. Needs the purchases read permission; asking, quoting and ordering need purchases manage, approving needs approvals decide. Nothing is posted to the books until the purchase order is billed.',
+  },
+  'purchases/requisitions/[id]': {
+    what: 'One requisition: its lines and estimate, the approval, the vendors asked for quotes, the quotes they sent and the comparison that recommends one.',
+    how: 'After approval, ask vendors for quotes (vendors with an email address get it by email), record each quote as it arrives and award one. Awarding a quote that is not the recommended one needs a reason. Awarding creates a draft purchase order for that vendor at the quoted prices.',
+    where: 'Purchases, Purchase requisitions. The approver cannot be the person who asked. The award, the reason and the purchase order are kept in the audit trail.',
+  },
   'purchases/vendor-contracts': {
     what: 'Every vendor contract on record with its term, payment terms, spend cap and price list, and every posted bill that breaks one. High: a unit price above the contract price, or spend taking the contract over its cap. Medium: a bill due sooner than the contract\'s payment terms, or billed after the contract ended with no other contract covering it. Low: an item not on the price list of a "contract items only" contract.',
     how: 'Record a contract from the vendor\'s signed terms. Start with the High findings: billed above contract prices is what to claim back as a vendor credit. Open a contract to see its findings bill by bill.',
     where: 'Purchases. Needs the purchases read permission; recording and terminating need purchases manage. Checked from posted bills; items match by HSN/SAC code, or by description. Nothing here changes the books, and no vendor is contacted.',
+  },
+  'purchases/vendor-contracts/renewals': {
+    what: 'Vendor contracts ending in the next 60 days with no renewal and no decision, and those that ended in the last 90 days without one, with what was already decided for contracts still running.',
+    how: 'Open a contract to renew it (a new contract from the day after it ends, every price changed by the percentage you give) or record why it will not be renewed. Turn on the Vendor contract renewal check in Alerts to be told in time.',
+    where: 'Purchases. Needs the purchases read permission; renewing and recording a decision need purchases manage. Renewals and decisions are kept in the audit trail.',
   },
   'purchases/vendor-contracts/new': {
     what: 'Records a vendor contract: the vendor, its term, payment terms in days, an optional spend cap and the agreed unit prices.',

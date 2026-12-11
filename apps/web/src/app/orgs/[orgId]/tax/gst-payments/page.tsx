@@ -9,7 +9,8 @@ import { Money } from '@/components/money';
 import { PageHeader } from '@/components/shell';
 import { api, ApiError } from '@/lib/api';
 import { date, today } from '@/lib/format';
-import { useAccounts, useOrg } from '@/lib/org';
+import { useAccounts, useGstRegistration, useOrg } from '@/lib/org';
+import { GstNotSetUp } from '@/components/gst/gst-not-set-up';
 import { can } from '@/lib/types';
 
 type Head = 'igst' | 'cgst' | 'sgst';
@@ -69,8 +70,10 @@ export default function GstPaymentsPage() {
   const { org, orgId } = useOrg();
   const [period, setPeriod] = useState(lastMonth);
   const [recording, setRecording] = useState(false);
-  const p = useQuery({ queryKey: ['gst-payment-preview', orgId, period], queryFn: () => api<Preview>(`/v1/orgs/${orgId}/gst/payments/preview?period=${period}`), enabled: /^\d{4}-\d{2}$/.test(period) });
-  const list = useQuery({ queryKey: ['gst-payments', orgId], queryFn: () => api<Payment[]>(`/v1/orgs/${orgId}/gst/payments`) });
+  const reg = useGstRegistration();
+  const registered = reg.data?.registered === true;
+  const p = useQuery({ queryKey: ['gst-payment-preview', orgId, period], queryFn: () => api<Preview>(`/v1/orgs/${orgId}/gst/payments/preview?period=${period}`), enabled: registered && /^\d{4}-\d{2}$/.test(period) });
+  const list = useQuery({ queryKey: ['gst-payments', orgId], queryFn: () => api<Payment[]>(`/v1/orgs/${orgId}/gst/payments`), enabled: registered });
   if (!org) return null;
   const d = p.data;
   const c = d?.currency ?? 'INR';
@@ -83,6 +86,7 @@ export default function GstPaymentsPage() {
         description="Settle a month's GST: the tax payable and input tax credit in your books, credit set off in the order the CGST Act requires, and the rest paid in cash by PMT-06 challan. Recording it posts the set-off and the payment."
         actions={<Field label="Month">{(f) => <Input {...f} type="month" value={period} max={today().slice(0, 7)} onChange={(e) => setPeriod(e.target.value)} />}</Field>}
       />
+      {reg.data && !registered ? <GstNotSetUp orgId={orgId}>Add your GSTIN to work out and record GST payments.</GstNotSetUp> : null}
       <ErrorAlert title="Could not work out the month" error={p.error as Error | null} />
       {d ? (
         <>

@@ -1,5 +1,5 @@
 import { HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
-import { addDays, checkContractCompliance, CONTRACT_ISSUE_LABEL, contractFor, contractPriceKey, D, dec, minorUnits, outsideTermIssue, type ComplianceBill } from '@talk2tax/accounting-engine';
+import { addDays, checkContractCompliance, onVendorRenewalList, RENEWAL_WINDOW_DAYS, renewalStart, renewedPrices, vendorRenewalIssues, vendorRenewalState, CONTRACT_ISSUE_LABEL, contractFor, contractPriceKey, D, dec, minorUnits, outsideTermIssue, type ComplianceBill } from '@talk2tax/accounting-engine';
 import { AuditService } from '../audit/audit.service';
 import type { AuthUser, OrgContext } from '../auth/decorators';
 import { fromDbDate, todayIso, toDbDate } from '../common/dates';
@@ -148,10 +148,17 @@ export class VendorContractsService {
     if (!c) throw new NotFoundException({ error: 'NOT_FOUND', message: 'Vendor contract not found' });
     const all = await this.store.collection(vendorContracts).find({ contactId: c.contactId });
     const [r, names] = await Promise.all([this.compliance(org, all), this.names([c.contactId])]);
-    return { ...this.view(c, names.get(c.contactId) ?? 'Unknown vendor', r.get(c.id)!, today), prices: c.prices, note: c.note, terminateReason: c.terminateReason, createdAt: c.createdAt.toISOString() };
+    return {
+      ...this.view(c, names.get(c.contactId) ?? 'Unknown vendor', r.get(c.id)!, today),
+      prices: c.prices,
+      note: c.note,
+      terminateReason: c.terminateReason,
+      createdAt: c.createdAt.toISOString(),
+      renewal: this.renewalOf(c, all, today),
+    };
   }
 
-  async create(org: OrgContext, user: AuthUser, input: ContractInput, today = todayIso()) {
+  async create(org: OrgContext, user: AuthUser, input: ContractInput, today = todayIso(), renewsContractId: string | null = null) {
     const vendor = await this.prisma.contact.findFirst({ where: { orgId: org.id, id: input.contactId, isVendor: true }, select: { id: true, name: true } });
     if (!vendor) this.invalid('Choose a vendor', 'VENDOR_NOT_FOUND');
     if (input.endDate < input.startDate) this.invalid('The contract ends before it starts');
@@ -186,6 +193,8 @@ export class VendorContractsService {
       terminatedById: null,
       terminatedAt: null,
       terminateReason: null,
+      renewsContractId,
+      renewalDecision: null,
     });
     await this.log(org, user, 'vendor_contract.created', doc.id, { reference: ref(number), contactId: vendor.id, startDate: input.startDate, endDate: input.endDate, prices: prices.length, spendCap: doc.spendCap, paymentTermsDays: doc.paymentTermsDays });
     return this.get(org, doc.id, today);
@@ -200,6 +209,85 @@ export class VendorContractsService {
     const r = await this.store.collection(vendorContracts).updateOne({ id, status: 'ACTIVE' }, { $set: { status: 'TERMINATED', terminatedOn: date, terminatedById: user.id, terminatedAt: new Date(), terminateReason: input.reason.trim() } });
     if (!r.matched) throw new DomainError('CHANGED', 'The contract changed meanwhile; reload and try again', HttpStatus.CONFLICT);
     await this.log(org, user, 'vendor_contract.terminated', id, { reference: ref(c.number), date, reason: input.reason.trim() });
+    return this.get(org, id, today);
+  }
+
+  // ------------------------------------------------------------------ renewals (PROC-015, PROC-030)
+
+  private renewalOf(c: VendorContractDoc, all: VendorContractDoc[], today: string, windowDays = RENEWAL_WINDOW_DAYS) {
+    const next = all.find((x) => x.renewsContractId === c.id) ?? null;
+    const prev = c.renewsContractId ? (all.find((x) => x.id === c.renewsContractId) ?? null) : null;
+    const v = vendorRenewalState({ startDate: c.startDate, endDate: c.endDate, status: c.status, notRenewing: !!c.renewalDecision, renewedBy: next ? { reference: ref(next.number), startDate: next.startDate } : null }, today, windowDays);
+    return {
+      ...v,
+      renewedBy: next ? { id: next.id, reference: ref(next.number), startDate: next.startDate, endDate: next.endDate } : null,
+      renews: prev ? { id: prev.id, reference: ref(prev.number) } : null,
+      decision: c.renewalDecision ? { decision: c.renewalDecision.decision, reason: c.renewalDecision.reason, at: c.renewalDecision.at.toISOString() } : null,
+      renewsFrom: renewalStart(c.endDate),
+    };
+  }
+
+  /** Contracts due for a renewal decision, or ended in the last 90 days without one. */
+  async renewals(org: OrgContext, today = todayIso(), windowDays = RENEWAL_WINDOW_DAYS) {
+    const all = await this.store.collection(vendorContracts).find({}, { sort: { endDate: 1 } });
+    const names = await this.names(all.map((c) => c.contactId));
+    const items = all
+      .map((c) => ({ c, r: this.renewalOf(c, all, today, windowDays) }))
+      .filter(({ c, r }) => r.state === 'RENEWED' || r.state === 'NOT_RENEWING' ? today <= c.endDate : onVendorRenewalList({ startDate: c.startDate, endDate: c.endDate, status: c.status, notRenewing: !!c.renewalDecision, renewedBy: null }, today, windowDays))
+      .map(({ c, r }) => ({ id: c.id, reference: ref(c.number), title: c.title, vendor: { id: c.contactId, name: names.get(c.contactId) ?? 'Unknown vendor' }, startDate: c.startDate, endDate: c.endDate, prices: c.prices.length, spendCap: c.spendCap, renewal: r }));
+    const order = { LAPSED: 0, DUE: 1, NOT_RENEWING: 2, RENEWED: 3, NOT_DUE: 4, TERMINATED: 5 } as const;
+    items.sort((a, b) => order[a.renewal.state] - order[b.renewal.state] || a.endDate.localeCompare(b.endDate));
+    return {
+      asOf: today,
+      windowDays,
+      summary: { due: items.filter((i) => i.renewal.state === 'DUE').length, lapsed: items.filter((i) => i.renewal.state === 'LAPSED').length, decided: items.filter((i) => i.renewal.state === 'RENEWED' || i.renewal.state === 'NOT_RENEWING').length },
+      items,
+    };
+  }
+
+  /** Renew: a new contract from the day after the end, with the prices changed by a percentage. */
+  async renew(org: OrgContext, user: AuthUser, id: string, input: { endDate: string; changePercent?: string | null; title?: string | null; vendorReference?: string | null; paymentTermsDays?: number | null; spendCap?: string | null; note?: string | null }, today = todayIso()) {
+    const c = await this.store.collection(vendorContracts).findById(id);
+    if (!c) throw new NotFoundException({ error: 'NOT_FOUND', message: 'Vendor contract not found' });
+    const all = await this.store.collection(vendorContracts).find({ contactId: c.contactId });
+    const next = all.find((x) => x.renewsContractId === c.id);
+    const issues = vendorRenewalIssues({ status: c.status, endDate: c.endDate, renewedBy: next ? { reference: ref(next.number), startDate: next.startDate } : null }, input);
+    if (issues.length) throw new DomainError('RENEWAL_INVALID', issues[0]!, HttpStatus.UNPROCESSABLE_ENTITY, { issues });
+    const change = input.changePercent ?? '0';
+    const prices = renewedPrices(c.prices, change);
+    const created = await this.create(
+      org,
+      user,
+      {
+        contactId: c.contactId,
+        title: input.title?.trim() || c.title,
+        vendorReference: input.vendorReference === undefined ? c.vendorReference : input.vendorReference,
+        startDate: renewalStart(c.endDate),
+        endDate: input.endDate,
+        paymentTermsDays: input.paymentTermsDays === undefined ? c.paymentTermsDays : input.paymentTermsDays,
+        spendCap: input.spendCap === undefined ? c.spendCap : input.spendCap,
+        itemsOnly: c.itemsOnly,
+        prices: prices.map((p) => ({ hsnCode: p.hsnCode, description: p.label, unitPrice: p.unitPrice })),
+        note: input.note ?? null,
+      },
+      today,
+      c.id,
+    );
+    await this.log(org, user, 'vendor_contract.renewed', c.id, { reference: ref(c.number), renewedBy: created.reference, startDate: created.startDate, endDate: created.endDate, changePercent: change, prices: prices.map((p) => ({ item: p.label, from: p.previousUnitPrice, to: p.unitPrice })) });
+    return created;
+  }
+
+  /** Record that the contract will not be renewed; it then stops showing as due or lapsed. */
+  async notRenewing(org: OrgContext, user: AuthUser, id: string, input: { reason: string }, today = todayIso()) {
+    const c = await this.store.collection(vendorContracts).findById(id);
+    if (!c) throw new NotFoundException({ error: 'NOT_FOUND', message: 'Vendor contract not found' });
+    if (c.status === 'TERMINATED') throw new DomainError('ALREADY_TERMINATED', 'The contract is terminated; there is nothing to renew', HttpStatus.CONFLICT);
+    const all = await this.store.collection(vendorContracts).find({ contactId: c.contactId });
+    if (all.some((x) => x.renewsContractId === c.id)) throw new DomainError('ALREADY_RENEWED', 'The contract has already been renewed', HttpStatus.CONFLICT);
+    if (c.renewalDecision) throw new DomainError('ALREADY_DECIDED', 'Not renewing is already recorded', HttpStatus.CONFLICT);
+    const r = await this.store.collection(vendorContracts).updateOne({ id, status: 'ACTIVE', renewalDecision: null }, { $set: { renewalDecision: { decision: 'NOT_RENEWING', reason: input.reason.trim(), byId: user.id, at: new Date() } } });
+    if (!r.matched) throw new DomainError('CHANGED', 'The contract changed meanwhile; reload and try again', HttpStatus.CONFLICT);
+    await this.log(org, user, 'vendor_contract.not_renewing', id, { reference: ref(c.number), endDate: c.endDate, reason: input.reason.trim() });
     return this.get(org, id, today);
   }
 

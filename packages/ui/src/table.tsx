@@ -12,7 +12,7 @@ export function Table({ className, ...props }: HTMLAttributes<HTMLTableElement>)
 }
 export function Th({ className, numeric, children, ...props }: ThHTMLAttributes<HTMLTableCellElement> & { numeric?: boolean }) {
   return (
-    <th scope="col" className={cn('border-b border-line px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wide text-fg-muted', numeric && 'text-right', className)} {...props}>
+    <th scope="col" className={cn('border-b border-line px-4 py-2.5 text-left text-caption font-semibold uppercase tracking-wide text-fg-muted', numeric && 'text-right', className)} {...props}>
       {tx(children)}
     </th>
   );
@@ -30,7 +30,7 @@ export function Tr({ className, ...props }: HTMLAttributes<HTMLTableRowElement>)
  */
 export function SortableTh({ children, numeric, direction, onSort, className }: { children: ReactNode; numeric?: boolean; direction: 'ascending' | 'descending' | null; onSort: () => void; className?: string }) {
   return (
-    <th scope="col" aria-sort={direction ?? 'none'} className={cn('border-b border-line px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wide text-fg-muted', numeric && 'text-right', className)}>
+    <th scope="col" aria-sort={direction ?? 'none'} className={cn('border-b border-line px-4 py-2.5 text-left text-caption font-semibold uppercase tracking-wide text-fg-muted', numeric && 'text-right', className)}>
       <button type="button" onClick={onSort} className={cn('inline-flex items-center gap-1 uppercase hover:text-fg', direction && 'text-fg')}>
         {tx(children)}
         <span aria-hidden="true">{direction === 'ascending' ? '↑' : direction === 'descending' ? '↓' : '↕'}</span>

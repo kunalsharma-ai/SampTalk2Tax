@@ -1,4 +1,5 @@
 'use client';
+import { categorical } from '@talk2tax/design-system';
 import type { KeyboardEvent } from 'react';
 import { money } from '@/lib/format';
 
@@ -35,16 +36,16 @@ export interface CashFlowNetworkData {
 }
 
 export const CASH_GROUP: Record<CashFlowGroup, { label: string; colour: string }> = {
-  CUSTOMERS: { label: 'Customers and income', colour: '#34d399' },
-  VENDORS: { label: 'Vendors and spending', colour: '#a78bfa' },
-  PAYROLL: { label: 'Payroll', colour: '#f472b6' },
-  TAX: { label: 'Tax', colour: '#fbbf24' },
-  FINANCING: { label: 'Lenders and interest', colour: '#fb923c' },
-  OWNERS: { label: 'Owners', colour: '#38bdf8' },
-  ASSETS: { label: 'Assets bought or sold', colour: '#a3e635' },
-  OTHER: { label: 'Other', colour: '#94a3b8' },
+  CUSTOMERS: { label: 'Customers and income', colour: categorical.emerald },
+  VENDORS: { label: 'Vendors and spending', colour: categorical.violet },
+  PAYROLL: { label: 'Payroll', colour: categorical.pink },
+  TAX: { label: 'Tax', colour: categorical.amber },
+  FINANCING: { label: 'Lenders and interest', colour: categorical.orange },
+  OWNERS: { label: 'Owners', colour: categorical.sky },
+  ASSETS: { label: 'Assets bought or sold', colour: categorical.lime },
+  OTHER: { label: 'Other', colour: categorical.slate },
 };
-const CASH_COLOUR = '#22d3ee';
+const CASH_COLOUR = categorical.cyan;
 
 /** A node's name for people: a cash account's own name, or its group's label. */
 export function nodeName(key: string, nodes: CashNetworkNode[]): string {
@@ -155,7 +156,7 @@ export function CashFlowNetwork({
     >
       <style>
         {
-          '@keyframes t2t-cash-flow { to { stroke-dashoffset: -36; } } .t2t-cash-dash { animation: t2t-cash-flow 1.1s linear infinite; } @media (prefers-reduced-motion: reduce) { html:not([data-motion=full]) .t2t-cash-dash { animation: none; } } .t2t-cash-line { transition: stroke-width 0.5s ease, stroke-opacity 0.3s ease; } @media (prefers-reduced-motion: reduce) { html:not([data-motion=full]) .t2t-cash-line { transition: none; } }'
+          '@keyframes t2t-cash-flow { to { stroke-dashoffset: -36; } } .t2t-cash-dash { animation: t2t-cash-flow 1.1s linear 4; } @media (prefers-reduced-motion: reduce) { html:not([data-motion=full]) .t2t-cash-dash { animation: none; } } .t2t-cash-line { transition: stroke-width 0.5s ease, stroke-opacity 0.3s ease; } @media (prefers-reduced-motion: reduce) { html:not([data-motion=full]) .t2t-cash-line { transition: none; } }'
         }
       </style>
       <text x={LEFT_X} y={18} textAnchor="middle" fontSize={12} fontWeight={600} fill="var(--t2t-text-muted)">

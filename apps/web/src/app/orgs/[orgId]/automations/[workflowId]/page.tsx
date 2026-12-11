@@ -9,7 +9,7 @@ import { ErrorAlert } from '@/components/budgets/error-alert';
 import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
 import { useOrg } from '@/lib/org';
-import { ACTION_LABEL, ACTION_STATUS, assigneeLabel, dateTime, describeCondition, emailToLabel, RUN_STATUS, seconds, type Action, type Catalogue, type Run, type RunStatus, type Workflow } from '@/lib/workflows';
+import { ACTION_LABEL, ACTION_STATUS, assigneeLabel, dateTime, describeCondition, emailToLabel, RUN_STATUS, runPath, seconds, type Action, type PathState, type Catalogue, type Run, type RunStatus, type Workflow } from '@/lib/workflows';
 
 export default function WorkflowPage() {
   const { org, orgId } = useOrg();
@@ -233,8 +233,43 @@ function TestResult({ result, onClose, orgId }: { result: { matched: boolean; br
   );
 }
 
+const PATH_STYLE: Record<PathState, { dot: string; mark: string; text: string }> = {
+  done: { dot: 'bg-positive border-positive', mark: '✓', text: 'text-positive' },
+  failed: { dot: 'bg-negative border-negative', mark: '✕', text: 'text-negative' },
+  skipped: { dot: 'bg-surface border-line-strong', mark: '–', text: 'text-fg-muted' },
+  waiting: { dot: 'bg-accent border-accent motion-safe:animate-pulse', mark: '…', text: 'text-accent' },
+};
+
+/**
+ * Workflow execution visualisation (DS-032): the run drawn as a path from its trigger through its
+ * conditions to each action, each step revealed in order with what happened to it. A step still
+ * waiting pulses; nothing moves when motion is reduced.
+ */
+function RunPath({ run }: { run: Run }) {
+  const steps = runPath(run);
+  return (
+    <ol aria-label="Run path" className="flex flex-wrap items-start gap-y-3 px-5 pt-5">
+      {steps.map((st, i) => {
+        const look = PATH_STYLE[st.state];
+        return (
+          <li key={st.key} className="t2t-step-in flex items-start" style={{ animationDelay: `${i * 90}ms` }} aria-label={`${st.label}: ${st.detail}`} data-state={st.state}>
+            {i > 0 ? <span aria-hidden className={cn('mt-[9px] h-0.5 w-6 sm:w-10', steps[i - 1]!.state === 'done' ? 'bg-positive/60' : 'bg-line')} /> : null}
+            <span className="flex w-28 flex-col items-center text-center">
+              <span aria-hidden className={cn('flex h-5 w-5 items-center justify-center rounded-full border-2 text-[10px] font-bold text-white', look.dot)}>{look.mark}</span>
+              <span className="mt-1 text-xs font-medium">{st.label}</span>
+              <span className={cn('text-[11px]', look.text)}>{st.detail}</span>
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 function RunBody({ run, retry, narrow }: { run: Run; retry?: (position: number) => void; narrow?: boolean }) {
   return (
+    <>
+    <RunPath run={run} />
     <div className={cn('grid gap-5 p-5', !narrow && 'lg:grid-cols-3')}>
       <section aria-label="Facts">
         <h3 className="text-xs font-medium uppercase tracking-wide text-fg-muted">Facts</h3>
@@ -304,6 +339,7 @@ function RunBody({ run, retry, narrow }: { run: Run; retry?: (position: number) 
         )}
       </section>
     </div>
+    </>
   );
 }
 
