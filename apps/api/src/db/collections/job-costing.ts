@@ -79,6 +79,32 @@ export interface JobCostSheetDoc {
     reopenedOn: Date | null;
     reopenedById: string | null;
   }[];
+  /** PROJ-020..031: the market research template's quotation and fieldwork, when the study uses it. */
+  research?: {
+    quote: {
+      completes: string;
+      incidencePercent: string;
+      lengthMinutes: string;
+      suppliers: { vendorId: string; completes: string; costPerComplete: string }[];
+      incentivePerComplete: string;
+      programming: string;
+      dataProcessing: string;
+      otherCosts: string;
+      managementPercent: string;
+      marginPercent: string;
+    } | null;
+    quotationId: string | null;
+    fieldwork: {
+      id: string;
+      date: Date;
+      vendorId: string | null;
+      interviews: string;
+      completes: string;
+      note: string | null;
+      createdById: string;
+      createdAt: Date;
+    }[];
+  };
   status: "OPEN" | "CLOSED";
   note: string | null;
   createdById: string;

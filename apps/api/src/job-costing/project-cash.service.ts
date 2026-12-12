@@ -68,7 +68,7 @@ export class ProjectCashService {
   }
 
   /** Invoices and bills with lines tagged with the project, their project share and what is settled. */
-  private async projectDocuments(org: JobOrg, projectId: string) {
+  async projectDocuments(org: JobOrg, projectId: string) {
     const scale = minorUnits(org.functionalCurrency);
     const docs = (await this.store.collection(documents).find(
       {
@@ -105,6 +105,11 @@ export class ProjectCashService {
         projectAmount: share.projectGross.times(rate).toDecimalPlaces(scale),
         paid: fx(settled),
         outstanding: fx(new D(d.total).minus(settled)),
+        /** Still open for the project, in the document's own currency. */
+        openForeign: new D(d.total)
+          .minus(settled)
+          .times(share.share)
+          .toDecimalPlaces(minorUnits(d.currency)),
         payments: mine
           .filter((a) => a.paymentId)
           .map((a) => ({

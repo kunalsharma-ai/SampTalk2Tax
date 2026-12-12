@@ -730,7 +730,7 @@ Part 21 · M6 · priority P3 · depends on: GL
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| PROJ-001 |  | rule | Create a complete project finance module | Not started |
+| PROJ-001 |  | rule | Create a complete project finance module | Tested |
 | PROJ-002 |  | capability | Project budgets | Tested |
 | PROJ-003 |  | capability | Project revenue | Tested |
 | PROJ-004 |  | capability | Project expenses | Tested |
@@ -749,20 +749,20 @@ Part 21 · M6 · priority P3 · depends on: GL
 | PROJ-017 |  | capability | Budget alerts | Tested |
 | PROJ-018 |  | capability | Project financial forecasting | Tested |
 | PROJ-019 |  | capability | Project closure accounting | Tested |
-| PROJ-020 | Special Market Research Industry Template | capability | Research project quotations | Not started |
-| PROJ-021 | Special Market Research Industry Template | capability | Sample supplier budgets | Not started |
-| PROJ-022 | Special Market Research Industry Template | capability | Cost per interview | Not started |
-| PROJ-023 | Special Market Research Industry Template | capability | Cost per complete | Not started |
-| PROJ-024 | Special Market Research Industry Template | capability | Survey programming expenses | Not started |
-| PROJ-025 | Special Market Research Industry Template | capability | Data processing expenses | Not started |
-| PROJ-026 | Special Market Research Industry Template | capability | Panel incentive costs | Not started |
-| PROJ-027 | Special Market Research Industry Template | capability | Vendor allocations | Not started |
-| PROJ-028 | Special Market Research Industry Template | capability | Client billing milestones | Not started |
-| PROJ-029 | Special Market Research Industry Template | capability | Project margin analysis | Not started |
-| PROJ-030 | Special Market Research Industry Template | capability | Currency exposure | Not started |
-| PROJ-031 | Special Market Research Industry Template | capability | Supplier payment tracking | Not started |
-| PROJ-032 | Special Market Research Industry Template | rule | This must be an optional industry template | Not started |
-| PROJ-033 | Special Market Research Industry Template | rule | Talk2Tax must remain an independent product and must not require Sampledge marketplace integrations | Not started |
+| PROJ-020 | Special Market Research Industry Template | capability | Research project quotations | Tested |
+| PROJ-021 | Special Market Research Industry Template | capability | Sample supplier budgets | Tested |
+| PROJ-022 | Special Market Research Industry Template | capability | Cost per interview | Tested |
+| PROJ-023 | Special Market Research Industry Template | capability | Cost per complete | Tested |
+| PROJ-024 | Special Market Research Industry Template | capability | Survey programming expenses | Tested |
+| PROJ-025 | Special Market Research Industry Template | capability | Data processing expenses | Tested |
+| PROJ-026 | Special Market Research Industry Template | capability | Panel incentive costs | Tested |
+| PROJ-027 | Special Market Research Industry Template | capability | Vendor allocations | Tested |
+| PROJ-028 | Special Market Research Industry Template | capability | Client billing milestones | Tested |
+| PROJ-029 | Special Market Research Industry Template | capability | Project margin analysis | Tested |
+| PROJ-030 | Special Market Research Industry Template | capability | Currency exposure | Tested |
+| PROJ-031 | Special Market Research Industry Template | capability | Supplier payment tracking | Tested |
+| PROJ-032 | Special Market Research Industry Template | rule | This must be an optional industry template | Tested |
+| PROJ-033 | Special Market Research Industry Template | rule | Talk2Tax must remain an independent product and must not require Sampledge marketplace integrations | Tested |
 
 ## CRM and finance integration
 
