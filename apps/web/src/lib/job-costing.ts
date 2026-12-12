@@ -136,3 +136,62 @@ export interface JobAccounts {
   asset: Ref[];
   liability: Ref[];
 }
+
+/** Project finance on a cost sheet (PROJ-007 to PROJ-018). */
+export interface ProjectFinance {
+  sheetId: string;
+  kind: CostingKind;
+  status: "OPEN" | "CLOSED";
+  project: SheetDetail["project"];
+  customerSet: boolean;
+  time: {
+    hours: string;
+    billableHours: string;
+    billableShare: string | null;
+    cost: string;
+    costToPost: string;
+    billableValue: string;
+    unbilled: string;
+    entries: {
+      id: string;
+      date: string;
+      person: { id: string; name: string };
+      hours: string;
+      costRate: string;
+      billRate: string | null;
+      billable: boolean;
+      description: string | null;
+      cost: string;
+      costPosted: boolean;
+      invoice: { id: string; status: string; number: string | null } | null;
+    }[];
+  };
+  milestones: {
+    id: string;
+    name: string;
+    amount: string;
+    dueDate: string | null;
+    reachedOn: string | null;
+    status: "PLANNED" | "REACHED" | "INVOICED";
+    invoice: { id: string; status: string; number: string | null } | null;
+  }[];
+  expectedRevenue: string | null;
+  forecast: {
+    estimatedMargin: string | null;
+    costAtCompletion: string;
+    trendCostAtCompletion: string | null;
+    elapsedPercent: string | null;
+    spentPercent: string | null;
+    forecastMargin: string | null;
+    overrun: string | null;
+  };
+  leakage: { kind: string; amount: string; detail: string }[];
+  warnings: { category: CostCategory; usedPercent: string; over: boolean }[];
+  can: { manage: boolean; post: boolean };
+}
+
+export interface Person {
+  id: string;
+  name: string;
+  lastRates: { costRate: string; billRate: string | null } | null;
+}

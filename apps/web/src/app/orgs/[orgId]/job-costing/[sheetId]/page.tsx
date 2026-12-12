@@ -52,6 +52,11 @@ export default function CostSheetPage() {
           s ? `${s.project.code} ${s.project.name}: cost sheet` : "Cost sheet"
         }
         description="The budget by cost category against the costs posted to the project, the revenue and margin, and what is over budget. Costs reach the sheet from any posting tagged with the project: bills, expense claims, payroll, journals and stock issued to it."
+        actions={
+          <Link href={`/orgs/${orgId}/job-costing/${sheetId}/finance`}>
+            <Button variant="secondary">Time and billing</Button>
+          </Link>
+        }
       />
       <ErrorAlert title="Could not load the cost sheet" error={q.error} />
       {s ? (

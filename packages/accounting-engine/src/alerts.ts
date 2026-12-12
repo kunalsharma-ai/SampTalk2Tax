@@ -58,6 +58,7 @@ export const ALERT_RULE_KEYS = [
   'UNUSUAL_BANK_ACTIVITY',
   'UNUSUAL_EXPENSE',
   'CONTRACT_RENEWAL',
+  'PROJECT_BUDGET',
 ] as const;
 export type AlertRuleKey = (typeof ALERT_RULE_KEYS)[number];
 
@@ -172,6 +173,13 @@ export const ALERT_RULES: readonly AlertRuleDef[] = Object.freeze([
     name: 'Vendor contract renewal',
     description: 'A vendor contract ends within the set number of days with no renewal and no decision not to renew, or has ended in the last 90 days without one, so bills are no longer checked against agreed prices. Critical once it has ended. Clears once it is renewed or not renewing is recorded.',
     params: [p('days', 'Warn from', 'days', '7', '180', '60')],
+  },
+  {
+    key: 'PROJECT_BUDGET',
+    area: 'PERFORMANCE',
+    name: 'Project near or over budget',
+    description: 'A cost category on an open job or project cost sheet has used at least the set share of its budget. Critical once the category is over budget. Clears once the budget is revised or the sheet is closed.',
+    params: [p('threshold', 'Warn at', 'percent', '50', '100', '90')],
   },
 ] satisfies AlertRuleDef[]);
 

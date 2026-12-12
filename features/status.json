@@ -12389,6 +12389,167 @@
         "docs/JOB_COSTING.md"
       ],
       "notes": "Contract costing: revenue by stage of completion (cost to date / estimated total cost) posted against billing through contract asset and contract liability accounts, tagged with the project; expected loss flagged. Needs accountant review (Ind AS 115 input method)."
+    },
+    "PROJ-002": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Project budgets by cost category on the job cost sheet (INV-019), revisable while open."
+    },
+    "PROJ-003": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Project revenue: income lines tagged with the project, shown on the cost sheet with margin."
+    },
+    "PROJ-004": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Project expenses: bill, expense claim, payroll and journal lines tagged with the project reach the cost sheet by category."
+    },
+    "PROJ-007": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Billable time invoiced as a draft sales invoice to the project's customer, lines tagged with the project; void or delete frees the time."
+    },
+    "PROJ-008": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Milestones Planned -> Reached -> Invoiced; reached milestone invoiced as draft sales invoice."
+    },
+    "PROJ-009": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Time entries per person and date with hours, cost rate, bill rate, billable flag."
+    },
+    "PROJ-010": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Resource costs: recorded hours at cost rate posted as labour (Dr labour tagged with project, Cr chosen account)."
+    },
+    "PROJ-013": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Estimated profitability: expected revenue vs cost at completion (cost to date + remaining budget)."
+    },
+    "PROJ-014": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Actual profitability: revenue, cost to date and margin on the cost sheet from posted lines."
+    },
+    "PROJ-015": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Cost overruns: categories over budget flagged on the cost sheet and in budget warnings."
+    },
+    "PROJ-016": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Revenue leakage: billable time not invoiced, reached milestones not billed, overdue milestones."
+    },
+    "PROJ-017": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md",
+        "packages/accounting-engine/src/alerts.ts",
+        "apps/api/test/alerts.e2e.test.ts"
+      ],
+      "notes": "Alert rule PROJECT_BUDGET at a percent of a category's budget (default 90), critical when over."
+    },
+    "PROJ-018": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Forecast at completion, including cost at the current pace when the project has dates."
     }
   }
 }

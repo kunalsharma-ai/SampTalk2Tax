@@ -49,6 +49,18 @@ export interface JobCostSheetDoc {
     createdById: string;
     createdAt: Date;
   }[];
+  /** PROJ-008: billing milestones (missing on sheets made before them = none). */
+  milestones?: {
+    id: string;
+    name: string;
+    amount: string;
+    dueDate: Date | null;
+    status: "PLANNED" | "REACHED" | "INVOICED";
+    reachedOn: Date | null;
+    documentId: string | null;
+  }[];
+  /** PROJ-013: revenue expected in all when it is not a contract value or milestones. */
+  expectedRevenue?: string | null;
   status: "OPEN" | "CLOSED";
   note: string | null;
   createdById: string;

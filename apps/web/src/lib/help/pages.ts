@@ -590,6 +590,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Revise the budget as the work changes and close the sheet when the work is done. For a service, record the units delivered. For a contract, revise the estimated total cost and press Recognise revenue: the difference between revenue earned and revenue posted goes to the contract asset (earned, not billed) or the contract liability (billed, not earned).',
     where: 'Accounting, under Job and project costing. An expense account counts as materials (cost of sales), labour (payroll) or overhead (anything else) unless the sheet says otherwise. Stage of completion is cost incurred against the estimated total cost; an expected loss is flagged at once. Written from general accounting practice (Ind AS 115); have an accountant confirm the treatment.',
   },
+  'job-costing/[id]/finance': {
+    what: 'Time and billing for one project: hours recorded and their labour cost, billing milestones, invoices to the customer, the forecast at completion and revenue that is slipping through.',
+    how: 'Record time against the project with what the hour costs and, when billable, the rate it bills at. Post labour cost to move the cost of recorded hours onto the project, and invoice billable time or a reached milestone to the project\'s customer as a draft invoice. Set the expected revenue to see the margin forecast at completion.',
+    where: 'Accounting, from a cost sheet under Job and project costing. Recording time needs budgets manage; posting labour cost needs journals post (Dr the labour account tagged with the project, Cr the account the cost moves from); invoicing needs sales manage. Voiding or deleting a draft invoice frees its time or milestone to bill again.',
+  },
   'inventory/landed-costs': {
     what: 'Freight, customs duty, insurance and handling added to the cost of the stock they brought in, spread over the receipts they relate to.',
     how: 'Enter what the cost is, the amount and where it was paid from or is owed, tick the receipts it relates to and choose to spread it by value or by quantity. Each item\'s stock still on hand takes its share, so its average cost rises; the share of goods already sold goes to cost of sales.',
