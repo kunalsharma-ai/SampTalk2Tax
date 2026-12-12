@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 171 |
+| Not started | 168 |
 | Designed | 0 |
 | Implementing | 38 |
 | Implemented | 24 |
-| Tested | 1068 |
+| Tested | 1071 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -32,7 +32,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Payroll and workforce finance | M3 | 34 | 3 | 31 |
 | Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
-| Treasury management | M6 | 28 | 21 | 7 |
+| Treasury management | M6 | 28 | 18 | 10 |
 | Financial planning and analysis | M4 | 35 | 1 | 34 |
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
@@ -4391,6 +4391,49 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/treasury/page.tsx
   - apps/web/e2e/loans-flow.test.mjs
   - docs/LOANS_AND_TREASURY.md
+
+### TRS-018 — Financing scenarios
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Financing options compared: installment, interest and fees, effective annual rate including fees, and debt service coverage and debt to EBITDA once taken.
+- Evidence:
+  - packages/accounting-engine/src/debt-analysis.ts
+  - packages/accounting-engine/test/debt-analysis.test.ts
+  - apps/api/src/treasury-debt/treasury-debt.service.ts
+  - apps/api/test/treasury-debt.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/debt/page.tsx
+  - apps/web/e2e/debt-covenants-flow.test.mjs
+  - docs/TREASURY_DEBT.md
+
+### TRS-019 — Debt covenant tracking
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Loan covenants (debt to equity, debt to EBITDA, debt service coverage, interest cover, current ratio, minimum net worth or cash) tested against the books with headroom, a warning band and the next test date; recorded tests kept for the lender; change and retire, audited. Lender definitions differ: needs professional review.
+- Evidence:
+  - packages/accounting-engine/src/debt-analysis.ts
+  - packages/accounting-engine/test/debt-analysis.test.ts
+  - apps/api/src/treasury-debt/treasury-debt.service.ts
+  - apps/api/test/treasury-debt.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/debt/page.tsx
+  - apps/web/e2e/debt-covenants-flow.test.mjs
+  - docs/TREASURY_DEBT.md
+  - apps/api/src/db/collections/debt-covenants.ts
+
+### TRS-024 — Debt refinancing scenario analysis
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Refinancing an active loan: remaining interest against a new schedule after prepayment charge and fees, net saving, installment change, break-even month and a refinance or keep recommendation.
+- Evidence:
+  - packages/accounting-engine/src/debt-analysis.ts
+  - packages/accounting-engine/test/debt-analysis.test.ts
+  - apps/api/src/treasury-debt/treasury-debt.service.ts
+  - apps/api/test/treasury-debt.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/debt/page.tsx
+  - apps/web/e2e/debt-covenants-flow.test.mjs
+  - docs/TREASURY_DEBT.md
 
 ### FPA-001 — Create a comprehensive FP&A platform
 
