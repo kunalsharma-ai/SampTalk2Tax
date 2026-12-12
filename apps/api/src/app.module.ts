@@ -143,6 +143,8 @@ import { GstService } from './gst/gst.service';
 import { GstReconciliationService } from './gst/gst-reconciliation.service';
 import { TaxForecastController } from './tax-forecast/tax-forecast.controller';
 import { TreasuryDebtController } from './treasury-debt/treasury-debt.controller';
+import { TreasuryBanksController } from './treasury-banks/treasury-banks.controller';
+import { TreasuryBanksService } from './treasury-banks/treasury-banks.service';
 import { TreasuryDebtService } from './treasury-debt/treasury-debt.service';
 import { TreasuryLiquidityController } from './treasury-liquidity/treasury-liquidity.controller';
 import { TreasuryLiquidityService } from './treasury-liquidity/treasury-liquidity.service';
@@ -605,6 +607,7 @@ export class AppModule {
         GstPaymentsController,
         TaxForecastController,
         TreasuryDebtController,
+        TreasuryBanksController,
         TreasuryLiquidityController,
         InvoiceRequirementsController,
         CrossBorderController,
@@ -872,6 +875,7 @@ export class AppModule {
         GstReconciliationService,
         TaxForecastService,
         TreasuryDebtService,
+        TreasuryBanksService,
         TreasuryLiquidityService,
         InvoiceRequirementsService,
         CrossBorderService,

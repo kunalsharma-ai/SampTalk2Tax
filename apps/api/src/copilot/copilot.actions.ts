@@ -21,10 +21,11 @@ export const ACTION_KINDS = ['CREATE_TASK', 'ACKNOWLEDGE_ALERT', 'DISMISS_ALERT'
 export type ActionKind = (typeof ACTION_KINDS)[number];
 
 /**
- * AP-036: the assistant may prepare payments, never authorise or execute them. None of these may
- * ever become an action kind; the check below stops the server starting if one is added.
+ * AP-036: the assistant may prepare payments, never authorise or execute them. TRS-028: nor may it
+ * place or break deposits, borrow, repay, draw on a facility, invest or buy currency. None of these
+ * may ever become an action kind; the check below stops the server starting if one is added.
  */
-export const NEVER_ASSISTANT_ACTIONS = ['APPROVE_PAYMENT_BATCH', 'DOWNLOAD_PAYMENT_FILE', 'RECORD_PAYMENT', 'MARK_BATCH_PAID', 'TRANSFER_FUNDS', 'VERIFY_BANK_DETAILS', 'EDIT_BANK_DETAILS'] as const;
+export const NEVER_ASSISTANT_ACTIONS = ['APPROVE_PAYMENT_BATCH', 'DOWNLOAD_PAYMENT_FILE', 'RECORD_PAYMENT', 'MARK_BATCH_PAID', 'TRANSFER_FUNDS', 'VERIFY_BANK_DETAILS', 'EDIT_BANK_DETAILS', 'PLACE_DEPOSIT', 'BREAK_DEPOSIT', 'TAKE_LOAN', 'REPAY_LOAN', 'DRAW_FACILITY', 'INVEST_FUNDS', 'BUY_CURRENCY'] as const;
 for (const k of ACTION_KINDS) if ((NEVER_ASSISTANT_ACTIONS as readonly string[]).includes(k)) throw new Error(`${k} moves or authorises money and can never be an assistant action`);
 
 /** At most this many bills in one batch the assistant prepares. */

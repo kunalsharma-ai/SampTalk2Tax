@@ -530,6 +530,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Add each covenant from the facility letter and record a test at each test date. The facility letter\'s own definition wins where it differs. Nothing here borrows or repays: use Loans for that.',
     where: 'Banking. It reads posted journals (12 months of profit, balances today) and loans.',
   },
+  'treasury/banks': {
+    what: 'Bank relationships: each bank with its relationship manager, the accounts and loans held there, its facilities (overdraft, cash credit, term loan, letters of credit, guarantees, cards) with how much is used and available, renewal dates and yearly fees; and treasury risk: cash concentration, facility headroom, renewals, covenants, debt falling due and currency position, each rated low, medium or high.',
+    how: 'Add each bank and link its ledger accounts and loans: overdraft and cash-credit use then follows the overdrawn balance, and term-loan use the loan balance. Renew facilities before the date. Monitoring only: nothing here draws on a facility or moves money.',
+    where: 'Banking. It reads bank account balances, loans, covenants and foreign-currency balances.',
+  },
   treasury: {
     what: 'Cash across all bank accounts, money coming in and going out soon, and loan repayments due.',
     how: 'Check today\'s cash, the next 30 days of receipts and payments, and any account running low.',

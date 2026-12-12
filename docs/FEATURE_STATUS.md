@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 154 |
+| Not started | 151 |
 | Designed | 0 |
 | Implementing | 37 |
 | Implemented | 24 |
-| Tested | 1086 |
+| Tested | 1089 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -32,7 +32,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Payroll and workforce finance | M3 | 34 | 0 | 34 |
 | Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
-| Treasury management | M6 | 28 | 8 | 20 |
+| Treasury management | M6 | 28 | 5 | 23 |
 | Financial planning and analysis | M4 | 35 | 0 | 35 |
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
@@ -4503,6 +4503,21 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/loans-flow.test.mjs
   - docs/LOANS_AND_TREASURY.md
 
+### TRS-017 — Bank relationship management
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Banks with relationship manager, linked ledger accounts and loans, facilities (overdraft and cash credit use from overdrawn balances, term loans from loan balances, others entered), renewals, fees and flags; audited. No bank account numbers stored.
+- Evidence:
+  - packages/accounting-engine/src/bank-relationships.ts
+  - packages/accounting-engine/test/bank-relationships.test.ts
+  - apps/api/src/treasury-banks/treasury-banks.service.ts
+  - apps/api/test/treasury-banks.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/banks/page.tsx
+  - apps/web/e2e/bank-relationships-flow.test.mjs
+  - docs/BANK_RELATIONSHIPS.md
+  - apps/api/src/db/collections/bank-relationships.ts
+
 ### TRS-018 — Financing scenarios
 
 - Module: Treasury management
@@ -4614,6 +4629,31 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
   - apps/web/e2e/liquidity-flow.test.mjs
   - docs/TREASURY_LIQUIDITY.md
+
+### TRS-027 — Treasury risk monitoring
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Treasury risk monitoring: cash concentration, facility headroom, renewals, covenants, debt falling due against cash and currency position, each rated low/medium/high with the worst overall. Thresholds need professional review.
+- Evidence:
+  - packages/accounting-engine/src/bank-relationships.ts
+  - packages/accounting-engine/test/bank-relationships.test.ts
+  - apps/api/src/treasury-banks/treasury-banks.service.ts
+  - apps/api/test/treasury-banks.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/banks/page.tsx
+  - apps/web/e2e/bank-relationships-flow.test.mjs
+  - docs/BANK_RELATIONSHIPS.md
+
+### TRS-028 — Do not execute investments, borrowing or fund transfers without explicit authorization and applicable regulatory safeguards
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Treasury pages only suggest or record. The assistant can never transfer funds, place or break deposits, take or repay loans, draw on facilities, invest or buy currency: the server refuses to start if such an action kind is added.
+- Evidence:
+  - apps/api/src/copilot/copilot.actions.ts
+  - apps/api/test/treasury-banks.e2e.test.ts
+  - apps/api/test/ai-payment-guard.e2e.test.ts
+  - docs/BANK_RELATIONSHIPS.md
 
 ### FPA-001 — Create a comprehensive FP&A platform
 
