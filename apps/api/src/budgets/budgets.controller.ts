@@ -1,6 +1,8 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Put, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseUUIDPipe, Patch, Post, Put, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiBody, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
+import { spreadQuarters } from '@talk2tax/accounting-engine';
+import { DomainError } from '../common/errors';
 import { AuthUser, CurrentOrg, CurrentUser, OrgContext, RequirePermission } from '../auth/decorators';
 import { isoDate, openApi, ZodPipe } from '../common/zod';
 import { BudgetsService } from './budgets.service';
@@ -17,7 +19,12 @@ const RenameBody = z.object({ name, note }).strict();
 const LinesBody = z
   .object({
     lines: z
-      .array(z.object({ accountId: z.uuid(), amounts: z.array(z.string().max(40)).length(12).nullable() }).strict())
+      .array(
+        z
+          .object({ accountId: z.uuid(), amounts: z.array(z.string().max(40)).length(12).nullable().optional(), quarters: z.array(z.string().max(40)).length(4).optional() })
+          .strict()
+          .refine((l) => (l.amounts === undefined) !== (l.quarters === undefined), 'Give either twelve monthly amounts or four quarterly amounts'),
+      )
       .min(1)
       .max(500),
   })
@@ -65,7 +72,16 @@ export class BudgetsController {
   @RequirePermission('budgets.manage')
   @ApiBody({ schema: openApi(LinesBody) })
   lines(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Body(new ZodPipe(LinesBody)) body: z.infer<typeof LinesBody>) {
-    return this.budgets.saveLines(org.id, user, id, body);
+    // Quarterly entry (FPA-003): each quarter spread over its three months.
+    const lines = body.lines.map((l) => {
+      if (!l.quarters) return { accountId: l.accountId, amounts: l.amounts ?? null };
+      try {
+        return { accountId: l.accountId, amounts: spreadQuarters(l.quarters.map((q) => q.trim().replace(/,/g, ''))) };
+      } catch {
+        throw new DomainError('INVALID_BUDGET', 'Quarterly amounts must be numbers such as 300000 or 300000.50', HttpStatus.UNPROCESSABLE_ENTITY);
+      }
+    });
+    return this.budgets.saveLines(org.id, user, id, { lines });
   }
 
   @Delete(':id')

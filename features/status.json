@@ -14121,6 +14121,17 @@
         "docs/DOCUMENT_VAULT.md"
       ],
       "notes": "Invoice matching is bill-to-PO matching (purchases) and contract matching (sales); vault keeps invoice numbers and totals."
+    },
+    "FPA-003": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/budgets.ts",
+        "packages/accounting-engine/test/budgets.test.ts",
+        "apps/api/test/budgets.e2e.test.ts",
+        "apps/web/e2e/budgets-flow.test.mjs",
+        "docs/BUDGETS.md"
+      ],
+      "notes": "Budget lines can be entered by fiscal quarter (dialog and API quarters[]), each spread over its three months to the paisa; variance by quarter already existed."
     }
   }
 }

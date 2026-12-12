@@ -60,6 +60,21 @@ export function spreadEvenly(total: string | Dec, scale = 2): string[] {
   return spreadByWeights(total, Array.from({ length: BUDGET_PERIODS }, () => '1'), scale);
 }
 
+/**
+ * Quarterly budgets (FPA-003): four quarter amounts (fiscal quarters) spread over their three
+ * months each as evenly as the currency allows, any remainder to the earliest month.
+ */
+export function spreadQuarters(quarters: readonly (string | Dec)[], scale = 2): string[] {
+  if (quarters.length !== 4) throw new BudgetError('Give four quarterly amounts');
+  return quarters.flatMap((q) => spreadByWeights(q, ['1', '1', '1'], scale));
+}
+
+/** The four quarter totals of twelve monthly amounts. */
+export function quarterTotals(amounts: readonly (string | Dec)[], scale = 2): string[] {
+  if (amounts.length !== BUDGET_PERIODS) throw new BudgetError(`Expected ${BUDGET_PERIODS} months, got ${amounts.length}`);
+  return [0, 1, 2, 3].map((q) => sum(amounts.slice(q * 3, q * 3 + 3).map((a) => dec(a))).toFixed(scale)); // not money
+}
+
 /** Last year's monthly actuals changed by `changePercent` (for example "10" or "-5"), each month rounded half-even. */
 export function fromPriorYear(prior: readonly (string | Dec)[], changePercent: string, scale = 2): string[] {
   if (prior.length !== BUDGET_PERIODS) throw new BudgetError(`Expected ${BUDGET_PERIODS} months, got ${prior.length}`);
