@@ -10,6 +10,7 @@ import {
   unpaidRemittances,
   type CheckEmployee,
   type CheckSlip,
+  type PayrollAnalysisRun,
 } from "../src/payroll-controls";
 
 describe("payroll cost allocation (PAY-020)", () => {
@@ -96,7 +97,7 @@ describe("payroll cost allocation (PAY-020)", () => {
 
 describe("payroll analysis (PAY-021, PAY-022)", () => {
   it("shares cost and people by department and by project, per month", () => {
-    const runs = [
+    const runs: PayrollAnalysisRun[] = [
       {
         period: "2026-04",
         slips: [
