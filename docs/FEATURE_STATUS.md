@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 209 |
+| Not started | 207 |
 | Designed | 0 |
 | Implementing | 38 |
 | Implemented | 24 |
-| Tested | 1030 |
+| Tested | 1032 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -32,7 +32,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Payroll and workforce finance | M3 | 34 | 20 | 14 |
 | Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
-| Treasury management | M6 | 28 | 21 | 7 |
+| Treasury management | M6 | 28 | 19 | 9 |
 | Financial planning and analysis | M4 | 35 | 22 | 13 |
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
@@ -4085,6 +4085,35 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - docs/LOANS_AND_TREASURY.md
   - apps/api/test/treasury-currencies.e2e.test.ts
   - apps/web/e2e/treasury-currencies-flow.test.mjs
+
+### TRS-007 — Cash pooling analysis
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Group treasury: each group company's bank and cash against the balance it keeps, group cash in the group currency, same-currency sweeps from surplus to shortfall, and the interest a year they would save. Suggestions only; never moves money.
+- Evidence:
+  - packages/accounting-engine/src/group-treasury.ts
+  - packages/accounting-engine/test/group-treasury.test.ts
+  - apps/api/src/group-treasury/group-treasury.service.ts
+  - apps/api/test/group-treasury.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/consolidation/[groupId]/treasury/page.tsx
+  - apps/web/e2e/group-treasury-flow.test.mjs
+  - docs/GROUP_TREASURY.md
+
+### TRS-008 — Intercompany funding
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Intercompany loans between group companies: advances, interest worked out to the day and repayments posted in both companies at once, eliminated exactly in the consolidation, latest event reversible, overdue and interest flags. Same currency only.
+- Evidence:
+  - packages/accounting-engine/src/group-treasury.ts
+  - packages/accounting-engine/test/group-treasury.test.ts
+  - apps/api/src/group-treasury/group-treasury.service.ts
+  - apps/api/test/group-treasury.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/consolidation/[groupId]/treasury/page.tsx
+  - apps/web/e2e/group-treasury-flow.test.mjs
+  - docs/GROUP_TREASURY.md
+  - apps/api/src/consolidation/consolidation.service.ts
 
 ### TRS-009 — Debt management
 
