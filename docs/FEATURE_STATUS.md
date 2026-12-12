@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 206 |
+| Not started | 169 |
 | Designed | 0 |
 | Implementing | 38 |
 | Implemented | 24 |
-| Tested | 1033 |
+| Tested | 1070 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -29,11 +29,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Accounts payable | M2 | 36 | 0 | 36 |
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
-| Payroll and workforce finance | M3 | 34 | 20 | 14 |
+| Payroll and workforce finance | M3 | 34 | 4 | 30 |
 | Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
 | Treasury management | M6 | 28 | 18 | 10 |
-| Financial planning and analysis | M4 | 35 | 22 | 13 |
+| Financial planning and analysis | M4 | 35 | 1 | 34 |
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
@@ -3248,6 +3248,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/payroll-bonus-flow.test.mjs
   - apps/web/e2e/payroll-flow.test.mjs
 
+### PAY-008 — Commissions
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Commissions per employee and month (amount, or base x rate) added to the payslip as one-off earnings.
+- Evidence:
+  - packages/accounting-engine/src/payroll-inputs.ts
+  - packages/accounting-engine/test/payroll-inputs.test.ts
+  - apps/api/src/payroll/payroll-inputs.service.ts
+  - apps/api/test/payroll-inputs.e2e.test.ts
+  - apps/web/e2e/payroll-inputs-flow.test.mjs
+  - docs/PAYROLL_INPUTS.md
+
 ### PAY-009 — Reimbursements
 
 - Module: Payroll and workforce finance
@@ -3255,6 +3268,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Notes: Expense reimbursements only; no payroll.
 - Evidence:
   - apps/api/test/expenses.e2e.test.ts
+
+### PAY-010 — Overtime
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Overtime hours at a configurable multiple of the ordinary hourly rate (wages / days x hours), added to the payslip.
+- Evidence:
+  - packages/accounting-engine/src/payroll-inputs.ts
+  - packages/accounting-engine/test/payroll-inputs.test.ts
+  - apps/api/src/payroll/payroll-inputs.service.ts
+  - apps/api/test/payroll-inputs.e2e.test.ts
+  - apps/web/e2e/payroll-inputs-flow.test.mjs
+  - docs/PAYROLL_INPUTS.md
 
 ### PAY-011 — Leave-related adjustments
 
@@ -3267,6 +3293,45 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/payroll-leave-flow.test.mjs
   - packages/tax-engine/test/payroll.test.ts
   - apps/web/e2e/payroll-flow.test.mjs
+
+### PAY-012 — Attendance integration
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Attendance CSV import: unpaid absence counts as loss of pay; overtime hours become overtime pay; draft payslips recalculated.
+- Evidence:
+  - packages/accounting-engine/src/payroll-inputs.ts
+  - packages/accounting-engine/test/payroll-inputs.test.ts
+  - apps/api/src/payroll/payroll-inputs.service.ts
+  - apps/api/test/payroll-inputs.e2e.test.ts
+  - apps/web/e2e/payroll-inputs-flow.test.mjs
+  - docs/PAYROLL_INPUTS.md
+
+### PAY-013 — Employee advances
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Salary advances paid from the bank and recovered from net pay by pay runs (oldest first, within net pay), or repaid directly. Perquisite tax on cheap loans not worked out: needs tax review.
+- Evidence:
+  - packages/accounting-engine/src/employee-loans.ts
+  - packages/accounting-engine/test/employee-loans.test.ts
+  - apps/api/src/payroll/employee-loans.service.ts
+  - apps/api/test/employee-loans.e2e.test.ts
+  - apps/web/e2e/employee-loans-flow.test.mjs
+  - docs/EMPLOYEE_LOANS.md
+
+### PAY-014 — Loans
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Employee loans with a monthly recovery schedule, recovered through payroll; voiding a run reverses its recoveries.
+- Evidence:
+  - packages/accounting-engine/src/employee-loans.ts
+  - packages/accounting-engine/test/employee-loans.test.ts
+  - apps/api/src/payroll/employee-loans.service.ts
+  - apps/api/test/employee-loans.e2e.test.ts
+  - apps/web/e2e/employee-loans-flow.test.mjs
+  - docs/EMPLOYEE_LOANS.md
 
 ### PAY-016 — Payroll journals
 
@@ -3300,6 +3365,81 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/payroll-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/payroll/runs/[runId]/payslips/[employeeId]
 
+### PAY-019 — Payroll approvals
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Pay run approval before posting when the policy requires it; approver must not have prepared or changed the run; approval tied to a fingerprint of the payslips.
+- Evidence:
+  - packages/accounting-engine/src/payroll-controls.ts
+  - packages/accounting-engine/test/payroll-controls.test.ts
+  - apps/api/src/payroll/payroll-controls.service.ts
+  - apps/api/test/payroll-controls.e2e.test.ts
+  - apps/web/e2e/payroll-controls-flow.test.mjs
+  - docs/PAYROLL_CONTROLS.md
+
+### PAY-020 — Payroll cost allocation
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Employee cost split across departments and projects; posting splits the salary and employer-contribution debits with departmentId/projectId on journal lines.
+- Evidence:
+  - packages/accounting-engine/src/payroll-controls.ts
+  - packages/accounting-engine/test/payroll-controls.test.ts
+  - apps/api/src/payroll/payroll-controls.service.ts
+  - apps/api/test/payroll-controls.e2e.test.ts
+  - apps/web/e2e/payroll-controls-flow.test.mjs
+  - docs/PAYROLL_CONTROLS.md
+
+### PAY-021 — Departmental payroll analysis
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Payroll cost by department and month from posted runs, using the allocation each run was posted with.
+- Evidence:
+  - packages/accounting-engine/src/payroll-controls.ts
+  - packages/accounting-engine/test/payroll-controls.test.ts
+  - apps/api/src/payroll/payroll-controls.service.ts
+  - apps/api/test/payroll-controls.e2e.test.ts
+  - apps/web/e2e/payroll-controls-flow.test.mjs
+  - docs/PAYROLL_CONTROLS.md
+
+### PAY-022 — Project-level labor costs
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Payroll cost by project and month (labour on projects); job costing time entries cover project time.
+- Evidence:
+  - packages/accounting-engine/src/payroll-controls.ts
+  - packages/accounting-engine/test/payroll-controls.test.ts
+  - apps/api/src/payroll/payroll-controls.service.ts
+  - apps/api/test/payroll-controls.e2e.test.ts
+  - apps/web/e2e/payroll-controls-flow.test.mjs
+  - docs/PAYROLL_CONTROLS.md
+
+### PAY-023 — Contractor payments
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Contractors are paid through bills with TDS for contractors (393(1)-6(i)) and the withholding register; not through payroll.
+- Evidence:
+  - packages/tax-engine/src/india/withholding.ts
+  - packages/tax-engine/test/withholding.test.ts
+  - apps/api/test/withholding.e2e.test.ts
+  - apps/web/e2e/withholding-flow.test.mjs
+
+### PAY-024 — Payroll reporting
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Payroll reporting is the payroll report (RPT-010), plus department and project analysis (PAY-021/022).
+- Evidence:
+  - packages/accounting-engine/src/payroll-report.ts
+  - packages/accounting-engine/test/payroll-report.test.ts
+  - apps/api/test/payroll-report.e2e.test.ts
+  - apps/web/e2e/payroll-report-flow.test.mjs
+  - docs/PAYROLL_REPORTS.md
+
 ### PAY-025 — For India, design configurable statutory components covering applicable PF, ESI, professional tax, TDS and other payroll obligations
 
 - Module: Payroll and workforce finance
@@ -3316,6 +3456,70 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Notes: Every rate is cited to its source in the engine and on the settings page, but the rules have not been reviewed by a payroll professional; that review is required before real use.
 - Evidence:
   - docs/PAYROLL_INDIA.md
+
+### PAY-027 — Payroll anomaly detection
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Checks before posting against the last posted month: net pay changes over a threshold, new/missing people, TDS stopped, pay after leaving, large one-offs.
+- Evidence:
+  - packages/accounting-engine/src/payroll-controls.ts
+  - packages/accounting-engine/test/payroll-controls.test.ts
+  - apps/api/src/payroll/payroll-controls.service.ts
+  - apps/api/test/payroll-controls.e2e.test.ts
+  - apps/web/e2e/payroll-controls-flow.test.mjs
+  - docs/PAYROLL_CONTROLS.md
+
+### PAY-029 — Overtime prediction
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Overtime prediction per employee from posted months (recent average moved by half the trend), costed at the latest rate.
+- Evidence:
+  - packages/accounting-engine/src/payroll-inputs.ts
+  - packages/accounting-engine/test/payroll-inputs.test.ts
+  - apps/api/src/payroll/payroll-inputs.service.ts
+  - apps/api/test/payroll-inputs.e2e.test.ts
+  - apps/web/e2e/payroll-inputs-flow.test.mjs
+  - docs/PAYROLL_INPUTS.md
+
+### PAY-031 — Duplicate payment detection
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Duplicate payment checks: shared bank account or PAN, an employee in two runs for the same month.
+- Evidence:
+  - packages/accounting-engine/src/payroll-controls.ts
+  - packages/accounting-engine/test/payroll-controls.test.ts
+  - apps/api/src/payroll/payroll-controls.service.ts
+  - apps/api/test/payroll-controls.e2e.test.ts
+  - apps/web/e2e/payroll-controls-flow.test.mjs
+  - docs/PAYROLL_CONTROLS.md
+
+### PAY-032 — Payroll compliance alerts
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Payroll compliance: PF/ESI/TDS from posted runs not yet paid with due dates and overdue state; employee records missing PAN/UAN/ESI/salary account.
+- Evidence:
+  - packages/accounting-engine/src/payroll-controls.ts
+  - packages/accounting-engine/test/payroll-controls.test.ts
+  - apps/api/src/payroll/payroll-controls.service.ts
+  - apps/api/test/payroll-controls.e2e.test.ts
+  - apps/web/e2e/payroll-controls-flow.test.mjs
+  - docs/PAYROLL_CONTROLS.md
+
+### PAY-033 — Employee reimbursement fraud indicators
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Employee reimbursement fraud indicators are the expense risk checks (EXP-024) and same-receipt detection (EXP-018).
+- Evidence:
+  - packages/accounting-engine/src/expense-risk.ts
+  - packages/accounting-engine/test/expense-risk.test.ts
+  - apps/api/test/expense-risk.e2e.test.ts
+  - apps/web/e2e/expense-risk-flow.test.mjs
+  - docs/EXPENSE_RISK.md
 
 ### PROC-001 — Purchase requisitions
 
@@ -4218,6 +4422,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/debt-covenants-flow.test.mjs
   - docs/TREASURY_DEBT.md
 
+### FPA-001 — Create a comprehensive FP&A platform
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: FP&A: budgets, forecasts, cash-flow forecast, digital twin and three-statement financial models with versions, sensitivity and unit economics. See docs/FINANCIAL_MODEL.md.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
+
 ### FPA-002 — Annual budgets
 
 - Module: Financial planning and analysis
@@ -4244,6 +4462,48 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/budgets-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/planning/budgets/[budgetId]
 
+### FPA-005 — Rolling forecasts
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Rolling forecast: roll a model forward to start this month from current balances as a new version.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
+
+### FPA-006 — Revenue forecasting
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Revenue projected from first-month revenue and monthly growth in the financial model.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
+
+### FPA-007 — Expense forecasting
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Expenses projected from named operating costs (yearly increases), payroll and depreciation.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
+
 ### FPA-008 — Cash-flow forecasting
 
 - Module: Financial planning and analysis
@@ -4256,6 +4516,72 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/cash-flow.e2e.test.ts
   - apps/web/e2e/cash-flow-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/planning/cash-flow
+
+### FPA-009 — Headcount planning
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Headcount plan in the model: role, count, cost per head, from/to month.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
+
+### FPA-010 — Department budgets
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Department budgets (EXP-014).
+- Evidence:
+  - packages/accounting-engine/src/department-budgets.ts
+  - packages/accounting-engine/test/department-budgets.test.ts
+  - apps/api/src/department-budgets
+  - apps/api/test/department-budgets.e2e.test.ts
+  - apps/web/e2e/department-budgets-flow.test.mjs
+
+### FPA-011 — Project budgets
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Project budgets through job cost sheets (INV-017..020, PROJ).
+- Evidence:
+  - packages/accounting-engine/src/job-costing.ts
+  - packages/accounting-engine/test/job-costing.test.ts
+  - apps/api/src/job-costing
+  - apps/api/test/job-costing.e2e.test.ts
+  - apps/web/e2e/job-costing-flow.test.mjs
+
+### FPA-012 — Capital expenditure planning
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Capital spending in the model, depreciated straight-line from the month bought.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
+
+### FPA-013 — Operating expenditure planning
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Operating costs planned per line with a yearly increase.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
 
 ### FPA-014 — Variance analysis
 
@@ -4270,6 +4596,90 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/budgets-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/planning/budget-vs-actual
 
+### FPA-015 — Scenario modeling
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Scenarios (base, upside, downside, other) per model version, compared side by side.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
+
+### FPA-016 — Driver-based planning
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Driver-based: every statement line derives from the assumptions.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
+
+### FPA-017 — Sensitivity analysis
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Sensitivity: each driver moved up and down by a step, ranked by swing in net income and ending cash.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
+
+### FPA-018 — Break-even analysis
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Break-even: first profitable month, cumulative break-even month and break-even revenue.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
+
+### FPA-019 — Profitability modeling
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Profitability modelled monthly (gross profit, EBITDA, net income) with break-even.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
+
+### FPA-020 — Unit economics
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Unit economics: contribution, payback, lifetime value to acquisition cost.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
+
 ### FPA-021 — Financial KPI management
 
 - Module: Financial planning and analysis
@@ -4282,6 +4692,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/kpis.e2e.test.ts
   - apps/web/e2e/kpis-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/reports/kpis
+
+### FPA-022 — Forecast version control
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Forecast version control: append-only model versions, compare any two.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
 
 ### FPA-023 — Budget approvals
 
@@ -4311,6 +4735,62 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/planning/cash-flow
   - apps/api/src/db/guards
   - apps/api/src/db/constraints/catalog.json
+
+### FPA-025 — Income statement
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Projected income statement per month, quarter and year.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
+
+### FPA-026 — Balance sheet
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Projected balance sheet; checked to balance every month.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
+
+### FPA-027 — Cash-flow statement
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Projected cash-flow statement (operating, investing, financing).
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
+
+### FPA-028 — Changes to financial assumptions must propagate consistently through all three statements
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Assumptions flow through all three statements; balance check every month (engine test).
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
 
 ### FPA-029 — 30-day forecasts
 
@@ -4376,6 +4856,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/cash-flow.e2e.test.ts
   - apps/web/e2e/cash-flow-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/planning/cash-flow
+
+### FPA-034 — Multi-year strategic forecasts
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Models of up to 60 months, rolled up by year.
+- Evidence:
+  - packages/accounting-engine/src/financial-model.ts
+  - packages/accounting-engine/test/financial-model.test.ts
+  - apps/api/src/financial-models/financial-models.service.ts
+  - apps/api/test/financial-models.e2e.test.ts
+  - apps/web/e2e/financial-models-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx
+  - docs/FINANCIAL_MODEL.md
 
 ### FPA-035 — Provide confidence intervals and model backtesting
 

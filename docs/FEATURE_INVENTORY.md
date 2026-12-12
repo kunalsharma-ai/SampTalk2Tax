@@ -311,32 +311,32 @@ Part 10 · M3 · priority P2 · depends on: GL, TAX, WFLOW
 | PAY-005 |  | capability | Earnings | Tested |
 | PAY-006 |  | capability | Deductions | Tested |
 | PAY-007 |  | capability | Bonuses | Tested |
-| PAY-008 |  | capability | Commissions | Not started |
+| PAY-008 |  | capability | Commissions | Tested |
 | PAY-009 |  | capability | Reimbursements | Implementing |
-| PAY-010 |  | capability | Overtime | Not started |
+| PAY-010 |  | capability | Overtime | Tested |
 | PAY-011 |  | capability | Leave-related adjustments | Tested |
-| PAY-012 |  | capability | Attendance integration | Not started |
-| PAY-013 |  | capability | Employee advances | Not started |
-| PAY-014 |  | capability | Loans | Not started |
+| PAY-012 |  | capability | Attendance integration | Tested |
+| PAY-013 |  | capability | Employee advances | Tested |
+| PAY-014 |  | capability | Loans | Tested |
 | PAY-015 |  | capability | Benefits accounting | Not started |
 | PAY-016 |  | capability | Payroll journals | Tested |
 | PAY-017 |  | capability | Salary payment preparation | Tested |
 | PAY-018 |  | capability | Payslips | Tested |
-| PAY-019 |  | capability | Payroll approvals | Not started |
-| PAY-020 |  | capability | Payroll cost allocation | Not started |
-| PAY-021 |  | capability | Departmental payroll analysis | Not started |
-| PAY-022 |  | capability | Project-level labor costs | Not started |
-| PAY-023 |  | capability | Contractor payments | Not started |
-| PAY-024 |  | capability | Payroll reporting | Not started |
+| PAY-019 |  | capability | Payroll approvals | Tested |
+| PAY-020 |  | capability | Payroll cost allocation | Tested |
+| PAY-021 |  | capability | Departmental payroll analysis | Tested |
+| PAY-022 |  | capability | Project-level labor costs | Tested |
+| PAY-023 |  | capability | Contractor payments | Tested |
+| PAY-024 |  | capability | Payroll reporting | Tested |
 | PAY-025 |  | rule | For India, design configurable statutory components covering applicable PF, ESI, professional tax, TDS and other payroll obligations | Implementing |
 | PAY-026 |  | rule | Country-specific payroll calculations must be activated only after appropriate regulatory validation | Implementing |
-| PAY-027 | Payroll AI | capability | Payroll anomaly detection | Not started |
+| PAY-027 | Payroll AI | capability | Payroll anomaly detection | Tested |
 | PAY-028 | Payroll AI | capability | Salary cost forecasting | Not started |
-| PAY-029 | Payroll AI | capability | Overtime prediction | Not started |
+| PAY-029 | Payroll AI | capability | Overtime prediction | Tested |
 | PAY-030 | Payroll AI | capability | Workforce cost optimization | Not started |
-| PAY-031 | Payroll AI | capability | Duplicate payment detection | Not started |
-| PAY-032 | Payroll AI | capability | Payroll compliance alerts | Not started |
-| PAY-033 | Payroll AI | capability | Employee reimbursement fraud indicators | Not started |
+| PAY-031 | Payroll AI | capability | Duplicate payment detection | Tested |
+| PAY-032 | Payroll AI | capability | Payroll compliance alerts | Tested |
+| PAY-033 | Payroll AI | capability | Employee reimbursement fraud indicators | Tested |
 | PAY-034 | Payroll AI | capability | Workforce budget simulations | Not started |
 
 ## Procurement and spend management
@@ -451,40 +451,40 @@ Part 14 · M4 · priority P2 · depends on: GL, RPT
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| FPA-001 |  | rule | Create a comprehensive FP&A platform | Not started |
+| FPA-001 |  | rule | Create a comprehensive FP&A platform | Tested |
 | FPA-002 |  | capability | Annual budgets | Tested |
 | FPA-003 |  | capability | Quarterly budgets | Not started |
 | FPA-004 |  | capability | Monthly budgets | Tested |
-| FPA-005 |  | capability | Rolling forecasts | Not started |
-| FPA-006 |  | capability | Revenue forecasting | Not started |
-| FPA-007 |  | capability | Expense forecasting | Not started |
+| FPA-005 |  | capability | Rolling forecasts | Tested |
+| FPA-006 |  | capability | Revenue forecasting | Tested |
+| FPA-007 |  | capability | Expense forecasting | Tested |
 | FPA-008 |  | capability | Cash-flow forecasting | Tested |
-| FPA-009 |  | capability | Headcount planning | Not started |
-| FPA-010 |  | capability | Department budgets | Not started |
-| FPA-011 |  | capability | Project budgets | Not started |
-| FPA-012 |  | capability | Capital expenditure planning | Not started |
-| FPA-013 |  | capability | Operating expenditure planning | Not started |
+| FPA-009 |  | capability | Headcount planning | Tested |
+| FPA-010 |  | capability | Department budgets | Tested |
+| FPA-011 |  | capability | Project budgets | Tested |
+| FPA-012 |  | capability | Capital expenditure planning | Tested |
+| FPA-013 |  | capability | Operating expenditure planning | Tested |
 | FPA-014 |  | capability | Variance analysis | Tested |
-| FPA-015 |  | capability | Scenario modeling | Not started |
-| FPA-016 |  | capability | Driver-based planning | Not started |
-| FPA-017 |  | capability | Sensitivity analysis | Not started |
-| FPA-018 |  | capability | Break-even analysis | Not started |
-| FPA-019 |  | capability | Profitability modeling | Not started |
-| FPA-020 |  | capability | Unit economics | Not started |
+| FPA-015 |  | capability | Scenario modeling | Tested |
+| FPA-016 |  | capability | Driver-based planning | Tested |
+| FPA-017 |  | capability | Sensitivity analysis | Tested |
+| FPA-018 |  | capability | Break-even analysis | Tested |
+| FPA-019 |  | capability | Profitability modeling | Tested |
+| FPA-020 |  | capability | Unit economics | Tested |
 | FPA-021 |  | capability | Financial KPI management | Tested |
-| FPA-022 |  | capability | Forecast version control | Not started |
+| FPA-022 |  | capability | Forecast version control | Tested |
 | FPA-023 |  | capability | Budget approvals | Tested |
 | FPA-024 |  | capability | Forecast accuracy monitoring | Tested |
-| FPA-025 | Three-Statement Financial Modeling | capability | Income statement | Not started |
-| FPA-026 | Three-Statement Financial Modeling | capability | Balance sheet | Not started |
-| FPA-027 | Three-Statement Financial Modeling | capability | Cash-flow statement | Not started |
-| FPA-028 | Three-Statement Financial Modeling | rule | Changes to financial assumptions must propagate consistently through all three statements | Not started |
+| FPA-025 | Three-Statement Financial Modeling | capability | Income statement | Tested |
+| FPA-026 | Three-Statement Financial Modeling | capability | Balance sheet | Tested |
+| FPA-027 | Three-Statement Financial Modeling | capability | Cash-flow statement | Tested |
+| FPA-028 | Three-Statement Financial Modeling | rule | Changes to financial assumptions must propagate consistently through all three statements | Tested |
 | FPA-029 | Advanced Forecasting | capability | 30-day forecasts | Tested |
 | FPA-030 | Advanced Forecasting | capability | 60-day forecasts | Tested |
 | FPA-031 | Advanced Forecasting | capability | 90-day forecasts | Tested |
 | FPA-032 | Advanced Forecasting | capability | 180-day forecasts | Tested |
 | FPA-033 | Advanced Forecasting | capability | 365-day forecasts | Tested |
-| FPA-034 | Advanced Forecasting | capability | Multi-year strategic forecasts | Not started |
+| FPA-034 | Advanced Forecasting | capability | Multi-year strategic forecasts | Tested |
 | FPA-035 | Advanced Forecasting | rule | Provide confidence intervals and model backtesting | Implemented |
 
 ## Financial digital twin
