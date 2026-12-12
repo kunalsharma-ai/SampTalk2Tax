@@ -316,8 +316,8 @@ Part 10 · M3 · priority P2 · depends on: GL, TAX, WFLOW
 | PAY-010 |  | capability | Overtime | Tested |
 | PAY-011 |  | capability | Leave-related adjustments | Tested |
 | PAY-012 |  | capability | Attendance integration | Tested |
-| PAY-013 |  | capability | Employee advances | Not started |
-| PAY-014 |  | capability | Loans | Not started |
+| PAY-013 |  | capability | Employee advances | Tested |
+| PAY-014 |  | capability | Loans | Tested |
 | PAY-015 |  | capability | Benefits accounting | Not started |
 | PAY-016 |  | capability | Payroll journals | Tested |
 | PAY-017 |  | capability | Salary payment preparation | Tested |

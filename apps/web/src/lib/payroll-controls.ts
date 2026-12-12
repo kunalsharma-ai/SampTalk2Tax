@@ -148,3 +148,32 @@ export interface OvertimeForecast {
     trend: "RISING" | "FALLING" | "STEADY";
   }[];
 }
+
+/** Salary advances and employee loans (PAY-013, PAY-014). */
+export type EmployeeLoanKind = "ADVANCE" | "LOAN";
+export interface EmployeeLoan {
+  id: string;
+  reference: string;
+  employeeId: string;
+  employee: { code: string; name: string } | null;
+  kind: EmployeeLoanKind;
+  principal: string;
+  monthlyInstalment: string;
+  firstRecoveryMonth: string;
+  issuedOn: string;
+  note: string;
+  status: "ACTIVE" | "CLOSED" | "VOID";
+  outstanding: string;
+  recovered: string;
+  repaid: string;
+  recoveries: { payRunId: string; period: string; amount: string; reversed: boolean }[];
+  repayments: { date: string; amount: string; reference: string; journalEntryId: string; reversed: boolean }[];
+  schedule: { period: string; amount: string; after: string }[];
+  issueJournalEntryId: string;
+}
+export interface EmployeeLoans {
+  loans: EmployeeLoan[];
+  outstanding: string;
+  active: number;
+  employees: { id: string; code: string; name: string }[];
+}

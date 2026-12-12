@@ -14554,6 +14554,30 @@
         "docs/PAYROLL_INPUTS.md"
       ],
       "notes": "Overtime prediction per employee from posted months (recent average moved by half the trend), costed at the latest rate."
+    },
+    "PAY-013": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/employee-loans.ts",
+        "packages/accounting-engine/test/employee-loans.test.ts",
+        "apps/api/src/payroll/employee-loans.service.ts",
+        "apps/api/test/employee-loans.e2e.test.ts",
+        "apps/web/e2e/employee-loans-flow.test.mjs",
+        "docs/EMPLOYEE_LOANS.md"
+      ],
+      "notes": "Salary advances paid from the bank and recovered from net pay by pay runs (oldest first, within net pay), or repaid directly. Perquisite tax on cheap loans not worked out: needs tax review."
+    },
+    "PAY-014": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/employee-loans.ts",
+        "packages/accounting-engine/test/employee-loans.test.ts",
+        "apps/api/src/payroll/employee-loans.service.ts",
+        "apps/api/test/employee-loans.e2e.test.ts",
+        "apps/web/e2e/employee-loans-flow.test.mjs",
+        "docs/EMPLOYEE_LOANS.md"
+      ],
+      "notes": "Employee loans with a monthly recovery schedule, recovered through payroll; voiding a run reverses its recoveries."
     }
   }
 }

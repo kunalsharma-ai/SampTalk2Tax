@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 174 |
+| Not started | 172 |
 | Designed | 0 |
 | Implementing | 38 |
 | Implemented | 24 |
-| Tested | 1065 |
+| Tested | 1067 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -29,7 +29,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Accounts payable | M2 | 36 | 0 | 36 |
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
-| Payroll and workforce finance | M3 | 34 | 6 | 28 |
+| Payroll and workforce finance | M3 | 34 | 4 | 30 |
 | Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
 | Treasury management | M6 | 28 | 21 | 7 |
@@ -3306,6 +3306,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/payroll-inputs.e2e.test.ts
   - apps/web/e2e/payroll-inputs-flow.test.mjs
   - docs/PAYROLL_INPUTS.md
+
+### PAY-013 — Employee advances
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Salary advances paid from the bank and recovered from net pay by pay runs (oldest first, within net pay), or repaid directly. Perquisite tax on cheap loans not worked out: needs tax review.
+- Evidence:
+  - packages/accounting-engine/src/employee-loans.ts
+  - packages/accounting-engine/test/employee-loans.test.ts
+  - apps/api/src/payroll/employee-loans.service.ts
+  - apps/api/test/employee-loans.e2e.test.ts
+  - apps/web/e2e/employee-loans-flow.test.mjs
+  - docs/EMPLOYEE_LOANS.md
+
+### PAY-014 — Loans
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Employee loans with a monthly recovery schedule, recovered through payroll; voiding a run reverses its recoveries.
+- Evidence:
+  - packages/accounting-engine/src/employee-loans.ts
+  - packages/accounting-engine/test/employee-loans.test.ts
+  - apps/api/src/payroll/employee-loans.service.ts
+  - apps/api/test/employee-loans.e2e.test.ts
+  - apps/web/e2e/employee-loans-flow.test.mjs
+  - docs/EMPLOYEE_LOANS.md
 
 ### PAY-016 — Payroll journals
 

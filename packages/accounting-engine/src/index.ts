@@ -204,3 +204,4 @@ export * from './integration-platform';
 export * from './financial-model';
 export * from './payroll-controls';
 export * from './payroll-inputs';
+export * from './employee-loans';

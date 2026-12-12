@@ -736,6 +736,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Add leave types (paid with days a year, or unpaid), then record leave one month at a time. Unpaid leave becomes loss-of-pay days on that month\'s payslip; a draft run is updated at once.',
     where: 'Payroll. Leave in a month whose pay run is posted cannot change.',
   },
+  'payroll/loans': {
+    what: 'Salary advances and loans to employees: what was paid, what each pay run recovers, what is still owed, and direct repayments.',
+    how: 'Pay one out from a bank or cash account with a monthly recovery and a first month. Each pay run takes the recovery out of net pay, oldest first and never more than the net pay; the net salaries to pay and the bank file are reduced by it. Record a direct repayment, or void one paid by mistake before anything is recovered.',
+    where: 'Payroll. Needs payroll.manage and journals.post to pay out or record repayments. Interest-free or cheap loans can be a taxable perquisite; that is not worked out here and needs a tax adviser.',
+  },
   'payroll/inputs': {
     what: 'Variable pay for a month (commission, overtime, incentives, arrears), attendance imported from your attendance system, the overtime expected next month and the overtime rules.',
     how: 'Pick the month, add lines or import an attendance CSV (employee code, days present, unpaid absence, overtime hours). Each line becomes a one-off earning on the payslip and unpaid absence counts as loss of pay; a draft pay run is worked out again at once. Overtime without a rate uses the overtime rules.',
