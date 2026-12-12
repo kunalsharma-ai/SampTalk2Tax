@@ -11382,9 +11382,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/debt-analysis.ts",
+        "packages/accounting-engine/test/debt-analysis.test.ts",
+        "apps/api/src/treasury-debt/treasury-debt.service.ts",
+        "apps/api/test/treasury-debt.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/debt/page.tsx",
+        "apps/web/e2e/debt-covenants-flow.test.mjs",
+        "docs/TREASURY_DEBT.md"
+      ],
+      "notes": "Financing options compared: installment, interest and fees, effective annual rate including fees, and debt service coverage and debt to EBITDA once taken."
     },
     {
       "id": "TRS-019",
@@ -11407,9 +11415,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/debt-analysis.ts",
+        "packages/accounting-engine/test/debt-analysis.test.ts",
+        "apps/api/src/treasury-debt/treasury-debt.service.ts",
+        "apps/api/test/treasury-debt.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/debt/page.tsx",
+        "apps/web/e2e/debt-covenants-flow.test.mjs",
+        "docs/TREASURY_DEBT.md",
+        "apps/api/src/db/collections/debt-covenants.ts"
+      ],
+      "notes": "Loan covenants (debt to equity, debt to EBITDA, debt service coverage, interest cover, current ratio, minimum net worth or cash) tested against the books with headroom, a warning band and the next test date; recorded tests kept for the lender; change and retire, audited. Lender definitions differ: needs professional review."
     },
     {
       "id": "TRS-020",
@@ -11532,9 +11549,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/debt-analysis.ts",
+        "packages/accounting-engine/test/debt-analysis.test.ts",
+        "apps/api/src/treasury-debt/treasury-debt.service.ts",
+        "apps/api/test/treasury-debt.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/debt/page.tsx",
+        "apps/web/e2e/debt-covenants-flow.test.mjs",
+        "docs/TREASURY_DEBT.md"
+      ],
+      "notes": "Refinancing an active loan: remaining interest against a new schedule after prepayment charge and fees, net saving, installment change, break-even month and a refinance or keep recommendation."
     },
     {
       "id": "TRS-025",
@@ -11722,9 +11747,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/budgets.ts",
+        "packages/accounting-engine/test/budgets.test.ts",
+        "apps/api/test/budgets.e2e.test.ts",
+        "apps/web/e2e/budgets-flow.test.mjs",
+        "docs/BUDGETS.md"
+      ],
+      "notes": "Budget lines can be entered by fiscal quarter (dialog and API quarters[]), each spread over its three months to the paisa; variance by quarter already existed."
     },
     {
       "id": "FPA-004",

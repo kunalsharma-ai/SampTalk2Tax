@@ -433,13 +433,13 @@ Part 13 · M6 · priority P2 · depends on: GL, BANK
 | TRS-015 |  | capability | Payment planning | Not started |
 | TRS-016 |  | capability | Treasury dashboards | Tested |
 | TRS-017 |  | capability | Bank relationship management | Not started |
-| TRS-018 |  | capability | Financing scenarios | Not started |
-| TRS-019 |  | capability | Debt covenant tracking | Not started |
+| TRS-018 |  | capability | Financing scenarios | Tested |
+| TRS-019 |  | capability | Debt covenant tracking | Tested |
 | TRS-020 | AI Treasury | capability | Liquidity shortage prediction | Not started |
 | TRS-021 | AI Treasury | capability | Optimal cash allocation suggestions | Not started |
 | TRS-022 | AI Treasury | capability | FX exposure alerts | Not started |
 | TRS-023 | AI Treasury | capability | Payment timing optimization | Not started |
-| TRS-024 | AI Treasury | capability | Debt refinancing scenario analysis | Not started |
+| TRS-024 | AI Treasury | capability | Debt refinancing scenario analysis | Tested |
 | TRS-025 | AI Treasury | capability | Cash reserve recommendations | Not started |
 | TRS-026 | AI Treasury | capability | Working capital improvement plans | Not started |
 | TRS-027 | AI Treasury | capability | Treasury risk monitoring | Not started |
@@ -453,7 +453,7 @@ Part 14 · M4 · priority P2 · depends on: GL, RPT
 |---|---|---|---|---|
 | FPA-001 |  | rule | Create a comprehensive FP&A platform | Tested |
 | FPA-002 |  | capability | Annual budgets | Tested |
-| FPA-003 |  | capability | Quarterly budgets | Not started |
+| FPA-003 |  | capability | Quarterly budgets | Tested |
 | FPA-004 |  | capability | Monthly budgets | Tested |
 | FPA-005 |  | capability | Rolling forecasts | Tested |
 | FPA-006 |  | capability | Revenue forecasting | Tested |
