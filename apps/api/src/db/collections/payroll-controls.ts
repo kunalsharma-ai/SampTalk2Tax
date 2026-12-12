@@ -16,6 +16,13 @@ export interface PayrollPolicyDoc {
   netChangeThresholdPercent: string;
   /** Overtime rules (PAY-010); defaults: twice the ordinary rate, 26 days of 8 hours. */
   overtime?: { multiplier: string; hoursPerDay: string; daysPerMonth: string };
+  /** Payroll calendar (PAY-004). */
+  calendar?: {
+    payDay: { kind: "LAST_WORKING_DAY" } | { kind: "DAY_OF_MONTH" | "DAY_OF_NEXT_MONTH"; day: number };
+    inputsCutoffDays: number;
+    approvalDays: number;
+    weekend: number[];
+  };
   updatedById: string;
   updatedAt: Date;
 }

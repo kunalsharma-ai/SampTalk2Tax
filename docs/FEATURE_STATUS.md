@@ -10,9 +10,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 |---|---|
 | Not started | 168 |
 | Designed | 0 |
-| Implementing | 38 |
+| Implementing | 37 |
 | Implemented | 24 |
-| Tested | 1071 |
+| Tested | 1072 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -3211,10 +3211,15 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### PAY-004 — Payroll calendars
 
 - Module: Payroll and workforce finance
-- Status: **Implementing**
-- Notes: Payroll statutory due dates (PF, ESI, PT, TDS on salary, Form 138) are on the compliance calendar. No pay calendars or pay frequencies other than monthly.
+- Status: **Tested**
+- Notes: Monthly pay calendar: pay day rule with weekend shift, inputs cut-off, approve-by, statutory due dates and each month's run status; flags pay days after the 7th (Code on Wages s.17). Monthly frequency only; holidays not known.
 - Evidence:
-  - apps/api/test/compliance.e2e.test.ts
+  - packages/accounting-engine/src/payroll-calendar.ts
+  - packages/accounting-engine/test/payroll-calendar.test.ts
+  - apps/api/src/payroll/payroll-calendar.service.ts
+  - apps/api/test/payroll-calendar.e2e.test.ts
+  - apps/web/e2e/payroll-calendar-flow.test.mjs
+  - docs/PAYROLL_CALENDAR.md
 
 ### PAY-005 — Earnings
 

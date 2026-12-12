@@ -736,6 +736,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Add leave types (paid with days a year, or unpaid), then record leave one month at a time. Unpaid leave becomes loss-of-pay days on that month\'s payslip; a draft run is updated at once.',
     where: 'Payroll. Leave in a month whose pay run is posted cannot change.',
   },
+  'payroll/calendar': {
+    what: 'Each month\'s pay day, when pay inputs are due and the pay run must be approved, the TDS, PF, ESI and professional tax due dates, and where the month stands.',
+    how: 'Set when salaries are paid and how many working days before pay day inputs are due and the run is approved. Weekends move to the working day before. A pay day after the 7th of the next month is flagged.',
+    where: 'Payroll. Changing the rules needs org.manage. Holidays are not known; the Code on Wages rule needs checking with a payroll adviser for your establishment.',
+  },
   'payroll/workforce': {
     what: 'Salary cost month by month from today\'s salary structures, suggestions from posted payroll on where cost could come down, and what-if scenarios of hires, leavers and increments against a budget.',
     how: 'Pick the first month and how many months. Read the suggestions (routine overtime, departments far above the others per head, pay far above the department middle, cost rising faster than headcount). Build a scenario from changes, simulate it against the plan and the budget, and save it to come back to.',

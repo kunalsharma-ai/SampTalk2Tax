@@ -307,7 +307,7 @@ Part 10 · M3 · priority P2 · depends on: GL, TAX, WFLOW
 | PAY-001 |  | rule | Build a complete payroll financial management domain | Implementing |
 | PAY-002 |  | capability | Employee master records | Tested |
 | PAY-003 |  | capability | Salary structures | Tested |
-| PAY-004 |  | capability | Payroll calendars | Implementing |
+| PAY-004 |  | capability | Payroll calendars | Tested |
 | PAY-005 |  | capability | Earnings | Tested |
 | PAY-006 |  | capability | Deductions | Tested |
 | PAY-007 |  | capability | Bonuses | Tested |
