@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 231 |
+| Not started | 209 |
 | Designed | 0 |
-| Implementing | 39 |
+| Implementing | 38 |
 | Implemented | 24 |
-| Tested | 1007 |
+| Tested | 1030 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -44,7 +44,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | CRM and finance integration | M6 | 13 | 2 | 11 |
 | Financial fraud and risk intelligence | M4 | 19 | 14 | 5 |
 | Continuous audit and governance | M6 | 30 | 0 | 30 |
-| Document intelligence | M2 | 27 | 22 | 5 |
+| Document intelligence | M2 | 27 | 0 | 27 |
 | Advanced financial reporting | M6 | 41 | 0 | 41 |
 | Dashboard design | M1 | 68 | 0 | 68 |
 | Executive financial command center | M4 | 38 | 0 | 38 |
@@ -7315,12 +7315,16 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### DOC-001 — Create a secure financial document management system
 
 - Module: Document intelligence
-- Status: **Implementing**
-- Notes: Files attach to invoices, bills, payments, journals and bank lines; stored in PostgreSQL with checksum, type detected from bytes, immutable, soft removal with reason. No standalone document vault, folders or search yet.
+- Status: **Tested**
+- Notes: Document vault: filed PDFs/photos as VAULT_DOCUMENT attachments (versions, scanning, encryption), read and reviewed.
 - Evidence:
-  - apps/api/test/attachments-approvals.e2e.test.ts
-  - apps/api/src/attachments
-  - apps/web/src/components/attachments.tsx
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
 
 ### DOC-002 — Invoices
 
@@ -7341,6 +7345,34 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/attachments-approvals.e2e.test.ts › attachments
   - apps/web/e2e/approvals-flow.test.mjs
 
+### DOC-004 — Purchase orders
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Vault kind PURCHASE_ORDER (also PO files on purchase orders).
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-005 — Contracts
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Vault kind CONTRACT with clauses.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
 ### DOC-006 — Bank statements
 
 - Module: Document intelligence
@@ -7350,6 +7382,160 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/banking.e2e.test.ts
   - apps/web/e2e/bank-line-files-flow.test.mjs
   - apps/web/src/components/banking/account-page.tsx
+
+### DOC-007 — Tax notices
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Vault kind TAX_NOTICE (tax notices module keeps notice files too).
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-008 — Financial statements
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Vault kind FINANCIAL_STATEMENT.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-009 — Payroll documents
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Vault kind PAYROLL, hidden without payroll.read.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-010 — Audit documents
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Vault kind AUDIT.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-011 — Vendor agreements
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Vault kind VENDOR_AGREEMENT.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-012 — Loan agreements
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Vault kind LOAN_AGREEMENT with obligations.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-013 — Compliance certificates
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Vault kind COMPLIANCE_CERTIFICATE with expiry.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-014 — OCR
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: PDF text layer or tesseract OCR; low OCR confidence holds values for review.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-015 — Classification
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Rule-based classification with confidence and signals.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-016 — Entity extraction
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Number, dates, total, currency, GSTIN, PAN, expiry with source line.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-017 — Field validation
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: GSTIN checksum, PAN shape, date order, positive total; corrections validated.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
 
 ### DOC-018 — Duplicate detection
 
@@ -7365,6 +7551,128 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/duplicate-files/page.tsx
   - apps/web/e2e/duplicate-files-flow.test.mjs
   - docs/DUPLICATE_FILES.md
+
+### DOC-019 — Contract clause extraction
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Ten clause types from sentences.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-020 — Invoice matching
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Invoice matching is bill-to-PO matching (purchases) and contract matching (sales); vault keeps invoice numbers and totals.
+- Evidence:
+  - apps/api/test/purchase-orders.e2e.test.ts
+  - apps/api/src/contract-matching
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-021 — Semantic search
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Ranked keyword search with financial synonyms (not vector embeddings).
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-022 — Document summarization
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Extractive key sentences, no AI.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-023 — Version comparison
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Line diff between any two file versions; new versions re-read.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-024 — Financial obligation extraction
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Payment obligations with amount, frequency, start date.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-025 — Document expiration monitoring
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Expiry read or confirmed; expiring-within-60-days list.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-026 — Use confidence thresholds and human review
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Below 0.8 confidence or with issues = Check this; confirm/correct/reject.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
+
+### DOC-027 — Do not silently overwrite extracted financial information
+
+- Module: Document intelligence
+- Status: **Tested**
+- Notes: Confirmed/corrected values never replaced; differing readings kept as conflicts.
+- Evidence:
+  - packages/tax-engine/src/document-intelligence.ts
+  - packages/tax-engine/test/document-intelligence.test.ts
+  - apps/api/src/document-vault/document-vault.service.ts
+  - apps/api/test/document-vault.e2e.test.ts
+  - apps/web/e2e/document-vault-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx
+  - docs/DOCUMENT_VAULT.md
 
 ### RPT-001 — Build a professional reporting studio
 

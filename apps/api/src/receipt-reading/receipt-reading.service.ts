@@ -101,6 +101,27 @@ export class ReceiptReadingService implements OnModuleDestroy {
     return run;
   }
 
+  /**
+   * The text of a PDF or photo for other readers (DOC-014): a PDF's text layer, or OCR of a photo
+   * with its confidence. `problem` says why there is no text (a scanned PDF, an unreadable photo).
+   */
+  async textOf(bytes: Buffer, maxText = 100_000): Promise<{ source: 'PDF' | 'OCR'; text: string; confidence: number | null; problem: string | null }> {
+    const kind = sniff(bytes);
+    if (!kind) return { source: 'PDF', text: '', confidence: null, problem: 'Only PDFs and photos can be read' };
+    if (kind.source === 'PDF') {
+      const r = pdfText(new Uint8Array(bytes), (d) => inflateSync(d, { maxOutputLength: MAX_INFLATED }));
+      const text = (r.text ?? '').split('\u0000').join('').slice(0, maxText);
+      return { source: 'PDF', text, confidence: null, problem: r.problem ?? (text.trim() ? null : 'The PDF has no text layer') };
+    }
+    try {
+      const r = await this.ocr(bytes);
+      const text = r.text.split('\u0000').join('').slice(0, maxText);
+      return { source: 'OCR', text, confidence: r.confidence, problem: text.trim() ? null : 'No text was found on the photo' };
+    } catch (e) {
+      return { source: 'OCR', text: '', confidence: null, problem: e instanceof Error ? e.message : 'The photo could not be read' };
+    }
+  }
+
   async read(org: OrgContext, user: AuthUser, fileName: string, content: unknown): Promise<ReceiptReadingResult> {
     // Only a Buffer is accepted, so a tampered body (an array or a string) never reaches the checks below.
     if (typeof content === 'string' || Array.isArray(content) || !Buffer.isBuffer(content) || content.length === 0) throw new DomainError('EMPTY_FILE', 'The file is empty');

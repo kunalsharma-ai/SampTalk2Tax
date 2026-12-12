@@ -21,6 +21,7 @@ const RECORD_TYPES: [AttachmentEntity, string][] = [
   ['CUSTOMER_ONBOARDING', 'Onboarding'],
   ['AUDIT_EVIDENCE', 'Audit evidence'],
   ['COMPLIANCE_DOCUMENT', 'Compliance documents'],
+  ['VAULT_DOCUMENT', 'Document vault'],
 ];
 
 /** Documents (NAV-034): every file in use across the books, searchable, each opened in the document viewer (DS-018). */

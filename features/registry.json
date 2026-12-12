@@ -21418,13 +21418,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
-        "apps/api/test/attachments-approvals.e2e.test.ts",
-        "apps/api/src/attachments",
-        "apps/web/src/components/attachments.tsx"
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
       ],
-      "notes": "Files attach to invoices, bills, payments, journals and bank lines; stored in PostgreSQL with checksum, type detected from bytes, immutable, soft removal with reason. No standalone document vault, folders or search yet."
+      "notes": "Document vault: filed PDFs/photos as VAULT_DOCUMENT attachments (versions, scanning, encryption), read and reviewed."
     },
     {
       "id": "DOC-002",
@@ -21501,9 +21505,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Vault kind PURCHASE_ORDER (also PO files on purchase orders)."
     },
     {
       "id": "DOC-005",
@@ -21525,9 +21537,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Vault kind CONTRACT with clauses."
     },
     {
       "id": "DOC-006",
@@ -21577,9 +21597,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Vault kind TAX_NOTICE (tax notices module keeps notice files too)."
     },
     {
       "id": "DOC-008",
@@ -21601,9 +21629,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Vault kind FINANCIAL_STATEMENT."
     },
     {
       "id": "DOC-009",
@@ -21625,9 +21661,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Vault kind PAYROLL, hidden without payroll.read."
     },
     {
       "id": "DOC-010",
@@ -21649,9 +21693,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Vault kind AUDIT."
     },
     {
       "id": "DOC-011",
@@ -21673,9 +21725,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Vault kind VENDOR_AGREEMENT."
     },
     {
       "id": "DOC-012",
@@ -21697,9 +21757,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Vault kind LOAN_AGREEMENT with obligations."
     },
     {
       "id": "DOC-013",
@@ -21721,9 +21789,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Vault kind COMPLIANCE_CERTIFICATE with expiry."
     },
     {
       "id": "DOC-014",
@@ -21745,9 +21821,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "PDF text layer or tesseract OCR; low OCR confidence holds values for review."
     },
     {
       "id": "DOC-015",
@@ -21769,9 +21853,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Rule-based classification with confidence and signals."
     },
     {
       "id": "DOC-016",
@@ -21793,9 +21885,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Number, dates, total, currency, GSTIN, PAN, expiry with source line."
     },
     {
       "id": "DOC-017",
@@ -21817,9 +21917,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "GSTIN checksum, PAN shape, date order, positive total; corrections validated."
     },
     {
       "id": "DOC-018",
@@ -21874,9 +21982,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Ten clause types from sentences."
     },
     {
       "id": "DOC-020",
@@ -21898,9 +22014,13 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/purchase-orders.e2e.test.ts",
+        "apps/api/src/contract-matching",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Invoice matching is bill-to-PO matching (purchases) and contract matching (sales); vault keeps invoice numbers and totals."
     },
     {
       "id": "DOC-021",
@@ -21922,9 +22042,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Ranked keyword search with financial synonyms (not vector embeddings)."
     },
     {
       "id": "DOC-022",
@@ -21946,9 +22074,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Extractive key sentences, no AI."
     },
     {
       "id": "DOC-023",
@@ -21970,9 +22106,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Line diff between any two file versions; new versions re-read."
     },
     {
       "id": "DOC-024",
@@ -21994,9 +22138,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Payment obligations with amount, frequency, start date."
     },
     {
       "id": "DOC-025",
@@ -22018,9 +22170,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Expiry read or confirmed; expiring-within-60-days list."
     },
     {
       "id": "DOC-026",
@@ -22042,9 +22202,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Below 0.8 confidence or with issues = Check this; confirm/correct/reject."
     },
     {
       "id": "DOC-027",
@@ -22066,9 +22234,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/document-intelligence.ts",
+        "packages/tax-engine/test/document-intelligence.test.ts",
+        "apps/api/src/document-vault/document-vault.service.ts",
+        "apps/api/test/document-vault.e2e.test.ts",
+        "apps/web/e2e/document-vault-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/documents/vault/page.tsx",
+        "docs/DOCUMENT_VAULT.md"
+      ],
+      "notes": "Confirmed/corrected values never replaced; differing readings kept as conflicts."
     },
     {
       "id": "RPT-001",

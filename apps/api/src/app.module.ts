@@ -65,6 +65,8 @@ import { ProjectCashController } from './job-costing/project-cash.controller';
 import { ProjectCashService } from './job-costing/project-cash.service';
 import { ResearchController } from './job-costing/research.controller';
 import { ResearchService } from './job-costing/research.service';
+import { DocumentVaultController } from './document-vault/document-vault.controller';
+import { DocumentVaultService } from './document-vault/document-vault.service';
 import { IntegrationPlatformController } from './integration-platform/integration-platform.controller';
 import { IntegrationPlatformService } from './integration-platform/integration-platform.service';
 import { CommandCenterController } from './command-center/command-center.controller';
@@ -568,6 +570,7 @@ export class AppModule {
         ResearchController,
         CommandCenterController,
         IntegrationPlatformController,
+        DocumentVaultController,
         ReminderSequencesController,
         CisController,
         RoleDashboardsController,
@@ -801,6 +804,7 @@ export class AppModule {
         ResearchService,
         CommandCenterService,
         IntegrationPlatformService,
+        DocumentVaultService,
         ReminderSequencesService,
         CisService,
         ReminderSequencesRunnerService,
