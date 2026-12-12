@@ -1763,11 +1763,16 @@
       "notes": "Year's tax for companies, firms and LLPs from book profit (annualised) or an estimate plus adjustments, with surcharge, marginal relief and cess; TDS credits and payments from chosen accounts; four instalments with what was due and paid. Not individuals, presumptive income, MAT or interest on short instalments. Rates not yet reviewed by a tax professional."
     },
     "PAY-004": {
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
-        "apps/api/test/compliance.e2e.test.ts"
+        "packages/accounting-engine/src/payroll-calendar.ts",
+        "packages/accounting-engine/test/payroll-calendar.test.ts",
+        "apps/api/src/payroll/payroll-calendar.service.ts",
+        "apps/api/test/payroll-calendar.e2e.test.ts",
+        "apps/web/e2e/payroll-calendar-flow.test.mjs",
+        "docs/PAYROLL_CALENDAR.md"
       ],
-      "notes": "Payroll statutory due dates (PF, ESI, PT, TDS on salary, Form 138) are on the compliance calendar. No pay calendars or pay frequencies other than monthly."
+      "notes": "Monthly pay calendar: pay day rule with weekend shift, inputs cut-off, approve-by, statutory due dates and each month's run status; flags pay days after the 7th (Code on Wages s.17). Monthly frequency only; holidays not known."
     },
     "TAX-015": {
       "status": "Tested",

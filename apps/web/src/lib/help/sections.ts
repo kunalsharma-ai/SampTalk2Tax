@@ -167,6 +167,8 @@ export const SECTION_HELP: Record<string, Help> = {
   'Add variable pay': { what: 'A line of variable pay for one employee and this month.', how: 'Overtime takes hours (and a rate, or the overtime rules); commission takes an amount or the sales and a percentage. Tick wages if it counts for PF and ESI.' },
   Attendance: { what: 'Days present, unpaid absence and overtime hours per employee for the month, as imported.', how: 'Import a CSV from your attendance system; unpaid absence reduces paid days and overtime is paid at the overtime rate.' },
   'Overtime next month': { what: 'Expected overtime hours and cost per employee next month, from posted months.', how: 'Look at rising ones first; the prediction moves the recent average by half its trend.' },
+  'Pay calendar': { what: 'Twelve months of payroll dates and statutory due dates, with what each month needs next.', how: 'Red means a date has passed with the step not done; open the pay run from its number.' },
+  'Pay day rules': { what: 'When salaries are paid and how far ahead inputs and approval are due.', how: 'Choose the pay day, the working days before it and the weekend days, then save.' },
   'Salary cost forecast': { what: 'Gross pay, employer contributions and people per month over the horizon, with no changes planned.', how: 'Change the first month or the number of months above.' },
   'Cost optimisation': { what: 'Rules on the last six posted pay runs that point at cost that could come down.', how: 'Start with high ones; a saving is shown only where it can be worked out.' },
   'Workforce scenarios': { what: 'Saved what-if scenarios.', how: 'Choose one to compare it with the plan and its budget.' },

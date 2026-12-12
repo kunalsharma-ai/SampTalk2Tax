@@ -248,3 +248,28 @@ export interface WorkforceScenarioRun {
   };
   byDepartment: { departmentId: string | null; department: string; total: string }[];
 }
+
+/** Payroll calendars (PAY-004). */
+export type PayDayRule = { kind: "LAST_WORKING_DAY" } | { kind: "DAY_OF_MONTH" | "DAY_OF_NEXT_MONTH"; day: number };
+export interface PayCalendarSettings {
+  payDay: PayDayRule;
+  inputsCutoffDays: number;
+  approvalDays: number;
+  weekend: number[];
+}
+export interface PayCalendar {
+  settings: PayCalendarSettings;
+  today: string;
+  months: {
+    period: string;
+    inputsCutoff: string;
+    approveBy: string;
+    payDate: string;
+    latestLawful: string;
+    late: boolean;
+    run: { id: string; number: string; status: "DRAFT" | "POSTED"; payDate: string; approved: boolean } | null;
+    salariesPaidOn: string | null;
+    next: "CREATE_RUN" | "CREATE_RUN_LATE" | "POST" | "POST_LATE" | "PAY" | "PAY_LATE" | "DONE";
+    statutory: { liability: "PF" | "ESI" | "TDS" | "PT"; dueDate: string; paidOn: string | null }[];
+  }[];
+}

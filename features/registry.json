@@ -8042,11 +8042,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
-        "apps/api/test/compliance.e2e.test.ts"
+        "packages/accounting-engine/src/payroll-calendar.ts",
+        "packages/accounting-engine/test/payroll-calendar.test.ts",
+        "apps/api/src/payroll/payroll-calendar.service.ts",
+        "apps/api/test/payroll-calendar.e2e.test.ts",
+        "apps/web/e2e/payroll-calendar-flow.test.mjs",
+        "docs/PAYROLL_CALENDAR.md"
       ],
-      "notes": "Payroll statutory due dates (PF, ESI, PT, TDS on salary, Form 138) are on the compliance calendar. No pay calendars or pay frequencies other than monthly."
+      "notes": "Monthly pay calendar: pay day rule with weekend shift, inputs cut-off, approve-by, statutory due dates and each month's run status; flags pay days after the 7th (Code on Wages s.17). Monthly frequency only; holidays not known."
     },
     {
       "id": "PAY-005",
