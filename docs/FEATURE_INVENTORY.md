@@ -1010,44 +1010,44 @@ Part 28 · M4 · priority P2 · depends on: DASH, RPT
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| CMD-001 |  | rule | The CEO dashboard must be the flagship experience | Not started |
-| CMD-002 |  | capability | Total revenue | Not started |
-| CMD-003 |  | capability | Net profit | Not started |
-| CMD-004 |  | capability | Gross profit | Not started |
-| CMD-005 |  | capability | EBITDA | Not started |
-| CMD-006 |  | capability | Cash balance | Not started |
-| CMD-007 |  | capability | Cash runway | Not started |
-| CMD-008 |  | capability | Receivables | Not started |
-| CMD-009 |  | capability | Payables | Not started |
-| CMD-010 |  | capability | Operating expenses | Not started |
-| CMD-011 |  | capability | Working capital | Not started |
-| CMD-012 |  | capability | Tax liabilities | Not started |
-| CMD-013 |  | capability | Forecast revenue | Not started |
-| CMD-014 |  | capability | Forecast profit | Not started |
-| CMD-015 |  | capability | Financial health score | Not started |
-| CMD-016 |  | capability | Risk alerts | Not started |
-| CMD-017 |  | capability | Department performance | Not started |
-| CMD-018 |  | capability | Business unit performance | Not started |
-| CMD-019 |  | capability | Top customers | Not started |
-| CMD-020 |  | capability | Top vendors | Not started |
-| CMD-021 |  | capability | Project profitability | Not started |
-| CMD-022 |  | capability | AI recommendations | Not started |
-| CMD-023 | Interactive Experience | capability | Organization | Not started |
-| CMD-024 | Interactive Experience | capability | Country | Not started |
-| CMD-025 | Interactive Experience | capability | Business unit | Not started |
-| CMD-026 | Interactive Experience | capability | Currency | Not started |
-| CMD-027 | Interactive Experience | capability | Financial period | Not started |
-| CMD-028 | Interactive Experience | capability | Department | Not started |
-| CMD-029 | Interactive Experience | capability | Project | Not started |
-| CMD-030 | Interactive Experience | capability | Customer segment | Not started |
-| CMD-031 | Interactive Experience | rule | All connected visualizations should update consistently | Not started |
-| CMD-032 | Interactive Experience | rule | Provide an AI conversation panel | Not started |
-| CMD-033 | Interactive Experience | capability | Relevant financial figures | Not started |
-| CMD-034 | Interactive Experience | capability | Variance analysis | Not started |
-| CMD-035 | Interactive Experience | capability | Contributing factors | Not started |
-| CMD-036 | Interactive Experience | capability | Supporting transactions | Not started |
-| CMD-037 | Interactive Experience | capability | Recommended investigation | Not started |
-| CMD-038 | Interactive Experience | capability | Possible corrective actions | Not started |
+| CMD-001 |  | rule | The CEO dashboard must be the flagship experience | Tested |
+| CMD-002 |  | capability | Total revenue | Tested |
+| CMD-003 |  | capability | Net profit | Tested |
+| CMD-004 |  | capability | Gross profit | Tested |
+| CMD-005 |  | capability | EBITDA | Tested |
+| CMD-006 |  | capability | Cash balance | Tested |
+| CMD-007 |  | capability | Cash runway | Tested |
+| CMD-008 |  | capability | Receivables | Tested |
+| CMD-009 |  | capability | Payables | Tested |
+| CMD-010 |  | capability | Operating expenses | Tested |
+| CMD-011 |  | capability | Working capital | Tested |
+| CMD-012 |  | capability | Tax liabilities | Tested |
+| CMD-013 |  | capability | Forecast revenue | Tested |
+| CMD-014 |  | capability | Forecast profit | Tested |
+| CMD-015 |  | capability | Financial health score | Tested |
+| CMD-016 |  | capability | Risk alerts | Tested |
+| CMD-017 |  | capability | Department performance | Tested |
+| CMD-018 |  | capability | Business unit performance | Tested |
+| CMD-019 |  | capability | Top customers | Tested |
+| CMD-020 |  | capability | Top vendors | Tested |
+| CMD-021 |  | capability | Project profitability | Tested |
+| CMD-022 |  | capability | AI recommendations | Tested |
+| CMD-023 | Interactive Experience | capability | Organization | Tested |
+| CMD-024 | Interactive Experience | capability | Country | Tested |
+| CMD-025 | Interactive Experience | capability | Business unit | Tested |
+| CMD-026 | Interactive Experience | capability | Currency | Tested |
+| CMD-027 | Interactive Experience | capability | Financial period | Tested |
+| CMD-028 | Interactive Experience | capability | Department | Tested |
+| CMD-029 | Interactive Experience | capability | Project | Tested |
+| CMD-030 | Interactive Experience | capability | Customer segment | Tested |
+| CMD-031 | Interactive Experience | rule | All connected visualizations should update consistently | Tested |
+| CMD-032 | Interactive Experience | rule | Provide an AI conversation panel | Tested |
+| CMD-033 | Interactive Experience | capability | Relevant financial figures | Tested |
+| CMD-034 | Interactive Experience | capability | Variance analysis | Tested |
+| CMD-035 | Interactive Experience | capability | Contributing factors | Tested |
+| CMD-036 | Interactive Experience | capability | Supporting transactions | Tested |
+| CMD-037 | Interactive Experience | capability | Recommended investigation | Tested |
+| CMD-038 | Interactive Experience | capability | Possible corrective actions | Tested |
 
 ## AI financial war room
 

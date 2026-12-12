@@ -199,3 +199,4 @@ export * from './job-costing';
 export * from './project-finance';
 export * from './project-cash';
 export * from './market-research';
+export * from './command-center';
