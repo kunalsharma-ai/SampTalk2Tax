@@ -59,6 +59,8 @@ import { ManufacturingController } from './manufacturing/manufacturing.controlle
 import { ManufacturingService } from './manufacturing/manufacturing.service';
 import { JobCostingController } from './job-costing/job-costing.controller';
 import { JobCostingService } from './job-costing/job-costing.service';
+import { ProjectFinanceController } from './job-costing/project-finance.controller';
+import { ProjectFinanceService } from './job-costing/project-finance.service';
 import { ReminderSequencesController } from './reminder-sequences/reminder-sequences.controller';
 import { ReminderSequencesRunnerService } from './reminder-sequences/reminder-sequences-runner.service';
 import { ReminderSequencesService } from './reminder-sequences/reminder-sequences.service';
@@ -553,6 +555,7 @@ export class AppModule {
         IndustryConfigurationController,
         ManufacturingController,
         JobCostingController,
+        ProjectFinanceController,
         ReminderSequencesController,
         CisController,
         RoleDashboardsController,
@@ -781,6 +784,7 @@ export class AppModule {
         IndustryConfigurationService,
         ManufacturingService,
         JobCostingService,
+        ProjectFinanceService,
         ReminderSequencesService,
         CisService,
         ReminderSequencesRunnerService,

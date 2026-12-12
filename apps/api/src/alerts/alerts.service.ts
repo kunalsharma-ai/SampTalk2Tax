@@ -41,6 +41,7 @@ import { BankingService } from '../banking/banking.service';
 import { DocumentStoreService } from '../common/document-store.service';
 import { BankActivityService } from '../bank-activity/bank-activity.service';
 import { VendorContractsService } from '../vendor-contracts/vendor-contracts.service';
+import { ProjectFinanceService } from '../job-costing/project-finance.service';
 import { ExpenseRiskService } from '../expense-risk/expense-risk.service';
 import { journalEntries } from '../db/collections/ledger';
 import { approvalRequests } from '../db/collections/sales';
@@ -132,6 +133,7 @@ export class AlertsService {
     private readonly bankActivity: BankActivityService,
     private readonly expenseRisk: ExpenseRiskService,
     private readonly vendorContracts: VendorContractsService,
+    private readonly projectFinance: ProjectFinanceService,
   ) {}
 
   // ------------------------------------------------------------------ notifications
@@ -643,6 +645,34 @@ export class AlertsService {
               },
             };
           });
+      }
+      case 'PROJECT_BUDGET': {
+        const LABEL: Record<string, string> = { MATERIALS: 'materials', LABOUR: 'labour', SUBCONTRACT: 'subcontractors', OVERHEAD: 'overhead', OTHER: 'other costs' };
+        const sheets = await runInOrg(orgId, () => this.projectFinance.budgetWarnings({ id: orgId, role: 'OWNER', functionalCurrency: o.currency }, p.threshold.toNumber()));
+        return sheets.flatMap((sh) =>
+          sh.warnings.map((w) => {
+            const c = sh.categories.find((x) => x.category === w.category)!;
+            const name = `${sh.project.code} ${sh.project.name}`;
+            return {
+              rule: def.key,
+              fingerprint: `${sh.sheetId}:${w.category}`,
+              severity: w.over ? ('CRITICAL' as const) : ('WARNING' as const),
+              title: w.over ? `${name}: ${LABEL[w.category]} over budget` : `${name}: ${w.usedPercent}% of the ${LABEL[w.category]} budget used`,
+              summary: `${o.money(c.actual)} of ${LABEL[w.category]} has been posted to ${name} against a budget of ${o.money(c.budget)}. Check the remaining work, revise the budget, or agree extra billing with the customer.`,
+              amount: w.over ? new D(c.actual).minus(c.budget) : null,
+              evidence: {
+                facts: [
+                  { label: 'Project', value: name },
+                  { label: 'Category', value: LABEL[w.category] },
+                  { label: 'Budget', value: o.money(c.budget) },
+                  { label: 'Actual', value: o.money(c.actual) },
+                  { label: 'Used', value: `${w.usedPercent}%` },
+                ],
+                links: [{ kind: 'PAGE' as const, path: `/job-costing/${sh.sheetId}`, label: `Open the ${sh.project.code} cost sheet` }],
+              },
+            };
+          }),
+        );
       }
       case 'CONTRACT_RENEWAL': {
         const r = await runInOrg(orgId, () => this.vendorContracts.renewals({ id: orgId } as OrgContext, today, p.days.toNumber()));

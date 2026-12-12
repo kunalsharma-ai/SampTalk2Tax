@@ -18456,9 +18456,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Project budgets by cost category on the job cost sheet (INV-019), revisable while open."
     },
     {
       "id": "PROJ-003",
@@ -18480,9 +18486,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Project revenue: income lines tagged with the project, shown on the cost sheet with margin."
     },
     {
       "id": "PROJ-004",
@@ -18504,9 +18516,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Project expenses: bill, expense claim, payroll and journal lines tagged with the project reach the cost sheet by category."
     },
     {
       "id": "PROJ-005",
@@ -18576,9 +18594,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Billable time invoiced as a draft sales invoice to the project's customer, lines tagged with the project; void or delete frees the time."
     },
     {
       "id": "PROJ-008",
@@ -18600,9 +18626,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Milestones Planned -> Reached -> Invoiced; reached milestone invoiced as draft sales invoice."
     },
     {
       "id": "PROJ-009",
@@ -18624,9 +18658,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Time entries per person and date with hours, cost rate, bill rate, billable flag."
     },
     {
       "id": "PROJ-010",
@@ -18648,9 +18690,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Resource costs: recorded hours at cost rate posted as labour (Dr labour tagged with project, Cr chosen account)."
     },
     {
       "id": "PROJ-011",
@@ -18720,9 +18770,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Estimated profitability: expected revenue vs cost at completion (cost to date + remaining budget)."
     },
     {
       "id": "PROJ-014",
@@ -18744,9 +18802,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Actual profitability: revenue, cost to date and margin on the cost sheet from posted lines."
     },
     {
       "id": "PROJ-015",
@@ -18768,9 +18832,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "apps/api/src/job-costing/job-costing.service.ts",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Cost overruns: categories over budget flagged on the cost sheet and in budget warnings."
     },
     {
       "id": "PROJ-016",
@@ -18792,9 +18862,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Revenue leakage: billable time not invoiced, reached milestones not billed, overdue milestones."
     },
     {
       "id": "PROJ-017",
@@ -18816,9 +18894,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md",
+        "packages/accounting-engine/src/alerts.ts",
+        "apps/api/test/alerts.e2e.test.ts"
+      ],
+      "notes": "Alert rule PROJECT_BUDGET at a percent of a category's budget (default 90), critical when over."
     },
     {
       "id": "PROJ-018",
@@ -18840,9 +18928,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-finance.ts",
+        "packages/accounting-engine/test/project-finance.test.ts",
+        "apps/api/src/job-costing/project-finance.service.ts",
+        "apps/api/test/project-finance.e2e.test.ts",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Forecast at completion, including cost at the current pace when the project has dates."
     },
     {
       "id": "PROJ-019",

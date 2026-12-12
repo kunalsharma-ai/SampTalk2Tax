@@ -55,3 +55,16 @@ The contract treatment follows the input (cost-to-cost) method of Ind AS 115 / I
 onerous-contract rule of Ind AS 37, written from general knowledge. An accountant should confirm it
 fits each contract (for example whether uninstalled materials should be left out of cost to date)
 before it is relied on for statutory accounts.
+
+## Time and billing (project finance)
+
+Each cost sheet has a **Time and billing** page (`/job-costing/:id/finance`):
+
+- **Time recorded** (PROJ-009, PROJ-010): hours per person and date with a cost rate and, when billable, a bill rate (`time_entries`). *Post labour cost* posts Dr the labour account tagged with the project, Cr the account the cost moves from (labour recharged or accrued wages), so recorded time reaches the cost sheet as labour.
+- **Project invoicing** (PROJ-007): billable time not yet invoiced becomes a draft sales invoice to the project's customer, lines tagged with the project. Voiding or deleting the draft frees the time to bill again.
+- **Milestone billing** (PROJ-008): milestones (name, amount, due date) move Planned, Reached, Invoiced; a reached milestone is invoiced as a draft sales invoice.
+- **Forecast at completion** (PROJ-013, PROJ-018): expected revenue (the agreed fee, or the milestones in total) against cost to date plus budget still to spend; with project dates, cost at the pace so far too.
+- **Revenue slipping through** (PROJ-016): billable time not invoiced, milestones reached but not billed, milestones past due.
+- **Budget alerts** (PROJ-017): alert rule `PROJECT_BUDGET` warns when a cost category reaches a share of its budget (default 90%), critical once over.
+
+Engine: `packages/accounting-engine/src/project-finance.ts`. API: `apps/api/src/job-costing/project-finance.*`.

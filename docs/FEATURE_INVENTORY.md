@@ -731,23 +731,23 @@ Part 21 · M6 · priority P3 · depends on: GL
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
 | PROJ-001 |  | rule | Create a complete project finance module | Not started |
-| PROJ-002 |  | capability | Project budgets | Not started |
-| PROJ-003 |  | capability | Project revenue | Not started |
-| PROJ-004 |  | capability | Project expenses | Not started |
+| PROJ-002 |  | capability | Project budgets | Tested |
+| PROJ-003 |  | capability | Project revenue | Tested |
+| PROJ-004 |  | capability | Project expenses | Tested |
 | PROJ-005 |  | capability | Project purchase orders | Not started |
 | PROJ-006 |  | capability | Project vendor payments | Not started |
-| PROJ-007 |  | capability | Project invoicing | Not started |
-| PROJ-008 |  | capability | Milestone billing | Not started |
-| PROJ-009 |  | capability | Time tracking | Not started |
-| PROJ-010 |  | capability | Resource costs | Not started |
+| PROJ-007 |  | capability | Project invoicing | Tested |
+| PROJ-008 |  | capability | Milestone billing | Tested |
+| PROJ-009 |  | capability | Time tracking | Tested |
+| PROJ-010 |  | capability | Resource costs | Tested |
 | PROJ-011 |  | capability | Contractor costs | Not started |
 | PROJ-012 |  | capability | Project cash flow | Not started |
-| PROJ-013 |  | capability | Estimated profitability | Not started |
-| PROJ-014 |  | capability | Actual profitability | Not started |
-| PROJ-015 |  | capability | Cost overruns | Not started |
-| PROJ-016 |  | capability | Revenue leakage | Not started |
-| PROJ-017 |  | capability | Budget alerts | Not started |
-| PROJ-018 |  | capability | Project financial forecasting | Not started |
+| PROJ-013 |  | capability | Estimated profitability | Tested |
+| PROJ-014 |  | capability | Actual profitability | Tested |
+| PROJ-015 |  | capability | Cost overruns | Tested |
+| PROJ-016 |  | capability | Revenue leakage | Tested |
+| PROJ-017 |  | capability | Budget alerts | Tested |
+| PROJ-018 |  | capability | Project financial forecasting | Tested |
 | PROJ-019 |  | capability | Project closure accounting | Not started |
 | PROJ-020 | Special Market Research Industry Template | capability | Research project quotations | Not started |
 | PROJ-021 | Special Market Research Industry Template | capability | Sample supplier budgets | Not started |

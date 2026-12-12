@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 341 |
+| Not started | 328 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 24 |
-| Tested | 924 |
+| Tested | 937 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -40,7 +40,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
 | Inventory, manufacturing and service finance | M6 | 21 | 0 | 21 |
-| Project financial management | M6 | 33 | 33 | 0 |
+| Project financial management | M6 | 33 | 20 | 13 |
 | CRM and finance integration | M6 | 13 | 2 | 11 |
 | Financial fraud and risk intelligence | M4 | 19 | 14 | 5 |
 | Continuous audit and governance | M6 | 30 | 0 | 30 |
@@ -6214,6 +6214,180 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/industry-configuration-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/settings/industry/page.tsx
   - docs/INDUSTRY_CONFIGURATION.md
+
+### PROJ-002 — Project budgets
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Project budgets by cost category on the job cost sheet (INV-019), revisable while open.
+- Evidence:
+  - packages/accounting-engine/src/job-costing.ts
+  - apps/api/src/job-costing/job-costing.service.ts
+  - apps/api/test/job-costing.e2e.test.ts
+  - apps/web/e2e/job-costing-flow.test.mjs
+  - docs/JOB_COSTING.md
+
+### PROJ-003 — Project revenue
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Project revenue: income lines tagged with the project, shown on the cost sheet with margin.
+- Evidence:
+  - packages/accounting-engine/src/job-costing.ts
+  - apps/api/src/job-costing/job-costing.service.ts
+  - apps/api/test/job-costing.e2e.test.ts
+  - apps/web/e2e/job-costing-flow.test.mjs
+  - docs/JOB_COSTING.md
+
+### PROJ-004 — Project expenses
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Project expenses: bill, expense claim, payroll and journal lines tagged with the project reach the cost sheet by category.
+- Evidence:
+  - packages/accounting-engine/src/job-costing.ts
+  - apps/api/src/job-costing/job-costing.service.ts
+  - apps/api/test/job-costing.e2e.test.ts
+  - apps/web/e2e/job-costing-flow.test.mjs
+  - docs/JOB_COSTING.md
+
+### PROJ-007 — Project invoicing
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Billable time invoiced as a draft sales invoice to the project's customer, lines tagged with the project; void or delete frees the time.
+- Evidence:
+  - packages/accounting-engine/src/project-finance.ts
+  - packages/accounting-engine/test/project-finance.test.ts
+  - apps/api/src/job-costing/project-finance.service.ts
+  - apps/api/test/project-finance.e2e.test.ts
+  - apps/web/e2e/project-finance-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx
+  - docs/JOB_COSTING.md
+
+### PROJ-008 — Milestone billing
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Milestones Planned -> Reached -> Invoiced; reached milestone invoiced as draft sales invoice.
+- Evidence:
+  - packages/accounting-engine/src/project-finance.ts
+  - packages/accounting-engine/test/project-finance.test.ts
+  - apps/api/src/job-costing/project-finance.service.ts
+  - apps/api/test/project-finance.e2e.test.ts
+  - apps/web/e2e/project-finance-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx
+  - docs/JOB_COSTING.md
+
+### PROJ-009 — Time tracking
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Time entries per person and date with hours, cost rate, bill rate, billable flag.
+- Evidence:
+  - packages/accounting-engine/src/project-finance.ts
+  - packages/accounting-engine/test/project-finance.test.ts
+  - apps/api/src/job-costing/project-finance.service.ts
+  - apps/api/test/project-finance.e2e.test.ts
+  - apps/web/e2e/project-finance-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx
+  - docs/JOB_COSTING.md
+
+### PROJ-010 — Resource costs
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Resource costs: recorded hours at cost rate posted as labour (Dr labour tagged with project, Cr chosen account).
+- Evidence:
+  - packages/accounting-engine/src/project-finance.ts
+  - packages/accounting-engine/test/project-finance.test.ts
+  - apps/api/src/job-costing/project-finance.service.ts
+  - apps/api/test/project-finance.e2e.test.ts
+  - apps/web/e2e/project-finance-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx
+  - docs/JOB_COSTING.md
+
+### PROJ-013 — Estimated profitability
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Estimated profitability: expected revenue vs cost at completion (cost to date + remaining budget).
+- Evidence:
+  - packages/accounting-engine/src/project-finance.ts
+  - packages/accounting-engine/test/project-finance.test.ts
+  - apps/api/src/job-costing/project-finance.service.ts
+  - apps/api/test/project-finance.e2e.test.ts
+  - apps/web/e2e/project-finance-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx
+  - docs/JOB_COSTING.md
+
+### PROJ-014 — Actual profitability
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Actual profitability: revenue, cost to date and margin on the cost sheet from posted lines.
+- Evidence:
+  - packages/accounting-engine/src/job-costing.ts
+  - apps/api/src/job-costing/job-costing.service.ts
+  - apps/api/test/job-costing.e2e.test.ts
+  - apps/web/e2e/job-costing-flow.test.mjs
+  - docs/JOB_COSTING.md
+
+### PROJ-015 — Cost overruns
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Cost overruns: categories over budget flagged on the cost sheet and in budget warnings.
+- Evidence:
+  - packages/accounting-engine/src/job-costing.ts
+  - apps/api/src/job-costing/job-costing.service.ts
+  - apps/api/test/job-costing.e2e.test.ts
+  - apps/web/e2e/job-costing-flow.test.mjs
+  - docs/JOB_COSTING.md
+
+### PROJ-016 — Revenue leakage
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Revenue leakage: billable time not invoiced, reached milestones not billed, overdue milestones.
+- Evidence:
+  - packages/accounting-engine/src/project-finance.ts
+  - packages/accounting-engine/test/project-finance.test.ts
+  - apps/api/src/job-costing/project-finance.service.ts
+  - apps/api/test/project-finance.e2e.test.ts
+  - apps/web/e2e/project-finance-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx
+  - docs/JOB_COSTING.md
+
+### PROJ-017 — Budget alerts
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Alert rule PROJECT_BUDGET at a percent of a category's budget (default 90), critical when over.
+- Evidence:
+  - packages/accounting-engine/src/project-finance.ts
+  - packages/accounting-engine/test/project-finance.test.ts
+  - apps/api/src/job-costing/project-finance.service.ts
+  - apps/api/test/project-finance.e2e.test.ts
+  - apps/web/e2e/project-finance-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx
+  - docs/JOB_COSTING.md
+  - packages/accounting-engine/src/alerts.ts
+  - apps/api/test/alerts.e2e.test.ts
+
+### PROJ-018 — Project financial forecasting
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Forecast at completion, including cost at the current pace when the project has dates.
+- Evidence:
+  - packages/accounting-engine/src/project-finance.ts
+  - packages/accounting-engine/test/project-finance.test.ts
+  - apps/api/src/job-costing/project-finance.service.ts
+  - apps/api/test/project-finance.e2e.test.ts
+  - apps/web/e2e/project-finance-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx
+  - docs/JOB_COSTING.md
 
 ### CRM-001 — Provide native lightweight CRM functionality and integration APIs for external CRM systems
 

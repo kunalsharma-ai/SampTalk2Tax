@@ -196,3 +196,4 @@ export * from './industry-configuration';
 export * from './agent-status';
 export * from './manufacturing';
 export * from './job-costing';
+export * from './project-finance';
