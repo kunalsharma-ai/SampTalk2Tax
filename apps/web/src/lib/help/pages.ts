@@ -1515,4 +1515,9 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
   'admin/announcements': { what: 'Announcements shown to users.', how: 'Write one, choose who sees it and for how long.', where: 'Platform administration.' },
   'admin/errors': { what: 'Errors the platform caught, grouped.', how: 'Open a group to see occurrences and mark it resolved.', where: 'Platform administration.' },
   'admin/system': { what: 'System health: API, database and background runners.', how: 'Check each part is up and runners are on time.', where: 'Platform administration.' },
+  'consolidation/[id]/treasury': {
+    what: 'Group treasury: bank and cash in each company of a consolidation group against the balance it keeps, the group total, the transfers from surplus to shortfall in the same currency that would save interest, and loans between group companies with their advances, interest and repayments.',
+    how: 'Set the balance each company keeps and the rates in Pool settings. Record a loan, then post each advance, interest charge and repayment: each is posted in both companies at once and eliminated in the consolidation. Only the latest event can be reversed.',
+    where: 'Opened from a consolidation group. Posting needs the right to post journals in both companies; the pool needs report access in every company. Talk2Tax never moves money.',
+  },
 };

@@ -10913,9 +10913,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/group-treasury.ts",
+        "packages/accounting-engine/test/group-treasury.test.ts",
+        "apps/api/src/group-treasury/group-treasury.service.ts",
+        "apps/api/test/group-treasury.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/consolidation/[groupId]/treasury/page.tsx",
+        "apps/web/e2e/group-treasury-flow.test.mjs",
+        "docs/GROUP_TREASURY.md"
+      ],
+      "notes": "Group treasury: each group company's bank and cash against the balance it keeps, group cash in the group currency, same-currency sweeps from surplus to shortfall, and the interest a year they would save. Suggestions only; never moves money."
     },
     {
       "id": "TRS-008",
@@ -10938,9 +10946,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/group-treasury.ts",
+        "packages/accounting-engine/test/group-treasury.test.ts",
+        "apps/api/src/group-treasury/group-treasury.service.ts",
+        "apps/api/test/group-treasury.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/consolidation/[groupId]/treasury/page.tsx",
+        "apps/web/e2e/group-treasury-flow.test.mjs",
+        "docs/GROUP_TREASURY.md",
+        "apps/api/src/consolidation/consolidation.service.ts"
+      ],
+      "notes": "Intercompany loans between group companies: advances, interest worked out to the day and repayments posted in both companies at once, eliminated exactly in the consolidation, latest event reversible, overdue and interest flags. Same currency only."
     },
     {
       "id": "TRS-009",

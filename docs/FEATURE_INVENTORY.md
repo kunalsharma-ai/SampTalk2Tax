@@ -422,8 +422,8 @@ Part 13 · M6 · priority P2 · depends on: GL, BANK
 | TRS-004 |  | capability | Cash-flow forecasting | Not started |
 | TRS-005 |  | capability | Liquidity monitoring | Not started |
 | TRS-006 |  | capability | Working capital management | Not started |
-| TRS-007 |  | capability | Cash pooling analysis | Not started |
-| TRS-008 |  | capability | Intercompany funding | Not started |
+| TRS-007 |  | capability | Cash pooling analysis | Tested |
+| TRS-008 |  | capability | Intercompany funding | Tested |
 | TRS-009 |  | capability | Debt management | Tested |
 | TRS-010 |  | capability | Loan schedules | Tested |
 | TRS-011 |  | capability | Interest calculations | Tested |
