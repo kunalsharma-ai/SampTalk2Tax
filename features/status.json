@@ -14630,6 +14630,42 @@
         "docs/EMPLOYEE_BENEFITS.md"
       ],
       "notes": "Gratuity provision (statutory estimate, not actuarial), insurance premiums spread over cover, monthly benefits; one journal per month. Needs accountant review for AS 15 / Ind AS 19."
+    },
+    "PAY-028": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workforce-planning.ts",
+        "packages/accounting-engine/test/workforce-planning.test.ts",
+        "apps/api/src/payroll/workforce-planning.service.ts",
+        "apps/api/test/workforce-planning.e2e.test.ts",
+        "apps/web/e2e/workforce-planning-flow.test.mjs",
+        "docs/WORKFORCE_PLANNING.md"
+      ],
+      "notes": "Salary cost forecast by month and department from salary structures, with employer contributions from posted payslips."
+    },
+    "PAY-030": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workforce-planning.ts",
+        "packages/accounting-engine/test/workforce-planning.test.ts",
+        "apps/api/src/payroll/workforce-planning.service.ts",
+        "apps/api/test/workforce-planning.e2e.test.ts",
+        "apps/web/e2e/workforce-planning-flow.test.mjs",
+        "docs/WORKFORCE_PLANNING.md"
+      ],
+      "notes": "Rule-based suggestions on the last six posted pay runs: routine overtime (premium saving), cost per head, pay outliers, cost rising faster than headcount."
+    },
+    "PAY-034": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workforce-planning.ts",
+        "packages/accounting-engine/test/workforce-planning.test.ts",
+        "apps/api/src/payroll/workforce-planning.service.ts",
+        "apps/api/test/workforce-planning.e2e.test.ts",
+        "apps/web/e2e/workforce-planning-flow.test.mjs",
+        "docs/WORKFORCE_PLANNING.md"
+      ],
+      "notes": "Saved scenarios of hires, leavers and increments compared with the plan and a budget month by month."
     }
   }
 }

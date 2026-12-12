@@ -8797,9 +8797,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workforce-planning.ts",
+        "packages/accounting-engine/test/workforce-planning.test.ts",
+        "apps/api/src/payroll/workforce-planning.service.ts",
+        "apps/api/test/workforce-planning.e2e.test.ts",
+        "apps/web/e2e/workforce-planning-flow.test.mjs",
+        "docs/WORKFORCE_PLANNING.md"
+      ],
+      "notes": "Salary cost forecast by month and department from salary structures, with employer contributions from posted payslips."
     },
     {
       "id": "PAY-029",
@@ -8856,9 +8863,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workforce-planning.ts",
+        "packages/accounting-engine/test/workforce-planning.test.ts",
+        "apps/api/src/payroll/workforce-planning.service.ts",
+        "apps/api/test/workforce-planning.e2e.test.ts",
+        "apps/web/e2e/workforce-planning-flow.test.mjs",
+        "docs/WORKFORCE_PLANNING.md"
+      ],
+      "notes": "Rule-based suggestions on the last six posted pay runs: routine overtime (premium saving), cost per head, pay outliers, cost rising faster than headcount."
     },
     {
       "id": "PAY-031",
@@ -8980,9 +8994,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workforce-planning.ts",
+        "packages/accounting-engine/test/workforce-planning.test.ts",
+        "apps/api/src/payroll/workforce-planning.service.ts",
+        "apps/api/test/workforce-planning.e2e.test.ts",
+        "apps/web/e2e/workforce-planning-flow.test.mjs",
+        "docs/WORKFORCE_PLANNING.md"
+      ],
+      "notes": "Saved scenarios of hires, leavers and increments compared with the plan and a budget month by month."
     },
     {
       "id": "PROC-001",
