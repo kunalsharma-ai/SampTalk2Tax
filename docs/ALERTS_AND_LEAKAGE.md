@@ -36,6 +36,7 @@ Every change is kept in the alert's history and in the audit trail.
 | Unusual bank activity | Cash | An imported statement line in the last N days with a serious or medium warning sign (see docs/BANK_ACTIVITY.md) | Critical for a serious sign, otherwise warning | 14 days; splitting just under 50,000 |
 | Unusual expense claims | Controls | An expense claim submitted in the last N days with a serious or medium warning sign (see docs/EXPENSE_RISK.md) | Critical for a serious sign, otherwise warning | 30 days; receipts needed from 5,000 |
 | Vendor risk needs a review | Controls | A vendor with a medium or high risk never reviewed, a new risk since the last review, or a review date reached (see VENDOR_RISK.md) | Critical for high risk, warning for medium, info for low | None |
+| Foreign-currency exposure | Cash | A net foreign-currency position over the limit, a rate that moved more than N% in 30 days, a revaluation loss over an amount, or a rate missing or older than 7 days (see CURRENCY_RISK.md) | Critical when 50% over the limit or a move of 2×N% against the position, otherwise warning | Rate moved by (3%), limit per currency (0 = off), revaluation loss above (0 = off) |
 
 Notes on individual checks:
 

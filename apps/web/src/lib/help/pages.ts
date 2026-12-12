@@ -1515,4 +1515,9 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
   'admin/announcements': { what: 'Announcements shown to users.', how: 'Write one, choose who sees it and for how long.', where: 'Platform administration.' },
   'admin/errors': { what: 'Errors the platform caught, grouped.', how: 'Open a group to see occurrences and mark it resolved.', where: 'Platform administration.' },
   'admin/system': { what: 'System health: API, database and background runners.', how: 'Check each part is up and runners are on time.', where: 'Platform administration.' },
+  'treasury/currency-risk': {
+    what: 'Currency risk: the net position held or owed in each foreign currency, valued at the latest exchange rate, how each rate moved over 30 and 90 days, what a 5% or 10% move would change in the books, and warnings when a position is over its limit, a rate moved sharply, revaluing would lose money, or a rate is missing or old.',
+    how: 'Set the limits in Currency warnings and press Check. Turn on the Foreign-currency exposure alert to be told when a warning appears. Talk2Tax never buys, sells or hedges currency; do that with your bank.',
+    where: 'Banking. It reads foreign-currency balances in posted journals and the exchange rates you record.',
+  },
 };

@@ -934,4 +934,8 @@ export const SECTION_HELP: Record<string, Help> = {
   'Contract clauses': { what: 'Sentences that set the term, termination, renewal, payment terms, late payment, liability, indemnity, confidentiality, governing law and notice.', how: 'Read with rules, not legal advice: have a lawyer review contracts that matter.' },
   'Payment obligations': { what: 'Payments the document commits someone to: the amount, how often and from when.', how: 'Add recurring ones to bills or the payment schedule so they are not missed.' },
   'File versions': { what: 'Upload a new version of the file, which is read again, and compare any two versions line by line.', how: 'Say why the file changed. Earlier versions are kept unchanged.' },
+  'Positions by currency': { what: 'Each foreign currency\'s balances in the books, assets less liabilities, valued at the latest rate and against what the books carry.', how: 'A large difference means revaluing now would post a gain or loss.' },
+  'If rates move': { what: 'How much each position would gain or lose if its rate moved by 5% or 10% either way.', how: 'Use it to judge whether a position is worth reducing or hedging with your bank.' },
+  'Rate movements': { what: 'The latest rate of each currency, its change over 30 and 90 days and its 90-day range.', how: 'Record rates often; an old rate makes every figure on the page less reliable.' },
+  'Currency warnings': { what: 'Positions over the limit, sharp rate moves, revaluation losses and missing or old rates.', how: 'Change the limits and press Check. The alert of the same name uses its own limits, set on the Alerts page.' },
 };
