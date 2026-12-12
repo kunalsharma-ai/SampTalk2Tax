@@ -12550,6 +12550,71 @@
         "docs/JOB_COSTING.md"
       ],
       "notes": "Forecast at completion, including cost at the current pace when the project has dates."
+    },
+    "PROJ-005": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-cash.ts",
+        "packages/accounting-engine/test/project-cash.test.ts",
+        "apps/api/src/job-costing/project-cash.service.ts",
+        "apps/api/test/project-purchasing.e2e.test.ts",
+        "apps/web/e2e/project-purchasing-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/purchasing/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Purchase orders linked to a project (one project per order); still-to-bill value is the commitment; bills from linked orders without the project flagged."
+    },
+    "PROJ-006": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-cash.ts",
+        "packages/accounting-engine/test/project-cash.test.ts",
+        "apps/api/src/job-costing/project-cash.service.ts",
+        "apps/api/test/project-purchasing.e2e.test.ts",
+        "apps/web/e2e/project-purchasing-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/purchasing/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Bills with project-tagged lines, project share with tax, payments split by that share; vendor payments listed."
+    },
+    "PROJ-011": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-cash.ts",
+        "packages/accounting-engine/test/project-cash.test.ts",
+        "apps/api/src/job-costing/project-cash.service.ts",
+        "apps/api/test/project-purchasing.e2e.test.ts",
+        "apps/web/e2e/project-purchasing-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/purchasing/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Contractor costs by vendor from project bill lines on accounts in the subcontractors category: billed, paid, outstanding."
+    },
+    "PROJ-012": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-cash.ts",
+        "packages/accounting-engine/test/project-cash.test.ts",
+        "apps/api/src/job-costing/project-cash.service.ts",
+        "apps/api/test/project-purchasing.e2e.test.ts",
+        "apps/web/e2e/project-purchasing-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/purchasing/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Monthly project cash flow: actual receipts/payments (split by share) then expected from unpaid invoices/bills, milestones, unbilled time, orders to bill; running position and lowest point."
+    },
+    "PROJ-019": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/project-cash.ts",
+        "packages/accounting-engine/test/project-cash.test.ts",
+        "apps/api/src/job-costing/project-cash.service.ts",
+        "apps/api/test/project-purchasing.e2e.test.ts",
+        "apps/web/e2e/project-purchasing-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/purchasing/page.tsx",
+        "docs/JOB_COSTING.md"
+      ],
+      "notes": "Closure checks (blocking: unbilled time, unposted labour, milestones, draft invoices, orders to bill, contract revenue; info: unpaid documents); close needs a note when blocking items remain; snapshot kept; reopen."
     }
   }
 }

@@ -53,9 +53,14 @@ export default function CostSheetPage() {
         }
         description="The budget by cost category against the costs posted to the project, the revenue and margin, and what is over budget. Costs reach the sheet from any posting tagged with the project: bills, expense claims, payroll, journals and stock issued to it."
         actions={
-          <Link href={`/orgs/${orgId}/job-costing/${sheetId}/finance`}>
-            <Button variant="secondary">Time and billing</Button>
-          </Link>
+          <>
+            <Link href={`/orgs/${orgId}/job-costing/${sheetId}/finance`}>
+              <Button variant="secondary">Time and billing</Button>
+            </Link>
+            <Link href={`/orgs/${orgId}/job-costing/${sheetId}/purchasing`}>
+              <Button variant="secondary">Purchasing and cash</Button>
+            </Link>
+          </>
         }
       />
       <ErrorAlert title="Could not load the cost sheet" error={q.error} />
@@ -511,7 +516,7 @@ function BudgetForm({
   );
   const [estimate, setEstimate] = useState(s.contract?.estimatedCost ?? "");
   const m = useMutation({
-    mutationFn: (status?: "OPEN" | "CLOSED") =>
+    mutationFn: () =>
       api<SheetDetail>(`/v1/orgs/${orgId}/job-costing/sheets/${s.id}`, {
         method: "PUT",
         body: {
@@ -530,7 +535,6 @@ function BudgetForm({
           contractLiabilityAccountId:
             s.contract?.accounts.liability?.id ?? null,
           note: s.note,
-          ...(status ? { status } : {}),
         },
       }),
     onSuccess: async (r) => {
@@ -585,13 +589,11 @@ function BudgetForm({
           <Button type="submit" loading={m.isPending}>
             Save budget
           </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={() => m.mutate(s.status === "OPEN" ? "CLOSED" : "OPEN")}
-          >
-            {s.status === "OPEN" ? "Close the sheet" : "Reopen the sheet"}
-          </Button>
+          <Link href={`/orgs/${orgId}/job-costing/${s.id}/purchasing`}>
+            <Button type="button" variant="ghost">
+              {s.status === "OPEN" ? "Close the project" : "Reopen the project"}
+            </Button>
+          </Link>
         </div>
       </form>
     </Card>

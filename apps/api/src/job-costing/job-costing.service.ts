@@ -528,6 +528,10 @@ export class JobCostingService {
       errors.push(
         "Units or revenue have been recorded on this sheet; its costing cannot change",
       );
+    if (input.status && input.status !== s.status)
+      errors.push(
+        "Close or reopen the project from its closure page, which checks what is left first",
+      );
     const values = await this.checkInput(org, input, errors);
     if (errors.length) this.invalid(errors);
     await this.prisma.$transaction(async (tx) => {

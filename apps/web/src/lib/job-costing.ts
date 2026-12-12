@@ -195,3 +195,95 @@ export interface Person {
   name: string;
   lastRates: { costRate: string; billRate: string | null } | null;
 }
+
+/** Project purchasing, cash flow and closure (PROJ-005, 006, 011, 012, 019). */
+export type ClosureCheckKey =
+  | "UNBILLED_TIME"
+  | "LABOUR_NOT_POSTED"
+  | "MILESTONES_NOT_INVOICED"
+  | "DRAFT_INVOICES"
+  | "OPEN_PURCHASE_ORDERS"
+  | "CONTRACT_NOT_RECOGNISED"
+  | "UNPAID_INVOICES"
+  | "UNPAID_BILLS";
+
+export interface ProjectPurchasing {
+  sheetId: string;
+  kind: CostingKind;
+  status: "OPEN" | "CLOSED";
+  project: SheetDetail["project"];
+  purchaseOrders: {
+    id: string;
+    reference: string;
+    vendor: { id: string; name: string } | null;
+    state: string;
+    orderDate: string;
+    expectedDate: string | null;
+    currency: string;
+    total: string;
+    toBill: string;
+  }[];
+  committed: string;
+  untaggedBills: { id: string; number: string | null; order: string; total: string }[];
+  bills: {
+    id: string;
+    number: string | null;
+    vendorInvoice: string | null;
+    vendor: { id: string; name: string };
+    issueDate: string;
+    dueDate: string;
+    currency: string;
+    projectAmount: string;
+    sharePercent: string;
+    paid: string;
+    outstanding: string;
+    overdue: boolean;
+  }[];
+  vendorPayments: {
+    date: string;
+    paymentId: string;
+    billId: string;
+    billNumber: string | null;
+    vendor: string;
+    amount: string;
+  }[];
+  contractors: {
+    vendorId: string;
+    vendorName: string;
+    bills: number;
+    amount: string;
+    paid: string;
+    outstanding: string;
+  }[];
+  subcontractAccounts: number;
+  cashFlow: {
+    months: {
+      month: string;
+      received: string;
+      paid: string;
+      expectedIn: string;
+      expectedOut: string;
+      net: string;
+      cumulative: string;
+    }[];
+    received: string;
+    paid: string;
+    expectedIn: string;
+    expectedOut: string;
+    position: string;
+    lowest: string;
+    lowestMonth: string | null;
+  };
+  closure: {
+    checks: { key: ClosureCheckKey; blocking: boolean; amount: string; detail: string }[];
+    history: {
+      closedOn: string;
+      note: string | null;
+      waived: ClosureCheckKey[];
+      snapshot: { budget: string; cost: string; revenue: string; margin: string; cashPosition: string };
+      reopenedOn: string | null;
+    }[];
+  };
+  totals: SheetDetail["totals"];
+  can: { manage: boolean; post: boolean };
+}

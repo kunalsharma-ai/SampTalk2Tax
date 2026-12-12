@@ -68,3 +68,15 @@ Each cost sheet has a **Time and billing** page (`/job-costing/:id/finance`):
 - **Budget alerts** (PROJ-017): alert rule `PROJECT_BUDGET` warns when a cost category reaches a share of its budget (default 90%), critical once over.
 
 Engine: `packages/accounting-engine/src/project-finance.ts`. API: `apps/api/src/job-costing/project-finance.*`.
+
+## Purchasing, cash and closure
+
+Each cost sheet also has a **Purchasing and cash** page (`/job-costing/:id/purchasing`):
+
+- **Project purchase orders** (PROJ-005): link the purchase orders placed for the project. What they still have to bill is the project's commitment. A bill raised from a linked order without the project on any line is flagged. An order can be on one project only.
+- **Vendor bills and payments** (PROJ-006): bills with lines tagged with the project count for those lines and their tax; payments against a bill are split by the same share.
+- **Contractor costs** (PROJ-011): the project's bill lines on accounts the cost sheet puts in the subcontractors category, by vendor, billed, paid and outstanding.
+- **Project cash flow** (PROJ-012): cash received and paid by month, then expected cash from unpaid invoices and bills (by due date), milestones and billable time not invoiced, and orders still to bill. Late amounts fall in the current month. The lowest running position is the funding the project needs.
+- **Project closure** (PROJ-019): checks before closing. Unbilled time, unposted labour, milestones not invoiced, draft invoices, orders still to bill and contract revenue not recognised must be settled, or the close needs a note saying why. Unpaid invoices and bills are shown for information. The close keeps the budget, cost, revenue, margin and cash position at closing; the project can be reopened. The cost sheet no longer closes on its own.
+
+Engine: `packages/accounting-engine/src/project-cash.ts`. API: `apps/api/src/job-costing/project-cash.*`.

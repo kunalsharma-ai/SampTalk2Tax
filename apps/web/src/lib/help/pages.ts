@@ -595,6 +595,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Record time against the project with what the hour costs and, when billable, the rate it bills at. Post labour cost to move the cost of recorded hours onto the project, and invoice billable time or a reached milestone to the project\'s customer as a draft invoice. Set the expected revenue to see the margin forecast at completion.',
     where: 'Accounting, from a cost sheet under Job and project costing. Recording time needs budgets manage; posting labour cost needs journals post (Dr the labour account tagged with the project, Cr the account the cost moves from); invoicing needs sales manage. Voiding or deleting a draft invoice frees its time or milestone to bill again.',
   },
+  'job-costing/[id]/purchasing': {
+    what: 'Purchasing, cash and closure for one project: purchase orders bought for it and what they still commit, vendor bills and payments for the project\'s share, contractors, the project\'s cash in and out by month, and closing the project.',
+    how: 'Link the purchase orders placed for the project, and tag bill and invoice lines with the project. A bill shared with other work counts for the project\'s lines, and its payments are split in the same proportion. Close the project once nothing is left to settle, or say in a note why it closes anyway; the figures at closing are kept and the project can be reopened.',
+    where: 'Accounting, from a cost sheet under Job and project costing. Reading needs purchases read; linking orders, closing and reopening need budgets manage. Contractors are the bills whose project lines go to accounts the cost sheet puts in the subcontractors category.',
+  },
   'inventory/landed-costs': {
     what: 'Freight, customs duty, insurance and handling added to the cost of the stock they brought in, spread over the receipts they relate to.',
     how: 'Enter what the cost is, the amount and where it was paid from or is owed, tick the receipts it relates to and choose to spread it by value or by quantity. Each item\'s stock still on hand takes its share, so its average cost rises; the share of goods already sold goes to cost of sales.',
