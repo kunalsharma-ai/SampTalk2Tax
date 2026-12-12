@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 328 |
+| Not started | 323 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 24 |
-| Tested | 937 |
+| Tested | 942 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -40,7 +40,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
 | Inventory, manufacturing and service finance | M6 | 21 | 0 | 21 |
-| Project financial management | M6 | 33 | 20 | 13 |
+| Project financial management | M6 | 33 | 15 | 18 |
 | CRM and finance integration | M6 | 13 | 2 | 11 |
 | Financial fraud and risk intelligence | M4 | 19 | 14 | 5 |
 | Continuous audit and governance | M6 | 30 | 0 | 30 |
@@ -6251,6 +6251,34 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/job-costing-flow.test.mjs
   - docs/JOB_COSTING.md
 
+### PROJ-005 — Project purchase orders
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Purchase orders linked to a project (one project per order); still-to-bill value is the commitment; bills from linked orders without the project flagged.
+- Evidence:
+  - packages/accounting-engine/src/project-cash.ts
+  - packages/accounting-engine/test/project-cash.test.ts
+  - apps/api/src/job-costing/project-cash.service.ts
+  - apps/api/test/project-purchasing.e2e.test.ts
+  - apps/web/e2e/project-purchasing-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/purchasing/page.tsx
+  - docs/JOB_COSTING.md
+
+### PROJ-006 — Project vendor payments
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Bills with project-tagged lines, project share with tax, payments split by that share; vendor payments listed.
+- Evidence:
+  - packages/accounting-engine/src/project-cash.ts
+  - packages/accounting-engine/test/project-cash.test.ts
+  - apps/api/src/job-costing/project-cash.service.ts
+  - apps/api/test/project-purchasing.e2e.test.ts
+  - apps/web/e2e/project-purchasing-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/purchasing/page.tsx
+  - docs/JOB_COSTING.md
+
 ### PROJ-007 — Project invoicing
 
 - Module: Project financial management
@@ -6305,6 +6333,34 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/project-finance.e2e.test.ts
   - apps/web/e2e/project-finance-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx
+  - docs/JOB_COSTING.md
+
+### PROJ-011 — Contractor costs
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Contractor costs by vendor from project bill lines on accounts in the subcontractors category: billed, paid, outstanding.
+- Evidence:
+  - packages/accounting-engine/src/project-cash.ts
+  - packages/accounting-engine/test/project-cash.test.ts
+  - apps/api/src/job-costing/project-cash.service.ts
+  - apps/api/test/project-purchasing.e2e.test.ts
+  - apps/web/e2e/project-purchasing-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/purchasing/page.tsx
+  - docs/JOB_COSTING.md
+
+### PROJ-012 — Project cash flow
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Monthly project cash flow: actual receipts/payments (split by share) then expected from unpaid invoices/bills, milestones, unbilled time, orders to bill; running position and lowest point.
+- Evidence:
+  - packages/accounting-engine/src/project-cash.ts
+  - packages/accounting-engine/test/project-cash.test.ts
+  - apps/api/src/job-costing/project-cash.service.ts
+  - apps/api/test/project-purchasing.e2e.test.ts
+  - apps/web/e2e/project-purchasing-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/purchasing/page.tsx
   - docs/JOB_COSTING.md
 
 ### PROJ-013 — Estimated profitability
@@ -6387,6 +6443,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/project-finance.e2e.test.ts
   - apps/web/e2e/project-finance-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/finance/page.tsx
+  - docs/JOB_COSTING.md
+
+### PROJ-019 — Project closure accounting
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Closure checks (blocking: unbilled time, unposted labour, milestones, draft invoices, orders to bill, contract revenue; info: unpaid documents); close needs a note when blocking items remain; snapshot kept; reopen.
+- Evidence:
+  - packages/accounting-engine/src/project-cash.ts
+  - packages/accounting-engine/test/project-cash.test.ts
+  - apps/api/src/job-costing/project-cash.service.ts
+  - apps/api/test/project-purchasing.e2e.test.ts
+  - apps/web/e2e/project-purchasing-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/purchasing/page.tsx
   - docs/JOB_COSTING.md
 
 ### CRM-001 — Provide native lightweight CRM functionality and integration APIs for external CRM systems
