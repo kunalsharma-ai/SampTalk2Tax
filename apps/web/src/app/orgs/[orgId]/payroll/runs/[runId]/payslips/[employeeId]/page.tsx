@@ -136,6 +136,11 @@ export default function PayslipPage() {
               Gross {money(p.gross)} less deductions {money(p.deductions)}. Wages under the Code on Social Security are {money(p.wages)}
               {isZero(p.wagesAddedBack) ? '.' : `, including ${money(p.wagesAddedBack)} of allowances added back because they were more than half of pay.`}
             </p>
+            {p.loanRecovery && !isZero(p.loanRecovery) ? (
+              <p className="text-sm" aria-label="Loan recovery">
+                Loan and advance recovery {money(p.loanRecovery)} · paid to bank <span className="num font-semibold">{money(p.paidToBank ?? p.net)}</span>
+              </p>
+            ) : null}
           </div>
         </Card>
 
