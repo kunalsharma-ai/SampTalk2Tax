@@ -385,6 +385,8 @@ import { ReportSchedulesRunnerService } from './report-schedules/report-schedule
 import { ReportSchedulesService } from './report-schedules/report-schedules.service';
 import { LoansService } from './loans/loans.service';
 import { DepositsService } from './deposits/deposits.service';
+import { InvestmentsController } from './investments/investments.controller';
+import { InvestmentsService } from './investments/investments.service';
 import { InventoryService } from './inventory/inventory.service';
 import { RequisitionsService } from './procurement/requisitions.service';
 import { ProcurementBudgetService } from './procurement/procurement-budget.service';
@@ -627,6 +629,7 @@ export class AppModule {
         DeferralsController,
         LoansController,
         DepositsController,
+        InvestmentsController,
         InventoryController,
         RequisitionsController,
         ProcurementPolicyController,
@@ -876,6 +879,7 @@ export class AppModule {
         DeferralsService,
         LoansService,
         DepositsService,
+        InvestmentsService,
         InventoryService,
         RequisitionsService,
         ProcurementBudgetService,

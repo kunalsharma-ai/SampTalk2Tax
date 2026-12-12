@@ -10,9 +10,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 |---|---|
 | Not started | 209 |
 | Designed | 0 |
-| Implementing | 38 |
+| Implementing | 37 |
 | Implemented | 24 |
-| Tested | 1030 |
+| Tested | 1031 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -4137,8 +4137,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### TRS-012 — Investment tracking
 
 - Module: Treasury management
-- Status: **Implementing**
-- Notes: Fixed deposits: placing, interest to date and at maturity, accruals, closing at maturity or early with tax deducted, and reversal. Not built: mutual funds, bonds and shares, market values and gains.
+- Status: **Tested**
+- Notes: Fixed deposits: placing, interest to date and at maturity, accruals, closing at maturity or early with tax deducted, and reversal. Investments: mutual funds, shares, bonds, treasury bills and commercial paper at weighted-average cost, purchases, sales with the gain and income posted to the books, recorded prices showing the gain not yet realised, flags, and a portfolio with deposits by kind, issuer and maturity. Not built: price feeds, corporate actions, bond premium amortisation.
 - Evidence:
   - packages/accounting-engine/src/deposits.ts
   - apps/api/src/deposits/deposits.service.ts
@@ -4146,6 +4146,13 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/deposits
   - apps/web/e2e/deposits-flow.test.mjs
   - docs/LOANS_AND_TREASURY.md
+  - packages/accounting-engine/src/investments.ts
+  - packages/accounting-engine/test/investments.test.ts
+  - apps/api/src/investments/investments.service.ts
+  - apps/api/test/investments.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/investments/page.tsx
+  - apps/web/e2e/investments-flow.test.mjs
+  - docs/INVESTMENTS.md
 
 ### TRS-013 — Foreign exchange exposure
 
