@@ -520,6 +520,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Enter the statement date and balance, tick the entries that have cleared, and finish when the difference is zero.',
     where: 'Opened from a bank account. Finished reconciliations are kept in its history.',
   },
+  'treasury/liquidity': {
+    what: 'Liquidity: cash against the reserve the business should keep, when the cash forecast (after loan installments) falls below it or below zero, the invoices to chase and bills to move that would close the gap, how current each bank balance is, where surplus or idle cash could go, and the cash a working capital plan would release.',
+    how: 'Set the reserve months and the working capital targets under Liquidity settings. Act on a suggestion through the usual screens: Talk2Tax never moves money, places deposits or borrows by itself.',
+    where: 'Banking. It reads posted journals, the cash forecast, loans, bank statements, reconciliations and feeds.',
+  },
   treasury: {
     what: 'Cash across all bank accounts, money coming in and going out soon, and loan repayments due.',
     how: 'Check today\'s cash, the next 30 days of receipts and payments, and any account running low.',

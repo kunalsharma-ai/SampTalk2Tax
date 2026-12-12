@@ -418,10 +418,10 @@ Part 13 · M6 · priority P2 · depends on: GL, BANK
 |---|---|---|---|---|
 | TRS-001 |  | rule | Implement enterprise-grade treasury capabilities | Not started |
 | TRS-002 |  | capability | Cash positioning | Implementing |
-| TRS-003 |  | capability | Bank account visibility | Not started |
-| TRS-004 |  | capability | Cash-flow forecasting | Not started |
-| TRS-005 |  | capability | Liquidity monitoring | Not started |
-| TRS-006 |  | capability | Working capital management | Not started |
+| TRS-003 |  | capability | Bank account visibility | Tested |
+| TRS-004 |  | capability | Cash-flow forecasting | Tested |
+| TRS-005 |  | capability | Liquidity monitoring | Tested |
+| TRS-006 |  | capability | Working capital management | Tested |
 | TRS-007 |  | capability | Cash pooling analysis | Not started |
 | TRS-008 |  | capability | Intercompany funding | Not started |
 | TRS-009 |  | capability | Debt management | Tested |
@@ -430,18 +430,18 @@ Part 13 · M6 · priority P2 · depends on: GL, BANK
 | TRS-012 |  | capability | Investment tracking | Implementing |
 | TRS-013 |  | capability | Foreign exchange exposure | Tested |
 | TRS-014 |  | capability | Currency risk monitoring | Not started |
-| TRS-015 |  | capability | Payment planning | Not started |
+| TRS-015 |  | capability | Payment planning | Tested |
 | TRS-016 |  | capability | Treasury dashboards | Tested |
 | TRS-017 |  | capability | Bank relationship management | Not started |
 | TRS-018 |  | capability | Financing scenarios | Not started |
 | TRS-019 |  | capability | Debt covenant tracking | Not started |
-| TRS-020 | AI Treasury | capability | Liquidity shortage prediction | Not started |
-| TRS-021 | AI Treasury | capability | Optimal cash allocation suggestions | Not started |
+| TRS-020 | AI Treasury | capability | Liquidity shortage prediction | Tested |
+| TRS-021 | AI Treasury | capability | Optimal cash allocation suggestions | Tested |
 | TRS-022 | AI Treasury | capability | FX exposure alerts | Not started |
-| TRS-023 | AI Treasury | capability | Payment timing optimization | Not started |
+| TRS-023 | AI Treasury | capability | Payment timing optimization | Tested |
 | TRS-024 | AI Treasury | capability | Debt refinancing scenario analysis | Not started |
-| TRS-025 | AI Treasury | capability | Cash reserve recommendations | Not started |
-| TRS-026 | AI Treasury | capability | Working capital improvement plans | Not started |
+| TRS-025 | AI Treasury | capability | Cash reserve recommendations | Tested |
+| TRS-026 | AI Treasury | capability | Working capital improvement plans | Tested |
 | TRS-027 | AI Treasury | capability | Treasury risk monitoring | Not started |
 | TRS-028 | AI Treasury | rule | Do not execute investments, borrowing or fund transfers without explicit authorization and applicable regulatory safeguards | Not started |
 

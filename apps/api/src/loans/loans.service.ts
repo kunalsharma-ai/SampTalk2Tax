@@ -618,6 +618,24 @@ export class LoansService {
   }
 
   /**
+   * Installments of active loans not yet paid and due on or before `to` (TRS-020): overdue ones are
+   * counted on `today`, since they still have to be paid.
+   */
+  async installmentsDue(org: LoanOrg, to: string, today = todayIst()) {
+    const scale = this.scale(org);
+    const loans = await this.prisma.loan.findMany({ where: { orgId: org.id, status: 'ACTIVE' }, orderBy: { number: 'asc' } });
+    const events = loans.length ? await this.prisma.loanEvent.findMany({ where: { orgId: org.id } }) : [];
+    const out: { loanId: string; reference: string; name: string; dueDate: string; date: string; principal: string; interest: string; total: string }[] = [];
+    for (const l of loans) {
+      for (const row of this.state(l, events.filter((e) => e.loanId === l.id), scale).rows) {
+        if (row.dueDate > to) continue;
+        out.push({ loanId: l.id, reference: ref(l.number), name: l.name, dueDate: row.dueDate, date: row.dueDate < today ? today : row.dueDate, principal: row.principal, interest: row.interest, total: new D(row.principal).plus(row.interest).toFixed(scale) });
+      }
+    }
+    return out.sort((a, b) => a.date.localeCompare(b.date) || a.reference.localeCompare(b.reference));
+  }
+
+  /**
    * The treasury position: cash and bank balances, what is borrowed (due within a year and later),
    * net cash, installments due soon or overdue, the repayments of the next twelve months,
    * interest paid this financial year, and a check that each loan account in the ledger agrees with the loans.

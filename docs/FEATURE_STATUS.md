@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 209 |
+| Not started | 199 |
 | Designed | 0 |
 | Implementing | 38 |
 | Implemented | 24 |
-| Tested | 1030 |
+| Tested | 1040 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -32,7 +32,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Payroll and workforce finance | M3 | 34 | 20 | 14 |
 | Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
-| Treasury management | M6 | 28 | 21 | 7 |
+| Treasury management | M6 | 28 | 11 | 17 |
 | Financial planning and analysis | M4 | 35 | 22 | 13 |
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
@@ -4086,6 +4086,61 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/treasury-currencies.e2e.test.ts
   - apps/web/e2e/treasury-currencies-flow.test.mjs
 
+### TRS-003 — Bank account visibility
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Bank account visibility on Liquidity: each bank and cash account's book balance (and in its own currency), last statement line, last reconciliation, and checks for no or stale statement, never or long-ago reconciliation, unmatched lines, overdrawn and a feed not delivering, with the share of cash in accounts with a current statement. Not built: live balances straight from the bank.
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/src/treasury-liquidity/treasury-liquidity.service.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
+  - apps/web/e2e/liquidity-flow.test.mjs
+  - docs/TREASURY_LIQUIDITY.md
+
+### TRS-004 — Cash-flow forecasting
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Covered by the daily cash-flow forecast (open invoices and bills with each contact's payment habits, planned items, three cases, minimum balance, saved forecasts and backtests); Liquidity adds loan installments to it for the shortage prediction.
+- Evidence:
+  - packages/accounting-engine/src/cashflow.ts
+  - apps/api/src/cash-flow/cash-flow.service.ts
+  - apps/api/test/cash-flow.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/planning/cash-flow/page.tsx
+  - apps/web/e2e/cash-flow-flow.test.mjs
+  - docs/CASH_FLOW_FORECAST.md
+
+### TRS-005 — Liquidity monitoring
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Liquidity status (healthy, watch, shortage) from today's cash against the recommended reserve and the 90-day forecast after loan installments, with months of costs covered and runway, plus working capital ratios.
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/src/treasury-liquidity/treasury-liquidity.service.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
+  - apps/web/e2e/liquidity-flow.test.mjs
+  - docs/TREASURY_LIQUIDITY.md
+
+### TRS-006 — Working capital management
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Working capital on Liquidity: working capital, current, quick and cash ratios, days sales outstanding, days payables outstanding, days of stock and the cash conversion cycle, from today's balances and the last three complete months.
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/src/treasury-liquidity/treasury-liquidity.service.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
+  - apps/web/e2e/liquidity-flow.test.mjs
+  - docs/TREASURY_LIQUIDITY.md
+
 ### TRS-009 — Debt management
 
 - Module: Treasury management
@@ -4163,6 +4218,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/fx-revaluation-flow.test.mjs
   - docs/MULTI_CURRENCY.md
 
+### TRS-015 — Payment planning
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Covered by the payment schedule (AP-007): bills planned onto payment dates against a cash limit, turned into payment batches.
+- Evidence:
+  - packages/accounting-engine/src/payment-schedule.ts
+  - apps/api/src/payment-batches/payment-schedule.service.ts
+  - apps/api/test/payment-schedule.e2e.test.ts
+  - apps/web/e2e/payment-schedule-flow.test.mjs
+  - docs/PAYMENT_SCHEDULE.md
+
 ### TRS-016 — Treasury dashboards
 
 - Module: Treasury management
@@ -4174,6 +4241,75 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/treasury/page.tsx
   - apps/web/e2e/loans-flow.test.mjs
   - docs/LOANS_AND_TREASURY.md
+
+### TRS-020 — Liquidity shortage prediction
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Shortage prediction: the 90-day cash forecast with loan installments taken off on their due dates, the first day below the reserve and below zero in the expected and cautious case, the shortfall, and the invoices to chase and bills to move that would close it.
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/src/treasury-liquidity/treasury-liquidity.service.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
+  - apps/web/e2e/liquidity-flow.test.mjs
+  - docs/TREASURY_LIQUIDITY.md
+
+### TRS-021 — Optimal cash allocation suggestions
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Cash allocation suggestions: cover overdrafts, place surplus above the reserve and 30 days of net payments in deposit steps, spread cash when one bank holds over 80%, idle accounts, rebuild the reserve. Suggestions only: no money moves.
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/src/treasury-liquidity/treasury-liquidity.service.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
+  - apps/web/e2e/liquidity-flow.test.mjs
+  - docs/TREASURY_LIQUIDITY.md
+
+### TRS-023 — Payment timing optimization
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Covered by payment priorities with early-payment discounts (AP-029/030) and predicted payment dates (AP-034).
+- Evidence:
+  - packages/accounting-engine/src/payment-priorities.ts
+  - apps/api/test/payment-priorities.e2e.test.ts
+  - packages/accounting-engine/src/predictive-payments.ts
+  - apps/api/test/predictive-payments.e2e.test.ts
+  - docs/PAYMENT_PRIORITIES.md
+  - docs/PREDICTIVE_PAYMENTS.md
+
+### TRS-025 — Cash reserve recommendations
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Recommended cash reserve: chosen months (default 3) of cash costs plus loan installments due in 90 days; months set under Liquidity settings (audited).
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/src/treasury-liquidity/treasury-liquidity.service.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
+  - apps/web/e2e/liquidity-flow.test.mjs
+  - docs/TREASURY_LIQUIDITY.md
+
+### TRS-026 — Working capital improvement plans
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Working capital improvement plan: cash released by reaching target DSO, DPO and stock days and by chasing invoices over 60 days late, with steps; targets set under Liquidity settings.
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/src/treasury-liquidity/treasury-liquidity.service.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
+  - apps/web/e2e/liquidity-flow.test.mjs
+  - docs/TREASURY_LIQUIDITY.md
 
 ### FPA-002 — Annual budgets
 

@@ -14121,6 +14121,132 @@
         "docs/DOCUMENT_VAULT.md"
       ],
       "notes": "Invoice matching is bill-to-PO matching (purchases) and contract matching (sales); vault keeps invoice numbers and totals."
+    },
+    "TRS-003": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/treasury-liquidity.ts",
+        "packages/accounting-engine/test/treasury-liquidity.test.ts",
+        "apps/api/src/treasury-liquidity/treasury-liquidity.service.ts",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx",
+        "apps/web/e2e/liquidity-flow.test.mjs",
+        "docs/TREASURY_LIQUIDITY.md"
+      ],
+      "notes": "Bank account visibility on Liquidity: each bank and cash account's book balance (and in its own currency), last statement line, last reconciliation, and checks for no or stale statement, never or long-ago reconciliation, unmatched lines, overdrawn and a feed not delivering, with the share of cash in accounts with a current statement. Not built: live balances straight from the bank."
+    },
+    "TRS-005": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/treasury-liquidity.ts",
+        "packages/accounting-engine/test/treasury-liquidity.test.ts",
+        "apps/api/src/treasury-liquidity/treasury-liquidity.service.ts",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx",
+        "apps/web/e2e/liquidity-flow.test.mjs",
+        "docs/TREASURY_LIQUIDITY.md"
+      ],
+      "notes": "Liquidity status (healthy, watch, shortage) from today's cash against the recommended reserve and the 90-day forecast after loan installments, with months of costs covered and runway, plus working capital ratios."
+    },
+    "TRS-006": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/treasury-liquidity.ts",
+        "packages/accounting-engine/test/treasury-liquidity.test.ts",
+        "apps/api/src/treasury-liquidity/treasury-liquidity.service.ts",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx",
+        "apps/web/e2e/liquidity-flow.test.mjs",
+        "docs/TREASURY_LIQUIDITY.md"
+      ],
+      "notes": "Working capital on Liquidity: working capital, current, quick and cash ratios, days sales outstanding, days payables outstanding, days of stock and the cash conversion cycle, from today's balances and the last three complete months."
+    },
+    "TRS-020": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/treasury-liquidity.ts",
+        "packages/accounting-engine/test/treasury-liquidity.test.ts",
+        "apps/api/src/treasury-liquidity/treasury-liquidity.service.ts",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx",
+        "apps/web/e2e/liquidity-flow.test.mjs",
+        "docs/TREASURY_LIQUIDITY.md"
+      ],
+      "notes": "Shortage prediction: the 90-day cash forecast with loan installments taken off on their due dates, the first day below the reserve and below zero in the expected and cautious case, the shortfall, and the invoices to chase and bills to move that would close it."
+    },
+    "TRS-021": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/treasury-liquidity.ts",
+        "packages/accounting-engine/test/treasury-liquidity.test.ts",
+        "apps/api/src/treasury-liquidity/treasury-liquidity.service.ts",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx",
+        "apps/web/e2e/liquidity-flow.test.mjs",
+        "docs/TREASURY_LIQUIDITY.md"
+      ],
+      "notes": "Cash allocation suggestions: cover overdrafts, place surplus above the reserve and 30 days of net payments in deposit steps, spread cash when one bank holds over 80%, idle accounts, rebuild the reserve. Suggestions only: no money moves."
+    },
+    "TRS-025": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/treasury-liquidity.ts",
+        "packages/accounting-engine/test/treasury-liquidity.test.ts",
+        "apps/api/src/treasury-liquidity/treasury-liquidity.service.ts",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx",
+        "apps/web/e2e/liquidity-flow.test.mjs",
+        "docs/TREASURY_LIQUIDITY.md"
+      ],
+      "notes": "Recommended cash reserve: chosen months (default 3) of cash costs plus loan installments due in 90 days; months set under Liquidity settings (audited)."
+    },
+    "TRS-026": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/treasury-liquidity.ts",
+        "packages/accounting-engine/test/treasury-liquidity.test.ts",
+        "apps/api/src/treasury-liquidity/treasury-liquidity.service.ts",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx",
+        "apps/web/e2e/liquidity-flow.test.mjs",
+        "docs/TREASURY_LIQUIDITY.md"
+      ],
+      "notes": "Working capital improvement plan: cash released by reaching target DSO, DPO and stock days and by chasing invoices over 60 days late, with steps; targets set under Liquidity settings."
+    },
+    "TRS-004": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/cashflow.ts",
+        "apps/api/src/cash-flow/cash-flow.service.ts",
+        "apps/api/test/cash-flow.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/planning/cash-flow/page.tsx",
+        "apps/web/e2e/cash-flow-flow.test.mjs",
+        "docs/CASH_FLOW_FORECAST.md"
+      ],
+      "notes": "Covered by the daily cash-flow forecast (open invoices and bills with each contact's payment habits, planned items, three cases, minimum balance, saved forecasts and backtests); Liquidity adds loan installments to it for the shortage prediction."
+    },
+    "TRS-015": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payment-schedule.ts",
+        "apps/api/src/payment-batches/payment-schedule.service.ts",
+        "apps/api/test/payment-schedule.e2e.test.ts",
+        "apps/web/e2e/payment-schedule-flow.test.mjs",
+        "docs/PAYMENT_SCHEDULE.md"
+      ],
+      "notes": "Covered by the payment schedule (AP-007): bills planned onto payment dates against a cash limit, turned into payment batches."
+    },
+    "TRS-023": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payment-priorities.ts",
+        "apps/api/test/payment-priorities.e2e.test.ts",
+        "packages/accounting-engine/src/predictive-payments.ts",
+        "apps/api/test/predictive-payments.e2e.test.ts",
+        "docs/PAYMENT_PRIORITIES.md",
+        "docs/PREDICTIVE_PAYMENTS.md"
+      ],
+      "notes": "Covered by payment priorities with early-payment discounts (AP-029/030) and predicted payment dates (AP-034)."
     }
   }
 }
