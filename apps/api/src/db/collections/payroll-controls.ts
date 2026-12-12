@@ -14,6 +14,8 @@ export interface PayrollPolicyDoc {
   orgId: string;
   requireApproval: boolean;
   netChangeThresholdPercent: string;
+  /** Overtime rules (PAY-010); defaults: twice the ordinary rate, 26 days of 8 hours. */
+  overtime?: { multiplier: string; hoursPerDay: string; daysPerMonth: string };
   updatedById: string;
   updatedAt: Date;
 }

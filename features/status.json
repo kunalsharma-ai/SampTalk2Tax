@@ -14506,6 +14506,54 @@
         "docs/EXPENSE_RISK.md"
       ],
       "notes": "Employee reimbursement fraud indicators are the expense risk checks (EXP-024) and same-receipt detection (EXP-018)."
+    },
+    "PAY-008": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-inputs.ts",
+        "packages/accounting-engine/test/payroll-inputs.test.ts",
+        "apps/api/src/payroll/payroll-inputs.service.ts",
+        "apps/api/test/payroll-inputs.e2e.test.ts",
+        "apps/web/e2e/payroll-inputs-flow.test.mjs",
+        "docs/PAYROLL_INPUTS.md"
+      ],
+      "notes": "Commissions per employee and month (amount, or base x rate) added to the payslip as one-off earnings."
+    },
+    "PAY-010": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-inputs.ts",
+        "packages/accounting-engine/test/payroll-inputs.test.ts",
+        "apps/api/src/payroll/payroll-inputs.service.ts",
+        "apps/api/test/payroll-inputs.e2e.test.ts",
+        "apps/web/e2e/payroll-inputs-flow.test.mjs",
+        "docs/PAYROLL_INPUTS.md"
+      ],
+      "notes": "Overtime hours at a configurable multiple of the ordinary hourly rate (wages / days x hours), added to the payslip."
+    },
+    "PAY-012": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-inputs.ts",
+        "packages/accounting-engine/test/payroll-inputs.test.ts",
+        "apps/api/src/payroll/payroll-inputs.service.ts",
+        "apps/api/test/payroll-inputs.e2e.test.ts",
+        "apps/web/e2e/payroll-inputs-flow.test.mjs",
+        "docs/PAYROLL_INPUTS.md"
+      ],
+      "notes": "Attendance CSV import: unpaid absence counts as loss of pay; overtime hours become overtime pay; draft payslips recalculated."
+    },
+    "PAY-029": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-inputs.ts",
+        "packages/accounting-engine/test/payroll-inputs.test.ts",
+        "apps/api/src/payroll/payroll-inputs.service.ts",
+        "apps/api/test/payroll-inputs.e2e.test.ts",
+        "apps/web/e2e/payroll-inputs-flow.test.mjs",
+        "docs/PAYROLL_INPUTS.md"
+      ],
+      "notes": "Overtime prediction per employee from posted months (recent average moved by half the trend), costed at the latest rate."
     }
   }
 }

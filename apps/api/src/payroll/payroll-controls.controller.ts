@@ -31,6 +31,14 @@ const PolicyBody = z
     netChangeThresholdPercent: z
       .string()
       .regex(/^\d{1,3}(\.\d{1,2})?$/, 'A percentage, e.g. "25"'),
+    overtime: z
+      .object({
+        multiplier: z.string().max(6),
+        hoursPerDay: z.string().max(6),
+        daysPerMonth: z.string().max(6),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 const AllocationBody = z

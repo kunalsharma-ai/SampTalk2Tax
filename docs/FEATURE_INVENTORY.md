@@ -311,11 +311,11 @@ Part 10 · M3 · priority P2 · depends on: GL, TAX, WFLOW
 | PAY-005 |  | capability | Earnings | Tested |
 | PAY-006 |  | capability | Deductions | Tested |
 | PAY-007 |  | capability | Bonuses | Tested |
-| PAY-008 |  | capability | Commissions | Not started |
+| PAY-008 |  | capability | Commissions | Tested |
 | PAY-009 |  | capability | Reimbursements | Implementing |
-| PAY-010 |  | capability | Overtime | Not started |
+| PAY-010 |  | capability | Overtime | Tested |
 | PAY-011 |  | capability | Leave-related adjustments | Tested |
-| PAY-012 |  | capability | Attendance integration | Not started |
+| PAY-012 |  | capability | Attendance integration | Tested |
 | PAY-013 |  | capability | Employee advances | Not started |
 | PAY-014 |  | capability | Loans | Not started |
 | PAY-015 |  | capability | Benefits accounting | Not started |
@@ -332,7 +332,7 @@ Part 10 · M3 · priority P2 · depends on: GL, TAX, WFLOW
 | PAY-026 |  | rule | Country-specific payroll calculations must be activated only after appropriate regulatory validation | Implementing |
 | PAY-027 | Payroll AI | capability | Payroll anomaly detection | Tested |
 | PAY-028 | Payroll AI | capability | Salary cost forecasting | Not started |
-| PAY-029 | Payroll AI | capability | Overtime prediction | Not started |
+| PAY-029 | Payroll AI | capability | Overtime prediction | Tested |
 | PAY-030 | Payroll AI | capability | Workforce cost optimization | Not started |
 | PAY-031 | Payroll AI | capability | Duplicate payment detection | Tested |
 | PAY-032 | Payroll AI | capability | Payroll compliance alerts | Tested |

@@ -31,6 +31,7 @@ import { leaveEntries } from '../db/collections/leave';
 import { PrismaService, Tx } from '../common/prisma.service';
 import { JournalsService } from '../journals/journals.service';
 import { PayrollControlsService } from './payroll-controls.service';
+import { PayrollInputsService } from './payroll-inputs.service';
 import { nextCounter } from '../db/counters';
 import { holdLock, lockRow } from '../db/locks';
 
@@ -136,6 +137,7 @@ export class PayrollService {
     private readonly chart: ChartService,
     private readonly store: DocumentStoreService,
     private readonly controls: PayrollControlsService,
+    private readonly inputs: PayrollInputsService,
   ) {}
 
   // ------------------------------------------------------------------ settings
@@ -683,9 +685,10 @@ export class PayrollService {
     const outside = before + after;
     const lop = dec(adj.lopDays);
     if (lop.lt(0) || !lop.times(2).isInteger()) return { ok: false as const, reason: 'Loss-of-pay days must be whole or half days' };
-    // Unpaid leave recorded for the month counts as loss of pay too.
-    const leaveLop = await this.unpaidLeaveDays(e.id, period);
-    if (lop.plus(leaveLop).gt(n - outside)) return { ok: false as const, reason: `Loss-of-pay days${leaveLop.gt(0) ? ` with ${leaveLop.toFixed()} days of unpaid leave` : ''} cannot exceed the ${n - outside} days employed this month` };
+    // Unpaid leave recorded for the month, and unpaid absence from attendance (PAY-012), count as loss of pay too.
+    const variable = await this.inputs.forPayslip(e.id, period);
+    const leaveLop = (await this.unpaidLeaveDays(e.id, period)).plus(variable.absenceDays);
+    if (lop.plus(leaveLop).gt(n - outside)) return { ok: false as const, reason: `Loss-of-pay days${leaveLop.gt(0) ? ` with ${leaveLop.toFixed()} days of unpaid leave or absence` : ''} cannot exceed the ${n - outside} days employed this month` };
     const paidDays = new D(n - outside).minus(lop).minus(leaveLop);
 
     // History from posted pay runs before this month.
@@ -714,7 +717,8 @@ export class PayrollService {
         period,
         paidDays: paidDays.toFixed(),
         components: structure.components.map((c) => ({ code: c.code, name: c.name, kind: c.kind, monthly: c.monthlyAmount.toString() })),
-        oneOffs: adj.oneOffs,
+        // Commissions, overtime and other variable pay for the month (PAY-008, PAY-010) are one-offs too.
+        oneOffs: [...adj.oneOffs, ...variable.oneOffs],
         pf: { member: e.pfMember, eps: e.epsMember, onFullWages: e.pfOnFullWages },
         esiCoveredForPeriod: firstInEsiPeriod ? firstInEsiPeriod.esiCovered : null,
         pt: { stateCode: e.workStateCode, category: e.ptCategory },

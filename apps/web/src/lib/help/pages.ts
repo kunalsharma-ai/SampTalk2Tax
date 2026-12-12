@@ -736,6 +736,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Add leave types (paid with days a year, or unpaid), then record leave one month at a time. Unpaid leave becomes loss-of-pay days on that month\'s payslip; a draft run is updated at once.',
     where: 'Payroll. Leave in a month whose pay run is posted cannot change.',
   },
+  'payroll/inputs': {
+    what: 'Variable pay for a month (commission, overtime, incentives, arrears), attendance imported from your attendance system, the overtime expected next month and the overtime rules.',
+    how: 'Pick the month, add lines or import an attendance CSV (employee code, days present, unpaid absence, overtime hours). Each line becomes a one-off earning on the payslip and unpaid absence counts as loss of pay; a draft pay run is worked out again at once. Overtime without a rate uses the overtime rules.',
+    where: 'Payroll. Needs payroll.manage to change; a month with a posted pay run is closed. Whether variable pay counts as PF and ESI wages, and the overtime rules, need checking with a payroll adviser.',
+  },
   'payroll/allocation': {
     what: 'How each employee\'s pay is split across departments and projects, for example 60% Sales and 40% Operations on the warehouse project.',
     how: 'Choose Change on an employee, add splits that add up to 100% and save. Posted pay runs split the salary and employer-contribution debits the same way; runs already posted keep the split they were posted with.',

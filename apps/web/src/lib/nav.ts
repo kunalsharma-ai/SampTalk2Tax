@@ -109,6 +109,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { href: '/payroll/runs', label: 'Pay runs', needs: 'PAYROLL', plan: 'PAYROLL' },
       { href: '/payroll/employees', label: 'Employees', needs: 'PAYROLL', plan: 'PAYROLL' },
       { href: '/payroll/leave', label: 'Leave', needs: 'PAYROLL', plan: 'PAYROLL' },
+      { href: '/payroll/inputs', label: 'Pay inputs', needs: 'PAYROLL', plan: 'PAYROLL' },
       { href: '/payroll/bonus', label: 'Statutory bonus', needs: 'PAYROLL', plan: 'PAYROLL' },
       { href: '/payroll/allocation', label: 'Payroll cost allocation', needs: 'PAYROLL', plan: 'PAYROLL' },
       { href: '/payroll/analysis', label: 'Payroll by department', needs: 'PAYROLL', plan: 'PAYROLL' },

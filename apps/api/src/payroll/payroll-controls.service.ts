@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { HttpStatus, Injectable, NotFoundException } from "@nestjs/common";
 import {
   D,
+  DEFAULT_OVERTIME_RULES,
+  overtimeRulesIssues,
   allocatePayrollCost,
   payrollAllocationIssues,
   payrollAnalysis,
@@ -59,7 +61,9 @@ const s = (v: { toString(): string }) => v.toString();
 const DEFAULT_POLICY = {
   requireApproval: false,
   netChangeThresholdPercent: "25",
+  overtime: { ...DEFAULT_OVERTIME_RULES },
 };
+type OvertimeSettings = { multiplier: string; hoursPerDay: string; daysPerMonth: string };
 
 /**
  * Payroll controls and insights (PAY-019 to PAY-032): the approval policy and approvals of pay
@@ -82,6 +86,7 @@ export class PayrollControlsService {
       ? {
           requireApproval: p.requireApproval,
           netChangeThresholdPercent: p.netChangeThresholdPercent,
+          overtime: p.overtime ?? { ...DEFAULT_OVERTIME_RULES },
         }
       : { ...DEFAULT_POLICY };
   }
@@ -89,14 +94,25 @@ export class PayrollControlsService {
   async savePolicy(
     orgId: string,
     actor: { id: string },
-    input: { requireApproval: boolean; netChangeThresholdPercent: string },
+    input: {
+      requireApproval: boolean;
+      netChangeThresholdPercent: string;
+      overtime?: OvertimeSettings;
+    },
   ) {
     const t = new D(input.netChangeThresholdPercent);
-    if (t.lte(0) || t.gt(500))
+    const issues = [
+      ...(t.lte(0) || t.gt(500)
+        ? ["The threshold must be more than 0% and at most 500%"]
+        : []),
+      ...(input.overtime ? overtimeRulesIssues(input.overtime) : []),
+    ];
+    if (issues.length)
       throw new DomainError(
         "INVALID_POLICY",
-        "The threshold must be more than 0% and at most 500%",
+        issues.join("; "),
         HttpStatus.UNPROCESSABLE_ENTITY,
+        { issues },
       );
     await this.prisma.$transaction(async (tx) => {
       const c = this.store.collection(payrollPolicies);
@@ -104,6 +120,7 @@ export class PayrollControlsService {
       const doc = {
         requireApproval: input.requireApproval,
         netChangeThresholdPercent: t.toFixed(),
+        ...(input.overtime ? { overtime: input.overtime } : {}),
         updatedById: actor.id,
         updatedAt: new Date(),
       };

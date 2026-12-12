@@ -26,9 +26,15 @@ export interface RunControls {
   };
   policy: PayrollPolicy;
 }
+export type OvertimeRules = {
+  multiplier: string;
+  hoursPerDay: string;
+  daysPerMonth: string;
+};
 export type PayrollPolicy = {
   requireApproval: boolean;
   netChangeThresholdPercent: string;
+  overtime?: OvertimeRules;
 };
 export type Split = {
   departmentId: string | null;
@@ -92,3 +98,53 @@ export const SEVERITY_LABEL: Record<Severity, string> = {
   MEDIUM: "Medium",
   LOW: "Low",
 };
+
+export type PayInputKind = "COMMISSION" | "OVERTIME" | "INCENTIVE" | "ARREARS";
+export const PAY_INPUT_LABEL: Record<PayInputKind, string> = {
+  COMMISSION: "Commission",
+  OVERTIME: "Overtime",
+  INCENTIVE: "Incentive",
+  ARREARS: "Arrears",
+};
+export interface PayInputs {
+  period: string;
+  run: { id: string; number: string; status: "DRAFT" | "POSTED" } | null;
+  total: string;
+  employees: { id: string; code: string; name: string }[];
+  inputs: {
+    id: string;
+    employeeId: string;
+    employee: { code: string; name: string } | null;
+    kind: PayInputKind;
+    label: string;
+    description: string;
+    hours: string | null;
+    rate: string | null;
+    base: string | null;
+    amount: string;
+    countsAsWages: boolean;
+    source: "MANUAL" | "ATTENDANCE";
+  }[];
+  attendance: {
+    employeeId: string;
+    employee: { code: string; name: string } | null;
+    daysPresent: string;
+    unpaidAbsenceDays: string;
+    overtimeHours: string;
+    fileName: string | null;
+  }[];
+}
+export interface OvertimeForecast {
+  basedOn: string[];
+  totalHours: string;
+  totalCost: string;
+  rows: {
+    employeeId: string;
+    employee: { code: string; name: string } | null;
+    months: number;
+    averageHours: string;
+    predictedHours: string;
+    predictedCost: string;
+    trend: "RISING" | "FALLING" | "STEADY";
+  }[];
+}

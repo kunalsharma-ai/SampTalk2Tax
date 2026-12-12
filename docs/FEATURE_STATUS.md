@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 178 |
+| Not started | 174 |
 | Designed | 0 |
 | Implementing | 38 |
 | Implemented | 24 |
-| Tested | 1061 |
+| Tested | 1065 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -29,7 +29,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Accounts payable | M2 | 36 | 0 | 36 |
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
-| Payroll and workforce finance | M3 | 34 | 10 | 24 |
+| Payroll and workforce finance | M3 | 34 | 6 | 28 |
 | Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
 | Treasury management | M6 | 28 | 21 | 7 |
@@ -3248,6 +3248,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/payroll-bonus-flow.test.mjs
   - apps/web/e2e/payroll-flow.test.mjs
 
+### PAY-008 — Commissions
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Commissions per employee and month (amount, or base x rate) added to the payslip as one-off earnings.
+- Evidence:
+  - packages/accounting-engine/src/payroll-inputs.ts
+  - packages/accounting-engine/test/payroll-inputs.test.ts
+  - apps/api/src/payroll/payroll-inputs.service.ts
+  - apps/api/test/payroll-inputs.e2e.test.ts
+  - apps/web/e2e/payroll-inputs-flow.test.mjs
+  - docs/PAYROLL_INPUTS.md
+
 ### PAY-009 — Reimbursements
 
 - Module: Payroll and workforce finance
@@ -3255,6 +3268,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Notes: Expense reimbursements only; no payroll.
 - Evidence:
   - apps/api/test/expenses.e2e.test.ts
+
+### PAY-010 — Overtime
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Overtime hours at a configurable multiple of the ordinary hourly rate (wages / days x hours), added to the payslip.
+- Evidence:
+  - packages/accounting-engine/src/payroll-inputs.ts
+  - packages/accounting-engine/test/payroll-inputs.test.ts
+  - apps/api/src/payroll/payroll-inputs.service.ts
+  - apps/api/test/payroll-inputs.e2e.test.ts
+  - apps/web/e2e/payroll-inputs-flow.test.mjs
+  - docs/PAYROLL_INPUTS.md
 
 ### PAY-011 — Leave-related adjustments
 
@@ -3267,6 +3293,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/payroll-leave-flow.test.mjs
   - packages/tax-engine/test/payroll.test.ts
   - apps/web/e2e/payroll-flow.test.mjs
+
+### PAY-012 — Attendance integration
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Attendance CSV import: unpaid absence counts as loss of pay; overtime hours become overtime pay; draft payslips recalculated.
+- Evidence:
+  - packages/accounting-engine/src/payroll-inputs.ts
+  - packages/accounting-engine/test/payroll-inputs.test.ts
+  - apps/api/src/payroll/payroll-inputs.service.ts
+  - apps/api/test/payroll-inputs.e2e.test.ts
+  - apps/web/e2e/payroll-inputs-flow.test.mjs
+  - docs/PAYROLL_INPUTS.md
 
 ### PAY-016 — Payroll journals
 
@@ -3404,6 +3443,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/payroll-controls.e2e.test.ts
   - apps/web/e2e/payroll-controls-flow.test.mjs
   - docs/PAYROLL_CONTROLS.md
+
+### PAY-029 — Overtime prediction
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Overtime prediction per employee from posted months (recent average moved by half the trend), costed at the latest rate.
+- Evidence:
+  - packages/accounting-engine/src/payroll-inputs.ts
+  - packages/accounting-engine/test/payroll-inputs.test.ts
+  - apps/api/src/payroll/payroll-inputs.service.ts
+  - apps/api/test/payroll-inputs.e2e.test.ts
+  - apps/web/e2e/payroll-inputs-flow.test.mjs
+  - docs/PAYROLL_INPUTS.md
 
 ### PAY-031 — Duplicate payment detection
 

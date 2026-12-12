@@ -259,6 +259,8 @@ import { ReportsService } from './reports/reports.service';
 import { PayrollController } from './payroll/payroll.controller';
 import { PayrollControlsController } from './payroll/payroll-controls.controller';
 import { PayrollControlsService } from './payroll/payroll-controls.service';
+import { PayrollInputsController } from './payroll/payroll-inputs.controller';
+import { PayrollInputsService } from './payroll/payroll-inputs.service';
 import { LeaveService } from './payroll/leave.service';
 import { PayrollService } from './payroll/payroll.service';
 import { BudgetsController } from './budgets/budgets.controller';
@@ -610,6 +612,7 @@ export class AppModule {
         WithholdingController,
         PayrollController,
         PayrollControlsController,
+        PayrollInputsController,
         ComplianceController,
         BudgetsController,
         CashFlowController,
@@ -864,6 +867,7 @@ export class AppModule {
         WithholdingService,
         PayrollService,
         PayrollControlsService,
+        PayrollInputsService,
         LeaveService,
         ComplianceService,
         BudgetsService,
