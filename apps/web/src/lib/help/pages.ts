@@ -524,6 +524,10 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     what: 'Liquidity: cash against the reserve the business should keep, when the cash forecast (after loan installments) falls below it or below zero, the invoices to chase and bills to move that would close the gap, how current each bank balance is, where surplus or idle cash could go, and the cash a working capital plan would release.',
     how: 'Set the reserve months and the working capital targets under Liquidity settings. Act on a suggestion through the usual screens: Talk2Tax never moves money, places deposits or borrows by itself.',
     where: 'Banking. It reads posted journals, the cash forecast, loans, bank statements, reconciliations and feeds.',
+  'treasury/debt': {
+    what: 'Debt and covenants: the limits lenders set (debt service coverage, debt to EBITDA, debt to equity, interest cover, current ratio, minimum net worth or cash) tested against the books with headroom, a record of each test for the lender, financing options compared on interest, fees and effective rate and on what they do to the covenants, and whether refinancing a loan pays after its charges.',
+    how: 'Add each covenant from the facility letter and record a test at each test date. The facility letter\'s own definition wins where it differs. Nothing here borrows or repays: use Loans for that.',
+    where: 'Banking. It reads posted journals (12 months of profit, balances today) and loans.',
   },
   treasury: {
     what: 'Cash across all bank accounts, money coming in and going out soon, and loan repayments due.',
@@ -740,6 +744,46 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     what: 'Leave types with a yearly allowance, leave taken by each employee, and the balance left in the April to March year.',
     how: 'Add leave types (paid with days a year, or unpaid), then record leave one month at a time. Unpaid leave becomes loss-of-pay days on that month\'s payslip; a draft run is updated at once.',
     where: 'Payroll. Leave in a month whose pay run is posted cannot change.',
+  },
+  'payroll/calendar': {
+    what: 'Each month\'s pay day, when pay inputs are due and the pay run must be approved, the TDS, PF, ESI and professional tax due dates, and where the month stands.',
+    how: 'Set when salaries are paid and how many working days before pay day inputs are due and the run is approved. Weekends move to the working day before. A pay day after the 7th of the next month is flagged.',
+    where: 'Payroll. Changing the rules needs org.manage. Holidays are not known; the Code on Wages rule needs checking with a payroll adviser for your establishment.',
+  },
+  'payroll/workforce': {
+    what: 'Salary cost month by month from today\'s salary structures, suggestions from posted payroll on where cost could come down, and what-if scenarios of hires, leavers and increments against a budget.',
+    how: 'Pick the first month and how many months. Read the suggestions (routine overtime, departments far above the others per head, pay far above the department middle, cost rising faster than headcount). Build a scenario from changes, simulate it against the plan and the budget, and save it to come back to.',
+    where: 'Payroll. Reading needs payroll.read; saving scenarios needs payroll.manage. Employer contributions use each employee\'s latest posted payslip, or the average for new hires. Nothing here changes payroll.',
+  },
+  'payroll/benefits': {
+    what: 'Employer benefits accrued month by month: the gratuity provision for service so far, insurance premiums spread over their cover, and fixed monthly benefits per employee.',
+    how: 'Add each benefit once. Pick a month to see what it would accrue and post it in one journal (Dr employee benefits; Cr gratuity provision, prepaid benefits or benefits payable). Months are posted in order; only the latest can be voided. Gratuity accrues the change in each employee\'s provision, so leavers release theirs.',
+    where: 'Payroll. Needs payroll.manage and journals.post to post. The gratuity figure is the statutory estimate, not an actuarial valuation; larger employers need one under AS 15 / Ind AS 19. Needs review by an accountant.',
+  },
+  'payroll/loans': {
+    what: 'Salary advances and loans to employees: what was paid, what each pay run recovers, what is still owed, and direct repayments.',
+    how: 'Pay one out from a bank or cash account with a monthly recovery and a first month. Each pay run takes the recovery out of net pay, oldest first and never more than the net pay; the net salaries to pay and the bank file are reduced by it. Record a direct repayment, or void one paid by mistake before anything is recovered.',
+    where: 'Payroll. Needs payroll.manage and journals.post to pay out or record repayments. Interest-free or cheap loans can be a taxable perquisite; that is not worked out here and needs a tax adviser.',
+  },
+  'payroll/inputs': {
+    what: 'Variable pay for a month (commission, overtime, incentives, arrears), attendance imported from your attendance system, the overtime expected next month and the overtime rules.',
+    how: 'Pick the month, add lines or import an attendance CSV (employee code, days present, unpaid absence, overtime hours). Each line becomes a one-off earning on the payslip and unpaid absence counts as loss of pay; a draft pay run is worked out again at once. Overtime without a rate uses the overtime rules.',
+    where: 'Payroll. Needs payroll.manage to change; a month with a posted pay run is closed. Whether variable pay counts as PF and ESI wages, and the overtime rules, need checking with a payroll adviser.',
+  },
+  'payroll/allocation': {
+    what: 'How each employee\'s pay is split across departments and projects, for example 60% Sales and 40% Operations on the warehouse project.',
+    how: 'Choose Change on an employee, add splits that add up to 100% and save. Posted pay runs split the salary and employer-contribution debits the same way; runs already posted keep the split they were posted with.',
+    where: 'Payroll. Needs payroll.manage to change. Departments and projects come from Settings, Dimensions.',
+  },
+  'payroll/analysis': {
+    what: 'Payroll cost by department or project, month by month, from posted pay runs, with each one\'s share of the total and the average number of people (split employees count by their share).',
+    how: 'Pick the months and group by department or project. Employees without an allocation show as No department or No project.',
+    where: 'Payroll. Needs payroll.read. Uses the allocation each pay run was posted with.',
+  },
+  'payroll/compliance': {
+    what: 'PF, ESI and TDS from posted pay runs not yet paid, with their usual due dates, employee records missing a PAN, UAN, ESI number or salary account, and the rule on approving pay runs.',
+    how: 'Pay what is overdue from the pay run page (Record payment). Fix records on the employee page. Turn on approval to make every pay run need approving, by someone who did not prepare it, before it can be posted.',
+    where: 'Payroll. Due dates follow the common rules (PF and ESI by the 15th, TDS by the 7th, March TDS by 30 April) and need checking with a payroll adviser. Changing the approval rule needs org.manage.',
   },
   'payroll/bonus': {
     what: 'The statutory bonus each employee is owed for an April to March year under the Code on Wages, from posted payslips, with what has been paid and what is still to pay.',
@@ -1264,6 +1308,16 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     what: 'Two changes tried together across a range, such as price against payroll, with one outcome (net profit, EBITDA, cash at month end or the lowest cash) at every combination, drawn as a 3D surface that builds up month by month.',
     how: 'Choose the measure, the months ahead and the two changes with their ranges and points (3 to 11 each), then draw it. Drag the surface or use the arrow keys to turn it, play the months, and choose any value in the table to mark it on the surface.',
     where: 'Planning, from the digital twin. Needs reports.read. Every point re-runs the twin from your actual months; nothing is saved or posted, and all of it is hypothetical.',
+  },
+  'planning/models': {
+    what: 'Three-statement financial models: monthly profit and loss, balance sheet and cash flow projected from your own assumptions, starting from your books.',
+    how: 'Start a model from your books (opening balances at the end of last month and a three-month run rate as first guesses), change the assumptions and save. Unit economics works out contribution, customer payback and lifetime value from a few figures.',
+    where: 'Planning. Reading needs reports.read; creating and changing models needs budgets.manage. Nothing is posted; every figure is a projection.',
+  },
+  'planning/models/[id]': {
+    what: 'One financial model: projected statements by month, quarter or year that always balance, its assumptions, every saved version and how sensitive the result is to each driver.',
+    how: 'Change the assumptions and save a new version (older versions are never changed), compare two versions, roll the model forward to start from this month, and read which drivers move profit and cash most.',
+    where: 'Planning. Versions are kept for the record. Projections are hypothetical and are not reviewed by an accountant.',
   },
   'planning/calculators': {
     what: 'Financial calculators: loan instalments (EMI) with the full repayment schedule, tax added to or taken out of a price, margin and markup (or the price for a margin you want), and break-even units and sales.',

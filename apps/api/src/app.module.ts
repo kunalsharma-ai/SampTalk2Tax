@@ -65,6 +65,8 @@ import { ProjectCashController } from './job-costing/project-cash.controller';
 import { ProjectCashService } from './job-costing/project-cash.service';
 import { ResearchController } from './job-costing/research.controller';
 import { ResearchService } from './job-costing/research.service';
+import { FinancialModelsController } from './financial-models/financial-models.controller';
+import { FinancialModelsService } from './financial-models/financial-models.service';
 import { DocumentVaultController } from './document-vault/document-vault.controller';
 import { DocumentVaultService } from './document-vault/document-vault.service';
 import { IntegrationPlatformController } from './integration-platform/integration-platform.controller';
@@ -140,6 +142,8 @@ import { GstController } from './gst/gst.controller';
 import { GstService } from './gst/gst.service';
 import { GstReconciliationService } from './gst/gst-reconciliation.service';
 import { TaxForecastController } from './tax-forecast/tax-forecast.controller';
+import { TreasuryDebtController } from './treasury-debt/treasury-debt.controller';
+import { TreasuryDebtService } from './treasury-debt/treasury-debt.service';
 import { TreasuryLiquidityController } from './treasury-liquidity/treasury-liquidity.controller';
 import { TreasuryLiquidityService } from './treasury-liquidity/treasury-liquidity.service';
 import { RegulatoryChangesController } from './regulatory-changes/regulatory-changes.controller';
@@ -257,6 +261,18 @@ import { PeriodsService } from './periods/periods.service';
 import { ReportsController } from './reports/reports.controller';
 import { ReportsService } from './reports/reports.service';
 import { PayrollController } from './payroll/payroll.controller';
+import { PayrollControlsController } from './payroll/payroll-controls.controller';
+import { PayrollControlsService } from './payroll/payroll-controls.service';
+import { PayrollInputsController } from './payroll/payroll-inputs.controller';
+import { EmployeeLoansController } from './payroll/employee-loans.controller';
+import { EmployeeLoansService } from './payroll/employee-loans.service';
+import { EmployeeBenefitsController } from './payroll/employee-benefits.controller';
+import { EmployeeBenefitsService } from './payroll/employee-benefits.service';
+import { WorkforcePlanningController } from './payroll/workforce-planning.controller';
+import { WorkforcePlanningService } from './payroll/workforce-planning.service';
+import { PayrollCalendarController } from './payroll/payroll-calendar.controller';
+import { PayrollCalendarService } from './payroll/payroll-calendar.service';
+import { PayrollInputsService } from './payroll/payroll-inputs.service';
 import { LeaveService } from './payroll/leave.service';
 import { PayrollService } from './payroll/payroll.service';
 import { BudgetsController } from './budgets/budgets.controller';
@@ -573,6 +589,7 @@ export class AppModule {
         CommandCenterController,
         IntegrationPlatformController,
         DocumentVaultController,
+        FinancialModelsController,
         ReminderSequencesController,
         CisController,
         RoleDashboardsController,
@@ -587,6 +604,7 @@ export class AppModule {
         AdvanceTaxController,
         GstPaymentsController,
         TaxForecastController,
+        TreasuryDebtController,
         TreasuryLiquidityController,
         InvoiceRequirementsController,
         CrossBorderController,
@@ -607,6 +625,12 @@ export class AppModule {
         GstController,
         WithholdingController,
         PayrollController,
+        PayrollControlsController,
+        PayrollInputsController,
+        EmployeeLoansController,
+        EmployeeBenefitsController,
+        WorkforcePlanningController,
+        PayrollCalendarController,
         ComplianceController,
         BudgetsController,
         CashFlowController,
@@ -808,6 +832,7 @@ export class AppModule {
         CommandCenterService,
         IntegrationPlatformService,
         DocumentVaultService,
+        FinancialModelsService,
         ReminderSequencesService,
         CisService,
         ReminderSequencesRunnerService,
@@ -846,6 +871,7 @@ export class AppModule {
         GstService,
         GstReconciliationService,
         TaxForecastService,
+        TreasuryDebtService,
         TreasuryLiquidityService,
         InvoiceRequirementsService,
         CrossBorderService,
@@ -860,6 +886,12 @@ export class AppModule {
         ComplianceDocumentsService,
         WithholdingService,
         PayrollService,
+        PayrollControlsService,
+        PayrollInputsService,
+        EmployeeLoansService,
+        EmployeeBenefitsService,
+        WorkforcePlanningService,
+        PayrollCalendarService,
         LeaveService,
         ComplianceService,
         BudgetsService,
