@@ -146,6 +146,8 @@ import { TreasuryDebtController } from './treasury-debt/treasury-debt.controller
 import { TreasuryBanksController } from './treasury-banks/treasury-banks.controller';
 import { TreasuryBanksService } from './treasury-banks/treasury-banks.service';
 import { TreasuryDebtService } from './treasury-debt/treasury-debt.service';
+import { TreasuryLiquidityController } from './treasury-liquidity/treasury-liquidity.controller';
+import { TreasuryLiquidityService } from './treasury-liquidity/treasury-liquidity.service';
 import { RegulatoryChangesController } from './regulatory-changes/regulatory-changes.controller';
 import { RegulatoryChangesService } from './regulatory-changes/regulatory-changes.service';
 import { ReceiptReadingController } from './receipt-reading/receipt-reading.controller';
@@ -606,6 +608,7 @@ export class AppModule {
         TaxForecastController,
         TreasuryDebtController,
         TreasuryBanksController,
+        TreasuryLiquidityController,
         InvoiceRequirementsController,
         CrossBorderController,
         UsSalesTaxController,
@@ -873,6 +876,7 @@ export class AppModule {
         TaxForecastService,
         TreasuryDebtService,
         TreasuryBanksService,
+        TreasuryLiquidityService,
         InvoiceRequirementsService,
         CrossBorderService,
         UsSalesTaxService,

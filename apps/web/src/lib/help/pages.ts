@@ -520,6 +520,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Enter the statement date and balance, tick the entries that have cleared, and finish when the difference is zero.',
     where: 'Opened from a bank account. Finished reconciliations are kept in its history.',
   },
+  'treasury/liquidity': {
+    what: 'Liquidity: cash against the reserve the business should keep, when the cash forecast (after loan installments) falls below it or below zero, the invoices to chase and bills to move that would close the gap, how current each bank balance is, where surplus or idle cash could go, and the cash a working capital plan would release.',
+    how: 'Set the reserve months and the working capital targets under Liquidity settings. Act on a suggestion through the usual screens: Talk2Tax never moves money, places deposits or borrows by itself.',
+    where: 'Banking. It reads posted journals, the cash forecast, loans, bank statements, reconciliations and feeds.',
+  },
   'treasury/debt': {
     what: 'Debt and covenants: the limits lenders set (debt service coverage, debt to EBITDA, debt to equity, interest cover, current ratio, minimum net worth or cash) tested against the books with headroom, a record of each test for the lender, financing options compared on interest, fees and effective rate and on what they do to the covenants, and whether refinancing a loan pays after its charges.',
     how: 'Add each covenant from the facility letter and record a test at each test date. The facility letter\'s own definition wins where it differs. Nothing here borrows or repays: use Loans for that.',
