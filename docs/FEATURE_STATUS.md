@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 172 |
+| Not started | 171 |
 | Designed | 0 |
 | Implementing | 38 |
 | Implemented | 24 |
-| Tested | 1067 |
+| Tested | 1068 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -29,7 +29,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Accounts payable | M2 | 36 | 0 | 36 |
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
-| Payroll and workforce finance | M3 | 34 | 4 | 30 |
+| Payroll and workforce finance | M3 | 34 | 3 | 31 |
 | Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
 | Treasury management | M6 | 28 | 21 | 7 |
@@ -3332,6 +3332,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/employee-loans.e2e.test.ts
   - apps/web/e2e/employee-loans-flow.test.mjs
   - docs/EMPLOYEE_LOANS.md
+
+### PAY-015 — Benefits accounting
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Gratuity provision (statutory estimate, not actuarial), insurance premiums spread over cover, monthly benefits; one journal per month. Needs accountant review for AS 15 / Ind AS 19.
+- Evidence:
+  - packages/accounting-engine/src/employee-benefits.ts
+  - packages/accounting-engine/test/employee-benefits.test.ts
+  - apps/api/src/payroll/employee-benefits.service.ts
+  - apps/api/test/employee-benefits.e2e.test.ts
+  - apps/web/e2e/employee-benefits-flow.test.mjs
+  - docs/EMPLOYEE_BENEFITS.md
 
 ### PAY-016 — Payroll journals
 

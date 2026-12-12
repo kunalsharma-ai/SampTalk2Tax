@@ -177,3 +177,30 @@ export interface EmployeeLoans {
   active: number;
   employees: { id: string; code: string; name: string }[];
 }
+
+/** Employee benefits accounting (PAY-015). */
+export type BenefitKind = "GRATUITY" | "INSURANCE" | "MONTHLY";
+export interface EmployeeBenefits {
+  period: string;
+  plans: {
+    id: string;
+    reference: string;
+    name: string;
+    kind: BenefitKind;
+    kindLabel: string;
+    amount: string | null;
+    startMonth: string | null;
+    coverMonths: number | null;
+    ceiling: string | null;
+    employees: string[] | null;
+    paidOn: string | null;
+    paymentJournalEntryId: string | null;
+    status: "ACTIVE" | "ENDED";
+    endMonth: string | null;
+    thisMonth: string | null;
+  }[];
+  preview: { total: string; byKind: Record<BenefitKind, string>; lines: { planId: string; kind: BenefitKind; employee: string | null; amount: string }[] } | null;
+  posting: { id: string; total: string; journalEntryId: string } | null;
+  gratuity: { employeeId: string; employee: string; joined: string; wages: string; provision: string; providedSoFar: string; payableIfLeft: string; eligible: boolean; years: number }[];
+  postings: { id: string; period: string; status: "POSTED" | "VOID"; total: string; journalEntryId: string; voidJournalEntryId: string | null }[];
+}
