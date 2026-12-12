@@ -11216,9 +11216,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/bank-relationships.ts",
+        "packages/accounting-engine/test/bank-relationships.test.ts",
+        "apps/api/src/treasury-banks/treasury-banks.service.ts",
+        "apps/api/test/treasury-banks.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/banks/page.tsx",
+        "apps/web/e2e/bank-relationships-flow.test.mjs",
+        "docs/BANK_RELATIONSHIPS.md",
+        "apps/api/src/db/collections/bank-relationships.ts"
+      ],
+      "notes": "Banks with relationship manager, linked ledger accounts and loans, facilities (overdraft and cash credit use from overdrawn balances, term loans from loan balances, others entered), renewals, fees and flags; audited. No bank account numbers stored."
     },
     {
       "id": "TRS-018",
@@ -11491,9 +11500,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/bank-relationships.ts",
+        "packages/accounting-engine/test/bank-relationships.test.ts",
+        "apps/api/src/treasury-banks/treasury-banks.service.ts",
+        "apps/api/test/treasury-banks.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/banks/page.tsx",
+        "apps/web/e2e/bank-relationships-flow.test.mjs",
+        "docs/BANK_RELATIONSHIPS.md"
+      ],
+      "notes": "Treasury risk monitoring: cash concentration, facility headroom, renewals, covenants, debt falling due against cash and currency position, each rated low/medium/high with the worst overall. Thresholds need professional review."
     },
     {
       "id": "TRS-028",
@@ -11516,9 +11533,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/src/copilot/copilot.actions.ts",
+        "apps/api/test/treasury-banks.e2e.test.ts",
+        "apps/api/test/ai-payment-guard.e2e.test.ts",
+        "docs/BANK_RELATIONSHIPS.md"
+      ],
+      "notes": "Treasury pages only suggest or record. The assistant can never transfer funds, place or break deposits, take or repay loans, draw on facilities, invest or buy currency: the server refuses to start if such an action kind is added."
     },
     {
       "id": "FPA-001",

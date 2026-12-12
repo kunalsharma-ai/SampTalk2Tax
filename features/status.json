@@ -14161,6 +14161,43 @@
         "docs/TREASURY_DEBT.md"
       ],
       "notes": "Refinancing an active loan: remaining interest against a new schedule after prepayment charge and fees, net saving, installment change, break-even month and a refinance or keep recommendation."
+    },
+    "TRS-017": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/bank-relationships.ts",
+        "packages/accounting-engine/test/bank-relationships.test.ts",
+        "apps/api/src/treasury-banks/treasury-banks.service.ts",
+        "apps/api/test/treasury-banks.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/banks/page.tsx",
+        "apps/web/e2e/bank-relationships-flow.test.mjs",
+        "docs/BANK_RELATIONSHIPS.md",
+        "apps/api/src/db/collections/bank-relationships.ts"
+      ],
+      "notes": "Banks with relationship manager, linked ledger accounts and loans, facilities (overdraft and cash credit use from overdrawn balances, term loans from loan balances, others entered), renewals, fees and flags; audited. No bank account numbers stored."
+    },
+    "TRS-027": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/bank-relationships.ts",
+        "packages/accounting-engine/test/bank-relationships.test.ts",
+        "apps/api/src/treasury-banks/treasury-banks.service.ts",
+        "apps/api/test/treasury-banks.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/banks/page.tsx",
+        "apps/web/e2e/bank-relationships-flow.test.mjs",
+        "docs/BANK_RELATIONSHIPS.md"
+      ],
+      "notes": "Treasury risk monitoring: cash concentration, facility headroom, renewals, covenants, debt falling due against cash and currency position, each rated low/medium/high with the worst overall. Thresholds need professional review."
+    },
+    "TRS-028": {
+      "status": "Tested",
+      "evidence": [
+        "apps/api/src/copilot/copilot.actions.ts",
+        "apps/api/test/treasury-banks.e2e.test.ts",
+        "apps/api/test/ai-payment-guard.e2e.test.ts",
+        "docs/BANK_RELATIONSHIPS.md"
+      ],
+      "notes": "Treasury pages only suggest or record. The assistant can never transfer funds, place or break deposits, take or repay loans, draw on facilities, invest or buy currency: the server refuses to start if such an action kind is added."
     }
   }
 }

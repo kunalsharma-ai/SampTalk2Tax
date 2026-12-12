@@ -202,3 +202,4 @@ export * from './market-research';
 export * from './command-center';
 export * from './integration-platform';
 export * from './debt-analysis';
+export * from './bank-relationships';
