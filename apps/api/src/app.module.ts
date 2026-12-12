@@ -65,6 +65,8 @@ import { ProjectCashController } from './job-costing/project-cash.controller';
 import { ProjectCashService } from './job-costing/project-cash.service';
 import { ResearchController } from './job-costing/research.controller';
 import { ResearchService } from './job-costing/research.service';
+import { IntegrationPlatformController } from './integration-platform/integration-platform.controller';
+import { IntegrationPlatformService } from './integration-platform/integration-platform.service';
 import { CommandCenterController } from './command-center/command-center.controller';
 import { CommandCenterService } from './command-center/command-center.service';
 import { ReminderSequencesController } from './reminder-sequences/reminder-sequences.controller';
@@ -565,6 +567,7 @@ export class AppModule {
         ProjectCashController,
         ResearchController,
         CommandCenterController,
+        IntegrationPlatformController,
         ReminderSequencesController,
         CisController,
         RoleDashboardsController,
@@ -797,6 +800,7 @@ export class AppModule {
         ProjectCashService,
         ResearchService,
         CommandCenterService,
+        IntegrationPlatformService,
         ReminderSequencesService,
         CisService,
         ReminderSequencesRunnerService,

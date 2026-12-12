@@ -1406,6 +1406,16 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Check each meter; near a limit, consider upgrading, or buy extra AI requests that are used once the plan\'s run out.',
     where: 'Governance. Limits come from your plan.',
   },
+  'settings/connected-apps': {
+    what: 'Connections to accounting, CRM, commerce, payment, productivity and AI systems: the catalogue, your connections and a new connection.',
+    how: 'Choose a connector, grant the scopes it needs and start in the sandbox. Then open the connection to map its fields and sync.',
+    where: 'Governance. Owners and admins only. Live sync with named providers is being built; a live connection stores its sealed credential now.',
+  },
+  'settings/connected-apps/[id]': {
+    what: 'One connection: its settings and scopes, field mapping, syncs with their history and retries, the reconciliation of provider records against contacts, and the sandbox tools.',
+    how: 'Map the provider fields, sync customers or vendors, then check the reconciliation. In the sandbox, change a record or make a call fail to see the result.',
+    where: 'Governance, from Connected apps. Owners and admins only.',
+  },
   'settings/integrations': {
     what: 'Connections to outside services, set up here in the app: the AI, email, and your external CRM through API keys and webhooks.',
     how: 'Enter the keys for a service, test the connection, and save. Keys are stored encrypted. For a CRM, make an API key for calls into Talk2Tax and add a webhook for events going out.',
