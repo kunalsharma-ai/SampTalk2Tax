@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BudgetError, budgetAmountsIssue, budgetBuckets, buildBudgetVariance, D, fromPriorYear, spreadByWeights, spreadEvenly, sum, variance } from '../src';
+import { BudgetError, budgetAmountsIssue, budgetBuckets, buildBudgetVariance, D, fromPriorYear, quarterTotals, spreadByWeights, spreadEvenly, spreadQuarters, sum, variance } from '../src';
 
 const total = (xs: string[]) => sum(xs.map((x) => new D(x))).toFixed(2);
 const twelve = (v: string) => Array.from({ length: 12 }, () => v);
@@ -100,3 +100,13 @@ describe('budget against actual', () => {
     expect(() => buildBudgetVariance({ granularity: 'YEAR', periodsStarted: 1, accounts: [{ accountId: 'a', code: '1', name: 'x', type: 'REVENUE', budget: ['1'], actual: twelve('0') }] })).toThrow(BudgetError);
   });
 });
+
+describe('quarterly budgets (FPA-003)', () => {
+  it('spreads each quarter over its three months and totals them back', () => {
+    const months = spreadQuarters(['300000', '100000.01', '0', '-90']);
+    expect(months).toEqual(['100000.00', '100000.00', '100000.00', '33333.34', '33333.34', '33333.33', '0.00', '0.00', '0.00', '-30.00', '-30.00', '-30.00']);
+    expect(quarterTotals(months)).toEqual(['300000.00', '100000.01', '0.00', '-90.00']);
+    expect(() => spreadQuarters(['1', '2', '3'])).toThrow('Give four quarterly amounts');
+  });
+});
+

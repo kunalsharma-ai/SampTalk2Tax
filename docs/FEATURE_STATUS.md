@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 165 |
+| Not started | 164 |
 | Designed | 0 |
 | Implementing | 38 |
 | Implemented | 24 |
-| Tested | 1074 |
+| Tested | 1075 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -33,7 +33,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
 | Treasury management | M6 | 28 | 18 | 10 |
-| Financial planning and analysis | M4 | 35 | 1 | 34 |
+| Financial planning and analysis | M4 | 35 | 0 | 35 |
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
@@ -4500,6 +4500,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/budgets.e2e.test.ts
   - apps/web/e2e/budgets-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/planning/budgets
+
+### FPA-003 — Quarterly budgets
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Budget lines can be entered by fiscal quarter (dialog and API quarters[]), each spread over its three months to the paisa; variance by quarter already existed.
+- Evidence:
+  - packages/accounting-engine/src/budgets.ts
+  - packages/accounting-engine/test/budgets.test.ts
+  - apps/api/test/budgets.e2e.test.ts
+  - apps/web/e2e/budgets-flow.test.mjs
+  - docs/BUDGETS.md
 
 ### FPA-004 — Monthly budgets
 

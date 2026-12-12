@@ -1044,6 +1044,10 @@ export const hi: Record<string, string> = {
   'File versions': 'फ़ाइल संस्करण',
   'Upload a new version': 'नया संस्करण अपलोड करें',
   'Use the new reading': 'नई रीडिंग उपयोग करें',
+  // Quarterly budgets (FPA-003)
+  'An annual amount': 'वार्षिक राशि',
+  'An amount for each quarter': 'हर तिमाही की राशि',
+  'Enter': 'दर्ज करें',
   'Debt and covenants': 'ऋण और शर्तें',
   'Loan covenants': 'ऋण की शर्तें',
   'Financing options': 'वित्तपोषण विकल्प',

@@ -1,7 +1,7 @@
 'use client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { budgetAmountsIssue, D, spreadEvenly, sum } from '@talk2tax/accounting-engine';
-import { Badge, Button, Card, CardHeader, Dialog, Field, Input, Table, Td, Th } from '@talk2tax/ui';
+import { budgetAmountsIssue, D, quarterTotals, spreadEvenly, spreadQuarters, sum } from '@talk2tax/accounting-engine';
+import { Badge, Button, Card, CardHeader, Dialog, Field, Input, Select, Table, Td, Th } from '@talk2tax/ui';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { Fragment, useMemo, useState } from 'react';
@@ -245,6 +245,8 @@ export default function BudgetPage() {
           row={spreading}
           currency={c}
           current={sum(values(spreading)).toFixed(2)}
+          months={values(spreading).map((v) => v.toFixed(2))}
+          quarterLabels={[0, 1, 2, 3].map((q) => `Q${q + 1} · ${d.periods[q * 3]!.label} – ${d.periods[q * 3 + 2]!.label}`)}
           onClose={() => setSpreading(null)}
           onApply={(amounts) => {
             setEdits({ ...edits, [spreading.accountId]: amounts });
@@ -259,21 +261,43 @@ export default function BudgetPage() {
   );
 }
 
-function SpreadDialog({ row, currency, current, onClose, onApply }: { row: BudgetRow; currency: string; current: string; onClose: () => void; onApply: (amounts: string[]) => void }) {
+function SpreadDialog({ row, currency, current, months, quarterLabels, onClose, onApply }: { row: BudgetRow; currency: string; current: string; months: string[]; quarterLabels: string[]; onClose: () => void; onApply: (amounts: string[]) => void }) {
+  const [mode, setMode] = useState<'YEAR' | 'QUARTER'>('YEAR');
   const [total, setTotal] = useState(current === '0.00' ? '' : current);
+  // Quarterly budgets (FPA-003): one amount per fiscal quarter, spread over its three months.
+  const [quarters, setQuarters] = useState(() => quarterTotals(months).map((q) => (q === '0.00' ? '' : q)));
   let preview: string[] | null = null;
   let error: string | undefined;
   try {
-    if (total.trim()) preview = spreadEvenly(total.trim().replace(/,/g, ''), 2);
+    if (mode === 'YEAR' && total.trim()) preview = spreadEvenly(total.trim().replace(/,/g, ''), 2);
+    if (mode === 'QUARTER' && quarters.some((q) => q.trim())) preview = spreadQuarters(quarters.map((q) => q.trim().replace(/,/g, '') || '0'), 2);
   } catch {
     error = 'An amount such as 1200000 or 1200000.50';
   }
   return (
-    <Dialog open onOpenChange={(o) => !o && onClose()} title={`Spread an annual amount · ${row.code} ${row.name}`} description="The amount is split over the twelve months as evenly as the paisa allow; any remainder goes to the earliest months.">
-      <form className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); if (preview) onApply(preview); }}>
-        <Field label={`Annual amount (${currency})`} error={error} hint={preview ? `${preview[0]} a month${preview[0] !== preview[11] ? `, ${preview[11]} in the last months` : ''}` : undefined}>
-          {(p) => <Input {...p} autoFocus inputMode="decimal" className="num" value={total} onChange={(e) => setTotal(e.target.value)} />}
+    <Dialog open onOpenChange={(o) => !o && onClose()} title={`Spread an amount · ${row.code} ${row.name}`} description="The amount is split over the months as evenly as the paisa allow; any remainder goes to the earliest months.">
+      <form className="flex flex-col gap-4" aria-label="Spread an amount" onSubmit={(e) => { e.preventDefault(); if (preview) onApply(preview); }}>
+        <Field label="Enter">
+          {(p) => (
+            <Select {...p} value={mode} onChange={(e) => setMode(e.target.value as 'YEAR' | 'QUARTER')}>
+              <option value="YEAR">An annual amount</option>
+              <option value="QUARTER">An amount for each quarter</option>
+            </Select>
+          )}
         </Field>
+        {mode === 'YEAR' ? (
+          <Field label={`Annual amount (${currency})`} error={error} hint={preview ? `${preview[0]} a month${preview[0] !== preview[11] ? `, ${preview[11]} in the last months` : ''}` : undefined}>
+            {(p) => <Input {...p} autoFocus inputMode="decimal" className="num" value={total} onChange={(e) => setTotal(e.target.value)} />}
+          </Field>
+        ) : (
+          <div className="grid grid-cols-2 gap-3">
+            {quarterLabels.map((label, q) => (
+              <Field key={label} label={label} error={q === 0 ? error : undefined} hint={preview ? `${preview[q * 3]} a month` : undefined}>
+                {(p) => <Input {...p} inputMode="decimal" className="num" value={quarters[q]} onChange={(e) => setQuarters(quarters.map((x, i) => (i === q ? e.target.value : x)))} />}
+              </Field>
+            ))}
+          </div>
+        )}
         <div className="flex justify-end gap-2">
           <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
           <Button type="submit" disabled={!preview}>Spread</Button>

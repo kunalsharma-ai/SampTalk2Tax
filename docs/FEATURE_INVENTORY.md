@@ -453,7 +453,7 @@ Part 14 · M4 · priority P2 · depends on: GL, RPT
 |---|---|---|---|---|
 | FPA-001 |  | rule | Create a comprehensive FP&A platform | Tested |
 | FPA-002 |  | capability | Annual budgets | Tested |
-| FPA-003 |  | capability | Quarterly budgets | Not started |
+| FPA-003 |  | capability | Quarterly budgets | Tested |
 | FPA-004 |  | capability | Monthly budgets | Tested |
 | FPA-005 |  | capability | Rolling forecasts | Tested |
 | FPA-006 |  | capability | Revenue forecasting | Tested |

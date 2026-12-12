@@ -14666,6 +14666,17 @@
         "docs/WORKFORCE_PLANNING.md"
       ],
       "notes": "Saved scenarios of hires, leavers and increments compared with the plan and a budget month by month."
+    },
+    "FPA-003": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/budgets.ts",
+        "packages/accounting-engine/test/budgets.test.ts",
+        "apps/api/test/budgets.e2e.test.ts",
+        "apps/web/e2e/budgets-flow.test.mjs",
+        "docs/BUDGETS.md"
+      ],
+      "notes": "Budget lines can be entered by fiscal quarter (dialog and API quarters[]), each spread over its three months to the paisa; variance by quarter already existed."
     }
   }
 }
