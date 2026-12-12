@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 323 |
+| Not started | 308 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 24 |
-| Tested | 942 |
+| Tested | 957 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -40,7 +40,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
 | Inventory, manufacturing and service finance | M6 | 21 | 0 | 21 |
-| Project financial management | M6 | 33 | 15 | 18 |
+| Project financial management | M6 | 33 | 0 | 33 |
 | CRM and finance integration | M6 | 13 | 2 | 11 |
 | Financial fraud and risk intelligence | M4 | 19 | 14 | 5 |
 | Continuous audit and governance | M6 | 30 | 0 | 30 |
@@ -6215,6 +6215,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/settings/industry/page.tsx
   - docs/INDUSTRY_CONFIGURATION.md
 
+### PROJ-001 — Create a complete project finance module
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Project finance module complete: PROJ-002..033 all Tested (job costing, time and billing, purchasing and cash, closure, market research template).
+- Evidence:
+  - docs/JOB_COSTING.md
+  - docs/MARKET_RESEARCH_TEMPLATE.md
+  - apps/web/e2e/job-costing-flow.test.mjs
+  - apps/web/e2e/project-finance-flow.test.mjs
+  - apps/web/e2e/project-purchasing-flow.test.mjs
+  - apps/web/e2e/market-research-flow.test.mjs
+
 ### PROJ-002 — Project budgets
 
 - Module: Project financial management
@@ -6458,6 +6471,202 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/project-purchasing-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/purchasing/page.tsx
   - docs/JOB_COSTING.md
+
+### PROJ-020 — Research project quotations
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Research quotation bottom-up (sample by supplier, incentives, programming, DP, other, management %) at target margin on price; drafts a sales quotation to the project customer.
+- Evidence:
+  - packages/accounting-engine/src/market-research.ts
+  - packages/accounting-engine/test/market-research.test.ts
+  - apps/api/src/job-costing/research.service.ts
+  - apps/api/test/market-research.e2e.test.ts
+  - apps/web/e2e/market-research-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx
+  - docs/MARKET_RESEARCH_TEMPLATE.md
+
+### PROJ-021 — Sample supplier budgets
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Sample supplier budgets: completes x agreed cost per complete against completes delivered, bills and budget left.
+- Evidence:
+  - packages/accounting-engine/src/market-research.ts
+  - packages/accounting-engine/test/market-research.test.ts
+  - apps/api/src/job-costing/research.service.ts
+  - apps/api/test/market-research.e2e.test.ts
+  - apps/web/e2e/market-research-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx
+  - docs/MARKET_RESEARCH_TEMPLATE.md
+
+### PROJ-022 — Cost per interview
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Cost per interview = project cost / interviews recorded in fieldwork.
+- Evidence:
+  - packages/accounting-engine/src/market-research.ts
+  - packages/accounting-engine/test/market-research.test.ts
+  - apps/api/src/job-costing/research.service.ts
+  - apps/api/test/market-research.e2e.test.ts
+  - apps/web/e2e/market-research-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx
+  - docs/MARKET_RESEARCH_TEMPLATE.md
+
+### PROJ-023 — Cost per complete
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Cost per complete against the quoted cost per complete.
+- Evidence:
+  - packages/accounting-engine/src/market-research.ts
+  - packages/accounting-engine/test/market-research.test.ts
+  - apps/api/src/job-costing/research.service.ts
+  - apps/api/test/market-research.e2e.test.ts
+  - apps/web/e2e/market-research-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx
+  - docs/MARKET_RESEARCH_TEMPLATE.md
+
+### PROJ-024 — Survey programming expenses
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Survey programming cost type (account 5330) quoted vs actual.
+- Evidence:
+  - packages/accounting-engine/src/market-research.ts
+  - packages/accounting-engine/test/market-research.test.ts
+  - apps/api/src/job-costing/research.service.ts
+  - apps/api/test/market-research.e2e.test.ts
+  - apps/web/e2e/market-research-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx
+  - docs/MARKET_RESEARCH_TEMPLATE.md
+
+### PROJ-025 — Data processing expenses
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Data processing cost type (account 5340) quoted vs actual.
+- Evidence:
+  - packages/accounting-engine/src/market-research.ts
+  - packages/accounting-engine/test/market-research.test.ts
+  - apps/api/src/job-costing/research.service.ts
+  - apps/api/test/market-research.e2e.test.ts
+  - apps/web/e2e/market-research-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx
+  - docs/MARKET_RESEARCH_TEMPLATE.md
+
+### PROJ-026 — Panel incentive costs
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Panel incentives (account 5320) quoted per complete vs actual.
+- Evidence:
+  - packages/accounting-engine/src/market-research.ts
+  - packages/accounting-engine/test/market-research.test.ts
+  - apps/api/src/job-costing/research.service.ts
+  - apps/api/test/market-research.e2e.test.ts
+  - apps/web/e2e/market-research-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx
+  - docs/MARKET_RESEARCH_TEMPLATE.md
+
+### PROJ-027 — Vendor allocations
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Vendor allocations: sample completes allocated across suppliers in the quote; fieldwork and bills per supplier.
+- Evidence:
+  - packages/accounting-engine/src/market-research.ts
+  - packages/accounting-engine/test/market-research.test.ts
+  - apps/api/src/job-costing/research.service.ts
+  - apps/api/test/market-research.e2e.test.ts
+  - apps/web/e2e/market-research-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx
+  - docs/MARKET_RESEARCH_TEMPLATE.md
+
+### PROJ-028 — Client billing milestones
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Client billing milestones via project milestone billing (PROJ-008).
+- Evidence:
+  - packages/accounting-engine/src/market-research.ts
+  - packages/accounting-engine/test/market-research.test.ts
+  - apps/api/src/job-costing/research.service.ts
+  - apps/api/test/market-research.e2e.test.ts
+  - apps/web/e2e/market-research-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx
+  - docs/MARKET_RESEARCH_TEMPLATE.md
+
+### PROJ-029 — Project margin analysis
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Margin by study: quoted vs actual margin and cost per complete across studies.
+- Evidence:
+  - packages/accounting-engine/src/market-research.ts
+  - packages/accounting-engine/test/market-research.test.ts
+  - apps/api/src/job-costing/research.service.ts
+  - apps/api/test/market-research.e2e.test.ts
+  - apps/web/e2e/market-research-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx
+  - docs/MARKET_RESEARCH_TEMPLATE.md
+
+### PROJ-030 — Currency exposure
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Currency exposure: open foreign invoices/bills at booked vs latest rate with unrealised gain/loss.
+- Evidence:
+  - packages/accounting-engine/src/market-research.ts
+  - packages/accounting-engine/test/market-research.test.ts
+  - apps/api/src/job-costing/research.service.ts
+  - apps/api/test/market-research.e2e.test.ts
+  - apps/web/e2e/market-research-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx
+  - docs/MARKET_RESEARCH_TEMPLATE.md
+
+### PROJ-031 — Supplier payment tracking
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Supplier payment tracking: billed, paid, outstanding per sample supplier.
+- Evidence:
+  - packages/accounting-engine/src/market-research.ts
+  - packages/accounting-engine/test/market-research.test.ts
+  - apps/api/src/job-costing/research.service.ts
+  - apps/api/test/market-research.e2e.test.ts
+  - apps/web/e2e/market-research-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx
+  - docs/MARKET_RESEARCH_TEMPLATE.md
+
+### PROJ-032 — This must be an optional industry template
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Optional: accounts added only when the template is applied; a project uses it only once a research quote is saved; no nav entry.
+- Evidence:
+  - packages/accounting-engine/src/market-research.ts
+  - packages/accounting-engine/test/market-research.test.ts
+  - apps/api/src/job-costing/research.service.ts
+  - apps/api/test/market-research.e2e.test.ts
+  - apps/web/e2e/market-research-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx
+  - docs/MARKET_RESEARCH_TEMPLATE.md
+
+### PROJ-033 — Talk2Tax must remain an independent product and must not require Sampledge marketplace integrations
+
+- Module: Project financial management
+- Status: **Tested**
+- Notes: Independent: plain project accounting, no panel marketplace or outside integration needed.
+- Evidence:
+  - packages/accounting-engine/src/market-research.ts
+  - packages/accounting-engine/test/market-research.test.ts
+  - apps/api/src/job-costing/research.service.ts
+  - apps/api/test/market-research.e2e.test.ts
+  - apps/web/e2e/market-research-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx
+  - docs/MARKET_RESEARCH_TEMPLATE.md
 
 ### CRM-001 — Provide native lightweight CRM functionality and integration APIs for external CRM systems
 

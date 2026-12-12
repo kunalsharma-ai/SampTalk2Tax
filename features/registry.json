@@ -18432,9 +18432,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "docs/JOB_COSTING.md",
+        "docs/MARKET_RESEARCH_TEMPLATE.md",
+        "apps/web/e2e/job-costing-flow.test.mjs",
+        "apps/web/e2e/project-finance-flow.test.mjs",
+        "apps/web/e2e/project-purchasing-flow.test.mjs",
+        "apps/web/e2e/market-research-flow.test.mjs"
+      ],
+      "notes": "Project finance module complete: PROJ-002..033 all Tested (job costing, time and billing, purchasing and cash, closure, market research template)."
     },
     {
       "id": "PROJ-002",
@@ -19024,9 +19031,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/market-research.ts",
+        "packages/accounting-engine/test/market-research.test.ts",
+        "apps/api/src/job-costing/research.service.ts",
+        "apps/api/test/market-research.e2e.test.ts",
+        "apps/web/e2e/market-research-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx",
+        "docs/MARKET_RESEARCH_TEMPLATE.md"
+      ],
+      "notes": "Research quotation bottom-up (sample by supplier, incentives, programming, DP, other, management %) at target margin on price; drafts a sales quotation to the project customer."
     },
     {
       "id": "PROJ-021",
@@ -19048,9 +19063,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/market-research.ts",
+        "packages/accounting-engine/test/market-research.test.ts",
+        "apps/api/src/job-costing/research.service.ts",
+        "apps/api/test/market-research.e2e.test.ts",
+        "apps/web/e2e/market-research-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx",
+        "docs/MARKET_RESEARCH_TEMPLATE.md"
+      ],
+      "notes": "Sample supplier budgets: completes x agreed cost per complete against completes delivered, bills and budget left."
     },
     {
       "id": "PROJ-022",
@@ -19072,9 +19095,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/market-research.ts",
+        "packages/accounting-engine/test/market-research.test.ts",
+        "apps/api/src/job-costing/research.service.ts",
+        "apps/api/test/market-research.e2e.test.ts",
+        "apps/web/e2e/market-research-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx",
+        "docs/MARKET_RESEARCH_TEMPLATE.md"
+      ],
+      "notes": "Cost per interview = project cost / interviews recorded in fieldwork."
     },
     {
       "id": "PROJ-023",
@@ -19096,9 +19127,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/market-research.ts",
+        "packages/accounting-engine/test/market-research.test.ts",
+        "apps/api/src/job-costing/research.service.ts",
+        "apps/api/test/market-research.e2e.test.ts",
+        "apps/web/e2e/market-research-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx",
+        "docs/MARKET_RESEARCH_TEMPLATE.md"
+      ],
+      "notes": "Cost per complete against the quoted cost per complete."
     },
     {
       "id": "PROJ-024",
@@ -19120,9 +19159,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/market-research.ts",
+        "packages/accounting-engine/test/market-research.test.ts",
+        "apps/api/src/job-costing/research.service.ts",
+        "apps/api/test/market-research.e2e.test.ts",
+        "apps/web/e2e/market-research-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx",
+        "docs/MARKET_RESEARCH_TEMPLATE.md"
+      ],
+      "notes": "Survey programming cost type (account 5330) quoted vs actual."
     },
     {
       "id": "PROJ-025",
@@ -19144,9 +19191,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/market-research.ts",
+        "packages/accounting-engine/test/market-research.test.ts",
+        "apps/api/src/job-costing/research.service.ts",
+        "apps/api/test/market-research.e2e.test.ts",
+        "apps/web/e2e/market-research-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx",
+        "docs/MARKET_RESEARCH_TEMPLATE.md"
+      ],
+      "notes": "Data processing cost type (account 5340) quoted vs actual."
     },
     {
       "id": "PROJ-026",
@@ -19168,9 +19223,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/market-research.ts",
+        "packages/accounting-engine/test/market-research.test.ts",
+        "apps/api/src/job-costing/research.service.ts",
+        "apps/api/test/market-research.e2e.test.ts",
+        "apps/web/e2e/market-research-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx",
+        "docs/MARKET_RESEARCH_TEMPLATE.md"
+      ],
+      "notes": "Panel incentives (account 5320) quoted per complete vs actual."
     },
     {
       "id": "PROJ-027",
@@ -19192,9 +19255,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/market-research.ts",
+        "packages/accounting-engine/test/market-research.test.ts",
+        "apps/api/src/job-costing/research.service.ts",
+        "apps/api/test/market-research.e2e.test.ts",
+        "apps/web/e2e/market-research-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx",
+        "docs/MARKET_RESEARCH_TEMPLATE.md"
+      ],
+      "notes": "Vendor allocations: sample completes allocated across suppliers in the quote; fieldwork and bills per supplier."
     },
     {
       "id": "PROJ-028",
@@ -19216,9 +19287,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/market-research.ts",
+        "packages/accounting-engine/test/market-research.test.ts",
+        "apps/api/src/job-costing/research.service.ts",
+        "apps/api/test/market-research.e2e.test.ts",
+        "apps/web/e2e/market-research-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx",
+        "docs/MARKET_RESEARCH_TEMPLATE.md"
+      ],
+      "notes": "Client billing milestones via project milestone billing (PROJ-008)."
     },
     {
       "id": "PROJ-029",
@@ -19240,9 +19319,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/market-research.ts",
+        "packages/accounting-engine/test/market-research.test.ts",
+        "apps/api/src/job-costing/research.service.ts",
+        "apps/api/test/market-research.e2e.test.ts",
+        "apps/web/e2e/market-research-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx",
+        "docs/MARKET_RESEARCH_TEMPLATE.md"
+      ],
+      "notes": "Margin by study: quoted vs actual margin and cost per complete across studies."
     },
     {
       "id": "PROJ-030",
@@ -19264,9 +19351,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/market-research.ts",
+        "packages/accounting-engine/test/market-research.test.ts",
+        "apps/api/src/job-costing/research.service.ts",
+        "apps/api/test/market-research.e2e.test.ts",
+        "apps/web/e2e/market-research-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx",
+        "docs/MARKET_RESEARCH_TEMPLATE.md"
+      ],
+      "notes": "Currency exposure: open foreign invoices/bills at booked vs latest rate with unrealised gain/loss."
     },
     {
       "id": "PROJ-031",
@@ -19288,9 +19383,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/market-research.ts",
+        "packages/accounting-engine/test/market-research.test.ts",
+        "apps/api/src/job-costing/research.service.ts",
+        "apps/api/test/market-research.e2e.test.ts",
+        "apps/web/e2e/market-research-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx",
+        "docs/MARKET_RESEARCH_TEMPLATE.md"
+      ],
+      "notes": "Supplier payment tracking: billed, paid, outstanding per sample supplier."
     },
     {
       "id": "PROJ-032",
@@ -19312,9 +19415,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/market-research.ts",
+        "packages/accounting-engine/test/market-research.test.ts",
+        "apps/api/src/job-costing/research.service.ts",
+        "apps/api/test/market-research.e2e.test.ts",
+        "apps/web/e2e/market-research-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx",
+        "docs/MARKET_RESEARCH_TEMPLATE.md"
+      ],
+      "notes": "Optional: accounts added only when the template is applied; a project uses it only once a research quote is saved; no nav entry."
     },
     {
       "id": "PROJ-033",
@@ -19336,9 +19447,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/market-research.ts",
+        "packages/accounting-engine/test/market-research.test.ts",
+        "apps/api/src/job-costing/research.service.ts",
+        "apps/api/test/market-research.e2e.test.ts",
+        "apps/web/e2e/market-research-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/job-costing/[sheetId]/research/page.tsx",
+        "docs/MARKET_RESEARCH_TEMPLATE.md"
+      ],
+      "notes": "Independent: plain project accounting, no panel marketplace or outside integration needed."
     },
     {
       "id": "CRM-001",

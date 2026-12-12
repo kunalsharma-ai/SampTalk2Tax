@@ -287,3 +287,134 @@ export interface ProjectPurchasing {
   totals: SheetDetail["totals"];
   can: { manage: boolean; post: boolean };
 }
+
+/** The market research template (PROJ-020 to PROJ-033). */
+export type ResearchCostType =
+  | "SAMPLE"
+  | "INCENTIVES"
+  | "PROGRAMMING"
+  | "DATA_PROCESSING"
+  | "OTHER"
+  | "MANAGEMENT";
+export const RESEARCH_COST_LABEL: Record<ResearchCostType, string> = {
+  SAMPLE: "Sample purchase",
+  INCENTIVES: "Panel incentives",
+  PROGRAMMING: "Survey programming",
+  DATA_PROCESSING: "Data processing",
+  OTHER: "Other costs",
+  MANAGEMENT: "Project management and staff",
+};
+
+export interface ResearchTemplate {
+  accounts: {
+    code: string;
+    name: string;
+    costType: ResearchCostType;
+    why: string;
+    state: "MISSING" | "PRESENT" | "CODE_TAKEN";
+    accountId: string | null;
+    takenBy: string | null;
+  }[];
+  applied: boolean;
+  added?: string[];
+}
+
+export type ResearchQuoteInput = {
+  completes: string;
+  incidencePercent: string;
+  lengthMinutes: string;
+  suppliers: { vendorId: string; completes: string; costPerComplete: string }[];
+  incentivePerComplete: string;
+  programming: string;
+  dataProcessing: string;
+  otherCosts: string;
+  managementPercent: string;
+  marginPercent: string;
+};
+
+export interface ResearchStudy {
+  sheetId: string;
+  status: "OPEN" | "CLOSED";
+  project: SheetDetail["project"];
+  customerSet: boolean;
+  template: ResearchTemplate;
+  quoteInput: ResearchQuoteInput | null;
+  quote: {
+    costs: Record<ResearchCostType, string>;
+    totalCost: string;
+    price: string;
+    margin: string;
+    costPerComplete: string;
+    pricePerComplete: string;
+    interviewsNeeded: number;
+    blendedSampleCost: string;
+  } | null;
+  quotationId: string | null;
+  fieldwork: {
+    interviews: string;
+    completes: string;
+    entries: {
+      id: string;
+      date: string;
+      vendor: { id: string; name: string } | null;
+      interviews: string;
+      completes: string;
+      note: string | null;
+      by: string;
+    }[];
+  };
+  actuals: {
+    lines: { costType: ResearchCostType; quoted: string | null; actual: string; variance: string | null }[];
+    totalCost: string;
+    revenue: string;
+    costPerInterview: string | null;
+    costPerComplete: string | null;
+    quotedCostPerComplete: string | null;
+    completesLeft: string | null;
+    margin: string;
+    marginPercent: string | null;
+    quotedMarginPercent: string | null;
+  };
+  suppliers: {
+    vendor: { id: string; name: string };
+    plannedCompletes: string;
+    costPerComplete: string;
+    budget: string;
+    completes: string;
+    billed: string;
+    paid: string;
+    outstanding: string;
+    remaining: string;
+    toBill: string;
+    over: boolean;
+  }[];
+  exposure: {
+    currency: string;
+    receivable: string;
+    payable: string;
+    net: string;
+    booked: string;
+    currentRate: string | null;
+    current: string | null;
+    unrealised: string | null;
+  }[];
+  can: { manage: boolean; post: boolean };
+}
+
+export interface ResearchList {
+  studies: {
+    sheetId: string;
+    project: SheetDetail["project"];
+    status: "OPEN" | "CLOSED";
+    price: string;
+    quotedMarginPercent: string | null;
+    revenue: string;
+    cost: string;
+    marginPercent: string | null;
+    completes: string;
+    quotedCompletes: string;
+    costPerComplete: string | null;
+    quotedCostPerComplete: string;
+  }[];
+  template: ResearchTemplate;
+}

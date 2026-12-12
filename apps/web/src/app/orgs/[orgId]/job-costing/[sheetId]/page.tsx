@@ -60,6 +60,9 @@ export default function CostSheetPage() {
             <Link href={`/orgs/${orgId}/job-costing/${sheetId}/purchasing`}>
               <Button variant="secondary">Purchasing and cash</Button>
             </Link>
+            <Link href={`/orgs/${orgId}/job-costing/${sheetId}/research`}>
+              <Button variant="secondary">Research study</Button>
+            </Link>
           </>
         }
       />

@@ -600,6 +600,16 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Link the purchase orders placed for the project, and tag bill and invoice lines with the project. A bill shared with other work counts for the project\'s lines, and its payments are split in the same proportion. Close the project once nothing is left to settle, or say in a note why it closes anyway; the figures at closing are kept and the project can be reopened.',
     where: 'Accounting, from a cost sheet under Job and project costing. Reading needs purchases read; linking orders, closing and reopening need budgets manage. Contractors are the bills whose project lines go to accounts the cost sheet puts in the subcontractors category.',
   },
+  'job-costing/research': {
+    what: 'Research studies and the optional market research template: each study\'s quoted price and margin against its revenue and cost so far, its completes and its cost per complete.',
+    how: 'Apply the template once to add the research cost accounts (sample purchase, panel incentives, survey programming, data processing). Then open a project\'s cost sheet and choose Research study to quote it.',
+    where: 'Accounting, from Job and project costing. Applying the template needs accounts manage. The template is optional and plain project accounting: it needs no panel marketplace or any other outside service.',
+  },
+  'job-costing/[id]/research': {
+    what: 'One research study: its quotation built from the sample, incentives, programming, data processing and project management at a target margin; fieldwork; cost per interview and per complete against the quote; sample suppliers against their budgets; and currency exposure.',
+    how: 'Enter the completes, incidence, interview length and each sample supplier with the completes and cost per complete agreed, then the other costs and the target margin. Save, and draft the client quotation. Record interviews and completes as fieldwork comes in, and tag supplier bills with the project.',
+    where: 'Accounting, from a cost sheet under Job and project costing. Costs are read by the template\'s accounts; anything else on the project counts as project management and staff. Saving the quotation sets the project\'s expected revenue to the quoted price.',
+  },
   'inventory/landed-costs': {
     what: 'Freight, customs duty, insurance and handling added to the cost of the stock they brought in, spread over the receipts they relate to.',
     how: 'Enter what the cost is, the amount and where it was paid from or is owed, tick the receipts it relates to and choose to spread it by value or by quantity. Each item\'s stock still on hand takes its share, so its average cost rises; the share of goods already sold goes to cost of sales.',

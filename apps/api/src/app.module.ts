@@ -63,6 +63,8 @@ import { ProjectFinanceController } from './job-costing/project-finance.controll
 import { ProjectFinanceService } from './job-costing/project-finance.service';
 import { ProjectCashController } from './job-costing/project-cash.controller';
 import { ProjectCashService } from './job-costing/project-cash.service';
+import { ResearchController } from './job-costing/research.controller';
+import { ResearchService } from './job-costing/research.service';
 import { ReminderSequencesController } from './reminder-sequences/reminder-sequences.controller';
 import { ReminderSequencesRunnerService } from './reminder-sequences/reminder-sequences-runner.service';
 import { ReminderSequencesService } from './reminder-sequences/reminder-sequences.service';
@@ -559,6 +561,7 @@ export class AppModule {
         JobCostingController,
         ProjectFinanceController,
         ProjectCashController,
+        ResearchController,
         ReminderSequencesController,
         CisController,
         RoleDashboardsController,
@@ -789,6 +792,7 @@ export class AppModule {
         JobCostingService,
         ProjectFinanceService,
         ProjectCashService,
+        ResearchService,
         ReminderSequencesService,
         CisService,
         ReminderSequencesRunnerService,

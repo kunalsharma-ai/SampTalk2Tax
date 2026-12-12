@@ -47,6 +47,11 @@ export default function JobCostingPage() {
       <PageHeader
         title="Job and project costing"
         description="A cost sheet for each job, service, project or contract: its budget by cost category against the costs actually posted to the project (bills, expenses, payroll, stock issued to it and journals), the revenue and margin, the cost per unit of a service, and for contracts the revenue earned by stage of completion."
+        actions={
+          <Link href={`/orgs/${orgId}/job-costing/research`}>
+            <Button variant="secondary">Research studies</Button>
+          </Link>
+        }
       />
       {list.data?.can.manage ? (
         <NewSheet
