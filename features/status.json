@@ -14390,6 +14390,122 @@
         "apps/web/e2e/job-costing-flow.test.mjs"
       ],
       "notes": "Project budgets through job cost sheets (INV-017..020, PROJ)."
+    },
+    "PAY-019": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-controls.ts",
+        "packages/accounting-engine/test/payroll-controls.test.ts",
+        "apps/api/src/payroll/payroll-controls.service.ts",
+        "apps/api/test/payroll-controls.e2e.test.ts",
+        "apps/web/e2e/payroll-controls-flow.test.mjs",
+        "docs/PAYROLL_CONTROLS.md"
+      ],
+      "notes": "Pay run approval before posting when the policy requires it; approver must not have prepared or changed the run; approval tied to a fingerprint of the payslips."
+    },
+    "PAY-020": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-controls.ts",
+        "packages/accounting-engine/test/payroll-controls.test.ts",
+        "apps/api/src/payroll/payroll-controls.service.ts",
+        "apps/api/test/payroll-controls.e2e.test.ts",
+        "apps/web/e2e/payroll-controls-flow.test.mjs",
+        "docs/PAYROLL_CONTROLS.md"
+      ],
+      "notes": "Employee cost split across departments and projects; posting splits the salary and employer-contribution debits with departmentId/projectId on journal lines."
+    },
+    "PAY-021": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-controls.ts",
+        "packages/accounting-engine/test/payroll-controls.test.ts",
+        "apps/api/src/payroll/payroll-controls.service.ts",
+        "apps/api/test/payroll-controls.e2e.test.ts",
+        "apps/web/e2e/payroll-controls-flow.test.mjs",
+        "docs/PAYROLL_CONTROLS.md"
+      ],
+      "notes": "Payroll cost by department and month from posted runs, using the allocation each run was posted with."
+    },
+    "PAY-022": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-controls.ts",
+        "packages/accounting-engine/test/payroll-controls.test.ts",
+        "apps/api/src/payroll/payroll-controls.service.ts",
+        "apps/api/test/payroll-controls.e2e.test.ts",
+        "apps/web/e2e/payroll-controls-flow.test.mjs",
+        "docs/PAYROLL_CONTROLS.md"
+      ],
+      "notes": "Payroll cost by project and month (labour on projects); job costing time entries cover project time."
+    },
+    "PAY-027": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-controls.ts",
+        "packages/accounting-engine/test/payroll-controls.test.ts",
+        "apps/api/src/payroll/payroll-controls.service.ts",
+        "apps/api/test/payroll-controls.e2e.test.ts",
+        "apps/web/e2e/payroll-controls-flow.test.mjs",
+        "docs/PAYROLL_CONTROLS.md"
+      ],
+      "notes": "Checks before posting against the last posted month: net pay changes over a threshold, new/missing people, TDS stopped, pay after leaving, large one-offs."
+    },
+    "PAY-031": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-controls.ts",
+        "packages/accounting-engine/test/payroll-controls.test.ts",
+        "apps/api/src/payroll/payroll-controls.service.ts",
+        "apps/api/test/payroll-controls.e2e.test.ts",
+        "apps/web/e2e/payroll-controls-flow.test.mjs",
+        "docs/PAYROLL_CONTROLS.md"
+      ],
+      "notes": "Duplicate payment checks: shared bank account or PAN, an employee in two runs for the same month."
+    },
+    "PAY-032": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-controls.ts",
+        "packages/accounting-engine/test/payroll-controls.test.ts",
+        "apps/api/src/payroll/payroll-controls.service.ts",
+        "apps/api/test/payroll-controls.e2e.test.ts",
+        "apps/web/e2e/payroll-controls-flow.test.mjs",
+        "docs/PAYROLL_CONTROLS.md"
+      ],
+      "notes": "Payroll compliance: PF/ESI/TDS from posted runs not yet paid with due dates and overdue state; employee records missing PAN/UAN/ESI/salary account."
+    },
+    "PAY-024": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-report.ts",
+        "packages/accounting-engine/test/payroll-report.test.ts",
+        "apps/api/test/payroll-report.e2e.test.ts",
+        "apps/web/e2e/payroll-report-flow.test.mjs",
+        "docs/PAYROLL_REPORTS.md"
+      ],
+      "notes": "Payroll reporting is the payroll report (RPT-010), plus department and project analysis (PAY-021/022)."
+    },
+    "PAY-023": {
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/india/withholding.ts",
+        "packages/tax-engine/test/withholding.test.ts",
+        "apps/api/test/withholding.e2e.test.ts",
+        "apps/web/e2e/withholding-flow.test.mjs"
+      ],
+      "notes": "Contractors are paid through bills with TDS for contractors (393(1)-6(i)) and the withholding register; not through payroll."
+    },
+    "PAY-033": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/expense-risk.ts",
+        "packages/accounting-engine/test/expense-risk.test.ts",
+        "apps/api/test/expense-risk.e2e.test.ts",
+        "apps/web/e2e/expense-risk-flow.test.mjs",
+        "docs/EXPENSE_RISK.md"
+      ],
+      "notes": "Employee reimbursement fraud indicators are the expense risk checks (EXP-024) and same-receipt detection (EXP-018)."
     }
   }
 }

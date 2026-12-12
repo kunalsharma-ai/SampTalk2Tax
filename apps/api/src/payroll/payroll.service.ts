@@ -30,6 +30,7 @@ import { DomainError } from '../common/errors';
 import { leaveEntries } from '../db/collections/leave';
 import { PrismaService, Tx } from '../common/prisma.service';
 import { JournalsService } from '../journals/journals.service';
+import { PayrollControlsService } from './payroll-controls.service';
 import { nextCounter } from '../db/counters';
 import { holdLock, lockRow } from '../db/locks';
 
@@ -134,6 +135,7 @@ export class PayrollService {
     private readonly journals: JournalsService,
     private readonly chart: ChartService,
     private readonly store: DocumentStoreService,
+    private readonly controls: PayrollControlsService,
   ) {}
 
   // ------------------------------------------------------------------ settings
@@ -341,24 +343,29 @@ export class PayrollService {
         else if (facts.data.structureId !== s.structureId || facts.data.net !== MONEY(s.net) || facts.data.tds !== MONEY(s.tds) || facts.data.employerCost !== MONEY(s.employerCost)) changed.push(`${e.name}: the payslip has changed since it was worked out`);
       }
       if (changed.length) throw new DomainError('PAYSLIPS_CHANGED', 'Recalculate the pay run and review it again before posting', HttpStatus.CONFLICT, { issues: changed });
+      await this.controls.assertApprovedInTx(tx, org.id, run, slips as never);
+      const split = await this.controls.costLinesInTx(tx, slips as never);
       const t = sumSlips(slips);
       const c = org.functionalCurrency;
       const employer = t.eps.plus(t.epfEmployer).plus(t.edli).plus(t.pfAdmin).plus(t.esiEmployer);
       const pf = t.pfEmployee.plus(t.eps).plus(t.epfEmployer).plus(t.edli).plus(t.pfAdmin);
       const esi = t.esiEmployee.plus(t.esiEmployer);
       const label = `${run.number} · salaries for ${monthName(run.period)}`;
-      const lines = [
-        { accountId: settings.salaryExpenseAccountId, debit: t.gross, description: 'Gross salaries' },
-        { accountId: settings.employerContributionAccountId, debit: employer, description: 'Employer PF, EPS, EDLI, PF admin and ESI' },
+      // Cost debits split by department and project as each employee's pay is allocated (PAY-020).
+      const raw: { accountId: string; debit?: Dec; credit?: Dec; description: string; departmentId?: string | null; projectId?: string | null }[] = [
+        ...split.gross.map((g) => ({ accountId: settings.salaryExpenseAccountId, debit: g.amount, description: 'Gross salaries', departmentId: g.departmentId, projectId: g.projectId })),
+        ...split.employer.map((g) => ({ accountId: settings.employerContributionAccountId, debit: g.amount, description: 'Employer PF, EPS, EDLI, PF admin and ESI', departmentId: g.departmentId, projectId: g.projectId })),
         { accountId: settings.netPayAccountId, credit: t.net, description: 'Net salaries payable' },
         { accountId: settings.pfPayableAccountId, credit: pf, description: 'PF: employee and employer shares, EDLI, admin charges' },
         { accountId: settings.esiPayableAccountId, credit: esi, description: 'ESI: employee and employer shares' },
         { accountId: settings.ptPayableAccountId, credit: t.pt, description: 'Professional tax deducted' },
         { accountId: settings.tdsPayableAccountId, credit: t.tds, description: 'TDS on salary (s.392)' },
-      ]
+      ];
+      const lines = raw
         .filter((l) => !(l.debit ?? l.credit)!.isZero())
-        .map((l) => ({ accountId: l.accountId, currency: c, description: l.description, ...(l.debit ? { debit: l.debit.toFixed(2) } : { credit: l.credit!.toFixed(2) }) }));
+        .map((l) => ({ accountId: l.accountId, currency: c, description: l.description, ...(l.departmentId ? { departmentId: l.departmentId } : {}), ...(l.projectId ? { projectId: l.projectId } : {}), ...(l.debit ? { debit: l.debit.toFixed(2) } : { credit: l.credit!.toFixed(2) }) }));
       const je = await this.journals.postSystemEntry(tx, org, actor, { date: periodEnd(run.period), source: 'PAYROLL', memo: label, reference: run.number, lines });
+      await this.controls.recordPostedInTx(tx, id, split.used);
       await tx.payRun.update({ where: { id }, data: { status: 'POSTED', journalEntryId: je.id, postedAt: new Date(), postedById: actor.id } });
       await this.audit.append(tx, { orgId: org.id, actorId: actor.id, action: 'payroll.run_posted', entityType: 'pay_run', entityId: id, data: { number: run.number, period: run.period, gross: t.gross.toFixed(2), net: t.net.toFixed(2), journalEntryId: je.id } });
       return this.serializeRun(tx, org, id);

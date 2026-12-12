@@ -257,6 +257,8 @@ import { PeriodsService } from './periods/periods.service';
 import { ReportsController } from './reports/reports.controller';
 import { ReportsService } from './reports/reports.service';
 import { PayrollController } from './payroll/payroll.controller';
+import { PayrollControlsController } from './payroll/payroll-controls.controller';
+import { PayrollControlsService } from './payroll/payroll-controls.service';
 import { LeaveService } from './payroll/leave.service';
 import { PayrollService } from './payroll/payroll.service';
 import { BudgetsController } from './budgets/budgets.controller';
@@ -607,6 +609,7 @@ export class AppModule {
         GstController,
         WithholdingController,
         PayrollController,
+        PayrollControlsController,
         ComplianceController,
         BudgetsController,
         CashFlowController,
@@ -860,6 +863,7 @@ export class AppModule {
         ComplianceDocumentsService,
         WithholdingService,
         PayrollService,
+        PayrollControlsService,
         LeaveService,
         ComplianceService,
         BudgetsService,
