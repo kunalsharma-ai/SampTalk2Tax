@@ -1515,4 +1515,14 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
   'admin/announcements': { what: 'Announcements shown to users.', how: 'Write one, choose who sees it and for how long.', where: 'Platform administration.' },
   'admin/errors': { what: 'Errors the platform caught, grouped.', how: 'Open a group to see occurrences and mark it resolved.', where: 'Platform administration.' },
   'admin/system': { what: 'System health: API, database and background runners.', how: 'Check each part is up and runners are on time.', where: 'Platform administration.' },
+  investments: {
+    what: 'Investments: mutual funds, listed shares, bonds, treasury bills and other investments kept at cost, with units held, weighted-average cost, income received, gains on sale and their value at the prices you record. The portfolio counts fixed deposits too, by kind, by issuer and by when they fall due.',
+    how: 'Add an investment with the accounts it posts to, then record each purchase, sale and dividend or interest; each is posted to the books. Record market prices to see the gain not yet realised. Talk2Tax never buys or sells.',
+    where: 'Banking. Reading needs journal access; recording needs the right to manage loans and deposits.',
+  },
+  'investments/[id]': {
+    what: 'One investment: units held, cost, value at the latest price, gains on sale and income, with every trade and price.',
+    how: 'Record purchases, sales, income and prices in date order. Only the latest trade can be reversed, which also reverses its journal; a price can be withdrawn.',
+    where: 'Opened from Investments.',
+  },
 };

@@ -934,4 +934,11 @@ export const SECTION_HELP: Record<string, Help> = {
   'Contract clauses': { what: 'Sentences that set the term, termination, renewal, payment terms, late payment, liability, indemnity, confidentiality, governing law and notice.', how: 'Read with rules, not legal advice: have a lawyer review contracts that matter.' },
   'Payment obligations': { what: 'Payments the document commits someone to: the amount, how often and from when.', how: 'Add recurring ones to bills or the payment schedule so they are not missed.' },
   'File versions': { what: 'Upload a new version of the file, which is read again, and compare any two versions line by line.', how: 'Say why the file changed. Earlier versions are kept unchanged.' },
+  Holdings: { what: 'Each investment with units, cost at weighted average, the latest recorded price, its value and the gain not yet realised.', how: 'Open one to record trades and prices. Investments without a price are counted at cost.' },
+  'By kind': { what: 'How the portfolio value splits across funds, shares, bonds, bills and fixed deposits.', how: 'Use it to check the mix against your investment policy.' },
+  'By issuer': { what: 'How much is with each bank, fund house or issuer, marked when one holds more than a quarter.', how: 'Spread money across issuers to limit the damage if one fails.' },
+  'Maturity ladder': { what: 'When bonds, bills and deposits fall due.', how: 'Match maturities to when the business will need the cash.' },
+  'New investment': { what: 'The investment and the accounts its purchases, sales, income and gains post to.', how: 'Use an other current asset account for investments held under a year and an other non-current asset account for longer ones.' },
+  'Record a trade or price': { what: 'A purchase, sale, income receipt or market price on a date.', how: 'Enter the total cost including charges for a purchase and the net proceeds for a sale. Prices are not posted.' },
+  'Trades and prices': { what: 'Every trade and price with its journal, cost of units sold and gain or loss.', how: 'Reverse the latest trade to correct a mistake; earlier ones must be reversed in turn.' },
 };

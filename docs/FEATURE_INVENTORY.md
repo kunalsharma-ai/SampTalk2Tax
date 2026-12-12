@@ -427,7 +427,7 @@ Part 13 · M6 · priority P2 · depends on: GL, BANK
 | TRS-009 |  | capability | Debt management | Tested |
 | TRS-010 |  | capability | Loan schedules | Tested |
 | TRS-011 |  | capability | Interest calculations | Tested |
-| TRS-012 |  | capability | Investment tracking | Implementing |
+| TRS-012 |  | capability | Investment tracking | Tested |
 | TRS-013 |  | capability | Foreign exchange exposure | Tested |
 | TRS-014 |  | capability | Currency risk monitoring | Not started |
 | TRS-015 |  | capability | Payment planning | Not started |
