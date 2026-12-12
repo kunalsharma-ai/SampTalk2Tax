@@ -1386,6 +1386,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Pick the moment (your local time) and the last date to include, then replay. Posted entries are never changed, so the replay shows what anyone could have seen then; back-dated entries, reversals and corrections posted later show as the difference.',
     where: 'Governance. Needs the audit trail permission. Each replay is kept in the audit trail; nothing here changes the books.',
   },
+  'risk-checks': {
+    what: 'Patterns worth a second look over the last 12 months: bill and payment amounts against the first-digit law (Benford), round amounts, approvals given by the person who asked, within a minute, out of hours or always by the same approver, bills just under the level that needs approval, how much spending goes to a few suppliers, and payroll paid before joining, after leaving, well above the months before, or to two records with the same name.',
+    how: 'Open each record and check it. Most patterns have an ordinary explanation; the first-digit test needs at least 100 amounts to mean anything. Payroll anomalies are shown only to people who can read payroll.',
+    where: 'Governance. Needs the audit trail permission. Payment fraud signs, unusual expenses and bank activity, separation of duties and sign-in alerts have their own pages. Nothing here changes the books. The thresholds are starting points, not professional audit standards.',
+  },
   'segregation-of-duties': {
     what: 'Places where one person did two jobs that should be split: a journal written and posted by the same person, a bill entered and posted by them, a payment batch they prepared and approved, a vendor paid by whoever changed the vendor\'s bank details, or a bank reconciled by whoever recorded its payments. It also shows which members\' roles let them do conflicting jobs together.',
     how: 'Pick the dates (up to 400 days; the last 90 by default). Open each record, then clear the finding with what you checked. Only an approver, owner or admin who was not involved can clear one, and each review is kept in the audit trail.',
