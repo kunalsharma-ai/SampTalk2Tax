@@ -8042,11 +8042,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
-        "apps/api/test/compliance.e2e.test.ts"
+        "packages/accounting-engine/src/payroll-calendar.ts",
+        "packages/accounting-engine/test/payroll-calendar.test.ts",
+        "apps/api/src/payroll/payroll-calendar.service.ts",
+        "apps/api/test/payroll-calendar.e2e.test.ts",
+        "apps/web/e2e/payroll-calendar-flow.test.mjs",
+        "docs/PAYROLL_CALENDAR.md"
       ],
-      "notes": "Payroll statutory due dates (PF, ESI, PT, TDS on salary, Form 138) are on the compliance calendar. No pay calendars or pay frequencies other than monthly."
+      "notes": "Monthly pay calendar: pay day rule with weekend shift, inputs cut-off, approve-by, statutory due dates and each month's run status; flags pay days after the 7th (Code on Wages s.17). Monthly frequency only; holidays not known."
     },
     {
       "id": "PAY-005",
@@ -8162,9 +8167,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-inputs.ts",
+        "packages/accounting-engine/test/payroll-inputs.test.ts",
+        "apps/api/src/payroll/payroll-inputs.service.ts",
+        "apps/api/test/payroll-inputs.e2e.test.ts",
+        "apps/web/e2e/payroll-inputs-flow.test.mjs",
+        "docs/PAYROLL_INPUTS.md"
+      ],
+      "notes": "Commissions per employee and month (amount, or base x rate) added to the payslip as one-off earnings."
     },
     {
       "id": "PAY-009",
@@ -8216,9 +8228,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-inputs.ts",
+        "packages/accounting-engine/test/payroll-inputs.test.ts",
+        "apps/api/src/payroll/payroll-inputs.service.ts",
+        "apps/api/test/payroll-inputs.e2e.test.ts",
+        "apps/web/e2e/payroll-inputs-flow.test.mjs",
+        "docs/PAYROLL_INPUTS.md"
+      ],
+      "notes": "Overtime hours at a configurable multiple of the ordinary hourly rate (wages / days x hours), added to the payslip."
     },
     {
       "id": "PAY-011",
@@ -8274,9 +8293,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-inputs.ts",
+        "packages/accounting-engine/test/payroll-inputs.test.ts",
+        "apps/api/src/payroll/payroll-inputs.service.ts",
+        "apps/api/test/payroll-inputs.e2e.test.ts",
+        "apps/web/e2e/payroll-inputs-flow.test.mjs",
+        "docs/PAYROLL_INPUTS.md"
+      ],
+      "notes": "Attendance CSV import: unpaid absence counts as loss of pay; overtime hours become overtime pay; draft payslips recalculated."
     },
     {
       "id": "PAY-013",
@@ -8300,9 +8326,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/employee-loans.ts",
+        "packages/accounting-engine/test/employee-loans.test.ts",
+        "apps/api/src/payroll/employee-loans.service.ts",
+        "apps/api/test/employee-loans.e2e.test.ts",
+        "apps/web/e2e/employee-loans-flow.test.mjs",
+        "docs/EMPLOYEE_LOANS.md"
+      ],
+      "notes": "Salary advances paid from the bank and recovered from net pay by pay runs (oldest first, within net pay), or repaid directly. Perquisite tax on cheap loans not worked out: needs tax review."
     },
     {
       "id": "PAY-014",
@@ -8326,9 +8359,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/employee-loans.ts",
+        "packages/accounting-engine/test/employee-loans.test.ts",
+        "apps/api/src/payroll/employee-loans.service.ts",
+        "apps/api/test/employee-loans.e2e.test.ts",
+        "apps/web/e2e/employee-loans-flow.test.mjs",
+        "docs/EMPLOYEE_LOANS.md"
+      ],
+      "notes": "Employee loans with a monthly recovery schedule, recovered through payroll; voiding a run reverses its recoveries."
     },
     {
       "id": "PAY-015",
@@ -8352,9 +8392,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/employee-benefits.ts",
+        "packages/accounting-engine/test/employee-benefits.test.ts",
+        "apps/api/src/payroll/employee-benefits.service.ts",
+        "apps/api/test/employee-benefits.e2e.test.ts",
+        "apps/web/e2e/employee-benefits-flow.test.mjs",
+        "docs/EMPLOYEE_BENEFITS.md"
+      ],
+      "notes": "Gratuity provision (statutory estimate, not actuarial), insurance premiums spread over cover, monthly benefits; one journal per month. Needs accountant review for AS 15 / Ind AS 19."
     },
     {
       "id": "PAY-016",
@@ -8470,9 +8517,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-controls.ts",
+        "packages/accounting-engine/test/payroll-controls.test.ts",
+        "apps/api/src/payroll/payroll-controls.service.ts",
+        "apps/api/test/payroll-controls.e2e.test.ts",
+        "apps/web/e2e/payroll-controls-flow.test.mjs",
+        "docs/PAYROLL_CONTROLS.md"
+      ],
+      "notes": "Pay run approval before posting when the policy requires it; approver must not have prepared or changed the run; approval tied to a fingerprint of the payslips."
     },
     {
       "id": "PAY-020",
@@ -8496,9 +8550,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-controls.ts",
+        "packages/accounting-engine/test/payroll-controls.test.ts",
+        "apps/api/src/payroll/payroll-controls.service.ts",
+        "apps/api/test/payroll-controls.e2e.test.ts",
+        "apps/web/e2e/payroll-controls-flow.test.mjs",
+        "docs/PAYROLL_CONTROLS.md"
+      ],
+      "notes": "Employee cost split across departments and projects; posting splits the salary and employer-contribution debits with departmentId/projectId on journal lines."
     },
     {
       "id": "PAY-021",
@@ -8522,9 +8583,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-controls.ts",
+        "packages/accounting-engine/test/payroll-controls.test.ts",
+        "apps/api/src/payroll/payroll-controls.service.ts",
+        "apps/api/test/payroll-controls.e2e.test.ts",
+        "apps/web/e2e/payroll-controls-flow.test.mjs",
+        "docs/PAYROLL_CONTROLS.md"
+      ],
+      "notes": "Payroll cost by department and month from posted runs, using the allocation each run was posted with."
     },
     {
       "id": "PAY-022",
@@ -8548,9 +8616,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-controls.ts",
+        "packages/accounting-engine/test/payroll-controls.test.ts",
+        "apps/api/src/payroll/payroll-controls.service.ts",
+        "apps/api/test/payroll-controls.e2e.test.ts",
+        "apps/web/e2e/payroll-controls-flow.test.mjs",
+        "docs/PAYROLL_CONTROLS.md"
+      ],
+      "notes": "Payroll cost by project and month (labour on projects); job costing time entries cover project time."
     },
     {
       "id": "PAY-023",
@@ -8574,9 +8649,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/india/withholding.ts",
+        "packages/tax-engine/test/withholding.test.ts",
+        "apps/api/test/withholding.e2e.test.ts",
+        "apps/web/e2e/withholding-flow.test.mjs"
+      ],
+      "notes": "Contractors are paid through bills with TDS for contractors (393(1)-6(i)) and the withholding register; not through payroll."
     },
     {
       "id": "PAY-024",
@@ -8600,9 +8680,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-report.ts",
+        "packages/accounting-engine/test/payroll-report.test.ts",
+        "apps/api/test/payroll-report.e2e.test.ts",
+        "apps/web/e2e/payroll-report-flow.test.mjs",
+        "docs/PAYROLL_REPORTS.md"
+      ],
+      "notes": "Payroll reporting is the payroll report (RPT-010), plus department and project analysis (PAY-021/022)."
     },
     {
       "id": "PAY-025",
@@ -8683,9 +8769,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-controls.ts",
+        "packages/accounting-engine/test/payroll-controls.test.ts",
+        "apps/api/src/payroll/payroll-controls.service.ts",
+        "apps/api/test/payroll-controls.e2e.test.ts",
+        "apps/web/e2e/payroll-controls-flow.test.mjs",
+        "docs/PAYROLL_CONTROLS.md"
+      ],
+      "notes": "Checks before posting against the last posted month: net pay changes over a threshold, new/missing people, TDS stopped, pay after leaving, large one-offs."
     },
     {
       "id": "PAY-028",
@@ -8709,9 +8802,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workforce-planning.ts",
+        "packages/accounting-engine/test/workforce-planning.test.ts",
+        "apps/api/src/payroll/workforce-planning.service.ts",
+        "apps/api/test/workforce-planning.e2e.test.ts",
+        "apps/web/e2e/workforce-planning-flow.test.mjs",
+        "docs/WORKFORCE_PLANNING.md"
+      ],
+      "notes": "Salary cost forecast by month and department from salary structures, with employer contributions from posted payslips."
     },
     {
       "id": "PAY-029",
@@ -8735,9 +8835,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-inputs.ts",
+        "packages/accounting-engine/test/payroll-inputs.test.ts",
+        "apps/api/src/payroll/payroll-inputs.service.ts",
+        "apps/api/test/payroll-inputs.e2e.test.ts",
+        "apps/web/e2e/payroll-inputs-flow.test.mjs",
+        "docs/PAYROLL_INPUTS.md"
+      ],
+      "notes": "Overtime prediction per employee from posted months (recent average moved by half the trend), costed at the latest rate."
     },
     {
       "id": "PAY-030",
@@ -8761,9 +8868,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workforce-planning.ts",
+        "packages/accounting-engine/test/workforce-planning.test.ts",
+        "apps/api/src/payroll/workforce-planning.service.ts",
+        "apps/api/test/workforce-planning.e2e.test.ts",
+        "apps/web/e2e/workforce-planning-flow.test.mjs",
+        "docs/WORKFORCE_PLANNING.md"
+      ],
+      "notes": "Rule-based suggestions on the last six posted pay runs: routine overtime (premium saving), cost per head, pay outliers, cost rising faster than headcount."
     },
     {
       "id": "PAY-031",
@@ -8787,9 +8901,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-controls.ts",
+        "packages/accounting-engine/test/payroll-controls.test.ts",
+        "apps/api/src/payroll/payroll-controls.service.ts",
+        "apps/api/test/payroll-controls.e2e.test.ts",
+        "apps/web/e2e/payroll-controls-flow.test.mjs",
+        "docs/PAYROLL_CONTROLS.md"
+      ],
+      "notes": "Duplicate payment checks: shared bank account or PAN, an employee in two runs for the same month."
     },
     {
       "id": "PAY-032",
@@ -8813,9 +8934,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payroll-controls.ts",
+        "packages/accounting-engine/test/payroll-controls.test.ts",
+        "apps/api/src/payroll/payroll-controls.service.ts",
+        "apps/api/test/payroll-controls.e2e.test.ts",
+        "apps/web/e2e/payroll-controls-flow.test.mjs",
+        "docs/PAYROLL_CONTROLS.md"
+      ],
+      "notes": "Payroll compliance: PF/ESI/TDS from posted runs not yet paid with due dates and overdue state; employee records missing PAN/UAN/ESI/salary account."
     },
     {
       "id": "PAY-033",
@@ -8839,9 +8967,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/expense-risk.ts",
+        "packages/accounting-engine/test/expense-risk.test.ts",
+        "apps/api/test/expense-risk.e2e.test.ts",
+        "apps/web/e2e/expense-risk-flow.test.mjs",
+        "docs/EXPENSE_RISK.md"
+      ],
+      "notes": "Employee reimbursement fraud indicators are the expense risk checks (EXP-024) and same-receipt detection (EXP-018)."
     },
     {
       "id": "PAY-034",
@@ -8865,9 +8999,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workforce-planning.ts",
+        "packages/accounting-engine/test/workforce-planning.test.ts",
+        "apps/api/src/payroll/workforce-planning.service.ts",
+        "apps/api/test/workforce-planning.e2e.test.ts",
+        "apps/web/e2e/workforce-planning-flow.test.mjs",
+        "docs/WORKFORCE_PLANNING.md"
+      ],
+      "notes": "Saved scenarios of hires, leavers and increments compared with the plan and a budget month by month."
     },
     {
       "id": "PROC-001",
@@ -11563,9 +11704,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "FP&A: budgets, forecasts, cash-flow forecast, digital twin and three-statement financial models with versions, sensitivity and unit economics. See docs/FINANCIAL_MODEL.md."
     },
     {
       "id": "FPA-002",
@@ -11620,9 +11769,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/budgets.ts",
+        "packages/accounting-engine/test/budgets.test.ts",
+        "apps/api/test/budgets.e2e.test.ts",
+        "apps/web/e2e/budgets-flow.test.mjs",
+        "docs/BUDGETS.md"
+      ],
+      "notes": "Budget lines can be entered by fiscal quarter (dialog and API quarters[]), each spread over its three months to the paisa; variance by quarter already existed."
     },
     {
       "id": "FPA-004",
@@ -11677,9 +11832,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Rolling forecast: roll a model forward to start this month from current balances as a new version."
     },
     {
       "id": "FPA-006",
@@ -11702,9 +11865,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Revenue projected from first-month revenue and monthly growth in the financial model."
     },
     {
       "id": "FPA-007",
@@ -11727,9 +11898,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Expenses projected from named operating costs (yearly increases), payroll and depreciation."
     },
     {
       "id": "FPA-008",
@@ -11784,9 +11963,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Headcount plan in the model: role, count, cost per head, from/to month."
     },
     {
       "id": "FPA-010",
@@ -11809,9 +11996,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/department-budgets.ts",
+        "packages/accounting-engine/test/department-budgets.test.ts",
+        "apps/api/src/department-budgets",
+        "apps/api/test/department-budgets.e2e.test.ts",
+        "apps/web/e2e/department-budgets-flow.test.mjs"
+      ],
+      "notes": "Department budgets (EXP-014)."
     },
     {
       "id": "FPA-011",
@@ -11834,9 +12027,15 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "packages/accounting-engine/test/job-costing.test.ts",
+        "apps/api/src/job-costing",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs"
+      ],
+      "notes": "Project budgets through job cost sheets (INV-017..020, PROJ)."
     },
     {
       "id": "FPA-012",
@@ -11859,9 +12058,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Capital spending in the model, depreciated straight-line from the month bought."
     },
     {
       "id": "FPA-013",
@@ -11884,9 +12091,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Operating costs planned per line with a yearly increase."
     },
     {
       "id": "FPA-014",
@@ -11941,9 +12156,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Scenarios (base, upside, downside, other) per model version, compared side by side."
     },
     {
       "id": "FPA-016",
@@ -11966,9 +12189,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Driver-based: every statement line derives from the assumptions."
     },
     {
       "id": "FPA-017",
@@ -11991,9 +12222,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Sensitivity: each driver moved up and down by a step, ranked by swing in net income and ending cash."
     },
     {
       "id": "FPA-018",
@@ -12016,9 +12255,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Break-even: first profitable month, cumulative break-even month and break-even revenue."
     },
     {
       "id": "FPA-019",
@@ -12041,9 +12288,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Profitability modelled monthly (gross profit, EBITDA, net income) with break-even."
     },
     {
       "id": "FPA-020",
@@ -12066,9 +12321,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Unit economics: contribution, payback, lifetime value to acquisition cost."
     },
     {
       "id": "FPA-021",
@@ -12123,9 +12386,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Forecast version control: append-only model versions, compare any two."
     },
     {
       "id": "FPA-023",
@@ -12215,9 +12486,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Projected income statement per month, quarter and year."
     },
     {
       "id": "FPA-026",
@@ -12240,9 +12519,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Projected balance sheet; checked to balance every month."
     },
     {
       "id": "FPA-027",
@@ -12265,9 +12552,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Projected cash-flow statement (operating, investing, financing)."
     },
     {
       "id": "FPA-028",
@@ -12290,9 +12585,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Assumptions flow through all three statements; balance check every month (engine test)."
     },
     {
       "id": "FPA-029",
@@ -12475,9 +12778,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Models of up to 60 months, rolled up by year."
     },
     {
       "id": "FPA-035",
