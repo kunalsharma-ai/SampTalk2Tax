@@ -14121,6 +14121,275 @@
         "docs/DOCUMENT_VAULT.md"
       ],
       "notes": "Invoice matching is bill-to-PO matching (purchases) and contract matching (sales); vault keeps invoice numbers and totals."
+    },
+    "FPA-001": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "FP&A: budgets, forecasts, cash-flow forecast, digital twin and three-statement financial models with versions, sensitivity and unit economics. See docs/FINANCIAL_MODEL.md."
+    },
+    "FPA-005": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Rolling forecast: roll a model forward to start this month from current balances as a new version."
+    },
+    "FPA-006": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Revenue projected from first-month revenue and monthly growth in the financial model."
+    },
+    "FPA-007": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Expenses projected from named operating costs (yearly increases), payroll and depreciation."
+    },
+    "FPA-009": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Headcount plan in the model: role, count, cost per head, from/to month."
+    },
+    "FPA-012": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Capital spending in the model, depreciated straight-line from the month bought."
+    },
+    "FPA-013": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Operating costs planned per line with a yearly increase."
+    },
+    "FPA-015": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Scenarios (base, upside, downside, other) per model version, compared side by side."
+    },
+    "FPA-016": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Driver-based: every statement line derives from the assumptions."
+    },
+    "FPA-017": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Sensitivity: each driver moved up and down by a step, ranked by swing in net income and ending cash."
+    },
+    "FPA-018": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Break-even: first profitable month, cumulative break-even month and break-even revenue."
+    },
+    "FPA-019": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Profitability modelled monthly (gross profit, EBITDA, net income) with break-even."
+    },
+    "FPA-020": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Unit economics: contribution, payback, lifetime value to acquisition cost."
+    },
+    "FPA-022": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Forecast version control: append-only model versions, compare any two."
+    },
+    "FPA-025": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Projected income statement per month, quarter and year."
+    },
+    "FPA-026": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Projected balance sheet; checked to balance every month."
+    },
+    "FPA-027": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Projected cash-flow statement (operating, investing, financing)."
+    },
+    "FPA-028": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Assumptions flow through all three statements; balance check every month (engine test)."
+    },
+    "FPA-034": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/financial-model.ts",
+        "packages/accounting-engine/test/financial-model.test.ts",
+        "apps/api/src/financial-models/financial-models.service.ts",
+        "apps/api/test/financial-models.e2e.test.ts",
+        "apps/web/e2e/financial-models-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/planning/models/[modelId]/page.tsx",
+        "docs/FINANCIAL_MODEL.md"
+      ],
+      "notes": "Models of up to 60 months, rolled up by year."
+    },
+    "FPA-010": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/department-budgets.ts",
+        "packages/accounting-engine/test/department-budgets.test.ts",
+        "apps/api/src/department-budgets",
+        "apps/api/test/department-budgets.e2e.test.ts",
+        "apps/web/e2e/department-budgets-flow.test.mjs"
+      ],
+      "notes": "Department budgets (EXP-014)."
+    },
+    "FPA-011": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/job-costing.ts",
+        "packages/accounting-engine/test/job-costing.test.ts",
+        "apps/api/src/job-costing",
+        "apps/api/test/job-costing.e2e.test.ts",
+        "apps/web/e2e/job-costing-flow.test.mjs"
+      ],
+      "notes": "Project budgets through job cost sheets (INV-017..020, PROJ)."
     }
   }
 }

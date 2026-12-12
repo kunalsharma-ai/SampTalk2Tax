@@ -451,40 +451,40 @@ Part 14 · M4 · priority P2 · depends on: GL, RPT
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| FPA-001 |  | rule | Create a comprehensive FP&A platform | Not started |
+| FPA-001 |  | rule | Create a comprehensive FP&A platform | Tested |
 | FPA-002 |  | capability | Annual budgets | Tested |
 | FPA-003 |  | capability | Quarterly budgets | Not started |
 | FPA-004 |  | capability | Monthly budgets | Tested |
-| FPA-005 |  | capability | Rolling forecasts | Not started |
-| FPA-006 |  | capability | Revenue forecasting | Not started |
-| FPA-007 |  | capability | Expense forecasting | Not started |
+| FPA-005 |  | capability | Rolling forecasts | Tested |
+| FPA-006 |  | capability | Revenue forecasting | Tested |
+| FPA-007 |  | capability | Expense forecasting | Tested |
 | FPA-008 |  | capability | Cash-flow forecasting | Tested |
-| FPA-009 |  | capability | Headcount planning | Not started |
-| FPA-010 |  | capability | Department budgets | Not started |
-| FPA-011 |  | capability | Project budgets | Not started |
-| FPA-012 |  | capability | Capital expenditure planning | Not started |
-| FPA-013 |  | capability | Operating expenditure planning | Not started |
+| FPA-009 |  | capability | Headcount planning | Tested |
+| FPA-010 |  | capability | Department budgets | Tested |
+| FPA-011 |  | capability | Project budgets | Tested |
+| FPA-012 |  | capability | Capital expenditure planning | Tested |
+| FPA-013 |  | capability | Operating expenditure planning | Tested |
 | FPA-014 |  | capability | Variance analysis | Tested |
-| FPA-015 |  | capability | Scenario modeling | Not started |
-| FPA-016 |  | capability | Driver-based planning | Not started |
-| FPA-017 |  | capability | Sensitivity analysis | Not started |
-| FPA-018 |  | capability | Break-even analysis | Not started |
-| FPA-019 |  | capability | Profitability modeling | Not started |
-| FPA-020 |  | capability | Unit economics | Not started |
+| FPA-015 |  | capability | Scenario modeling | Tested |
+| FPA-016 |  | capability | Driver-based planning | Tested |
+| FPA-017 |  | capability | Sensitivity analysis | Tested |
+| FPA-018 |  | capability | Break-even analysis | Tested |
+| FPA-019 |  | capability | Profitability modeling | Tested |
+| FPA-020 |  | capability | Unit economics | Tested |
 | FPA-021 |  | capability | Financial KPI management | Tested |
-| FPA-022 |  | capability | Forecast version control | Not started |
+| FPA-022 |  | capability | Forecast version control | Tested |
 | FPA-023 |  | capability | Budget approvals | Tested |
 | FPA-024 |  | capability | Forecast accuracy monitoring | Tested |
-| FPA-025 | Three-Statement Financial Modeling | capability | Income statement | Not started |
-| FPA-026 | Three-Statement Financial Modeling | capability | Balance sheet | Not started |
-| FPA-027 | Three-Statement Financial Modeling | capability | Cash-flow statement | Not started |
-| FPA-028 | Three-Statement Financial Modeling | rule | Changes to financial assumptions must propagate consistently through all three statements | Not started |
+| FPA-025 | Three-Statement Financial Modeling | capability | Income statement | Tested |
+| FPA-026 | Three-Statement Financial Modeling | capability | Balance sheet | Tested |
+| FPA-027 | Three-Statement Financial Modeling | capability | Cash-flow statement | Tested |
+| FPA-028 | Three-Statement Financial Modeling | rule | Changes to financial assumptions must propagate consistently through all three statements | Tested |
 | FPA-029 | Advanced Forecasting | capability | 30-day forecasts | Tested |
 | FPA-030 | Advanced Forecasting | capability | 60-day forecasts | Tested |
 | FPA-031 | Advanced Forecasting | capability | 90-day forecasts | Tested |
 | FPA-032 | Advanced Forecasting | capability | 180-day forecasts | Tested |
 | FPA-033 | Advanced Forecasting | capability | 365-day forecasts | Tested |
-| FPA-034 | Advanced Forecasting | capability | Multi-year strategic forecasts | Not started |
+| FPA-034 | Advanced Forecasting | capability | Multi-year strategic forecasts | Tested |
 | FPA-035 | Advanced Forecasting | rule | Provide confidence intervals and model backtesting | Implemented |
 
 ## Financial digital twin

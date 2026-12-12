@@ -1260,6 +1260,16 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Choose the measure, the months ahead and the two changes with their ranges and points (3 to 11 each), then draw it. Drag the surface or use the arrow keys to turn it, play the months, and choose any value in the table to mark it on the surface.',
     where: 'Planning, from the digital twin. Needs reports.read. Every point re-runs the twin from your actual months; nothing is saved or posted, and all of it is hypothetical.',
   },
+  'planning/models': {
+    what: 'Three-statement financial models: monthly profit and loss, balance sheet and cash flow projected from your own assumptions, starting from your books.',
+    how: 'Start a model from your books (opening balances at the end of last month and a three-month run rate as first guesses), change the assumptions and save. Unit economics works out contribution, customer payback and lifetime value from a few figures.',
+    where: 'Planning. Reading needs reports.read; creating and changing models needs budgets.manage. Nothing is posted; every figure is a projection.',
+  },
+  'planning/models/[id]': {
+    what: 'One financial model: projected statements by month, quarter or year that always balance, its assumptions, every saved version and how sensitive the result is to each driver.',
+    how: 'Change the assumptions and save a new version (older versions are never changed), compare two versions, roll the model forward to start from this month, and read which drivers move profit and cash most.',
+    where: 'Planning. Versions are kept for the record. Projections are hypothetical and are not reviewed by an accountant.',
+  },
   'planning/calculators': {
     what: 'Financial calculators: loan instalments (EMI) with the full repayment schedule, tax added to or taken out of a price, margin and markup (or the price for a margin you want), and break-even units and sales.',
     how: 'Type the figures; the answers update as you type. Amounts are exact decimals in your currency, rounded the way an invoice or a bank rounds them; the loan\'s last instalment takes the rounding so it ends at zero. To put a loan in the books, use Banking → Loans.',
