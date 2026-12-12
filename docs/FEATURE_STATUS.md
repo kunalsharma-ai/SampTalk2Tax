@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 151 |
+| Not started | 131 |
 | Designed | 0 |
 | Implementing | 37 |
 | Implemented | 24 |
-| Tested | 1089 |
+| Tested | 1109 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -56,7 +56,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Integration marketplace | M6 | 50 | 2 | 48 |
 | Security and enterprise governance | M1 | 38 | 0 | 38 |
 | User experience and onboarding | M1 | 22 | 0 | 22 |
-| Accounting data migration | M6 | 20 | 20 | 0 |
+| Accounting data migration | M6 | 20 | 0 | 20 |
 | Subscription and monetization engine | M9 | 32 | 2 | 30 |
 | Platform super admin | M9 | 22 | 5 | 17 |
 | Mobile experience | M8 | 16 | 14 | 2 |
@@ -12928,6 +12928,326 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/setup/page.tsx
   - apps/web/e2e/setup-assistant-flow.test.mjs
   - docs/ORG_SETUP.md
+
+### MIGR-001 — QuickBooks
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: QuickBooks Trial Balance and Journal report exports (CSV or Excel) read with QuickBooks column names (Num, Name, Memo/Description, Account) and month-first dates.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-002 — Xero
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Xero Trial Balance and Journal Report exports (CSV or Excel) read with Xero column names (Reference, Account Code, Tax Rate).
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-003 — Zoho Books
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Zoho Books Trial Balance and Journal exports read with Zoho column names (Journal Date, Journal Number, Tax Name, Currency Code, Exchange Rate).
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-004 — Tally exports
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Tally Trial Balance and Day Book exports read with Tally column names (Particulars, Vch No., Debit/Credit Amount, Narration); blank date and voucher cells carried down, Dr/Cr suffixes and Indian digit grouping read.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-005 — Excel
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Excel .xlsx workbooks read directly (first sheet, shared and inline strings, serial dates) by a built-in reader, no external library.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-006 — CSV
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: CSV with comma, semicolon or tab, a heading row anywhere in the first ten rows, report titles and totals skipped.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-007 — Standard accounting import formats
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Standard trial balance and general journal layouts: Debit/Credit or one signed Amount column, with optional name, narration, tax, currency and rate columns; headings matched without case or punctuation.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-008 — Chart-of-accounts mapping
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Chart-of-accounts mapping: every source account suggested by code then name, changeable; headings, inactive and control accounts never targets.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-009 — Customer mapping
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Customer mapping: names in the transactions matched to existing contacts or created as customers on posting.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-010 — Vendor mapping
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Vendor mapping: names matched to existing contacts or created as vendors on posting.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-011 — Opening balance validation
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Opening balance validation: the trial balance must balance and have a date in an open period; control-account balances are held in Opening balance equity with a warning; existing opening balances only replaced on an explicit choice, by reversal.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-012 — Historical transaction import
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Historical transaction import: one journal per source entry (source MIGRATION, reference MIG <entry>), balanced in the functional currency, dated after the opening date.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-013 — Duplicate detection
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Duplicate detection: entries already posted by an earlier migration (same date, total and reference) block; entries with the same date and lines twice in the file warn.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-014 — Tax mapping
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Tax mapping: every source tax code must be mapped to a tax rate or No tax before posting; recorded on the line. Amounts are kept as recorded.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-015 — Currency conversion validation
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Currency conversion validation: ISO codes, foreign lines need a positive rate, functional lines a rate of 1, and each entry must balance after conversion.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-016 — Reconciliation checks
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Reconciliation checks: opening plus transactions per account against the old system's closing trial balance, with differences listed.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-017 — Migration preview
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Migration preview: opening journal, entries by month and the first 50 entries, contacts to create, every problem by file and row; posting requires the preview's fingerprint.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-018 — Rollback for uncommitted imports
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Rollback: an uncommitted migration is discarded (staged lines cleared, nothing posted); a committed one is reversed with reversing journals.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-019 — Migration audit reports
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Migration audit report (JSON and CSV): files with SHA-256, mapping decisions, checks, journals posted and the audit history with names.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
+
+### MIGR-020 — Never silently alter historical financial data
+
+- Module: Accounting data migration
+- Status: **Tested**
+- Notes: Never silently alter historical data: a migration only adds journals; existing opening balances are reversed (only when chosen), never edited; a posted migration is taken back only by reversal.
+- Evidence:
+  - packages/accounting-engine/src/migration.ts
+  - packages/accounting-engine/test/migration.test.ts
+  - apps/api/src/data-migration
+  - apps/api/src/db/collections/data-migrations.ts
+  - apps/api/test/data-migration.e2e.test.ts
+  - apps/web/e2e/data-migration-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/migrations/page.tsx
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - docs/DATA_MIGRATION.md
 
 ### SUBS-001 — Create a flexible SaaS billing platform
 

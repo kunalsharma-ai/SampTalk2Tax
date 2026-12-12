@@ -14845,6 +14845,306 @@
         "docs/PREDICTIVE_PAYMENTS.md"
       ],
       "notes": "Covered by payment priorities with early-payment discounts (AP-029/030) and predicted payment dates (AP-034)."
+    },
+    "MIGR-001": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "QuickBooks Trial Balance and Journal report exports (CSV or Excel) read with QuickBooks column names (Num, Name, Memo/Description, Account) and month-first dates."
+    },
+    "MIGR-002": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Xero Trial Balance and Journal Report exports (CSV or Excel) read with Xero column names (Reference, Account Code, Tax Rate)."
+    },
+    "MIGR-003": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Zoho Books Trial Balance and Journal exports read with Zoho column names (Journal Date, Journal Number, Tax Name, Currency Code, Exchange Rate)."
+    },
+    "MIGR-004": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Tally Trial Balance and Day Book exports read with Tally column names (Particulars, Vch No., Debit/Credit Amount, Narration); blank date and voucher cells carried down, Dr/Cr suffixes and Indian digit grouping read."
+    },
+    "MIGR-005": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Excel .xlsx workbooks read directly (first sheet, shared and inline strings, serial dates) by a built-in reader, no external library."
+    },
+    "MIGR-006": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "CSV with comma, semicolon or tab, a heading row anywhere in the first ten rows, report titles and totals skipped."
+    },
+    "MIGR-007": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Standard trial balance and general journal layouts: Debit/Credit or one signed Amount column, with optional name, narration, tax, currency and rate columns; headings matched without case or punctuation."
+    },
+    "MIGR-008": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Chart-of-accounts mapping: every source account suggested by code then name, changeable; headings, inactive and control accounts never targets."
+    },
+    "MIGR-009": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Customer mapping: names in the transactions matched to existing contacts or created as customers on posting."
+    },
+    "MIGR-010": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Vendor mapping: names matched to existing contacts or created as vendors on posting."
+    },
+    "MIGR-011": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Opening balance validation: the trial balance must balance and have a date in an open period; control-account balances are held in Opening balance equity with a warning; existing opening balances only replaced on an explicit choice, by reversal."
+    },
+    "MIGR-012": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Historical transaction import: one journal per source entry (source MIGRATION, reference MIG <entry>), balanced in the functional currency, dated after the opening date."
+    },
+    "MIGR-013": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Duplicate detection: entries already posted by an earlier migration (same date, total and reference) block; entries with the same date and lines twice in the file warn."
+    },
+    "MIGR-014": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Tax mapping: every source tax code must be mapped to a tax rate or No tax before posting; recorded on the line. Amounts are kept as recorded."
+    },
+    "MIGR-015": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Currency conversion validation: ISO codes, foreign lines need a positive rate, functional lines a rate of 1, and each entry must balance after conversion."
+    },
+    "MIGR-016": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Reconciliation checks: opening plus transactions per account against the old system's closing trial balance, with differences listed."
+    },
+    "MIGR-017": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Migration preview: opening journal, entries by month and the first 50 entries, contacts to create, every problem by file and row; posting requires the preview's fingerprint."
+    },
+    "MIGR-018": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Rollback: an uncommitted migration is discarded (staged lines cleared, nothing posted); a committed one is reversed with reversing journals."
+    },
+    "MIGR-019": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Migration audit report (JSON and CSV): files with SHA-256, mapping decisions, checks, journals posted and the audit history with names."
+    },
+    "MIGR-020": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Never silently alter historical data: a migration only adds journals; existing opening balances are reversed (only when chosen), never edited; a posted migration is taken back only by reversal."
     }
   }
 }

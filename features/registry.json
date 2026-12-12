@@ -33399,9 +33399,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "QuickBooks Trial Balance and Journal report exports (CSV or Excel) read with QuickBooks column names (Num, Name, Memo/Description, Account) and month-first dates."
     },
     {
       "id": "MIGR-002",
@@ -33423,9 +33433,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Xero Trial Balance and Journal Report exports (CSV or Excel) read with Xero column names (Reference, Account Code, Tax Rate)."
     },
     {
       "id": "MIGR-003",
@@ -33447,9 +33467,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Zoho Books Trial Balance and Journal exports read with Zoho column names (Journal Date, Journal Number, Tax Name, Currency Code, Exchange Rate)."
     },
     {
       "id": "MIGR-004",
@@ -33471,9 +33501,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Tally Trial Balance and Day Book exports read with Tally column names (Particulars, Vch No., Debit/Credit Amount, Narration); blank date and voucher cells carried down, Dr/Cr suffixes and Indian digit grouping read."
     },
     {
       "id": "MIGR-005",
@@ -33495,9 +33535,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Excel .xlsx workbooks read directly (first sheet, shared and inline strings, serial dates) by a built-in reader, no external library."
     },
     {
       "id": "MIGR-006",
@@ -33519,9 +33569,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "CSV with comma, semicolon or tab, a heading row anywhere in the first ten rows, report titles and totals skipped."
     },
     {
       "id": "MIGR-007",
@@ -33543,9 +33603,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Standard trial balance and general journal layouts: Debit/Credit or one signed Amount column, with optional name, narration, tax, currency and rate columns; headings matched without case or punctuation."
     },
     {
       "id": "MIGR-008",
@@ -33567,9 +33637,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Chart-of-accounts mapping: every source account suggested by code then name, changeable; headings, inactive and control accounts never targets."
     },
     {
       "id": "MIGR-009",
@@ -33591,9 +33671,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Customer mapping: names in the transactions matched to existing contacts or created as customers on posting."
     },
     {
       "id": "MIGR-010",
@@ -33615,9 +33705,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Vendor mapping: names matched to existing contacts or created as vendors on posting."
     },
     {
       "id": "MIGR-011",
@@ -33639,9 +33739,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Opening balance validation: the trial balance must balance and have a date in an open period; control-account balances are held in Opening balance equity with a warning; existing opening balances only replaced on an explicit choice, by reversal."
     },
     {
       "id": "MIGR-012",
@@ -33663,9 +33773,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Historical transaction import: one journal per source entry (source MIGRATION, reference MIG <entry>), balanced in the functional currency, dated after the opening date."
     },
     {
       "id": "MIGR-013",
@@ -33687,9 +33807,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Duplicate detection: entries already posted by an earlier migration (same date, total and reference) block; entries with the same date and lines twice in the file warn."
     },
     {
       "id": "MIGR-014",
@@ -33711,9 +33841,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Tax mapping: every source tax code must be mapped to a tax rate or No tax before posting; recorded on the line. Amounts are kept as recorded."
     },
     {
       "id": "MIGR-015",
@@ -33735,9 +33875,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Currency conversion validation: ISO codes, foreign lines need a positive rate, functional lines a rate of 1, and each entry must balance after conversion."
     },
     {
       "id": "MIGR-016",
@@ -33759,9 +33909,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Reconciliation checks: opening plus transactions per account against the old system's closing trial balance, with differences listed."
     },
     {
       "id": "MIGR-017",
@@ -33783,9 +33943,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Migration preview: opening journal, entries by month and the first 50 entries, contacts to create, every problem by file and row; posting requires the preview's fingerprint."
     },
     {
       "id": "MIGR-018",
@@ -33807,9 +33977,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Rollback: an uncommitted migration is discarded (staged lines cleared, nothing posted); a committed one is reversed with reversing journals."
     },
     {
       "id": "MIGR-019",
@@ -33831,9 +34011,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Migration audit report (JSON and CSV): files with SHA-256, mapping decisions, checks, journals posted and the audit history with names."
     },
     {
       "id": "MIGR-020",
@@ -33855,9 +34045,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/migration.ts",
+        "packages/accounting-engine/test/migration.test.ts",
+        "apps/api/src/data-migration",
+        "apps/api/src/db/collections/data-migrations.ts",
+        "apps/api/test/data-migration.e2e.test.ts",
+        "apps/web/e2e/data-migration-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/migrations/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Never silently alter historical data: a migration only adds journals; existing opening balances are reversed (only when chosen), never edited; a posted migration is taken back only by reversal."
     },
     {
       "id": "SUBS-001",
