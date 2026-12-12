@@ -8387,9 +8387,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/employee-benefits.ts",
+        "packages/accounting-engine/test/employee-benefits.test.ts",
+        "apps/api/src/payroll/employee-benefits.service.ts",
+        "apps/api/test/employee-benefits.e2e.test.ts",
+        "apps/web/e2e/employee-benefits-flow.test.mjs",
+        "docs/EMPLOYEE_BENEFITS.md"
+      ],
+      "notes": "Gratuity provision (statutory estimate, not actuarial), insurance premiums spread over cover, monthly benefits; one journal per month. Needs accountant review for AS 15 / Ind AS 19."
     },
     {
       "id": "PAY-016",

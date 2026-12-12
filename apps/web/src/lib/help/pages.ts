@@ -741,6 +741,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Add leave types (paid with days a year, or unpaid), then record leave one month at a time. Unpaid leave becomes loss-of-pay days on that month\'s payslip; a draft run is updated at once.',
     where: 'Payroll. Leave in a month whose pay run is posted cannot change.',
   },
+  'payroll/benefits': {
+    what: 'Employer benefits accrued month by month: the gratuity provision for service so far, insurance premiums spread over their cover, and fixed monthly benefits per employee.',
+    how: 'Add each benefit once. Pick a month to see what it would accrue and post it in one journal (Dr employee benefits; Cr gratuity provision, prepaid benefits or benefits payable). Months are posted in order; only the latest can be voided. Gratuity accrues the change in each employee\'s provision, so leavers release theirs.',
+    where: 'Payroll. Needs payroll.manage and journals.post to post. The gratuity figure is the statutory estimate, not an actuarial valuation; larger employers need one under AS 15 / Ind AS 19. Needs review by an accountant.',
+  },
   'payroll/loans': {
     what: 'Salary advances and loans to employees: what was paid, what each pay run recovers, what is still owed, and direct repayments.',
     how: 'Pay one out from a bank or cash account with a monthly recovery and a first month. Each pay run takes the recovery out of net pay, oldest first and never more than the net pay; the net salaries to pay and the bank file are reduced by it. Record a direct repayment, or void one paid by mistake before anything is recovered.',

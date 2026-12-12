@@ -318,7 +318,7 @@ Part 10 · M3 · priority P2 · depends on: GL, TAX, WFLOW
 | PAY-012 |  | capability | Attendance integration | Tested |
 | PAY-013 |  | capability | Employee advances | Tested |
 | PAY-014 |  | capability | Loans | Tested |
-| PAY-015 |  | capability | Benefits accounting | Not started |
+| PAY-015 |  | capability | Benefits accounting | Tested |
 | PAY-016 |  | capability | Payroll journals | Tested |
 | PAY-017 |  | capability | Salary payment preparation | Tested |
 | PAY-018 |  | capability | Payslips | Tested |
