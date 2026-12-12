@@ -1170,55 +1170,55 @@ Part 34 · M6 · priority P2 · depends on: SEC
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| INTG-001 |  | rule | Create a full integration platform | Not started |
-| INTG-002 | Banking | capability | Open banking providers | Not started |
-| INTG-003 | Banking | capability | Bank statement feeds | Not started |
-| INTG-004 | Banking | capability | Payment initiation providers | Not started |
+| INTG-001 |  | rule | Create a full integration platform | Tested |
+| INTG-002 | Banking | capability | Open banking providers | Integration pending |
+| INTG-003 | Banking | capability | Bank statement feeds | Tested |
+| INTG-004 | Banking | capability | Payment initiation providers | Integration pending |
 | INTG-005 | Banking | capability | Bank account verification | Not started |
-| INTG-006 | Banking | capability | Banking reconciliation | Not started |
+| INTG-006 | Banking | capability | Banking reconciliation | Tested |
 | INTG-007 | Payments | capability | Stripe | Integration pending |
-| INTG-008 | Payments | capability | PayPal | Not started |
+| INTG-008 | Payments | capability | PayPal | Integration pending |
 | INTG-009 | Payments | capability | Razorpay | Integration pending |
-| INTG-010 | Payments | capability | Adyen | Not started |
-| INTG-011 | Payments | capability | Supported local payment gateways | Not started |
-| INTG-012 | Accounting | capability | QuickBooks | Not started |
-| INTG-013 | Accounting | capability | Xero | Not started |
-| INTG-014 | Accounting | capability | Zoho Books | Not started |
+| INTG-010 | Payments | capability | Adyen | Integration pending |
+| INTG-011 | Payments | capability | Supported local payment gateways | Integration pending |
+| INTG-012 | Accounting | capability | QuickBooks | Integration pending |
+| INTG-013 | Accounting | capability | Xero | Integration pending |
+| INTG-014 | Accounting | capability | Zoho Books | Integration pending |
 | INTG-015 | Accounting | capability | Tally-compatible imports | Not started |
-| INTG-016 | Accounting | capability | NetSuite | Not started |
-| INTG-017 | Accounting | capability | Dynamics 365 | Not started |
-| INTG-018 | Accounting | capability | Other supported financial systems | Not started |
-| INTG-019 | Business | capability | Salesforce | Not started |
-| INTG-020 | Business | capability | HubSpot | Not started |
-| INTG-021 | Business | capability | Shopify | Not started |
-| INTG-022 | Business | capability | WooCommerce | Not started |
-| INTG-023 | Business | capability | HRMS platforms | Not started |
-| INTG-024 | Business | capability | Payroll platforms | Not started |
+| INTG-016 | Accounting | capability | NetSuite | Integration pending |
+| INTG-017 | Accounting | capability | Dynamics 365 | Integration pending |
+| INTG-018 | Accounting | capability | Other supported financial systems | Integration pending |
+| INTG-019 | Business | capability | Salesforce | Integration pending |
+| INTG-020 | Business | capability | HubSpot | Integration pending |
+| INTG-021 | Business | capability | Shopify | Integration pending |
+| INTG-022 | Business | capability | WooCommerce | Integration pending |
+| INTG-023 | Business | capability | HRMS platforms | Integration pending |
+| INTG-024 | Business | capability | Payroll platforms | Integration pending |
 | INTG-025 | Business | capability | CRM platforms | Implementing |
-| INTG-026 | Business | capability | Procurement platforms | Not started |
-| INTG-027 | Business | capability | Project management systems | Not started |
-| INTG-028 | Productivity | capability | Microsoft 365 | Not started |
-| INTG-029 | Productivity | capability | Google Workspace | Not started |
-| INTG-030 | Productivity | capability | Slack | Not started |
-| INTG-031 | Productivity | capability | Microsoft Teams | Not started |
+| INTG-026 | Business | capability | Procurement platforms | Integration pending |
+| INTG-027 | Business | capability | Project management systems | Integration pending |
+| INTG-028 | Productivity | capability | Microsoft 365 | Integration pending |
+| INTG-029 | Productivity | capability | Google Workspace | Integration pending |
+| INTG-030 | Productivity | capability | Slack | Integration pending |
+| INTG-031 | Productivity | capability | Microsoft Teams | Integration pending |
 | INTG-032 | Productivity | capability | Email providers | Integration pending |
-| INTG-033 | Productivity | capability | Cloud document storage | Not started |
+| INTG-033 | Productivity | capability | Cloud document storage | Integration pending |
 | INTG-034 | AI | capability | Claude | Integration pending |
-| INTG-035 | AI | capability | OpenAI | Not started |
-| INTG-036 | AI | capability | Gemini | Not started |
-| INTG-037 | AI | capability | Approved enterprise AI services | Not started |
-| INTG-038 | Integration Requirements | capability | Authentication | Not started |
-| INTG-039 | Integration Requirements | capability | Scope-based permissions | Not started |
+| INTG-035 | AI | capability | OpenAI | Integration pending |
+| INTG-036 | AI | capability | Gemini | Integration pending |
+| INTG-037 | AI | capability | Approved enterprise AI services | Integration pending |
+| INTG-038 | Integration Requirements | capability | Authentication | Tested |
+| INTG-039 | Integration Requirements | capability | Scope-based permissions | Tested |
 | INTG-040 | Integration Requirements | capability | Connection status | Tested |
-| INTG-041 | Integration Requirements | capability | Data mapping | Not started |
-| INTG-042 | Integration Requirements | capability | Sync history | Not started |
-| INTG-043 | Integration Requirements | capability | Retry logic | Not started |
-| INTG-044 | Integration Requirements | capability | Rate-limit handling | Not started |
-| INTG-045 | Integration Requirements | capability | Error handling | Not started |
-| INTG-046 | Integration Requirements | capability | Reconciliation | Not started |
+| INTG-041 | Integration Requirements | capability | Data mapping | Tested |
+| INTG-042 | Integration Requirements | capability | Sync history | Tested |
+| INTG-043 | Integration Requirements | capability | Retry logic | Tested |
+| INTG-044 | Integration Requirements | capability | Rate-limit handling | Tested |
+| INTG-045 | Integration Requirements | capability | Error handling | Tested |
+| INTG-046 | Integration Requirements | capability | Reconciliation | Tested |
 | INTG-047 | Integration Requirements | capability | Audit logs | Tested |
 | INTG-048 | Integration Requirements | capability | Disconnect controls | Tested |
-| INTG-049 | Integration Requirements | rule | Use sandbox adapters where live provider credentials are unavailable | Not started |
+| INTG-049 | Integration Requirements | rule | Use sandbox adapters where live provider credentials are unavailable | Tested |
 | INTG-050 | Integration Requirements | rule | Never claim an integration is live merely because its interface exists | Tested |
 
 ## Security and enterprise governance

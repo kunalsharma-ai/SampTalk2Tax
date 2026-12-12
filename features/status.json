@@ -13303,6 +13303,538 @@
         "docs/COMMAND_CENTER.md"
       ],
       "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "INTG-001": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Connected apps: catalogue, connections, sync, mapping, history, reconciliation."
+    },
+    "INTG-038": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Live credentials (API key or OAuth access token) sealed AES-256-GCM, last four shown, audited without value. Per-provider OAuth redirect flows arrive with each live client."
+    },
+    "INTG-039": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Scopes granted per connection from the connector's list; sync needs <entity>:read, else 403 SCOPE_MISSING."
+    },
+    "INTG-041": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Dot-path field mapping with clean-up onto contact fields; name required."
+    },
+    "INTG-042": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "integration_sync_runs keeps attempts, counts and per-record errors."
+    },
+    "INTG-043": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Rate limit and outage retried up to 3 more times (1,2,4s or Retry-After, max 60)."
+    },
+    "INTG-044": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Per-connection requests a minute (<= provider limit); 429 SYNC_RATE_LIMITED with wait."
+    },
+    "INTG-045": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Errors classed AUTH/PERMISSION/RATE_LIMIT/TRANSIENT/VALIDATION/PERMANENT; per-record failures do not stop the run."
+    },
+    "INTG-046": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Provider records vs imported contacts: matched, changed either side, not imported, removed."
+    },
+    "INTG-049": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Sandbox adapter for every connector with tools to change/remove records and simulate failures."
+    },
+    "INTG-004": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-008": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-010": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-011": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-012": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-013": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-014": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-016": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-017": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-018": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-019": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-020": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-021": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-022": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-023": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-024": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-026": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-027": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-028": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-029": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-030": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-031": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-033": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-035": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-036": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-037": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
+    },
+    "INTG-002": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/bank-providers.ts",
+        "apps/api/src/bank-providers/gocardless-client.ts",
+        "apps/api/test/bank-providers.e2e.test.ts",
+        "docs/BANK_CONNECTIONS.md"
+      ],
+      "notes": "Open banking through GoCardless Bank Account Data (UX-013); waits on provider credentials."
+    },
+    "INTG-003": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/bank-feeds.ts",
+        "apps/api/src/bank-feeds/bank-feeds.service.ts",
+        "apps/api/test/bank-feeds.e2e.test.ts",
+        "docs/BANK_FEEDS.md"
+      ],
+      "notes": "Bank statement feeds (BANK-004): token-authenticated feed API and deliveries."
+    },
+    "INTG-006": {
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/banking.e2e.test.ts",
+        "apps/api/test/reconciliation-exceptions.e2e.test.ts"
+      ],
+      "notes": "Bank reconciliation of imported and fed lines (banking module, BANK-020 exceptions)."
     }
   }
 }

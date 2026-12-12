@@ -8,12 +8,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 270 |
+| Not started | 231 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 24 |
-| Tested | 995 |
-| Integration pending | 15 |
+| Tested | 1007 |
+| Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
 | Production ready | 0 |
@@ -53,7 +53,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Financial recovery planner | M7 | 11 | 0 | 11 |
 | Privacy-preserving financial benchmarking | M7 | 21 | 0 | 21 |
 | Internationalization | M8 | 16 | 0 | 16 |
-| Integration marketplace | M6 | 50 | 41 | 9 |
+| Integration marketplace | M6 | 50 | 2 | 48 |
 | Security and enterprise governance | M1 | 38 | 0 | 38 |
 | User experience and onboarding | M1 | 22 | 0 | 22 |
 | Accounting data migration | M6 | 20 | 20 | 0 |
@@ -10364,6 +10364,67 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/display-preferences-flow.test.mjs
   - docs/LANGUAGES_AND_FORMATS.md
 
+### INTG-001 — Create a full integration platform
+
+- Module: Integration marketplace
+- Status: **Tested**
+- Notes: Connected apps: catalogue, connections, sync, mapping, history, reconciliation.
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-002 — Open banking providers
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: Open banking through GoCardless Bank Account Data (UX-013); waits on provider credentials.
+- Evidence:
+  - packages/accounting-engine/src/bank-providers.ts
+  - apps/api/src/bank-providers/gocardless-client.ts
+  - apps/api/test/bank-providers.e2e.test.ts
+  - docs/BANK_CONNECTIONS.md
+
+### INTG-003 — Bank statement feeds
+
+- Module: Integration marketplace
+- Status: **Tested**
+- Notes: Bank statement feeds (BANK-004): token-authenticated feed API and deliveries.
+- Evidence:
+  - packages/accounting-engine/src/bank-feeds.ts
+  - apps/api/src/bank-feeds/bank-feeds.service.ts
+  - apps/api/test/bank-feeds.e2e.test.ts
+  - docs/BANK_FEEDS.md
+
+### INTG-004 — Payment initiation providers
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-006 — Banking reconciliation
+
+- Module: Integration marketplace
+- Status: **Tested**
+- Notes: Bank reconciliation of imported and fed lines (banking module, BANK-020 exceptions).
+- Evidence:
+  - apps/api/test/banking.e2e.test.ts
+  - apps/api/test/reconciliation-exceptions.e2e.test.ts
+
 ### INTG-007 — Stripe
 
 - Module: Integration marketplace
@@ -10383,6 +10444,21 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/admin/invoices/page.tsx
   - apps/web/e2e/subscription-payments-flow.test.mjs
   - docs/SUBSCRIPTION_PAYMENTS.md
+
+### INTG-008 — PayPal
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
 
 ### INTG-009 — Razorpay
 
@@ -10404,6 +10480,216 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/subscription-payments-flow.test.mjs
   - docs/SUBSCRIPTION_PAYMENTS.md
 
+### INTG-010 — Adyen
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-011 — Supported local payment gateways
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-012 — QuickBooks
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-013 — Xero
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-014 — Zoho Books
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-016 — NetSuite
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-017 — Dynamics 365
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-018 — Other supported financial systems
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-019 — Salesforce
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-020 — HubSpot
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-021 — Shopify
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-022 — WooCommerce
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-023 — HRMS platforms
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-024 — Payroll platforms
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
 ### INTG-025 — CRM platforms
 
 - Module: Integration marketplace
@@ -10414,6 +10700,96 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/src/crm-api/crm-webhooks.service.ts
   - apps/web/src/components/crm-connection/crm-connection.tsx
   - docs/CRM_EXTERNAL_API.md
+
+### INTG-026 — Procurement platforms
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-027 — Project management systems
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-028 — Microsoft 365
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-029 — Google Workspace
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-030 — Slack
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-031 — Microsoft Teams
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
 
 ### INTG-032 — Email providers
 
@@ -10430,6 +10806,21 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/integrations-flow.test.mjs
   - docs/INTEGRATIONS.md
 
+### INTG-033 — Cloud document storage
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
 ### INTG-034 — Claude
 
 - Module: Integration marketplace
@@ -10445,6 +10836,81 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/integrations-flow.test.mjs
   - docs/INTEGRATIONS.md
 
+### INTG-035 — OpenAI
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-036 — Gemini
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-037 — Approved enterprise AI services
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-038 — Authentication
+
+- Module: Integration marketplace
+- Status: **Tested**
+- Notes: Live credentials (API key or OAuth access token) sealed AES-256-GCM, last four shown, audited without value. Per-provider OAuth redirect flows arrive with each live client.
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-039 — Scope-based permissions
+
+- Module: Integration marketplace
+- Status: **Tested**
+- Notes: Scopes granted per connection from the connector's list; sync needs <entity>:read, else 403 SCOPE_MISSING.
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
 ### INTG-040 — Connection status
 
 - Module: Integration marketplace
@@ -10459,6 +10925,96 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/integrations.e2e.test.ts
   - apps/web/e2e/integrations-flow.test.mjs
   - docs/INTEGRATIONS.md
+
+### INTG-041 — Data mapping
+
+- Module: Integration marketplace
+- Status: **Tested**
+- Notes: Dot-path field mapping with clean-up onto contact fields; name required.
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-042 — Sync history
+
+- Module: Integration marketplace
+- Status: **Tested**
+- Notes: integration_sync_runs keeps attempts, counts and per-record errors.
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-043 — Retry logic
+
+- Module: Integration marketplace
+- Status: **Tested**
+- Notes: Rate limit and outage retried up to 3 more times (1,2,4s or Retry-After, max 60).
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-044 — Rate-limit handling
+
+- Module: Integration marketplace
+- Status: **Tested**
+- Notes: Per-connection requests a minute (<= provider limit); 429 SYNC_RATE_LIMITED with wait.
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-045 — Error handling
+
+- Module: Integration marketplace
+- Status: **Tested**
+- Notes: Errors classed AUTH/PERMISSION/RATE_LIMIT/TRANSIENT/VALIDATION/PERMANENT; per-record failures do not stop the run.
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
+
+### INTG-046 — Reconciliation
+
+- Module: Integration marketplace
+- Status: **Tested**
+- Notes: Provider records vs imported contacts: matched, changed either side, not imported, removed.
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
 
 ### INTG-047 — Audit logs
 
@@ -10489,6 +11045,21 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/integrations.e2e.test.ts
   - apps/web/e2e/integrations-flow.test.mjs
   - docs/INTEGRATIONS.md
+
+### INTG-049 — Use sandbox adapters where live provider credentials are unavailable
+
+- Module: Integration marketplace
+- Status: **Tested**
+- Notes: Sandbox adapter for every connector with tools to change/remove records and simulate failures.
+- Evidence:
+  - packages/accounting-engine/src/integration-platform.ts
+  - packages/accounting-engine/test/integration-platform.test.ts
+  - apps/api/src/integration-platform/integration-platform.service.ts
+  - apps/api/src/integration-platform/sandbox-adapter.ts
+  - apps/api/test/integration-platform.e2e.test.ts
+  - apps/web/e2e/connected-apps-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
+  - docs/INTEGRATION_PLATFORM.md
 
 ### INTG-050 — Never claim an integration is live merely because its interface exists
 

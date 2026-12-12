@@ -29392,9 +29392,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Connected apps: catalogue, connections, sync, mapping, history, reconciliation."
     },
     {
       "id": "INTG-002",
@@ -29416,9 +29425,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/bank-providers.ts",
+        "apps/api/src/bank-providers/gocardless-client.ts",
+        "apps/api/test/bank-providers.e2e.test.ts",
+        "docs/BANK_CONNECTIONS.md"
+      ],
+      "notes": "Open banking through GoCardless Bank Account Data (UX-013); waits on provider credentials."
     },
     {
       "id": "INTG-003",
@@ -29440,9 +29454,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/bank-feeds.ts",
+        "apps/api/src/bank-feeds/bank-feeds.service.ts",
+        "apps/api/test/bank-feeds.e2e.test.ts",
+        "docs/BANK_FEEDS.md"
+      ],
+      "notes": "Bank statement feeds (BANK-004): token-authenticated feed API and deliveries."
     },
     {
       "id": "INTG-004",
@@ -29464,9 +29483,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-005",
@@ -29512,9 +29540,12 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/test/banking.e2e.test.ts",
+        "apps/api/test/reconciliation-exceptions.e2e.test.ts"
+      ],
+      "notes": "Bank reconciliation of imported and fed lines (banking module, BANK-020 exceptions)."
     },
     {
       "id": "INTG-007",
@@ -29574,9 +29605,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-009",
@@ -29636,9 +29676,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-011",
@@ -29660,9 +29709,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-012",
@@ -29684,9 +29742,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-013",
@@ -29708,9 +29775,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-014",
@@ -29732,9 +29808,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-015",
@@ -29780,9 +29865,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-017",
@@ -29804,9 +29898,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-018",
@@ -29828,9 +29931,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-019",
@@ -29852,9 +29964,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-020",
@@ -29876,9 +29997,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-021",
@@ -29900,9 +30030,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-022",
@@ -29924,9 +30063,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-023",
@@ -29948,9 +30096,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-024",
@@ -29972,9 +30129,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-025",
@@ -30025,9 +30191,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-027",
@@ -30049,9 +30224,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-028",
@@ -30073,9 +30257,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-029",
@@ -30097,9 +30290,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-030",
@@ -30121,9 +30323,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-031",
@@ -30145,9 +30356,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-032",
@@ -30202,9 +30422,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-034",
@@ -30259,9 +30488,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-036",
@@ -30283,9 +30521,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-037",
@@ -30307,9 +30554,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "In the connector catalogue with scopes and the sandbox adapter (mapping, sync, reconciliation work end to end). A live connection stores its sealed credential; the provider's own API client waits on credentials for its sandbox (409 LIVE_SYNC_PENDING)."
     },
     {
       "id": "INTG-038",
@@ -30331,9 +30587,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Live credentials (API key or OAuth access token) sealed AES-256-GCM, last four shown, audited without value. Per-provider OAuth redirect flows arrive with each live client."
     },
     {
       "id": "INTG-039",
@@ -30355,9 +30620,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Scopes granted per connection from the connector's list; sync needs <entity>:read, else 403 SCOPE_MISSING."
     },
     {
       "id": "INTG-040",
@@ -30412,9 +30686,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Dot-path field mapping with clean-up onto contact fields; name required."
     },
     {
       "id": "INTG-042",
@@ -30436,9 +30719,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "integration_sync_runs keeps attempts, counts and per-record errors."
     },
     {
       "id": "INTG-043",
@@ -30460,9 +30752,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Rate limit and outage retried up to 3 more times (1,2,4s or Retry-After, max 60)."
     },
     {
       "id": "INTG-044",
@@ -30484,9 +30785,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Per-connection requests a minute (<= provider limit); 429 SYNC_RATE_LIMITED with wait."
     },
     {
       "id": "INTG-045",
@@ -30508,9 +30818,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Errors classed AUTH/PERMISSION/RATE_LIMIT/TRANSIENT/VALIDATION/PERMANENT; per-record failures do not stop the run."
     },
     {
       "id": "INTG-046",
@@ -30532,9 +30851,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Provider records vs imported contacts: matched, changed either side, not imported, removed."
     },
     {
       "id": "INTG-047",
@@ -30622,9 +30950,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/integration-platform.ts",
+        "packages/accounting-engine/test/integration-platform.test.ts",
+        "apps/api/src/integration-platform/integration-platform.service.ts",
+        "apps/api/src/integration-platform/sandbox-adapter.ts",
+        "apps/api/test/integration-platform.e2e.test.ts",
+        "apps/web/e2e/connected-apps-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx",
+        "docs/INTEGRATION_PLATFORM.md"
+      ],
+      "notes": "Sandbox adapter for every connector with tools to change/remove records and simulate failures."
     },
     {
       "id": "INTG-050",
