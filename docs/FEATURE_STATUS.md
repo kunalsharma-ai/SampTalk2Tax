@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 188 |
+| Not started | 172 |
 | Designed | 0 |
 | Implementing | 38 |
 | Implemented | 24 |
-| Tested | 1051 |
+| Tested | 1067 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -29,7 +29,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Accounts payable | M2 | 36 | 0 | 36 |
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
-| Payroll and workforce finance | M3 | 34 | 20 | 14 |
+| Payroll and workforce finance | M3 | 34 | 4 | 30 |
 | Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
 | Treasury management | M6 | 28 | 21 | 7 |
@@ -3248,6 +3248,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/payroll-bonus-flow.test.mjs
   - apps/web/e2e/payroll-flow.test.mjs
 
+### PAY-008 — Commissions
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Commissions per employee and month (amount, or base x rate) added to the payslip as one-off earnings.
+- Evidence:
+  - packages/accounting-engine/src/payroll-inputs.ts
+  - packages/accounting-engine/test/payroll-inputs.test.ts
+  - apps/api/src/payroll/payroll-inputs.service.ts
+  - apps/api/test/payroll-inputs.e2e.test.ts
+  - apps/web/e2e/payroll-inputs-flow.test.mjs
+  - docs/PAYROLL_INPUTS.md
+
 ### PAY-009 — Reimbursements
 
 - Module: Payroll and workforce finance
@@ -3255,6 +3268,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Notes: Expense reimbursements only; no payroll.
 - Evidence:
   - apps/api/test/expenses.e2e.test.ts
+
+### PAY-010 — Overtime
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Overtime hours at a configurable multiple of the ordinary hourly rate (wages / days x hours), added to the payslip.
+- Evidence:
+  - packages/accounting-engine/src/payroll-inputs.ts
+  - packages/accounting-engine/test/payroll-inputs.test.ts
+  - apps/api/src/payroll/payroll-inputs.service.ts
+  - apps/api/test/payroll-inputs.e2e.test.ts
+  - apps/web/e2e/payroll-inputs-flow.test.mjs
+  - docs/PAYROLL_INPUTS.md
 
 ### PAY-011 — Leave-related adjustments
 
@@ -3267,6 +3293,45 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/payroll-leave-flow.test.mjs
   - packages/tax-engine/test/payroll.test.ts
   - apps/web/e2e/payroll-flow.test.mjs
+
+### PAY-012 — Attendance integration
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Attendance CSV import: unpaid absence counts as loss of pay; overtime hours become overtime pay; draft payslips recalculated.
+- Evidence:
+  - packages/accounting-engine/src/payroll-inputs.ts
+  - packages/accounting-engine/test/payroll-inputs.test.ts
+  - apps/api/src/payroll/payroll-inputs.service.ts
+  - apps/api/test/payroll-inputs.e2e.test.ts
+  - apps/web/e2e/payroll-inputs-flow.test.mjs
+  - docs/PAYROLL_INPUTS.md
+
+### PAY-013 — Employee advances
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Salary advances paid from the bank and recovered from net pay by pay runs (oldest first, within net pay), or repaid directly. Perquisite tax on cheap loans not worked out: needs tax review.
+- Evidence:
+  - packages/accounting-engine/src/employee-loans.ts
+  - packages/accounting-engine/test/employee-loans.test.ts
+  - apps/api/src/payroll/employee-loans.service.ts
+  - apps/api/test/employee-loans.e2e.test.ts
+  - apps/web/e2e/employee-loans-flow.test.mjs
+  - docs/EMPLOYEE_LOANS.md
+
+### PAY-014 — Loans
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Employee loans with a monthly recovery schedule, recovered through payroll; voiding a run reverses its recoveries.
+- Evidence:
+  - packages/accounting-engine/src/employee-loans.ts
+  - packages/accounting-engine/test/employee-loans.test.ts
+  - apps/api/src/payroll/employee-loans.service.ts
+  - apps/api/test/employee-loans.e2e.test.ts
+  - apps/web/e2e/employee-loans-flow.test.mjs
+  - docs/EMPLOYEE_LOANS.md
 
 ### PAY-016 — Payroll journals
 
@@ -3300,6 +3365,81 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/payroll-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/payroll/runs/[runId]/payslips/[employeeId]
 
+### PAY-019 — Payroll approvals
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Pay run approval before posting when the policy requires it; approver must not have prepared or changed the run; approval tied to a fingerprint of the payslips.
+- Evidence:
+  - packages/accounting-engine/src/payroll-controls.ts
+  - packages/accounting-engine/test/payroll-controls.test.ts
+  - apps/api/src/payroll/payroll-controls.service.ts
+  - apps/api/test/payroll-controls.e2e.test.ts
+  - apps/web/e2e/payroll-controls-flow.test.mjs
+  - docs/PAYROLL_CONTROLS.md
+
+### PAY-020 — Payroll cost allocation
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Employee cost split across departments and projects; posting splits the salary and employer-contribution debits with departmentId/projectId on journal lines.
+- Evidence:
+  - packages/accounting-engine/src/payroll-controls.ts
+  - packages/accounting-engine/test/payroll-controls.test.ts
+  - apps/api/src/payroll/payroll-controls.service.ts
+  - apps/api/test/payroll-controls.e2e.test.ts
+  - apps/web/e2e/payroll-controls-flow.test.mjs
+  - docs/PAYROLL_CONTROLS.md
+
+### PAY-021 — Departmental payroll analysis
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Payroll cost by department and month from posted runs, using the allocation each run was posted with.
+- Evidence:
+  - packages/accounting-engine/src/payroll-controls.ts
+  - packages/accounting-engine/test/payroll-controls.test.ts
+  - apps/api/src/payroll/payroll-controls.service.ts
+  - apps/api/test/payroll-controls.e2e.test.ts
+  - apps/web/e2e/payroll-controls-flow.test.mjs
+  - docs/PAYROLL_CONTROLS.md
+
+### PAY-022 — Project-level labor costs
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Payroll cost by project and month (labour on projects); job costing time entries cover project time.
+- Evidence:
+  - packages/accounting-engine/src/payroll-controls.ts
+  - packages/accounting-engine/test/payroll-controls.test.ts
+  - apps/api/src/payroll/payroll-controls.service.ts
+  - apps/api/test/payroll-controls.e2e.test.ts
+  - apps/web/e2e/payroll-controls-flow.test.mjs
+  - docs/PAYROLL_CONTROLS.md
+
+### PAY-023 — Contractor payments
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Contractors are paid through bills with TDS for contractors (393(1)-6(i)) and the withholding register; not through payroll.
+- Evidence:
+  - packages/tax-engine/src/india/withholding.ts
+  - packages/tax-engine/test/withholding.test.ts
+  - apps/api/test/withholding.e2e.test.ts
+  - apps/web/e2e/withholding-flow.test.mjs
+
+### PAY-024 — Payroll reporting
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Payroll reporting is the payroll report (RPT-010), plus department and project analysis (PAY-021/022).
+- Evidence:
+  - packages/accounting-engine/src/payroll-report.ts
+  - packages/accounting-engine/test/payroll-report.test.ts
+  - apps/api/test/payroll-report.e2e.test.ts
+  - apps/web/e2e/payroll-report-flow.test.mjs
+  - docs/PAYROLL_REPORTS.md
+
 ### PAY-025 — For India, design configurable statutory components covering applicable PF, ESI, professional tax, TDS and other payroll obligations
 
 - Module: Payroll and workforce finance
@@ -3316,6 +3456,70 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 - Notes: Every rate is cited to its source in the engine and on the settings page, but the rules have not been reviewed by a payroll professional; that review is required before real use.
 - Evidence:
   - docs/PAYROLL_INDIA.md
+
+### PAY-027 — Payroll anomaly detection
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Checks before posting against the last posted month: net pay changes over a threshold, new/missing people, TDS stopped, pay after leaving, large one-offs.
+- Evidence:
+  - packages/accounting-engine/src/payroll-controls.ts
+  - packages/accounting-engine/test/payroll-controls.test.ts
+  - apps/api/src/payroll/payroll-controls.service.ts
+  - apps/api/test/payroll-controls.e2e.test.ts
+  - apps/web/e2e/payroll-controls-flow.test.mjs
+  - docs/PAYROLL_CONTROLS.md
+
+### PAY-029 — Overtime prediction
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Overtime prediction per employee from posted months (recent average moved by half the trend), costed at the latest rate.
+- Evidence:
+  - packages/accounting-engine/src/payroll-inputs.ts
+  - packages/accounting-engine/test/payroll-inputs.test.ts
+  - apps/api/src/payroll/payroll-inputs.service.ts
+  - apps/api/test/payroll-inputs.e2e.test.ts
+  - apps/web/e2e/payroll-inputs-flow.test.mjs
+  - docs/PAYROLL_INPUTS.md
+
+### PAY-031 — Duplicate payment detection
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Duplicate payment checks: shared bank account or PAN, an employee in two runs for the same month.
+- Evidence:
+  - packages/accounting-engine/src/payroll-controls.ts
+  - packages/accounting-engine/test/payroll-controls.test.ts
+  - apps/api/src/payroll/payroll-controls.service.ts
+  - apps/api/test/payroll-controls.e2e.test.ts
+  - apps/web/e2e/payroll-controls-flow.test.mjs
+  - docs/PAYROLL_CONTROLS.md
+
+### PAY-032 — Payroll compliance alerts
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Payroll compliance: PF/ESI/TDS from posted runs not yet paid with due dates and overdue state; employee records missing PAN/UAN/ESI/salary account.
+- Evidence:
+  - packages/accounting-engine/src/payroll-controls.ts
+  - packages/accounting-engine/test/payroll-controls.test.ts
+  - apps/api/src/payroll/payroll-controls.service.ts
+  - apps/api/test/payroll-controls.e2e.test.ts
+  - apps/web/e2e/payroll-controls-flow.test.mjs
+  - docs/PAYROLL_CONTROLS.md
+
+### PAY-033 — Employee reimbursement fraud indicators
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Employee reimbursement fraud indicators are the expense risk checks (EXP-024) and same-receipt detection (EXP-018).
+- Evidence:
+  - packages/accounting-engine/src/expense-risk.ts
+  - packages/accounting-engine/test/expense-risk.test.ts
+  - apps/api/test/expense-risk.e2e.test.ts
+  - apps/web/e2e/expense-risk-flow.test.mjs
+  - docs/EXPENSE_RISK.md
 
 ### PROC-001 — Purchase requisitions
 

@@ -311,32 +311,32 @@ Part 10 · M3 · priority P2 · depends on: GL, TAX, WFLOW
 | PAY-005 |  | capability | Earnings | Tested |
 | PAY-006 |  | capability | Deductions | Tested |
 | PAY-007 |  | capability | Bonuses | Tested |
-| PAY-008 |  | capability | Commissions | Not started |
+| PAY-008 |  | capability | Commissions | Tested |
 | PAY-009 |  | capability | Reimbursements | Implementing |
-| PAY-010 |  | capability | Overtime | Not started |
+| PAY-010 |  | capability | Overtime | Tested |
 | PAY-011 |  | capability | Leave-related adjustments | Tested |
-| PAY-012 |  | capability | Attendance integration | Not started |
-| PAY-013 |  | capability | Employee advances | Not started |
-| PAY-014 |  | capability | Loans | Not started |
+| PAY-012 |  | capability | Attendance integration | Tested |
+| PAY-013 |  | capability | Employee advances | Tested |
+| PAY-014 |  | capability | Loans | Tested |
 | PAY-015 |  | capability | Benefits accounting | Not started |
 | PAY-016 |  | capability | Payroll journals | Tested |
 | PAY-017 |  | capability | Salary payment preparation | Tested |
 | PAY-018 |  | capability | Payslips | Tested |
-| PAY-019 |  | capability | Payroll approvals | Not started |
-| PAY-020 |  | capability | Payroll cost allocation | Not started |
-| PAY-021 |  | capability | Departmental payroll analysis | Not started |
-| PAY-022 |  | capability | Project-level labor costs | Not started |
-| PAY-023 |  | capability | Contractor payments | Not started |
-| PAY-024 |  | capability | Payroll reporting | Not started |
+| PAY-019 |  | capability | Payroll approvals | Tested |
+| PAY-020 |  | capability | Payroll cost allocation | Tested |
+| PAY-021 |  | capability | Departmental payroll analysis | Tested |
+| PAY-022 |  | capability | Project-level labor costs | Tested |
+| PAY-023 |  | capability | Contractor payments | Tested |
+| PAY-024 |  | capability | Payroll reporting | Tested |
 | PAY-025 |  | rule | For India, design configurable statutory components covering applicable PF, ESI, professional tax, TDS and other payroll obligations | Implementing |
 | PAY-026 |  | rule | Country-specific payroll calculations must be activated only after appropriate regulatory validation | Implementing |
-| PAY-027 | Payroll AI | capability | Payroll anomaly detection | Not started |
+| PAY-027 | Payroll AI | capability | Payroll anomaly detection | Tested |
 | PAY-028 | Payroll AI | capability | Salary cost forecasting | Not started |
-| PAY-029 | Payroll AI | capability | Overtime prediction | Not started |
+| PAY-029 | Payroll AI | capability | Overtime prediction | Tested |
 | PAY-030 | Payroll AI | capability | Workforce cost optimization | Not started |
-| PAY-031 | Payroll AI | capability | Duplicate payment detection | Not started |
-| PAY-032 | Payroll AI | capability | Payroll compliance alerts | Not started |
-| PAY-033 | Payroll AI | capability | Employee reimbursement fraud indicators | Not started |
+| PAY-031 | Payroll AI | capability | Duplicate payment detection | Tested |
+| PAY-032 | Payroll AI | capability | Payroll compliance alerts | Tested |
+| PAY-033 | Payroll AI | capability | Employee reimbursement fraud indicators | Tested |
 | PAY-034 | Payroll AI | capability | Workforce budget simulations | Not started |
 
 ## Procurement and spend management

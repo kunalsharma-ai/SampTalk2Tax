@@ -736,6 +736,31 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Add leave types (paid with days a year, or unpaid), then record leave one month at a time. Unpaid leave becomes loss-of-pay days on that month\'s payslip; a draft run is updated at once.',
     where: 'Payroll. Leave in a month whose pay run is posted cannot change.',
   },
+  'payroll/loans': {
+    what: 'Salary advances and loans to employees: what was paid, what each pay run recovers, what is still owed, and direct repayments.',
+    how: 'Pay one out from a bank or cash account with a monthly recovery and a first month. Each pay run takes the recovery out of net pay, oldest first and never more than the net pay; the net salaries to pay and the bank file are reduced by it. Record a direct repayment, or void one paid by mistake before anything is recovered.',
+    where: 'Payroll. Needs payroll.manage and journals.post to pay out or record repayments. Interest-free or cheap loans can be a taxable perquisite; that is not worked out here and needs a tax adviser.',
+  },
+  'payroll/inputs': {
+    what: 'Variable pay for a month (commission, overtime, incentives, arrears), attendance imported from your attendance system, the overtime expected next month and the overtime rules.',
+    how: 'Pick the month, add lines or import an attendance CSV (employee code, days present, unpaid absence, overtime hours). Each line becomes a one-off earning on the payslip and unpaid absence counts as loss of pay; a draft pay run is worked out again at once. Overtime without a rate uses the overtime rules.',
+    where: 'Payroll. Needs payroll.manage to change; a month with a posted pay run is closed. Whether variable pay counts as PF and ESI wages, and the overtime rules, need checking with a payroll adviser.',
+  },
+  'payroll/allocation': {
+    what: 'How each employee\'s pay is split across departments and projects, for example 60% Sales and 40% Operations on the warehouse project.',
+    how: 'Choose Change on an employee, add splits that add up to 100% and save. Posted pay runs split the salary and employer-contribution debits the same way; runs already posted keep the split they were posted with.',
+    where: 'Payroll. Needs payroll.manage to change. Departments and projects come from Settings, Dimensions.',
+  },
+  'payroll/analysis': {
+    what: 'Payroll cost by department or project, month by month, from posted pay runs, with each one\'s share of the total and the average number of people (split employees count by their share).',
+    how: 'Pick the months and group by department or project. Employees without an allocation show as No department or No project.',
+    where: 'Payroll. Needs payroll.read. Uses the allocation each pay run was posted with.',
+  },
+  'payroll/compliance': {
+    what: 'PF, ESI and TDS from posted pay runs not yet paid, with their usual due dates, employee records missing a PAN, UAN, ESI number or salary account, and the rule on approving pay runs.',
+    how: 'Pay what is overdue from the pay run page (Record payment). Fix records on the employee page. Turn on approval to make every pay run need approving, by someone who did not prepare it, before it can be posted.',
+    where: 'Payroll. Due dates follow the common rules (PF and ESI by the 15th, TDS by the 7th, March TDS by 30 April) and need checking with a payroll adviser. Changing the approval rule needs org.manage.',
+  },
   'payroll/bonus': {
     what: 'The statutory bonus each employee is owed for an April to March year under the Code on Wages, from posted payslips, with what has been paid and what is still to pay.',
     how: 'Choose the year and the bonus rate (8.33% to 20%), check the two ceilings, then add the bonus to a draft pay run. It is paid and taxed with that month\'s salary.',

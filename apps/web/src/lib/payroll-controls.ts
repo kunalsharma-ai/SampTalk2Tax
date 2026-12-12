@@ -1,0 +1,179 @@
+/** Types for payroll controls (PAY-019 to PAY-032). */
+export type Severity = "HIGH" | "MEDIUM" | "LOW";
+export interface PayrollCheckRow {
+  code: string;
+  label: string;
+  severity: Severity;
+  employeeIds: string[];
+  employees: string[];
+  message: string;
+}
+export interface RunControls {
+  runId: string;
+  period: string;
+  status: "DRAFT" | "POSTED" | "VOID";
+  comparedWith: { id: string; number: string; period: string } | null;
+  checks: PayrollCheckRow[];
+  approval: {
+    required: boolean;
+    approved: boolean;
+    approvals: {
+      approvedBy: string;
+      note: string;
+      at: string;
+      current: boolean;
+    }[];
+  };
+  policy: PayrollPolicy;
+}
+export type OvertimeRules = {
+  multiplier: string;
+  hoursPerDay: string;
+  daysPerMonth: string;
+};
+export type PayrollPolicy = {
+  requireApproval: boolean;
+  netChangeThresholdPercent: string;
+  overtime?: OvertimeRules;
+};
+export type Split = {
+  departmentId: string | null;
+  projectId: string | null;
+  percent: string;
+};
+export interface Allocations {
+  departments: { id: string; code: string; name: string }[];
+  projects: { id: string; code: string; name: string }[];
+  employees: {
+    employeeId: string;
+    code: string;
+    name: string;
+    left: string | null;
+    splits: (Split & { department: string | null; project: string | null })[];
+    updatedAt: string | null;
+  }[];
+}
+export interface PayrollAnalysis {
+  from: string;
+  to: string;
+  by: "DEPARTMENT" | "PROJECT";
+  runs: number;
+  periods: string[];
+  total: { gross: string; employerCost: string };
+  rows: {
+    key: string | null;
+    name: string;
+    code: string | null;
+    gross: string;
+    employerCost: string;
+    sharePercent: string;
+    averagePeople: string;
+    byPeriod: Record<
+      string,
+      { gross: string; employerCost: string; people: string }
+    >;
+  }[];
+}
+export interface PayrollCompliance {
+  asOf: string;
+  overdue: number;
+  remittances: {
+    runId: string;
+    runNumber: string;
+    period: string;
+    liability: "PF" | "ESI" | "TDS";
+    amount: string;
+    dueDate: string;
+    daysLate: number;
+    state: "OVERDUE" | "DUE_SOON" | "UPCOMING";
+  }[];
+  records: PayrollCheckRow[];
+}
+export const SEVERITY_TONE: Record<
+  Severity,
+  "negative" | "warning" | "neutral"
+> = { HIGH: "negative", MEDIUM: "warning", LOW: "neutral" };
+export const SEVERITY_LABEL: Record<Severity, string> = {
+  HIGH: "High",
+  MEDIUM: "Medium",
+  LOW: "Low",
+};
+
+export type PayInputKind = "COMMISSION" | "OVERTIME" | "INCENTIVE" | "ARREARS";
+export const PAY_INPUT_LABEL: Record<PayInputKind, string> = {
+  COMMISSION: "Commission",
+  OVERTIME: "Overtime",
+  INCENTIVE: "Incentive",
+  ARREARS: "Arrears",
+};
+export interface PayInputs {
+  period: string;
+  run: { id: string; number: string; status: "DRAFT" | "POSTED" } | null;
+  total: string;
+  employees: { id: string; code: string; name: string }[];
+  inputs: {
+    id: string;
+    employeeId: string;
+    employee: { code: string; name: string } | null;
+    kind: PayInputKind;
+    label: string;
+    description: string;
+    hours: string | null;
+    rate: string | null;
+    base: string | null;
+    amount: string;
+    countsAsWages: boolean;
+    source: "MANUAL" | "ATTENDANCE";
+  }[];
+  attendance: {
+    employeeId: string;
+    employee: { code: string; name: string } | null;
+    daysPresent: string;
+    unpaidAbsenceDays: string;
+    overtimeHours: string;
+    fileName: string | null;
+  }[];
+}
+export interface OvertimeForecast {
+  basedOn: string[];
+  totalHours: string;
+  totalCost: string;
+  rows: {
+    employeeId: string;
+    employee: { code: string; name: string } | null;
+    months: number;
+    averageHours: string;
+    predictedHours: string;
+    predictedCost: string;
+    trend: "RISING" | "FALLING" | "STEADY";
+  }[];
+}
+
+/** Salary advances and employee loans (PAY-013, PAY-014). */
+export type EmployeeLoanKind = "ADVANCE" | "LOAN";
+export interface EmployeeLoan {
+  id: string;
+  reference: string;
+  employeeId: string;
+  employee: { code: string; name: string } | null;
+  kind: EmployeeLoanKind;
+  principal: string;
+  monthlyInstalment: string;
+  firstRecoveryMonth: string;
+  issuedOn: string;
+  note: string;
+  status: "ACTIVE" | "CLOSED" | "VOID";
+  outstanding: string;
+  recovered: string;
+  repaid: string;
+  recoveries: { payRunId: string; period: string; amount: string; reversed: boolean }[];
+  repayments: { date: string; amount: string; reference: string; journalEntryId: string; reversed: boolean }[];
+  schedule: { period: string; amount: string; after: string }[];
+  issueJournalEntryId: string;
+}
+export interface EmployeeLoans {
+  loans: EmployeeLoan[];
+  outstanding: string;
+  active: number;
+  employees: { id: string; code: string; name: string }[];
+}
