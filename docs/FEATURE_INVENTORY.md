@@ -1301,26 +1301,26 @@ Part 37 · M6 · priority P2 · depends on: GL
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| MIGR-001 |  | capability | QuickBooks | Not started |
-| MIGR-002 |  | capability | Xero | Not started |
-| MIGR-003 |  | capability | Zoho Books | Not started |
-| MIGR-004 |  | capability | Tally exports | Not started |
-| MIGR-005 |  | capability | Excel | Not started |
-| MIGR-006 |  | capability | CSV | Not started |
-| MIGR-007 |  | capability | Standard accounting import formats | Not started |
-| MIGR-008 |  | capability | Chart-of-accounts mapping | Not started |
-| MIGR-009 |  | capability | Customer mapping | Not started |
-| MIGR-010 |  | capability | Vendor mapping | Not started |
-| MIGR-011 |  | capability | Opening balance validation | Not started |
-| MIGR-012 |  | capability | Historical transaction import | Not started |
-| MIGR-013 |  | capability | Duplicate detection | Not started |
-| MIGR-014 |  | capability | Tax mapping | Not started |
-| MIGR-015 |  | capability | Currency conversion validation | Not started |
-| MIGR-016 |  | capability | Reconciliation checks | Not started |
-| MIGR-017 |  | capability | Migration preview | Not started |
-| MIGR-018 |  | capability | Rollback for uncommitted imports | Not started |
-| MIGR-019 |  | capability | Migration audit reports | Not started |
-| MIGR-020 |  | rule | Never silently alter historical financial data | Not started |
+| MIGR-001 |  | capability | QuickBooks | Tested |
+| MIGR-002 |  | capability | Xero | Tested |
+| MIGR-003 |  | capability | Zoho Books | Tested |
+| MIGR-004 |  | capability | Tally exports | Tested |
+| MIGR-005 |  | capability | Excel | Tested |
+| MIGR-006 |  | capability | CSV | Tested |
+| MIGR-007 |  | capability | Standard accounting import formats | Tested |
+| MIGR-008 |  | capability | Chart-of-accounts mapping | Tested |
+| MIGR-009 |  | capability | Customer mapping | Tested |
+| MIGR-010 |  | capability | Vendor mapping | Tested |
+| MIGR-011 |  | capability | Opening balance validation | Tested |
+| MIGR-012 |  | capability | Historical transaction import | Tested |
+| MIGR-013 |  | capability | Duplicate detection | Tested |
+| MIGR-014 |  | capability | Tax mapping | Tested |
+| MIGR-015 |  | capability | Currency conversion validation | Tested |
+| MIGR-016 |  | capability | Reconciliation checks | Tested |
+| MIGR-017 |  | capability | Migration preview | Tested |
+| MIGR-018 |  | capability | Rollback for uncommitted imports | Tested |
+| MIGR-019 |  | capability | Migration audit reports | Tested |
+| MIGR-020 |  | rule | Never silently alter historical financial data | Tested |
 
 ## Subscription and monetization engine
 
