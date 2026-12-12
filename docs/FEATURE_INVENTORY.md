@@ -432,7 +432,7 @@ Part 13 · M6 · priority P2 · depends on: GL, BANK
 | TRS-014 |  | capability | Currency risk monitoring | Not started |
 | TRS-015 |  | capability | Payment planning | Not started |
 | TRS-016 |  | capability | Treasury dashboards | Tested |
-| TRS-017 |  | capability | Bank relationship management | Not started |
+| TRS-017 |  | capability | Bank relationship management | Tested |
 | TRS-018 |  | capability | Financing scenarios | Tested |
 | TRS-019 |  | capability | Debt covenant tracking | Tested |
 | TRS-020 | AI Treasury | capability | Liquidity shortage prediction | Not started |
@@ -442,8 +442,8 @@ Part 13 · M6 · priority P2 · depends on: GL, BANK
 | TRS-024 | AI Treasury | capability | Debt refinancing scenario analysis | Tested |
 | TRS-025 | AI Treasury | capability | Cash reserve recommendations | Not started |
 | TRS-026 | AI Treasury | capability | Working capital improvement plans | Not started |
-| TRS-027 | AI Treasury | capability | Treasury risk monitoring | Not started |
-| TRS-028 | AI Treasury | rule | Do not execute investments, borrowing or fund transfers without explicit authorization and applicable regulatory safeguards | Not started |
+| TRS-027 | AI Treasury | capability | Treasury risk monitoring | Tested |
+| TRS-028 | AI Treasury | rule | Do not execute investments, borrowing or fund transfers without explicit authorization and applicable regulatory safeguards | Tested |
 
 ## Financial planning and analysis
 

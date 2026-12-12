@@ -100,6 +100,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { href: '/treasury', label: 'Treasury' },
       { href: '/loans', label: 'Loans' },
       { href: '/treasury/debt', label: 'Debt and covenants', perm: 'journals.read' },
+      { href: '/treasury/banks', label: 'Bank relationships', perm: 'journals.read' },
       { href: '/deposits', label: 'Fixed deposits' },
     ],
   },
