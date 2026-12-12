@@ -100,6 +100,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { href: '/treasury', label: 'Treasury' },
       { href: '/loans', label: 'Loans' },
       { href: '/deposits', label: 'Fixed deposits' },
+      { href: '/treasury/currency-risk', label: 'Currency risk', perm: 'reports.read', plan: 'MULTI_CURRENCY' },
     ],
   },
   { group: 'Expenses', items: [{ href: '/expenses', label: 'Expense claims' }, { href: '/expenses/report', label: 'Expense reports' }, { href: '/expenses/trips', label: 'Business trips' }, { href: '/expenses/cards', label: 'Company cards' }, { href: '/expenses/receipts', label: 'Receipt matching', perm: 'expenses.submit' }, { href: '/expenses/categories', label: 'Expense categories', perm: 'expenses.reimburse' }, { href: '/expenses/missing-receipts', label: 'Missing receipts', perm: 'expenses.read' }, { href: '/expenses/risk', label: 'Unusual expenses', perm: 'expenses.read' }, { href: '/expenses/forecast', label: 'Expense forecast', perm: 'expenses.read' }, { href: '/expenses/department-budgets', label: 'Department budgets', perm: 'expenses.read' }, { href: '/expenses/reconciliation', label: 'Expense reconciliation', perm: 'expenses.read' }, { href: '/expenses/reimbursement-routing', label: 'Reimbursement routing', perm: 'expenses.reimburse' }, { href: '/expenses/evidence', label: 'Expense audit evidence', perm: 'audit.read' }] },

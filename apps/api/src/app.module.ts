@@ -128,6 +128,8 @@ import { SubledgerService } from './ledgers/subledger.service';
 import { TaxRatesController } from './tax-rates/tax-rates.controller';
 import { FxController } from './fx/fx.controller';
 import { FxService } from './fx/fx.service';
+import { FxRiskService } from './fx/fx-risk.service';
+import { FxRiskController } from './fx/fx-risk.controller';
 import { CountryModuleController, CountryModulesCatalogueController } from './country-modules/country-modules.controller';
 import { CountryModulesService } from './country-modules/country-modules.service';
 import { TaxRatesService } from './tax-rates/tax-rates.service';
@@ -530,6 +532,7 @@ export class AppModule {
         ContactsController,
         TaxRatesController,
         FxController,
+        FxRiskController,
         CountryModulesCatalogueController,
         CountryModuleController,
         SalesController,
@@ -783,6 +786,7 @@ export class AppModule {
         TaxRatesService,
         TaxRateVersionsService,
         FxService,
+        FxRiskService,
         CountryModulesService,
         BillReaderService,
         BillReaderRunnerService,
