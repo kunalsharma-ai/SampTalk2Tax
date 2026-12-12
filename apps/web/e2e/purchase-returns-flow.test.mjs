@@ -131,10 +131,10 @@ test("returning billed goods from a purchase order prepares a vendor credit", as
     row,
     /RTN-\d{4}[\s\S]*Damaged[\s\S]*Crushed in transit[\s\S]*Line 1: 5 \(5 billed\)[\s\S]*₹200\.00[\s\S]*Draft vendor credit/,
   );
-  assert.match(
-    await owner.getByRole("table", { name: "Lines" }).innerText(),
-    /55\s*5 returned/,
-  );
+  // The order's lines refresh after the returns card.
+  const lines = owner.getByRole("table", { name: "Lines" });
+  await lines.getByText("5 returned").waitFor();
+  assert.match(await lines.innerText(), /55\s*5 returned/);
   if (SHOTS)
     await owner.screenshot({
       path: `${SHOTS}/purchase-order-return.png`,
