@@ -204,3 +204,47 @@ export interface EmployeeBenefits {
   gratuity: { employeeId: string; employee: string; joined: string; wages: string; provision: string; providedSoFar: string; payableIfLeft: string; eligible: boolean; years: number }[];
   postings: { id: string; period: string; status: "POSTED" | "VOID"; total: string; journalEntryId: string; voidJournalEntryId: string | null }[];
 }
+
+/** Workforce planning (PAY-028, PAY-030, PAY-034). */
+export type WorkforceChange =
+  | { kind: "HIRE"; label: string; departmentId: string | null; monthlyGross: string; month: string; count: number }
+  | { kind: "LEAVER"; employeeId: string; month: string }
+  | { kind: "INCREMENT"; percent: string; month: string; departmentId?: string | null };
+export interface WorkforceForecastView {
+  from: string;
+  months: number;
+  averageEmployerRate: string;
+  employees: { id: string; name: string; department: string | null; monthlyGross: string; employerRate: string }[];
+  departments: { id: string; name: string }[];
+  forecast: {
+    months: { period: string; headcount: number; gross: string; employerCost: string; total: string; byDepartment: { departmentId: string | null; department: string; total: string }[] }[];
+    gross: string;
+    employerCost: string;
+    total: string;
+  };
+}
+export interface WorkforceSuggestions {
+  basedOn: string[];
+  monthlySaving: string;
+  suggestions: { code: string; severity: "HIGH" | "MEDIUM" | "LOW"; title: string; detail: string; employeeId: string | null; departmentId: string | null; monthlySaving: string | null }[];
+}
+export interface WorkforceScenarioRun {
+  id: string | null;
+  name: string;
+  from: string;
+  to: string;
+  months: number;
+  budget: string | null;
+  changes: (WorkforceChange & { describe: string })[];
+  comparison: {
+    months: { period: string; baseline: string; scenario: string; difference: string; budget: string | null; overBudget: string | null }[];
+    baseline: string;
+    scenario: string;
+    difference: string;
+    budget: string | null;
+    budgetVariance: string | null;
+    fitsBudget: boolean | null;
+    headcountChange: number;
+  };
+  byDepartment: { departmentId: string | null; department: string; total: string }[];
+}

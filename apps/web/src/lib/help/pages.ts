@@ -736,6 +736,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Add leave types (paid with days a year, or unpaid), then record leave one month at a time. Unpaid leave becomes loss-of-pay days on that month\'s payslip; a draft run is updated at once.',
     where: 'Payroll. Leave in a month whose pay run is posted cannot change.',
   },
+  'payroll/workforce': {
+    what: 'Salary cost month by month from today\'s salary structures, suggestions from posted payroll on where cost could come down, and what-if scenarios of hires, leavers and increments against a budget.',
+    how: 'Pick the first month and how many months. Read the suggestions (routine overtime, departments far above the others per head, pay far above the department middle, cost rising faster than headcount). Build a scenario from changes, simulate it against the plan and the budget, and save it to come back to.',
+    where: 'Payroll. Reading needs payroll.read; saving scenarios needs payroll.manage. Employer contributions use each employee\'s latest posted payslip, or the average for new hires. Nothing here changes payroll.',
+  },
   'payroll/benefits': {
     what: 'Employer benefits accrued month by month: the gratuity provision for service so far, insurance premiums spread over their cover, and fixed monthly benefits per employee.',
     how: 'Add each benefit once. Pick a month to see what it would accrue and post it in one journal (Dr employee benefits; Cr gratuity provision, prepaid benefits or benefits payable). Months are posted in order; only the latest can be voided. Gratuity accrues the change in each employee\'s provision, so leavers release theirs.',

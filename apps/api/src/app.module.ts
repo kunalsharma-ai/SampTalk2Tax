@@ -264,6 +264,8 @@ import { EmployeeLoansController } from './payroll/employee-loans.controller';
 import { EmployeeLoansService } from './payroll/employee-loans.service';
 import { EmployeeBenefitsController } from './payroll/employee-benefits.controller';
 import { EmployeeBenefitsService } from './payroll/employee-benefits.service';
+import { WorkforcePlanningController } from './payroll/workforce-planning.controller';
+import { WorkforcePlanningService } from './payroll/workforce-planning.service';
 import { PayrollInputsService } from './payroll/payroll-inputs.service';
 import { LeaveService } from './payroll/leave.service';
 import { PayrollService } from './payroll/payroll.service';
@@ -619,6 +621,7 @@ export class AppModule {
         PayrollInputsController,
         EmployeeLoansController,
         EmployeeBenefitsController,
+        WorkforcePlanningController,
         ComplianceController,
         BudgetsController,
         CashFlowController,
@@ -876,6 +879,7 @@ export class AppModule {
         PayrollInputsService,
         EmployeeLoansService,
         EmployeeBenefitsService,
+        WorkforcePlanningService,
         LeaveService,
         ComplianceService,
         BudgetsService,

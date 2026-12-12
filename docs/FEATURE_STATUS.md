@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 171 |
+| Not started | 168 |
 | Designed | 0 |
 | Implementing | 38 |
 | Implemented | 24 |
-| Tested | 1068 |
+| Tested | 1071 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -29,7 +29,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Accounts payable | M2 | 36 | 0 | 36 |
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
-| Payroll and workforce finance | M3 | 34 | 3 | 31 |
+| Payroll and workforce finance | M3 | 34 | 0 | 34 |
 | Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
 | Treasury management | M6 | 28 | 21 | 7 |
@@ -3483,6 +3483,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/payroll-controls-flow.test.mjs
   - docs/PAYROLL_CONTROLS.md
 
+### PAY-028 — Salary cost forecasting
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Salary cost forecast by month and department from salary structures, with employer contributions from posted payslips.
+- Evidence:
+  - packages/accounting-engine/src/workforce-planning.ts
+  - packages/accounting-engine/test/workforce-planning.test.ts
+  - apps/api/src/payroll/workforce-planning.service.ts
+  - apps/api/test/workforce-planning.e2e.test.ts
+  - apps/web/e2e/workforce-planning-flow.test.mjs
+  - docs/WORKFORCE_PLANNING.md
+
 ### PAY-029 — Overtime prediction
 
 - Module: Payroll and workforce finance
@@ -3495,6 +3508,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/payroll-inputs.e2e.test.ts
   - apps/web/e2e/payroll-inputs-flow.test.mjs
   - docs/PAYROLL_INPUTS.md
+
+### PAY-030 — Workforce cost optimization
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Rule-based suggestions on the last six posted pay runs: routine overtime (premium saving), cost per head, pay outliers, cost rising faster than headcount.
+- Evidence:
+  - packages/accounting-engine/src/workforce-planning.ts
+  - packages/accounting-engine/test/workforce-planning.test.ts
+  - apps/api/src/payroll/workforce-planning.service.ts
+  - apps/api/test/workforce-planning.e2e.test.ts
+  - apps/web/e2e/workforce-planning-flow.test.mjs
+  - docs/WORKFORCE_PLANNING.md
 
 ### PAY-031 — Duplicate payment detection
 
@@ -3533,6 +3559,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/expense-risk.e2e.test.ts
   - apps/web/e2e/expense-risk-flow.test.mjs
   - docs/EXPENSE_RISK.md
+
+### PAY-034 — Workforce budget simulations
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Saved scenarios of hires, leavers and increments compared with the plan and a budget month by month.
+- Evidence:
+  - packages/accounting-engine/src/workforce-planning.ts
+  - packages/accounting-engine/test/workforce-planning.test.ts
+  - apps/api/src/payroll/workforce-planning.service.ts
+  - apps/api/test/workforce-planning.e2e.test.ts
+  - apps/web/e2e/workforce-planning-flow.test.mjs
+  - docs/WORKFORCE_PLANNING.md
 
 ### PROC-001 — Purchase requisitions
 

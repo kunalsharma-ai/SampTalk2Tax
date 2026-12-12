@@ -206,3 +206,4 @@ export * from './payroll-controls';
 export * from './payroll-inputs';
 export * from './employee-loans';
 export * from './employee-benefits';
+export * from './workforce-planning';
