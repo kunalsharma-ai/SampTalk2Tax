@@ -12809,6 +12809,500 @@
         "apps/web/e2e/market-research-flow.test.mjs"
       ],
       "notes": "Project finance module complete: PROJ-002..033 all Tested (job costing, time and billing, purchasing and cash, closure, market research template)."
+    },
+    "CMD-001": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "CEO dashboard is first in Overview after the dashboard, with every executive figure, explain and ask panels."
+    },
+    "CMD-002": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-003": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-004": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-005": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-006": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-007": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Cash divided by average monthly net cash outflow."
+    },
+    "CMD-008": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-009": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-010": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-011": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-012": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-013": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Least-squares trend three months ahead."
+    },
+    "CMD-014": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Least-squares trend three months ahead."
+    },
+    "CMD-015": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Virtual CFO health score."
+    },
+    "CMD-016": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Open alerts, most serious first."
+    },
+    "CMD-017": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-018": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "business_unit financial tag."
+    },
+    "CMD-019": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-020": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-021": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-022": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Virtual CFO recommendations."
+    },
+    "CMD-023": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Switches to any organisation the user belongs to."
+    },
+    "CMD-024": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-025": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-026": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Converted at the latest exchange rate; NO_RATE without one."
+    },
+    "CMD-027": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-028": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-029": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-030": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Key (80% of revenue), other, domestic, international."
+    },
+    "CMD-031": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "One filter set in the URL drives every card."
+    },
+    "CMD-032": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Ask about these figures starts a copilot conversation with the figures as context."
+    },
+    "CMD-033": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-034": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-035": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-036": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-037": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
+    },
+    "CMD-038": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     }
   }
 }

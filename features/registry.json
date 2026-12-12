@@ -25560,9 +25560,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "CEO dashboard is first in Overview after the dashboard, with every executive figure, explain and ask panels."
     },
     {
       "id": "CMD-002",
@@ -25585,9 +25593,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-003",
@@ -25610,9 +25626,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-004",
@@ -25635,9 +25659,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-005",
@@ -25660,9 +25692,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-006",
@@ -25685,9 +25725,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-007",
@@ -25710,9 +25758,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Cash divided by average monthly net cash outflow."
     },
     {
       "id": "CMD-008",
@@ -25735,9 +25791,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-009",
@@ -25760,9 +25824,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-010",
@@ -25785,9 +25857,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-011",
@@ -25810,9 +25890,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-012",
@@ -25835,9 +25923,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-013",
@@ -25860,9 +25956,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Least-squares trend three months ahead."
     },
     {
       "id": "CMD-014",
@@ -25885,9 +25989,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Least-squares trend three months ahead."
     },
     {
       "id": "CMD-015",
@@ -25910,9 +26022,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Virtual CFO health score."
     },
     {
       "id": "CMD-016",
@@ -25935,9 +26055,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Open alerts, most serious first."
     },
     {
       "id": "CMD-017",
@@ -25960,9 +26088,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-018",
@@ -25985,9 +26121,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "business_unit financial tag."
     },
     {
       "id": "CMD-019",
@@ -26010,9 +26154,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-020",
@@ -26035,9 +26187,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-021",
@@ -26060,9 +26220,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-022",
@@ -26085,9 +26253,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Virtual CFO recommendations."
     },
     {
       "id": "CMD-023",
@@ -26110,9 +26286,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Switches to any organisation the user belongs to."
     },
     {
       "id": "CMD-024",
@@ -26135,9 +26319,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-025",
@@ -26160,9 +26352,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-026",
@@ -26185,9 +26385,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Converted at the latest exchange rate; NO_RATE without one."
     },
     {
       "id": "CMD-027",
@@ -26210,9 +26418,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-028",
@@ -26235,9 +26451,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-029",
@@ -26260,9 +26484,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-030",
@@ -26285,9 +26517,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Key (80% of revenue), other, domestic, international."
     },
     {
       "id": "CMD-031",
@@ -26310,9 +26550,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "One filter set in the URL drives every card."
     },
     {
       "id": "CMD-032",
@@ -26335,9 +26583,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Ask about these figures starts a copilot conversation with the figures as context."
     },
     {
       "id": "CMD-033",
@@ -26360,9 +26616,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-034",
@@ -26385,9 +26649,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-035",
@@ -26410,9 +26682,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-036",
@@ -26435,9 +26715,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-037",
@@ -26460,9 +26748,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "CMD-038",
@@ -26485,9 +26781,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/command-center.ts",
+        "packages/accounting-engine/test/command-center.test.ts",
+        "apps/api/src/command-center/command-center.service.ts",
+        "apps/api/test/command-center.e2e.test.ts",
+        "apps/web/e2e/command-center-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/command-center/page.tsx",
+        "docs/COMMAND_CENTER.md"
+      ],
+      "notes": "Read from posted journals on the CEO dashboard, against the previous period."
     },
     {
       "id": "WAR-001",

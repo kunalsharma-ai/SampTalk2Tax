@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 308 |
+| Not started | 270 |
 | Designed | 0 |
 | Implementing | 39 |
 | Implemented | 24 |
-| Tested | 957 |
+| Tested | 995 |
 | Integration pending | 15 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -47,7 +47,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Document intelligence | M2 | 27 | 22 | 5 |
 | Advanced financial reporting | M6 | 41 | 0 | 41 |
 | Dashboard design | M1 | 68 | 0 | 68 |
-| Executive financial command center | M4 | 38 | 38 | 0 |
+| Executive financial command center | M4 | 38 | 0 | 38 |
 | AI financial war room | M7 | 17 | 1 | 16 |
 | Revenue leakage and profit optimization | M4 | 15 | 15 | 0 |
 | Financial recovery planner | M7 | 11 | 0 | 11 |
@@ -8804,6 +8804,538 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/platform-dashboard-flow.test.mjs
   - apps/api/test/portal-dashboards.e2e.test.ts
   - apps/web/e2e/portal-dashboards-flow.test.mjs
+
+### CMD-001 — The CEO dashboard must be the flagship experience
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: CEO dashboard is first in Overview after the dashboard, with every executive figure, explain and ask panels.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-002 — Total revenue
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-003 — Net profit
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-004 — Gross profit
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-005 — EBITDA
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-006 — Cash balance
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-007 — Cash runway
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Cash divided by average monthly net cash outflow.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-008 — Receivables
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-009 — Payables
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-010 — Operating expenses
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-011 — Working capital
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-012 — Tax liabilities
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-013 — Forecast revenue
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Least-squares trend three months ahead.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-014 — Forecast profit
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Least-squares trend three months ahead.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-015 — Financial health score
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Virtual CFO health score.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-016 — Risk alerts
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Open alerts, most serious first.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-017 — Department performance
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-018 — Business unit performance
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: business_unit financial tag.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-019 — Top customers
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-020 — Top vendors
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-021 — Project profitability
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-022 — AI recommendations
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Virtual CFO recommendations.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-023 — Organization
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Switches to any organisation the user belongs to.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-024 — Country
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-025 — Business unit
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-026 — Currency
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Converted at the latest exchange rate; NO_RATE without one.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-027 — Financial period
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-028 — Department
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-029 — Project
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-030 — Customer segment
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Key (80% of revenue), other, domestic, international.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-031 — All connected visualizations should update consistently
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: One filter set in the URL drives every card.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-032 — Provide an AI conversation panel
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Ask about these figures starts a copilot conversation with the figures as context.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-033 — Relevant financial figures
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-034 — Variance analysis
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-035 — Contributing factors
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-036 — Supporting transactions
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-037 — Recommended investigation
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
+
+### CMD-038 — Possible corrective actions
+
+- Module: Executive financial command center
+- Status: **Tested**
+- Notes: Read from posted journals on the CEO dashboard, against the previous period.
+- Evidence:
+  - packages/accounting-engine/src/command-center.ts
+  - packages/accounting-engine/test/command-center.test.ts
+  - apps/api/src/command-center/command-center.service.ts
+  - apps/api/test/command-center.e2e.test.ts
+  - apps/web/e2e/command-center-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/command-center/page.tsx
+  - docs/COMMAND_CENTER.md
 
 ### WAR-001 — Create an immersive collaborative financial planning environment
 

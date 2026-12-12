@@ -600,6 +600,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Link the purchase orders placed for the project, and tag bill and invoice lines with the project. A bill shared with other work counts for the project\'s lines, and its payments are split in the same proportion. Close the project once nothing is left to settle, or say in a note why it closes anyway; the figures at closing are kept and the project can be reopened.',
     where: 'Accounting, from a cost sheet under Job and project costing. Reading needs purchases read; linking orders, closing and reopening need budgets manage. Contractors are the bills whose project lines go to accounts the cost sheet puts in the subcontractors category.',
   },
+  'command-center': {
+    what: 'The CEO dashboard: revenue, profit, EBITDA, cash, runway, receivables, payables, working capital and tax owed for a period, against the period before, with trends, a forecast, risk alerts, AI recommendations, departments, projects, business units, top customers and vendors.',
+    how: 'Choose the period and any filters at the top; the filters stay in the address so you can share the view. Choose Explain on a figure to see why it moved, or ask the assistant about the figures.',
+    where: 'Overview. Needs reports read. Switch organisation or show the figures in another currency (converted at the latest exchange rate) from the filters.',
+  },
   'job-costing/research': {
     what: 'Research studies and the optional market research template: each study\'s quoted price and margin against its revenue and cost so far, its completes and its cost per complete.',
     how: 'Apply the template once to add the research cost accounts (sample purchase, panel incentives, survey programming, data processing). Then open a project\'s cost sheet and choose Research study to quote it.',
