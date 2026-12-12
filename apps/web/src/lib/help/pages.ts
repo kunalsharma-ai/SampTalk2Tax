@@ -600,6 +600,16 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Link the purchase orders placed for the project, and tag bill and invoice lines with the project. A bill shared with other work counts for the project\'s lines, and its payments are split in the same proportion. Close the project once nothing is left to settle, or say in a note why it closes anyway; the figures at closing are kept and the project can be reopened.',
     where: 'Accounting, from a cost sheet under Job and project costing. Reading needs purchases read; linking orders, closing and reopening need budgets manage. Contractors are the bills whose project lines go to accounts the cost sheet puts in the subcontractors category.',
   },
+  'documents/vault': {
+    what: 'The financial document vault: contracts, agreements, invoices, statements, notices, payroll documents, audit documents and certificates, each read for its kind, numbers, dates, clauses, payments and expiry.',
+    how: 'File a PDF or photo, then check what waits for review. Search by what documents say; expiring ones are listed at the top.',
+    where: 'Overview, after Documents. Reading needs journals read and filing journals create; payroll documents also need payroll read.',
+  },
+  'documents/vault/[id]': {
+    what: 'One vault document: its kind and tags, the values read from it with their confidence, readings that differ from what you confirmed, clauses, payment obligations, key sentences and file versions.',
+    how: 'Confirm, correct or reject each value. Upload a new version when the document changes; what you confirmed is kept and any different reading is shown beside it.',
+    where: 'Overview, from Document vault. All reading is rule-based and runs on the server; no AI model sees the document.',
+  },
   'command-center': {
     what: 'The CEO dashboard: revenue, profit, EBITDA, cash, runway, receivables, payables, working capital and tax owed for a period, against the period before, with trends, a forecast, risk alerts, AI recommendations, departments, projects, business units, top customers and vendors.',
     how: 'Choose the period and any filters at the top; the filters stay in the address so you can share the view. Choose Explain on a figure to see why it moved, or ask the assistant about the figures.',

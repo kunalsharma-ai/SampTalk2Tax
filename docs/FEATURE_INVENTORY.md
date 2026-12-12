@@ -853,33 +853,33 @@ Part 25 · M2 · priority P2 · depends on: AIGW
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| DOC-001 |  | rule | Create a secure financial document management system | Implementing |
+| DOC-001 |  | rule | Create a secure financial document management system | Tested |
 | DOC-002 |  | capability | Invoices | Tested |
 | DOC-003 |  | capability | Receipts | Tested |
-| DOC-004 |  | capability | Purchase orders | Not started |
-| DOC-005 |  | capability | Contracts | Not started |
+| DOC-004 |  | capability | Purchase orders | Tested |
+| DOC-005 |  | capability | Contracts | Tested |
 | DOC-006 |  | capability | Bank statements | Tested |
-| DOC-007 |  | capability | Tax notices | Not started |
-| DOC-008 |  | capability | Financial statements | Not started |
-| DOC-009 |  | capability | Payroll documents | Not started |
-| DOC-010 |  | capability | Audit documents | Not started |
-| DOC-011 |  | capability | Vendor agreements | Not started |
-| DOC-012 |  | capability | Loan agreements | Not started |
-| DOC-013 |  | capability | Compliance certificates | Not started |
-| DOC-014 | AI Document Features | capability | OCR | Not started |
-| DOC-015 | AI Document Features | capability | Classification | Not started |
-| DOC-016 | AI Document Features | capability | Entity extraction | Not started |
-| DOC-017 | AI Document Features | capability | Field validation | Not started |
+| DOC-007 |  | capability | Tax notices | Tested |
+| DOC-008 |  | capability | Financial statements | Tested |
+| DOC-009 |  | capability | Payroll documents | Tested |
+| DOC-010 |  | capability | Audit documents | Tested |
+| DOC-011 |  | capability | Vendor agreements | Tested |
+| DOC-012 |  | capability | Loan agreements | Tested |
+| DOC-013 |  | capability | Compliance certificates | Tested |
+| DOC-014 | AI Document Features | capability | OCR | Tested |
+| DOC-015 | AI Document Features | capability | Classification | Tested |
+| DOC-016 | AI Document Features | capability | Entity extraction | Tested |
+| DOC-017 | AI Document Features | capability | Field validation | Tested |
 | DOC-018 | AI Document Features | capability | Duplicate detection | Tested |
-| DOC-019 | AI Document Features | capability | Contract clause extraction | Not started |
-| DOC-020 | AI Document Features | capability | Invoice matching | Not started |
-| DOC-021 | AI Document Features | capability | Semantic search | Not started |
-| DOC-022 | AI Document Features | capability | Document summarization | Not started |
-| DOC-023 | AI Document Features | capability | Version comparison | Not started |
-| DOC-024 | AI Document Features | capability | Financial obligation extraction | Not started |
-| DOC-025 | AI Document Features | capability | Document expiration monitoring | Not started |
-| DOC-026 | AI Document Features | rule | Use confidence thresholds and human review | Not started |
-| DOC-027 | AI Document Features | rule | Do not silently overwrite extracted financial information | Not started |
+| DOC-019 | AI Document Features | capability | Contract clause extraction | Tested |
+| DOC-020 | AI Document Features | capability | Invoice matching | Tested |
+| DOC-021 | AI Document Features | capability | Semantic search | Tested |
+| DOC-022 | AI Document Features | capability | Document summarization | Tested |
+| DOC-023 | AI Document Features | capability | Version comparison | Tested |
+| DOC-024 | AI Document Features | capability | Financial obligation extraction | Tested |
+| DOC-025 | AI Document Features | capability | Document expiration monitoring | Tested |
+| DOC-026 | AI Document Features | rule | Use confidence thresholds and human review | Tested |
+| DOC-027 | AI Document Features | rule | Do not silently overwrite extracted financial information | Tested |
 
 ## Advanced financial reporting
 

@@ -12,6 +12,7 @@ import { ExpenseReceiptsService } from '../expense-receipts/expense-receipts.ser
 import { expenseReceipts } from '../db/collections/expense-receipts';
 import { ComplianceDocumentsService } from '../compliance-documents/compliance-documents.service';
 import { complianceDocuments } from '../db/collections/compliance-documents';
+import { vaultDocuments } from '../db/collections/document-vault';
 import { DomainError } from '../common/errors';
 import { PrismaService } from '../common/prisma.service';
 import { DocumentStoreService } from '../common/document-store.service';
@@ -337,7 +338,7 @@ export class AttachmentsService {
   private async describe(org: Org, actor: { id: string }, list: { entityType: AttachmentEntity; entityId: string }[]) {
     const out = new Map<string, { label: string; path: string | null; use: FileUse }>();
     const ids = (t: AttachmentEntity) => [...new Set(list.filter((l) => l.entityType === t).map((l) => l.entityId))];
-    const [docs, pays, journals, claims, lines, evidence, receipts, compliance] = await Promise.all([
+    const [docs, pays, journals, claims, lines, evidence, receipts, compliance, vaulted] = await Promise.all([
       ids('DOCUMENT').length ? this.prisma.document.findMany({ where: { orgId: org.id, id: { in: ids('DOCUMENT') } }, select: { id: true, kind: true, number: true } }) : [],
       ids('PAYMENT').length ? this.prisma.payment.findMany({ where: { orgId: org.id, id: { in: ids('PAYMENT') } }, select: { id: true, kind: true, number: true } }) : [],
       ids('JOURNAL_ENTRY').length ? this.prisma.journalEntry.findMany({ where: { orgId: org.id, id: { in: ids('JOURNAL_ENTRY') } }, select: { id: true, entryNumber: true } }) : [],
@@ -346,6 +347,7 @@ export class AttachmentsService {
       ids('AUDIT_EVIDENCE').length ? this.store.collection(auditEvidenceRequests).find({ id: { $in: ids('AUDIT_EVIDENCE') } }) : [],
       ids('EXPENSE_RECEIPT').length ? this.store.collection(expenseReceipts).find({ id: { $in: ids('EXPENSE_RECEIPT') } }) : [],
       ids('COMPLIANCE_DOCUMENT').length ? this.store.collection(complianceDocuments).find({ id: { $in: ids('COMPLIANCE_DOCUMENT') } }) : [],
+      ids('VAULT_DOCUMENT').length ? this.store.collection(vaultDocuments).find({ id: { $in: ids('VAULT_DOCUMENT') } }) : [],
     ]);
     const DOC: Record<string, { label: string; path: string }> = { INVOICE: { label: 'Invoice', path: 'sales/invoices' }, CREDIT_NOTE: { label: 'Credit note', path: 'sales/invoices' }, BILL: { label: 'Bill', path: 'purchases/bills' }, VENDOR_CREDIT: { label: 'Vendor credit', path: 'purchases/bills' } };
     const found: [AttachmentEntity, string, { label: string; path: string | null; use: FileUse }][] = [
@@ -357,6 +359,7 @@ export class AttachmentsService {
       ...evidence.map((r) => ['AUDIT_EVIDENCE', r.id, { label: `Evidence request ER-${String(r.number).padStart(3, '0')}: ${r.title}`, path: `audit-evidence/${r.id}`, use: 'OTHER' }] as const),
       ...receipts.map((r) => ['EXPENSE_RECEIPT', r.id, { label: `Receipt RC-${String(r.number).padStart(3, '0')}: ${r.merchant}`, path: 'expenses/receipts', use: 'EXPENSE_CLAIM' }] as const),
       ...compliance.map((d) => ['COMPLIANCE_DOCUMENT', d.id, { label: `Compliance document CD-${String(d.number).padStart(3, '0')}: ${d.title}`, path: `tax/compliance-documents/${d.id}`, use: 'OTHER' }] as const),
+      ...vaulted.filter((d) => d.kind !== 'PAYROLL' || hasPermission(org.role, 'payroll.read')).map((d) => ['VAULT_DOCUMENT', d.id, { label: `Vault document VD-${String(d.number).padStart(3, '0')}: ${d.title}`, path: `documents/vault/${d.id}`, use: 'OTHER' }] as const),
       ...ids('CUSTOMER_ONBOARDING').map((id) => ['CUSTOMER_ONBOARDING', id, { label: 'Onboarding documents', path: null, use: 'OTHER' }] as const),
     ] as never;
     for (const [type, id, d] of found) {
@@ -437,6 +440,14 @@ export class AttachmentsService {
           if (r.status !== 'REQUESTED' || e?.status === 'CLOSED') throw new DomainError('EVIDENCE_NOT_OPEN', 'Files can be added or removed only while the evidence is still requested', HttpStatus.CONFLICT);
           if (actor.id !== r.ownerId && actor.id !== e?.leadId) throw new DomainError('FORBIDDEN', 'Only the person asked for the evidence, or the engagement lead, adds files to it', HttpStatus.FORBIDDEN);
         }
+        break;
+      }
+      case 'VAULT_DOCUMENT': {
+        // The document vault (DOC-001): accountants read and file; payroll documents also need payroll read.
+        const d = await this.store.collection(vaultDocuments).findById(id);
+        if (!d) throw new NotFoundException({ error: 'NOT_FOUND', message: 'Vault document not found' });
+        permission = access === 'read' ? 'journals.read' : 'journals.create';
+        if (d.kind === 'PAYROLL' && !hasPermission(org.role, 'payroll.read')) throw new DomainError('FORBIDDEN', 'Payroll documents need payroll read', HttpStatus.FORBIDDEN);
         break;
       }
       case 'COMPLIANCE_DOCUMENT':

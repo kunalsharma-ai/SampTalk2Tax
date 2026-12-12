@@ -37,3 +37,4 @@ export * from './tax-document-reading';
 export * from './regulatory-changes';
 export * from './ai-tax-claims';
 export * from './receipt-reading';
+export * from './document-intelligence';
