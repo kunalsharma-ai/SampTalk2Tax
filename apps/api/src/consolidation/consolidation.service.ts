@@ -1,5 +1,5 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
-import { ConsolidationError, D, adjustmentProblems, adjustmentsForPeriod, checkOwnershipPercent, type RecordedAdjustment, intercompanyEliminations, checkTranslationRates, consolidate, formatDate, minorUnits, type ConsolidationEntity, type ConsolidationResult, type ExportFormat, type ExportReport, type ExportRow } from '@talk2tax/accounting-engine';
+import { ConsolidationError, D, icLoanLedger, adjustmentProblems, adjustmentsForPeriod, checkOwnershipPercent, type RecordedAdjustment, intercompanyEliminations, checkTranslationRates, consolidate, formatDate, minorUnits, type ConsolidationEntity, type ConsolidationResult, type ExportFormat, type ExportReport, type ExportRow } from '@talk2tax/accounting-engine';
 import { Prisma } from '@talk2tax/database';
 import { hasPermission, RoleName } from '@talk2tax/security';
 import { AuditService } from '../audit/audit.service';
@@ -9,6 +9,8 @@ import { DomainError } from '../common/errors';
 import { PrismaService } from '../common/prisma.service';
 import { currentTenantContext, tenantStorage } from '../common/tenant-context';
 import { ReportsService } from '../reports/reports.service';
+import { DocumentStoreService } from '../common/document-store.service';
+import { intercompanyLoans } from '../db/collections/group-treasury';
 import { renderExportFile, type ExportedFile } from '../report-exports/report-exports.service';
 import { nextCounter } from '../db/counters';
 import { randomUUID } from 'node:crypto';
@@ -60,7 +62,13 @@ export class ConsolidationService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly reports: ReportsService,
+    private readonly store: DocumentStoreService,
   ) {}
+
+  /** Intercompany loans of a group (TRS-008), whose events are eliminated like intercompany transactions. */
+  private async loans(groupId: string) {
+    return this.store.collection(intercompanyLoans).find({ groupId });
+  }
 
   /** Runs work as if inside a request for another organisation the user belongs to. */
   private asOrg<T>(orgId: string, fn: () => Promise<T>): Promise<T> {
@@ -191,6 +199,7 @@ export class ConsolidationService {
     if (await this.prisma.intercompanyTransaction.count({ where: { groupId: id, orgId: org.id } })) {
       throw new DomainError('GROUP_IN_USE', 'This group has intercompany transactions and cannot be deleted', HttpStatus.CONFLICT);
     }
+    if ((await this.loans(id)).length) throw new DomainError('GROUP_IN_USE', 'This group has intercompany loans and cannot be deleted', HttpStatus.CONFLICT);
     if (await this.prisma.consolidationAdjustment.count({ where: { groupId: id, orgId: org.id } })) {
       throw new DomainError('GROUP_IN_USE', 'This group has consolidation adjustments and cannot be deleted', HttpStatus.CONFLICT);
     }
@@ -277,6 +286,7 @@ export class ConsolidationService {
     if (await this.prisma.intercompanyTransaction.count({ where: { groupId: id, orgId: org.id, OR: [{ fromOrgId: memberOrgId }, { toOrgId: memberOrgId }] } })) {
       throw new DomainError('MEMBER_IN_USE', 'This company has intercompany transactions in the group and cannot be removed', HttpStatus.CONFLICT);
     }
+    if ((await this.loans(id)).some((l) => l.lenderOrgId === memberOrgId || l.borrowerOrgId === memberOrgId)) throw new DomainError('MEMBER_IN_USE', 'This company has intercompany loans in the group and cannot be removed', HttpStatus.CONFLICT);
     const used = g.rules.filter((r) => r.leftOrgId === memberOrgId || r.rightOrgId === memberOrgId);
     if (used.length) {
       throw new DomainError('MEMBER_IN_USE', 'Delete the elimination rules that use this organisation first', HttpStatus.CONFLICT, { issues: used.map((r) => r.name) });
@@ -320,9 +330,18 @@ export class ConsolidationService {
   }
 
   /** Checks a rule's two accounts exist in their organisations (read in each one's own context). */
-  private async checkRule(g: { members: ({ memberOrgId: string } & IcMember)[] }, userId: string, input: RuleInput) {
+  private async checkRule(g: { id: string; members: ({ memberOrgId: string } & IcMember)[] }, userId: string, input: RuleInput) {
     const roles = await this.myRoles(userId);
     const issues: string[] = [];
+    for (const l of await this.loans(g.id)) {
+      const used = [
+        [l.lenderOrgId, l.accounts.lenderLoan],
+        [l.lenderOrgId, l.accounts.lenderIncome],
+        [l.borrowerOrgId, l.accounts.borrowerLoan],
+        [l.borrowerOrgId, l.accounts.borrowerExpense],
+      ];
+      for (const s of [input.left, input.right]) if (used.some(([o, c]) => o === s.orgId && c === s.code)) issues.push(`Account ${s.code} is used by intercompany loan ICL-${String(l.number).padStart(4, '0')}, which is already eliminated by its exact amounts`);
+    }
     for (const [label, s] of [['first', input.left], ['second', input.right]] as const) {
       if (!g.members.some((m) => m.memberOrgId === s.orgId)) {
         issues.push(`The ${label} organisation is not in the group`);
@@ -467,6 +486,7 @@ export class ConsolidationService {
     // Consolidation adjustments (GL-034) dated on or before the end of the period.
     const adjustments = await this.prisma.consolidationAdjustment.findMany({ where: { groupId: id, orgId: org.id, status: 'POSTED', date: { lte: toDbDate(q.to) } }, orderBy: { number: 'asc' } });
     const ic = await this.prisma.intercompanyTransaction.findMany({ where: { groupId: id, orgId: org.id, date: { lte: toDbDate(q.to) } }, orderBy: { number: 'asc' } });
+    const loans = await this.loans(id);
     let result: ConsolidationResult;
     try {
       result = consolidate({
@@ -475,7 +495,7 @@ export class ConsolidationService {
         adjustments: adjustmentsForPeriod(adjustments.map((a) => ({ id: a.id, name: `${adjRef(a.number)} ${a.description}`, date: fromDbDate(a.date), lines: a.lines as unknown as RecordedAdjustment['lines'] })), q.from, q.to),
         rules: g.rules.filter((r) => r.isActive).map((r) => ({ id: r.id, name: r.name, left: { entityId: r.leftOrgId, code: r.leftCode }, right: { entityId: r.rightOrgId, code: r.rightCode } })),
         ledger: intercompanyEliminations(
-          ic.map((t) => ({
+          [...ic.map((t) => ({
             id: t.id,
             kind: t.kind,
             fromEntityId: t.fromOrgId,
@@ -489,6 +509,13 @@ export class ConsolidationService {
             fromRevenueCode: t.fromRevenueCode,
             toExpenseCode: t.toExpenseCode,
           })),
+          ...loans.flatMap((l) =>
+            icLoanLedger(
+              l,
+              l.events.map((e) => ({ id: e.id, kind: e.kind, date: fromDbDate(e.date), amount: new D(e.amount).toFixed(), reversedOn: e.reversedOn ? fromDbDate(e.reversedOn) : null })),
+            ),
+          ),
+          ].filter((t) => t.date <= q.to),
           q,
           new Map([...names.entries()].map(([k, v]) => [k, v.name])),
         ),

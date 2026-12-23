@@ -371,6 +371,8 @@ import { ReportExportsController } from './report-exports/report-exports.control
 import { ConsolidationController } from './consolidation/consolidation.controller';
 import { ConsolidationService } from './consolidation/consolidation.service';
 import { IntercompanyService } from './consolidation/intercompany.service';
+import { GroupTreasuryController } from './group-treasury/group-treasury.controller';
+import { GroupTreasuryService } from './group-treasury/group-treasury.service';
 import { IntegrationsController } from './integrations/integrations.controller';
 import { IntegrationsService } from './integrations/integrations.service';
 import { CfoController } from './cfo/cfo.controller';
@@ -719,6 +721,7 @@ export class AppModule {
         ReportExportsController,
         ReportSchedulesController,
         ConsolidationController,
+        GroupTreasuryController,
         TwinController,
         RecoveryController,
         CfoController,
@@ -987,6 +990,7 @@ export class AppModule {
         ReportSchedulesRunnerService,
         ConsolidationService,
         IntercompanyService,
+        GroupTreasuryService,
         TwinService,
         RecoveryService,
         CfoService,
