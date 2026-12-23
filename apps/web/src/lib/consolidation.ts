@@ -81,3 +81,56 @@ export interface Adjustment {
   voidedAt: string | null;
   voidReason: string | null;
 }
+
+export interface IcLoanAccounts {
+  lenderLoan: string;
+  lenderBank: string;
+  lenderIncome: string;
+  borrowerLoan: string;
+  borrowerBank: string;
+  borrowerExpense: string;
+}
+
+export interface IcLoan {
+  id: string;
+  number: number;
+  reference: string;
+  description: string;
+  lender: { orgId: string; name: string | null };
+  borrower: { orgId: string; name: string | null };
+  currency: string;
+  principal: string;
+  ratePercent: string;
+  startDate: string;
+  maturityDate: string;
+  accounts: IcLoanAccounts;
+  balance: { advanced: string; interest: string; repaid: string; outstanding: string };
+  interestDue: { from: string | null; to: string; days: number; amount: string };
+  flags: { kind: 'OVERDUE' | 'INTEREST_NOT_CHARGED' | 'INTEREST_FREE' | 'NOT_DRAWN'; severity: 'INFO' | 'WARNING' | 'CRITICAL'; detail: string }[];
+  events: { id: string; kind: 'ADVANCE' | 'INTEREST' | 'REPAYMENT'; date: string; amount: string; lenderEntryId: string; borrowerEntryId: string; reversedOn: string | null }[];
+}
+
+export interface IcLoans {
+  asOf: string;
+  items: IcLoan[];
+  hidden: number;
+  byCompany: { orgId: string; name: string; currency: string; lent: string; borrowed: string; net: string }[];
+}
+
+export interface CashPool {
+  asOf: string;
+  currency: string;
+  policy: { creditRate: string; debitRate: string };
+  targets: Record<string, string>;
+  rateDates: Record<string, string | null>;
+  members: { entityId: string; name: string; currency: string; cash: string; overdrawn: string; target: string; surplus: string; shortfall: string; inGroupCurrency: string | null }[];
+  net: string;
+  surplus: string;
+  shortfall: string;
+  unconverted: string[];
+  sweeps: { fromEntityId: string; toEntityId: string; currency: string; amount: string }[];
+  uncovered: { entityId: string; currency: string; amount: string }[];
+  offsetInCompany: string;
+  interestSaving: string;
+  note: string;
+}

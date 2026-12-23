@@ -96,6 +96,22 @@ describe('budget versions', () => {
     expect(list.body.budgets[0]).toMatchObject({ version: 1, accounts: 2, revenue: '480000.00', expenses: '300000.00', netIncome: '180000.00' });
   });
 
+  it('takes amounts by quarter and spreads each over its three months (FPA-003)', async () => {
+    const r = await ctx
+      .http()
+      .put(`${org.base}/budgets/${v1}/lines`)
+      .set(accountant.auth)
+      .send({ lines: [{ accountId: org.acc['6500'], quarters: ['30000', '10000.01', '0', '6000'] }] })
+      .expect(200);
+    expect(r.body.rows.find((x: { code: string }) => x.code === '6500')).toMatchObject({
+      amounts: ['10000.00', '10000.00', '10000.00', '3333.34', '3333.34', '3333.33', '0.00', '0.00', '0.00', '2000.00', '2000.00', '2000.00'],
+      total: '46000.01',
+    });
+    await ctx.http().put(`${org.base}/budgets/${v1}/lines`).set(accountant.auth).send({ lines: [{ accountId: org.acc['6500'], quarters: ['1', '2', 'x', '4'] }] }).expect(422);
+    await ctx.http().put(`${org.base}/budgets/${v1}/lines`).set(accountant.auth).send({ lines: [{ accountId: org.acc['6500'], quarters: ['1', '2', '3', '4'], amounts: twelve('1') }] }).expect(400);
+    await ctx.http().put(`${org.base}/budgets/${v1}/lines`).set(accountant.auth).send({ lines: [{ accountId: org.acc['6500'], amounts: null }] }).expect(200);
+  });
+
   it('starts a version from last year’s actuals with a change, or from another version', async () => {
     const prior = await ctx.http().post(`${org.base}/budgets`).set(accountant.auth).send({ basis: 'PRIOR_ACTUALS', fiscalYear: FY, name: 'Last year + 10%', changePercent: '10' }).expect(201);
     expect(prior.body.budget).toMatchObject({ version: 2, basis: 'PRIOR_ACTUALS', changePercent: '10.00' });

@@ -1046,7 +1046,9 @@ export interface PayRun {
   voidReason: string | null;
   totals: Record<'gross' | 'deductions' | 'net' | 'employerCost' | 'pfEmployee' | 'pfEmployer' | 'eps' | 'edli' | 'pfAdmin' | 'esiEmployee' | 'esiEmployer' | 'pt' | 'tds', string>;
   liabilities: { liability: PayrollLiability; label: string; amount: string; dueDate: string; payment: PayrollRemittance | null }[];
-  payslips: (PayslipData & { employee: EmployeeSummary })[];
+  /** Loan and advance instalments taken out of net pay (planned on a draft). */
+  loanRecoveries?: string;
+  payslips: (PayslipData & { employee: EmployeeSummary; loanRecovery?: string })[];
   missing: { employeeId: string; name: string; code: string; reason: string }[];
   remittances: PayrollRemittance[];
 }
@@ -1055,6 +1057,8 @@ export interface Payslip extends PayslipData {
   organisation: { name: string; pfEstablishmentCode: string | null; esiEmployerCode: string | null };
   payRun: { id: string; number: string; period: string; status: PayRun['status']; payDate: string };
   employee: EmployeeSummary;
+  loanRecovery?: string;
+  paidToBank?: string;
   yearToDate: { taxYear: string; postedOnly: boolean; gross: string; tds: string; pfEmployee: string; pt: string };
 }
 

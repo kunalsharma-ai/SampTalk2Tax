@@ -80,6 +80,14 @@ test('the owner drafts a budget by spreading annual amounts and typing a month',
   // 100 / 12: the first four months get the extra paisa
   assert.equal(await owner.getByLabel(/^6200 /).first().inputValue(), '8.34');
   assert.equal(await owner.getByLabel(/^6200 /).last().inputValue(), '8.33');
+  // By quarter (FPA-003): each quarter spread over its three months.
+  await owner.getByRole('button', { name: 'Spread an annual amount for 6200' }).click();
+  await owner.getByRole('dialog').getByLabel('Enter').selectOption('QUARTER');
+  for (const [q, v] of [['Q1', '300'], ['Q2', '0'], ['Q3', ''], ['Q4', '30']]) await owner.getByRole('dialog').getByLabel(new RegExp(`^${q} · `)).fill(v);
+  await owner.getByRole('dialog').getByRole('button', { name: 'Spread' }).click();
+  assert.equal(await owner.getByLabel(/^6200 /).first().inputValue(), '100.00');
+  assert.equal(await owner.getByLabel(/^6200 /).nth(3).inputValue(), '0.00');
+  assert.equal(await owner.getByLabel(/^6200 /).last().inputValue(), '10.00');
   await owner.getByRole('button', { name: 'Clear 6200' }).click();
   const rentCells = owner.getByLabel(/^6200 /);
   for (let i = 0; i < 12; i++) await rentCells.nth(i).fill('25000');
