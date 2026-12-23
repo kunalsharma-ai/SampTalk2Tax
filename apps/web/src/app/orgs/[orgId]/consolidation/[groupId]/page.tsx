@@ -70,7 +70,8 @@ export default function ConsolidationGroupPage() {
             {label}
           </Button>
         ))}
-        <Link href={`/orgs/${orgId}/consolidation`} className="ml-auto self-center text-sm text-accent hover:underline">All groups</Link>
+        <Link href={`/orgs/${orgId}/consolidation/${groupId}/treasury`} className="ml-auto self-center text-sm text-accent hover:underline">Group treasury</Link>
+        <Link href={`/orgs/${orgId}/consolidation`} className="self-center text-sm text-accent hover:underline">All groups</Link>
       </div>
       <ErrorAlert title="Could not load the group" error={g.error} />
       {tab !== 'setup' && tab !== 'intercompany' && tab !== 'adjustments' && r.error ? (

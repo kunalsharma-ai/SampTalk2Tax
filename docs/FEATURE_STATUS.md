@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 157 |
+| Not started | 137 |
 | Designed | 0 |
-| Implementing | 38 |
+| Implementing | 36 |
 | Implemented | 24 |
-| Tested | 1082 |
+| Tested | 1104 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -29,11 +29,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Accounts payable | M2 | 36 | 0 | 36 |
 | Banking and reconciliation | M2 | 24 | 0 | 24 |
 | Global taxation engine | M3 | 54 | 0 | 54 |
-| Payroll and workforce finance | M3 | 34 | 4 | 30 |
+| Payroll and workforce finance | M3 | 34 | 0 | 34 |
 | Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
-| Treasury management | M6 | 28 | 18 | 10 |
-| Financial planning and analysis | M4 | 35 | 1 | 34 |
+| Treasury management | M6 | 28 | 3 | 25 |
+| Financial planning and analysis | M4 | 35 | 0 | 35 |
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
@@ -3211,10 +3211,15 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### PAY-004 — Payroll calendars
 
 - Module: Payroll and workforce finance
-- Status: **Implementing**
-- Notes: Payroll statutory due dates (PF, ESI, PT, TDS on salary, Form 138) are on the compliance calendar. No pay calendars or pay frequencies other than monthly.
+- Status: **Tested**
+- Notes: Monthly pay calendar: pay day rule with weekend shift, inputs cut-off, approve-by, statutory due dates and each month's run status; flags pay days after the 7th (Code on Wages s.17). Monthly frequency only; holidays not known.
 - Evidence:
-  - apps/api/test/compliance.e2e.test.ts
+  - packages/accounting-engine/src/payroll-calendar.ts
+  - packages/accounting-engine/test/payroll-calendar.test.ts
+  - apps/api/src/payroll/payroll-calendar.service.ts
+  - apps/api/test/payroll-calendar.e2e.test.ts
+  - apps/web/e2e/payroll-calendar-flow.test.mjs
+  - docs/PAYROLL_CALENDAR.md
 
 ### PAY-005 — Earnings
 
@@ -3332,6 +3337,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/employee-loans.e2e.test.ts
   - apps/web/e2e/employee-loans-flow.test.mjs
   - docs/EMPLOYEE_LOANS.md
+
+### PAY-015 — Benefits accounting
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Gratuity provision (statutory estimate, not actuarial), insurance premiums spread over cover, monthly benefits; one journal per month. Needs accountant review for AS 15 / Ind AS 19.
+- Evidence:
+  - packages/accounting-engine/src/employee-benefits.ts
+  - packages/accounting-engine/test/employee-benefits.test.ts
+  - apps/api/src/payroll/employee-benefits.service.ts
+  - apps/api/test/employee-benefits.e2e.test.ts
+  - apps/web/e2e/employee-benefits-flow.test.mjs
+  - docs/EMPLOYEE_BENEFITS.md
 
 ### PAY-016 — Payroll journals
 
@@ -3470,6 +3488,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/payroll-controls-flow.test.mjs
   - docs/PAYROLL_CONTROLS.md
 
+### PAY-028 — Salary cost forecasting
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Salary cost forecast by month and department from salary structures, with employer contributions from posted payslips.
+- Evidence:
+  - packages/accounting-engine/src/workforce-planning.ts
+  - packages/accounting-engine/test/workforce-planning.test.ts
+  - apps/api/src/payroll/workforce-planning.service.ts
+  - apps/api/test/workforce-planning.e2e.test.ts
+  - apps/web/e2e/workforce-planning-flow.test.mjs
+  - docs/WORKFORCE_PLANNING.md
+
 ### PAY-029 — Overtime prediction
 
 - Module: Payroll and workforce finance
@@ -3482,6 +3513,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/payroll-inputs.e2e.test.ts
   - apps/web/e2e/payroll-inputs-flow.test.mjs
   - docs/PAYROLL_INPUTS.md
+
+### PAY-030 — Workforce cost optimization
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Rule-based suggestions on the last six posted pay runs: routine overtime (premium saving), cost per head, pay outliers, cost rising faster than headcount.
+- Evidence:
+  - packages/accounting-engine/src/workforce-planning.ts
+  - packages/accounting-engine/test/workforce-planning.test.ts
+  - apps/api/src/payroll/workforce-planning.service.ts
+  - apps/api/test/workforce-planning.e2e.test.ts
+  - apps/web/e2e/workforce-planning-flow.test.mjs
+  - docs/WORKFORCE_PLANNING.md
 
 ### PAY-031 — Duplicate payment detection
 
@@ -3520,6 +3564,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/expense-risk.e2e.test.ts
   - apps/web/e2e/expense-risk-flow.test.mjs
   - docs/EXPENSE_RISK.md
+
+### PAY-034 — Workforce budget simulations
+
+- Module: Payroll and workforce finance
+- Status: **Tested**
+- Notes: Saved scenarios of hires, leavers and increments compared with the plan and a budget month by month.
+- Evidence:
+  - packages/accounting-engine/src/workforce-planning.ts
+  - packages/accounting-engine/test/workforce-planning.test.ts
+  - apps/api/src/payroll/workforce-planning.service.ts
+  - apps/api/test/workforce-planning.e2e.test.ts
+  - apps/web/e2e/workforce-planning-flow.test.mjs
+  - docs/WORKFORCE_PLANNING.md
 
 ### PROC-001 — Purchase requisitions
 
@@ -4290,6 +4347,90 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/treasury-currencies.e2e.test.ts
   - apps/web/e2e/treasury-currencies-flow.test.mjs
 
+### TRS-003 — Bank account visibility
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Bank account visibility on Liquidity: each bank and cash account's book balance (and in its own currency), last statement line, last reconciliation, and checks for no or stale statement, never or long-ago reconciliation, unmatched lines, overdrawn and a feed not delivering, with the share of cash in accounts with a current statement. Not built: live balances straight from the bank.
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/src/treasury-liquidity/treasury-liquidity.service.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
+  - apps/web/e2e/liquidity-flow.test.mjs
+  - docs/TREASURY_LIQUIDITY.md
+
+### TRS-004 — Cash-flow forecasting
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Covered by the daily cash-flow forecast (open invoices and bills with each contact's payment habits, planned items, three cases, minimum balance, saved forecasts and backtests); Liquidity adds loan installments to it for the shortage prediction.
+- Evidence:
+  - packages/accounting-engine/src/cashflow.ts
+  - apps/api/src/cash-flow/cash-flow.service.ts
+  - apps/api/test/cash-flow.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/planning/cash-flow/page.tsx
+  - apps/web/e2e/cash-flow-flow.test.mjs
+  - docs/CASH_FLOW_FORECAST.md
+
+### TRS-005 — Liquidity monitoring
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Liquidity status (healthy, watch, shortage) from today's cash against the recommended reserve and the 90-day forecast after loan installments, with months of costs covered and runway, plus working capital ratios.
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/src/treasury-liquidity/treasury-liquidity.service.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
+  - apps/web/e2e/liquidity-flow.test.mjs
+  - docs/TREASURY_LIQUIDITY.md
+
+### TRS-006 — Working capital management
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Working capital on Liquidity: working capital, current, quick and cash ratios, days sales outstanding, days payables outstanding, days of stock and the cash conversion cycle, from today's balances and the last three complete months.
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/src/treasury-liquidity/treasury-liquidity.service.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
+  - apps/web/e2e/liquidity-flow.test.mjs
+  - docs/TREASURY_LIQUIDITY.md
+
+### TRS-007 — Cash pooling analysis
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Group treasury: each group company's bank and cash against the balance it keeps, group cash in the group currency, same-currency sweeps from surplus to shortfall, and the interest a year they would save. Suggestions only; never moves money.
+- Evidence:
+  - packages/accounting-engine/src/group-treasury.ts
+  - packages/accounting-engine/test/group-treasury.test.ts
+  - apps/api/src/group-treasury/group-treasury.service.ts
+  - apps/api/test/group-treasury.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/consolidation/[groupId]/treasury/page.tsx
+  - apps/web/e2e/group-treasury-flow.test.mjs
+  - docs/GROUP_TREASURY.md
+
+### TRS-008 — Intercompany funding
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Intercompany loans between group companies: advances, interest worked out to the day and repayments posted in both companies at once, eliminated exactly in the consolidation, latest event reversible, overdue and interest flags. Same currency only.
+- Evidence:
+  - packages/accounting-engine/src/group-treasury.ts
+  - packages/accounting-engine/test/group-treasury.test.ts
+  - apps/api/src/group-treasury/group-treasury.service.ts
+  - apps/api/test/group-treasury.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/consolidation/[groupId]/treasury/page.tsx
+  - apps/web/e2e/group-treasury-flow.test.mjs
+  - docs/GROUP_TREASURY.md
+  - apps/api/src/consolidation/consolidation.service.ts
+
 ### TRS-009 — Debt management
 
 - Module: Treasury management
@@ -4341,8 +4482,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### TRS-012 — Investment tracking
 
 - Module: Treasury management
-- Status: **Implementing**
-- Notes: Fixed deposits: placing, interest to date and at maturity, accruals, closing at maturity or early with tax deducted, and reversal. Not built: mutual funds, bonds and shares, market values and gains.
+- Status: **Tested**
+- Notes: Fixed deposits: placing, interest to date and at maturity, accruals, closing at maturity or early with tax deducted, and reversal. Investments: mutual funds, shares, bonds, treasury bills and commercial paper at weighted-average cost, purchases, sales with the gain and income posted to the books, recorded prices showing the gain not yet realised, flags, and a portfolio with deposits by kind, issuer and maturity. Not built: price feeds, corporate actions, bond premium amortisation.
 - Evidence:
   - packages/accounting-engine/src/deposits.ts
   - apps/api/src/deposits/deposits.service.ts
@@ -4350,6 +4491,13 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/deposits
   - apps/web/e2e/deposits-flow.test.mjs
   - docs/LOANS_AND_TREASURY.md
+  - packages/accounting-engine/src/investments.ts
+  - packages/accounting-engine/test/investments.test.ts
+  - apps/api/src/investments/investments.service.ts
+  - apps/api/test/investments.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/investments/page.tsx
+  - apps/web/e2e/investments-flow.test.mjs
+  - docs/INVESTMENTS.md
 
 ### TRS-013 — Foreign exchange exposure
 
@@ -4367,6 +4515,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/fx-revaluation-flow.test.mjs
   - docs/MULTI_CURRENCY.md
 
+### TRS-015 — Payment planning
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Covered by the payment schedule (AP-007): bills planned onto payment dates against a cash limit, turned into payment batches.
+- Evidence:
+  - packages/accounting-engine/src/payment-schedule.ts
+  - apps/api/src/payment-batches/payment-schedule.service.ts
+  - apps/api/test/payment-schedule.e2e.test.ts
+  - apps/web/e2e/payment-schedule-flow.test.mjs
+  - docs/PAYMENT_SCHEDULE.md
+
 ### TRS-016 — Treasury dashboards
 
 - Module: Treasury management
@@ -4378,6 +4538,21 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/treasury/page.tsx
   - apps/web/e2e/loans-flow.test.mjs
   - docs/LOANS_AND_TREASURY.md
+
+### TRS-017 — Bank relationship management
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Banks with relationship manager, linked ledger accounts and loans, facilities (overdraft and cash credit use from overdrawn balances, term loans from loan balances, others entered), renewals, fees and flags; audited. No bank account numbers stored.
+- Evidence:
+  - packages/accounting-engine/src/bank-relationships.ts
+  - packages/accounting-engine/test/bank-relationships.test.ts
+  - apps/api/src/treasury-banks/treasury-banks.service.ts
+  - apps/api/test/treasury-banks.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/banks/page.tsx
+  - apps/web/e2e/bank-relationships-flow.test.mjs
+  - docs/BANK_RELATIONSHIPS.md
+  - apps/api/src/db/collections/bank-relationships.ts
 
 ### TRS-018 — Financing scenarios
 
@@ -4408,6 +4583,47 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - docs/TREASURY_DEBT.md
   - apps/api/src/db/collections/debt-covenants.ts
 
+### TRS-020 — Liquidity shortage prediction
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Shortage prediction: the 90-day cash forecast with loan installments taken off on their due dates, the first day below the reserve and below zero in the expected and cautious case, the shortfall, and the invoices to chase and bills to move that would close it.
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/src/treasury-liquidity/treasury-liquidity.service.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
+  - apps/web/e2e/liquidity-flow.test.mjs
+  - docs/TREASURY_LIQUIDITY.md
+
+### TRS-021 — Optimal cash allocation suggestions
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Cash allocation suggestions: cover overdrafts, place surplus above the reserve and 30 days of net payments in deposit steps, spread cash when one bank holds over 80%, idle accounts, rebuild the reserve. Suggestions only: no money moves.
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/src/treasury-liquidity/treasury-liquidity.service.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
+  - apps/web/e2e/liquidity-flow.test.mjs
+  - docs/TREASURY_LIQUIDITY.md
+
+### TRS-023 — Payment timing optimization
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Covered by payment priorities with early-payment discounts (AP-029/030) and predicted payment dates (AP-034).
+- Evidence:
+  - packages/accounting-engine/src/payment-priorities.ts
+  - apps/api/test/payment-priorities.e2e.test.ts
+  - packages/accounting-engine/src/predictive-payments.ts
+  - apps/api/test/predictive-payments.e2e.test.ts
+  - docs/PAYMENT_PRIORITIES.md
+  - docs/PREDICTIVE_PAYMENTS.md
+
 ### TRS-024 — Debt refinancing scenario analysis
 
 - Module: Treasury management
@@ -4421,6 +4637,59 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/treasury/debt/page.tsx
   - apps/web/e2e/debt-covenants-flow.test.mjs
   - docs/TREASURY_DEBT.md
+
+### TRS-025 — Cash reserve recommendations
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Recommended cash reserve: chosen months (default 3) of cash costs plus loan installments due in 90 days; months set under Liquidity settings (audited).
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/src/treasury-liquidity/treasury-liquidity.service.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
+  - apps/web/e2e/liquidity-flow.test.mjs
+  - docs/TREASURY_LIQUIDITY.md
+
+### TRS-026 — Working capital improvement plans
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Working capital improvement plan: cash released by reaching target DSO, DPO and stock days and by chasing invoices over 60 days late, with steps; targets set under Liquidity settings.
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/src/treasury-liquidity/treasury-liquidity.service.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
+  - apps/web/e2e/liquidity-flow.test.mjs
+  - docs/TREASURY_LIQUIDITY.md
+
+### TRS-027 — Treasury risk monitoring
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Treasury risk monitoring: cash concentration, facility headroom, renewals, covenants, debt falling due against cash and currency position, each rated low/medium/high with the worst overall. Thresholds need professional review.
+- Evidence:
+  - packages/accounting-engine/src/bank-relationships.ts
+  - packages/accounting-engine/test/bank-relationships.test.ts
+  - apps/api/src/treasury-banks/treasury-banks.service.ts
+  - apps/api/test/treasury-banks.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/banks/page.tsx
+  - apps/web/e2e/bank-relationships-flow.test.mjs
+  - docs/BANK_RELATIONSHIPS.md
+
+### TRS-028 — Do not execute investments, borrowing or fund transfers without explicit authorization and applicable regulatory safeguards
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Treasury pages only suggest or record. The assistant can never transfer funds, place or break deposits, take or repay loans, draw on facilities, invest or buy currency: the server refuses to start if such an action kind is added.
+- Evidence:
+  - apps/api/src/copilot/copilot.actions.ts
+  - apps/api/test/treasury-banks.e2e.test.ts
+  - apps/api/test/ai-payment-guard.e2e.test.ts
+  - docs/BANK_RELATIONSHIPS.md
 
 ### FPA-001 — Create a comprehensive FP&A platform
 
@@ -4448,6 +4717,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/budgets.e2e.test.ts
   - apps/web/e2e/budgets-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/planning/budgets
+
+### FPA-003 — Quarterly budgets
+
+- Module: Financial planning and analysis
+- Status: **Tested**
+- Notes: Budget lines can be entered by fiscal quarter (dialog and API quarters[]), each spread over its three months to the paisa; variance by quarter already existed.
+- Evidence:
+  - packages/accounting-engine/src/budgets.ts
+  - packages/accounting-engine/test/budgets.test.ts
+  - apps/api/test/budgets.e2e.test.ts
+  - apps/web/e2e/budgets-flow.test.mjs
+  - docs/BUDGETS.md
 
 ### FPA-004 — Monthly budgets
 

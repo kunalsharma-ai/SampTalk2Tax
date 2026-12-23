@@ -307,7 +307,7 @@ Part 10 · M3 · priority P2 · depends on: GL, TAX, WFLOW
 | PAY-001 |  | rule | Build a complete payroll financial management domain | Implementing |
 | PAY-002 |  | capability | Employee master records | Tested |
 | PAY-003 |  | capability | Salary structures | Tested |
-| PAY-004 |  | capability | Payroll calendars | Implementing |
+| PAY-004 |  | capability | Payroll calendars | Tested |
 | PAY-005 |  | capability | Earnings | Tested |
 | PAY-006 |  | capability | Deductions | Tested |
 | PAY-007 |  | capability | Bonuses | Tested |
@@ -318,7 +318,7 @@ Part 10 · M3 · priority P2 · depends on: GL, TAX, WFLOW
 | PAY-012 |  | capability | Attendance integration | Tested |
 | PAY-013 |  | capability | Employee advances | Tested |
 | PAY-014 |  | capability | Loans | Tested |
-| PAY-015 |  | capability | Benefits accounting | Not started |
+| PAY-015 |  | capability | Benefits accounting | Tested |
 | PAY-016 |  | capability | Payroll journals | Tested |
 | PAY-017 |  | capability | Salary payment preparation | Tested |
 | PAY-018 |  | capability | Payslips | Tested |
@@ -331,13 +331,13 @@ Part 10 · M3 · priority P2 · depends on: GL, TAX, WFLOW
 | PAY-025 |  | rule | For India, design configurable statutory components covering applicable PF, ESI, professional tax, TDS and other payroll obligations | Implementing |
 | PAY-026 |  | rule | Country-specific payroll calculations must be activated only after appropriate regulatory validation | Implementing |
 | PAY-027 | Payroll AI | capability | Payroll anomaly detection | Tested |
-| PAY-028 | Payroll AI | capability | Salary cost forecasting | Not started |
+| PAY-028 | Payroll AI | capability | Salary cost forecasting | Tested |
 | PAY-029 | Payroll AI | capability | Overtime prediction | Tested |
-| PAY-030 | Payroll AI | capability | Workforce cost optimization | Not started |
+| PAY-030 | Payroll AI | capability | Workforce cost optimization | Tested |
 | PAY-031 | Payroll AI | capability | Duplicate payment detection | Tested |
 | PAY-032 | Payroll AI | capability | Payroll compliance alerts | Tested |
 | PAY-033 | Payroll AI | capability | Employee reimbursement fraud indicators | Tested |
-| PAY-034 | Payroll AI | capability | Workforce budget simulations | Not started |
+| PAY-034 | Payroll AI | capability | Workforce budget simulations | Tested |
 
 ## Procurement and spend management
 
@@ -418,32 +418,32 @@ Part 13 · M6 · priority P2 · depends on: GL, BANK
 |---|---|---|---|---|
 | TRS-001 |  | rule | Implement enterprise-grade treasury capabilities | Not started |
 | TRS-002 |  | capability | Cash positioning | Implementing |
-| TRS-003 |  | capability | Bank account visibility | Not started |
-| TRS-004 |  | capability | Cash-flow forecasting | Not started |
-| TRS-005 |  | capability | Liquidity monitoring | Not started |
-| TRS-006 |  | capability | Working capital management | Not started |
-| TRS-007 |  | capability | Cash pooling analysis | Not started |
-| TRS-008 |  | capability | Intercompany funding | Not started |
+| TRS-003 |  | capability | Bank account visibility | Tested |
+| TRS-004 |  | capability | Cash-flow forecasting | Tested |
+| TRS-005 |  | capability | Liquidity monitoring | Tested |
+| TRS-006 |  | capability | Working capital management | Tested |
+| TRS-007 |  | capability | Cash pooling analysis | Tested |
+| TRS-008 |  | capability | Intercompany funding | Tested |
 | TRS-009 |  | capability | Debt management | Tested |
 | TRS-010 |  | capability | Loan schedules | Tested |
 | TRS-011 |  | capability | Interest calculations | Tested |
-| TRS-012 |  | capability | Investment tracking | Implementing |
+| TRS-012 |  | capability | Investment tracking | Tested |
 | TRS-013 |  | capability | Foreign exchange exposure | Tested |
 | TRS-014 |  | capability | Currency risk monitoring | Not started |
-| TRS-015 |  | capability | Payment planning | Not started |
+| TRS-015 |  | capability | Payment planning | Tested |
 | TRS-016 |  | capability | Treasury dashboards | Tested |
-| TRS-017 |  | capability | Bank relationship management | Not started |
+| TRS-017 |  | capability | Bank relationship management | Tested |
 | TRS-018 |  | capability | Financing scenarios | Tested |
 | TRS-019 |  | capability | Debt covenant tracking | Tested |
-| TRS-020 | AI Treasury | capability | Liquidity shortage prediction | Not started |
-| TRS-021 | AI Treasury | capability | Optimal cash allocation suggestions | Not started |
+| TRS-020 | AI Treasury | capability | Liquidity shortage prediction | Tested |
+| TRS-021 | AI Treasury | capability | Optimal cash allocation suggestions | Tested |
 | TRS-022 | AI Treasury | capability | FX exposure alerts | Not started |
-| TRS-023 | AI Treasury | capability | Payment timing optimization | Not started |
+| TRS-023 | AI Treasury | capability | Payment timing optimization | Tested |
 | TRS-024 | AI Treasury | capability | Debt refinancing scenario analysis | Tested |
-| TRS-025 | AI Treasury | capability | Cash reserve recommendations | Not started |
-| TRS-026 | AI Treasury | capability | Working capital improvement plans | Not started |
-| TRS-027 | AI Treasury | capability | Treasury risk monitoring | Not started |
-| TRS-028 | AI Treasury | rule | Do not execute investments, borrowing or fund transfers without explicit authorization and applicable regulatory safeguards | Not started |
+| TRS-025 | AI Treasury | capability | Cash reserve recommendations | Tested |
+| TRS-026 | AI Treasury | capability | Working capital improvement plans | Tested |
+| TRS-027 | AI Treasury | capability | Treasury risk monitoring | Tested |
+| TRS-028 | AI Treasury | rule | Do not execute investments, borrowing or fund transfers without explicit authorization and applicable regulatory safeguards | Tested |
 
 ## Financial planning and analysis
 
@@ -453,7 +453,7 @@ Part 14 · M4 · priority P2 · depends on: GL, RPT
 |---|---|---|---|---|
 | FPA-001 |  | rule | Create a comprehensive FP&A platform | Tested |
 | FPA-002 |  | capability | Annual budgets | Tested |
-| FPA-003 |  | capability | Quarterly budgets | Not started |
+| FPA-003 |  | capability | Quarterly budgets | Tested |
 | FPA-004 |  | capability | Monthly budgets | Tested |
 | FPA-005 |  | capability | Rolling forecasts | Tested |
 | FPA-006 |  | capability | Revenue forecasting | Tested |

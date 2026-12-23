@@ -1,5 +1,6 @@
 'use client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { D } from '@talk2tax/accounting-engine';
 import { Alert, Badge, Button, Card, CardHeader, Dialog, Field, Input, Select, Stat, Table, Td, Th } from '@talk2tax/ui';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
@@ -83,7 +84,7 @@ export default function PayRunPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Stat label="Gross pay" value={<Money value={t.gross} currency="INR" />} sub={`${r.payslips.length} employee${r.payslips.length === 1 ? '' : 's'}`} />
           <Stat label="Deductions" value={<Money value={t.deductions} currency="INR" />} sub="PF, ESI, professional tax and TDS" />
-          <Stat label="Net pay" value={<Money value={t.net} currency="INR" />} tone="positive" sub={Number(r.loanRecoveries ?? 0) > 0 ? `${money(r.loanRecoveries!, 'INR')} of it recovers loans and advances` : 'Paid to employees'} />
+          <Stat label="Net pay" value={<Money value={t.net} currency="INR" />} tone="positive" sub={!new D(r.loanRecoveries ?? 0).isZero() ? `${money(r.loanRecoveries!, 'INR')} of it recovers loans and advances` : 'Paid to employees'} />
           <Stat label="Cost to employer" value={<Money value={t.employerCost} currency="INR" />} sub="Gross plus employer PF and ESI" />
         </div>
 

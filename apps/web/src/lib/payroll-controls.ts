@@ -177,3 +177,99 @@ export interface EmployeeLoans {
   active: number;
   employees: { id: string; code: string; name: string }[];
 }
+
+/** Employee benefits accounting (PAY-015). */
+export type BenefitKind = "GRATUITY" | "INSURANCE" | "MONTHLY";
+export interface EmployeeBenefits {
+  period: string;
+  plans: {
+    id: string;
+    reference: string;
+    name: string;
+    kind: BenefitKind;
+    kindLabel: string;
+    amount: string | null;
+    startMonth: string | null;
+    coverMonths: number | null;
+    ceiling: string | null;
+    employees: string[] | null;
+    paidOn: string | null;
+    paymentJournalEntryId: string | null;
+    status: "ACTIVE" | "ENDED";
+    endMonth: string | null;
+    thisMonth: string | null;
+  }[];
+  preview: { total: string; byKind: Record<BenefitKind, string>; lines: { planId: string; kind: BenefitKind; employee: string | null; amount: string }[] } | null;
+  posting: { id: string; total: string; journalEntryId: string } | null;
+  gratuity: { employeeId: string; employee: string; joined: string; wages: string; provision: string; providedSoFar: string; payableIfLeft: string; eligible: boolean; years: number }[];
+  postings: { id: string; period: string; status: "POSTED" | "VOID"; total: string; journalEntryId: string; voidJournalEntryId: string | null }[];
+}
+
+/** Workforce planning (PAY-028, PAY-030, PAY-034). */
+export type WorkforceChange =
+  | { kind: "HIRE"; label: string; departmentId: string | null; monthlyGross: string; month: string; count: number }
+  | { kind: "LEAVER"; employeeId: string; month: string }
+  | { kind: "INCREMENT"; percent: string; month: string; departmentId?: string | null };
+export interface WorkforceForecastView {
+  from: string;
+  months: number;
+  averageEmployerRate: string;
+  employees: { id: string; name: string; department: string | null; monthlyGross: string; employerRate: string }[];
+  departments: { id: string; name: string }[];
+  forecast: {
+    months: { period: string; headcount: number; gross: string; employerCost: string; total: string; byDepartment: { departmentId: string | null; department: string; total: string }[] }[];
+    gross: string;
+    employerCost: string;
+    total: string;
+  };
+}
+export interface WorkforceSuggestions {
+  basedOn: string[];
+  monthlySaving: string;
+  suggestions: { code: string; severity: "HIGH" | "MEDIUM" | "LOW"; title: string; detail: string; employeeId: string | null; departmentId: string | null; monthlySaving: string | null }[];
+}
+export interface WorkforceScenarioRun {
+  id: string | null;
+  name: string;
+  from: string;
+  to: string;
+  months: number;
+  budget: string | null;
+  changes: (WorkforceChange & { describe: string })[];
+  comparison: {
+    months: { period: string; baseline: string; scenario: string; difference: string; budget: string | null; overBudget: string | null }[];
+    baseline: string;
+    scenario: string;
+    difference: string;
+    budget: string | null;
+    budgetVariance: string | null;
+    fitsBudget: boolean | null;
+    headcountChange: number;
+  };
+  byDepartment: { departmentId: string | null; department: string; total: string }[];
+}
+
+/** Payroll calendars (PAY-004). */
+export type PayDayRule = { kind: "LAST_WORKING_DAY" } | { kind: "DAY_OF_MONTH" | "DAY_OF_NEXT_MONTH"; day: number };
+export interface PayCalendarSettings {
+  payDay: PayDayRule;
+  inputsCutoffDays: number;
+  approvalDays: number;
+  weekend: number[];
+}
+export interface PayCalendar {
+  settings: PayCalendarSettings;
+  today: string;
+  months: {
+    period: string;
+    inputsCutoff: string;
+    approveBy: string;
+    payDate: string;
+    latestLawful: string;
+    late: boolean;
+    run: { id: string; number: string; status: "DRAFT" | "POSTED"; payDate: string; approved: boolean } | null;
+    salariesPaidOn: string | null;
+    next: "CREATE_RUN" | "CREATE_RUN_LATE" | "POST" | "POST_LATE" | "PAY" | "PAY_LATE" | "DONE";
+    statutory: { liability: "PF" | "ESI" | "TDS" | "PT"; dueDate: string; paidOn: string | null }[];
+  }[];
+}

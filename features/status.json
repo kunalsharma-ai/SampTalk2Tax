@@ -1763,11 +1763,16 @@
       "notes": "Year's tax for companies, firms and LLPs from book profit (annualised) or an estimate plus adjustments, with surcharge, marginal relief and cess; TDS credits and payments from chosen accounts; four instalments with what was due and paid. Not individuals, presumptive income, MAT or interest on short instalments. Rates not yet reviewed by a tax professional."
     },
     "PAY-004": {
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
-        "apps/api/test/compliance.e2e.test.ts"
+        "packages/accounting-engine/src/payroll-calendar.ts",
+        "packages/accounting-engine/test/payroll-calendar.test.ts",
+        "apps/api/src/payroll/payroll-calendar.service.ts",
+        "apps/api/test/payroll-calendar.e2e.test.ts",
+        "apps/web/e2e/payroll-calendar-flow.test.mjs",
+        "docs/PAYROLL_CALENDAR.md"
       ],
-      "notes": "Payroll statutory due dates (PF, ESI, PT, TDS on salary, Form 138) are on the compliance calendar. No pay calendars or pay frequencies other than monthly."
+      "notes": "Monthly pay calendar: pay day rule with weekend shift, inputs cut-off, approve-by, statutory due dates and each month's run status; flags pay days after the 7th (Code on Wages s.17). Monthly frequency only; holidays not known."
     },
     "TAX-015": {
       "status": "Tested",
@@ -7167,16 +7172,23 @@
       "notes": "Same as ENT-008 and ENT-009: intercompany charges and settlements posted in both companies together, reversed together and eliminated on consolidation."
     },
     "TRS-012": {
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/deposits.ts",
         "apps/api/src/deposits/deposits.service.ts",
         "apps/api/test/deposits.e2e.test.ts",
         "apps/web/src/app/orgs/[orgId]/deposits",
         "apps/web/e2e/deposits-flow.test.mjs",
-        "docs/LOANS_AND_TREASURY.md"
+        "docs/LOANS_AND_TREASURY.md",
+        "packages/accounting-engine/src/investments.ts",
+        "packages/accounting-engine/test/investments.test.ts",
+        "apps/api/src/investments/investments.service.ts",
+        "apps/api/test/investments.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/investments/page.tsx",
+        "apps/web/e2e/investments-flow.test.mjs",
+        "docs/INVESTMENTS.md"
       ],
-      "notes": "Fixed deposits: placing, interest to date and at maturity, accruals, closing at maturity or early with tax deducted, and reversal. Not built: mutual funds, bonds and shares, market values and gains."
+      "notes": "Fixed deposits: placing, interest to date and at maturity, accruals, closing at maturity or early with tax deducted, and reversal. Investments: mutual funds, shares, bonds, treasury bills and commercial paper at weighted-average cost, purchases, sales with the gain and income posted to the books, recorded prices showing the gain not yet realised, flags, and a portfolio with deposits by kind, issuer and maturity. Not built: price feeds, corporate actions, bond premium amortisation."
     },
     "DS-003": {
       "status": "Tested",
@@ -14618,6 +14630,255 @@
         "docs/TREASURY_DEBT.md"
       ],
       "notes": "Refinancing an active loan: remaining interest against a new schedule after prepayment charge and fees, net saving, installment change, break-even month and a refinance or keep recommendation."
+    },
+    "PAY-015": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/employee-benefits.ts",
+        "packages/accounting-engine/test/employee-benefits.test.ts",
+        "apps/api/src/payroll/employee-benefits.service.ts",
+        "apps/api/test/employee-benefits.e2e.test.ts",
+        "apps/web/e2e/employee-benefits-flow.test.mjs",
+        "docs/EMPLOYEE_BENEFITS.md"
+      ],
+      "notes": "Gratuity provision (statutory estimate, not actuarial), insurance premiums spread over cover, monthly benefits; one journal per month. Needs accountant review for AS 15 / Ind AS 19."
+    },
+    "PAY-028": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workforce-planning.ts",
+        "packages/accounting-engine/test/workforce-planning.test.ts",
+        "apps/api/src/payroll/workforce-planning.service.ts",
+        "apps/api/test/workforce-planning.e2e.test.ts",
+        "apps/web/e2e/workforce-planning-flow.test.mjs",
+        "docs/WORKFORCE_PLANNING.md"
+      ],
+      "notes": "Salary cost forecast by month and department from salary structures, with employer contributions from posted payslips."
+    },
+    "PAY-030": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workforce-planning.ts",
+        "packages/accounting-engine/test/workforce-planning.test.ts",
+        "apps/api/src/payroll/workforce-planning.service.ts",
+        "apps/api/test/workforce-planning.e2e.test.ts",
+        "apps/web/e2e/workforce-planning-flow.test.mjs",
+        "docs/WORKFORCE_PLANNING.md"
+      ],
+      "notes": "Rule-based suggestions on the last six posted pay runs: routine overtime (premium saving), cost per head, pay outliers, cost rising faster than headcount."
+    },
+    "PAY-034": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workforce-planning.ts",
+        "packages/accounting-engine/test/workforce-planning.test.ts",
+        "apps/api/src/payroll/workforce-planning.service.ts",
+        "apps/api/test/workforce-planning.e2e.test.ts",
+        "apps/web/e2e/workforce-planning-flow.test.mjs",
+        "docs/WORKFORCE_PLANNING.md"
+      ],
+      "notes": "Saved scenarios of hires, leavers and increments compared with the plan and a budget month by month."
+    },
+    "FPA-003": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/budgets.ts",
+        "packages/accounting-engine/test/budgets.test.ts",
+        "apps/api/test/budgets.e2e.test.ts",
+        "apps/web/e2e/budgets-flow.test.mjs",
+        "docs/BUDGETS.md"
+      ],
+      "notes": "Budget lines can be entered by fiscal quarter (dialog and API quarters[]), each spread over its three months to the paisa; variance by quarter already existed."
+    },
+    "TRS-017": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/bank-relationships.ts",
+        "packages/accounting-engine/test/bank-relationships.test.ts",
+        "apps/api/src/treasury-banks/treasury-banks.service.ts",
+        "apps/api/test/treasury-banks.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/banks/page.tsx",
+        "apps/web/e2e/bank-relationships-flow.test.mjs",
+        "docs/BANK_RELATIONSHIPS.md",
+        "apps/api/src/db/collections/bank-relationships.ts"
+      ],
+      "notes": "Banks with relationship manager, linked ledger accounts and loans, facilities (overdraft and cash credit use from overdrawn balances, term loans from loan balances, others entered), renewals, fees and flags; audited. No bank account numbers stored."
+    },
+    "TRS-027": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/bank-relationships.ts",
+        "packages/accounting-engine/test/bank-relationships.test.ts",
+        "apps/api/src/treasury-banks/treasury-banks.service.ts",
+        "apps/api/test/treasury-banks.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/banks/page.tsx",
+        "apps/web/e2e/bank-relationships-flow.test.mjs",
+        "docs/BANK_RELATIONSHIPS.md"
+      ],
+      "notes": "Treasury risk monitoring: cash concentration, facility headroom, renewals, covenants, debt falling due against cash and currency position, each rated low/medium/high with the worst overall. Thresholds need professional review."
+    },
+    "TRS-028": {
+      "status": "Tested",
+      "evidence": [
+        "apps/api/src/copilot/copilot.actions.ts",
+        "apps/api/test/treasury-banks.e2e.test.ts",
+        "apps/api/test/ai-payment-guard.e2e.test.ts",
+        "docs/BANK_RELATIONSHIPS.md"
+      ],
+      "notes": "Treasury pages only suggest or record. The assistant can never transfer funds, place or break deposits, take or repay loans, draw on facilities, invest or buy currency: the server refuses to start if such an action kind is added."
+    },
+    "TRS-003": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/treasury-liquidity.ts",
+        "packages/accounting-engine/test/treasury-liquidity.test.ts",
+        "apps/api/src/treasury-liquidity/treasury-liquidity.service.ts",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx",
+        "apps/web/e2e/liquidity-flow.test.mjs",
+        "docs/TREASURY_LIQUIDITY.md"
+      ],
+      "notes": "Bank account visibility on Liquidity: each bank and cash account's book balance (and in its own currency), last statement line, last reconciliation, and checks for no or stale statement, never or long-ago reconciliation, unmatched lines, overdrawn and a feed not delivering, with the share of cash in accounts with a current statement. Not built: live balances straight from the bank."
+    },
+    "TRS-005": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/treasury-liquidity.ts",
+        "packages/accounting-engine/test/treasury-liquidity.test.ts",
+        "apps/api/src/treasury-liquidity/treasury-liquidity.service.ts",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx",
+        "apps/web/e2e/liquidity-flow.test.mjs",
+        "docs/TREASURY_LIQUIDITY.md"
+      ],
+      "notes": "Liquidity status (healthy, watch, shortage) from today's cash against the recommended reserve and the 90-day forecast after loan installments, with months of costs covered and runway, plus working capital ratios."
+    },
+    "TRS-006": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/treasury-liquidity.ts",
+        "packages/accounting-engine/test/treasury-liquidity.test.ts",
+        "apps/api/src/treasury-liquidity/treasury-liquidity.service.ts",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx",
+        "apps/web/e2e/liquidity-flow.test.mjs",
+        "docs/TREASURY_LIQUIDITY.md"
+      ],
+      "notes": "Working capital on Liquidity: working capital, current, quick and cash ratios, days sales outstanding, days payables outstanding, days of stock and the cash conversion cycle, from today's balances and the last three complete months."
+    },
+    "TRS-020": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/treasury-liquidity.ts",
+        "packages/accounting-engine/test/treasury-liquidity.test.ts",
+        "apps/api/src/treasury-liquidity/treasury-liquidity.service.ts",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx",
+        "apps/web/e2e/liquidity-flow.test.mjs",
+        "docs/TREASURY_LIQUIDITY.md"
+      ],
+      "notes": "Shortage prediction: the 90-day cash forecast with loan installments taken off on their due dates, the first day below the reserve and below zero in the expected and cautious case, the shortfall, and the invoices to chase and bills to move that would close it."
+    },
+    "TRS-021": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/treasury-liquidity.ts",
+        "packages/accounting-engine/test/treasury-liquidity.test.ts",
+        "apps/api/src/treasury-liquidity/treasury-liquidity.service.ts",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx",
+        "apps/web/e2e/liquidity-flow.test.mjs",
+        "docs/TREASURY_LIQUIDITY.md"
+      ],
+      "notes": "Cash allocation suggestions: cover overdrafts, place surplus above the reserve and 30 days of net payments in deposit steps, spread cash when one bank holds over 80%, idle accounts, rebuild the reserve. Suggestions only: no money moves."
+    },
+    "TRS-025": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/treasury-liquidity.ts",
+        "packages/accounting-engine/test/treasury-liquidity.test.ts",
+        "apps/api/src/treasury-liquidity/treasury-liquidity.service.ts",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx",
+        "apps/web/e2e/liquidity-flow.test.mjs",
+        "docs/TREASURY_LIQUIDITY.md"
+      ],
+      "notes": "Recommended cash reserve: chosen months (default 3) of cash costs plus loan installments due in 90 days; months set under Liquidity settings (audited)."
+    },
+    "TRS-026": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/treasury-liquidity.ts",
+        "packages/accounting-engine/test/treasury-liquidity.test.ts",
+        "apps/api/src/treasury-liquidity/treasury-liquidity.service.ts",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx",
+        "apps/web/e2e/liquidity-flow.test.mjs",
+        "docs/TREASURY_LIQUIDITY.md"
+      ],
+      "notes": "Working capital improvement plan: cash released by reaching target DSO, DPO and stock days and by chasing invoices over 60 days late, with steps; targets set under Liquidity settings."
+    },
+    "TRS-004": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/cashflow.ts",
+        "apps/api/src/cash-flow/cash-flow.service.ts",
+        "apps/api/test/cash-flow.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/planning/cash-flow/page.tsx",
+        "apps/web/e2e/cash-flow-flow.test.mjs",
+        "docs/CASH_FLOW_FORECAST.md"
+      ],
+      "notes": "Covered by the daily cash-flow forecast (open invoices and bills with each contact's payment habits, planned items, three cases, minimum balance, saved forecasts and backtests); Liquidity adds loan installments to it for the shortage prediction."
+    },
+    "TRS-015": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payment-schedule.ts",
+        "apps/api/src/payment-batches/payment-schedule.service.ts",
+        "apps/api/test/payment-schedule.e2e.test.ts",
+        "apps/web/e2e/payment-schedule-flow.test.mjs",
+        "docs/PAYMENT_SCHEDULE.md"
+      ],
+      "notes": "Covered by the payment schedule (AP-007): bills planned onto payment dates against a cash limit, turned into payment batches."
+    },
+    "TRS-023": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payment-priorities.ts",
+        "apps/api/test/payment-priorities.e2e.test.ts",
+        "packages/accounting-engine/src/predictive-payments.ts",
+        "apps/api/test/predictive-payments.e2e.test.ts",
+        "docs/PAYMENT_PRIORITIES.md",
+        "docs/PREDICTIVE_PAYMENTS.md"
+      ],
+      "notes": "Covered by payment priorities with early-payment discounts (AP-029/030) and predicted payment dates (AP-034)."
+    },
+    "TRS-007": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/group-treasury.ts",
+        "packages/accounting-engine/test/group-treasury.test.ts",
+        "apps/api/src/group-treasury/group-treasury.service.ts",
+        "apps/api/test/group-treasury.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/consolidation/[groupId]/treasury/page.tsx",
+        "apps/web/e2e/group-treasury-flow.test.mjs",
+        "docs/GROUP_TREASURY.md"
+      ],
+      "notes": "Group treasury: each group company's bank and cash against the balance it keeps, group cash in the group currency, same-currency sweeps from surplus to shortfall, and the interest a year they would save. Suggestions only; never moves money."
+    },
+    "TRS-008": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/group-treasury.ts",
+        "packages/accounting-engine/test/group-treasury.test.ts",
+        "apps/api/src/group-treasury/group-treasury.service.ts",
+        "apps/api/test/group-treasury.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/consolidation/[groupId]/treasury/page.tsx",
+        "apps/web/e2e/group-treasury-flow.test.mjs",
+        "docs/GROUP_TREASURY.md",
+        "apps/api/src/consolidation/consolidation.service.ts"
+      ],
+      "notes": "Intercompany loans between group companies: advances, interest worked out to the day and repayments posted in both companies at once, eliminated exactly in the consolidation, latest event reversible, overdue and interest flags. Same currency only."
     },
     "RISK-002": {
       "status": "Tested",
