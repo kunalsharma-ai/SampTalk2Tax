@@ -237,6 +237,8 @@ import { MissingReceiptsController } from './missing-receipts/missing-receipts.c
 import { MissingReceiptsService } from './missing-receipts/missing-receipts.service';
 import { TransactionHistoryController } from './transaction-history/transaction-history.controller';
 import { TransactionHistoryService } from './transaction-history/transaction-history.service';
+import { RiskChecksController } from './risk-checks/risk-checks.controller';
+import { RiskChecksService } from './risk-checks/risk-checks.service';
 import { PaymentFraudService } from './payment-fraud/payment-fraud.service';
 import { PaymentPredictionsService } from './payment-predictions/payment-predictions.service';
 import { LedgerReplayService } from './ledger-replay/ledger-replay.service';
@@ -530,6 +532,7 @@ export class AppModule {
         PaymentPredictionsController,
         CollectionPrioritiesController,
         PaymentFraudController,
+        RiskChecksController,
         PaymentPrioritiesController,
         PredictivePaymentsController,
         PaymentPlansController,
@@ -795,6 +798,7 @@ export class AppModule {
         PaymentPredictionsService,
         CollectionPrioritiesService,
         PaymentFraudService,
+        RiskChecksService,
         PaymentPrioritiesService,
         PredictivePaymentsService,
         PaymentPlansService,

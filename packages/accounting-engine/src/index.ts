@@ -213,3 +213,4 @@ export * from './workforce-planning';
 export * from './payroll-calendar';
 export * from './group-treasury';
 export * from './investments';
+export * from './risk-centre';
