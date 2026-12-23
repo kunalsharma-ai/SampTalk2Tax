@@ -520,6 +520,21 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Enter the statement date and balance, tick the entries that have cleared, and finish when the difference is zero.',
     where: 'Opened from a bank account. Finished reconciliations are kept in its history.',
   },
+  'treasury/liquidity': {
+    what: 'Liquidity: cash against the reserve the business should keep, when the cash forecast (after loan installments) falls below it or below zero, the invoices to chase and bills to move that would close the gap, how current each bank balance is, where surplus or idle cash could go, and the cash a working capital plan would release.',
+    how: 'Set the reserve months and the working capital targets under Liquidity settings. Act on a suggestion through the usual screens: Talk2Tax never moves money, places deposits or borrows by itself.',
+    where: 'Banking. It reads posted journals, the cash forecast, loans, bank statements, reconciliations and feeds.',
+  },
+  'treasury/debt': {
+    what: 'Debt and covenants: the limits lenders set (debt service coverage, debt to EBITDA, debt to equity, interest cover, current ratio, minimum net worth or cash) tested against the books with headroom, a record of each test for the lender, financing options compared on interest, fees and effective rate and on what they do to the covenants, and whether refinancing a loan pays after its charges.',
+    how: 'Add each covenant from the facility letter and record a test at each test date. The facility letter\'s own definition wins where it differs. Nothing here borrows or repays: use Loans for that.',
+    where: 'Banking. It reads posted journals (12 months of profit, balances today) and loans.',
+  },
+  'treasury/banks': {
+    what: 'Bank relationships: each bank with its relationship manager, the accounts and loans held there, its facilities (overdraft, cash credit, term loan, letters of credit, guarantees, cards) with how much is used and available, renewal dates and yearly fees; and treasury risk: cash concentration, facility headroom, renewals, covenants, debt falling due and currency position, each rated low, medium or high.',
+    how: 'Add each bank and link its ledger accounts and loans: overdraft and cash-credit use then follows the overdrawn balance, and term-loan use the loan balance. Renew facilities before the date. Monitoring only: nothing here draws on a facility or moves money.',
+    where: 'Banking. It reads bank account balances, loans, covenants and foreign-currency balances.',
+  },
   treasury: {
     what: 'Cash across all bank accounts, money coming in and going out soon, and loan repayments due.',
     how: 'Check today\'s cash, the next 30 days of receipts and payments, and any account running low.',
@@ -735,6 +750,46 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     what: 'Leave types with a yearly allowance, leave taken by each employee, and the balance left in the April to March year.',
     how: 'Add leave types (paid with days a year, or unpaid), then record leave one month at a time. Unpaid leave becomes loss-of-pay days on that month\'s payslip; a draft run is updated at once.',
     where: 'Payroll. Leave in a month whose pay run is posted cannot change.',
+  },
+  'payroll/calendar': {
+    what: 'Each month\'s pay day, when pay inputs are due and the pay run must be approved, the TDS, PF, ESI and professional tax due dates, and where the month stands.',
+    how: 'Set when salaries are paid and how many working days before pay day inputs are due and the run is approved. Weekends move to the working day before. A pay day after the 7th of the next month is flagged.',
+    where: 'Payroll. Changing the rules needs org.manage. Holidays are not known; the Code on Wages rule needs checking with a payroll adviser for your establishment.',
+  },
+  'payroll/workforce': {
+    what: 'Salary cost month by month from today\'s salary structures, suggestions from posted payroll on where cost could come down, and what-if scenarios of hires, leavers and increments against a budget.',
+    how: 'Pick the first month and how many months. Read the suggestions (routine overtime, departments far above the others per head, pay far above the department middle, cost rising faster than headcount). Build a scenario from changes, simulate it against the plan and the budget, and save it to come back to.',
+    where: 'Payroll. Reading needs payroll.read; saving scenarios needs payroll.manage. Employer contributions use each employee\'s latest posted payslip, or the average for new hires. Nothing here changes payroll.',
+  },
+  'payroll/benefits': {
+    what: 'Employer benefits accrued month by month: the gratuity provision for service so far, insurance premiums spread over their cover, and fixed monthly benefits per employee.',
+    how: 'Add each benefit once. Pick a month to see what it would accrue and post it in one journal (Dr employee benefits; Cr gratuity provision, prepaid benefits or benefits payable). Months are posted in order; only the latest can be voided. Gratuity accrues the change in each employee\'s provision, so leavers release theirs.',
+    where: 'Payroll. Needs payroll.manage and journals.post to post. The gratuity figure is the statutory estimate, not an actuarial valuation; larger employers need one under AS 15 / Ind AS 19. Needs review by an accountant.',
+  },
+  'payroll/loans': {
+    what: 'Salary advances and loans to employees: what was paid, what each pay run recovers, what is still owed, and direct repayments.',
+    how: 'Pay one out from a bank or cash account with a monthly recovery and a first month. Each pay run takes the recovery out of net pay, oldest first and never more than the net pay; the net salaries to pay and the bank file are reduced by it. Record a direct repayment, or void one paid by mistake before anything is recovered.',
+    where: 'Payroll. Needs payroll.manage and journals.post to pay out or record repayments. Interest-free or cheap loans can be a taxable perquisite; that is not worked out here and needs a tax adviser.',
+  },
+  'payroll/inputs': {
+    what: 'Variable pay for a month (commission, overtime, incentives, arrears), attendance imported from your attendance system, the overtime expected next month and the overtime rules.',
+    how: 'Pick the month, add lines or import an attendance CSV (employee code, days present, unpaid absence, overtime hours). Each line becomes a one-off earning on the payslip and unpaid absence counts as loss of pay; a draft pay run is worked out again at once. Overtime without a rate uses the overtime rules.',
+    where: 'Payroll. Needs payroll.manage to change; a month with a posted pay run is closed. Whether variable pay counts as PF and ESI wages, and the overtime rules, need checking with a payroll adviser.',
+  },
+  'payroll/allocation': {
+    what: 'How each employee\'s pay is split across departments and projects, for example 60% Sales and 40% Operations on the warehouse project.',
+    how: 'Choose Change on an employee, add splits that add up to 100% and save. Posted pay runs split the salary and employer-contribution debits the same way; runs already posted keep the split they were posted with.',
+    where: 'Payroll. Needs payroll.manage to change. Departments and projects come from Settings, Dimensions.',
+  },
+  'payroll/analysis': {
+    what: 'Payroll cost by department or project, month by month, from posted pay runs, with each one\'s share of the total and the average number of people (split employees count by their share).',
+    how: 'Pick the months and group by department or project. Employees without an allocation show as No department or No project.',
+    where: 'Payroll. Needs payroll.read. Uses the allocation each pay run was posted with.',
+  },
+  'payroll/compliance': {
+    what: 'PF, ESI and TDS from posted pay runs not yet paid, with their usual due dates, employee records missing a PAN, UAN, ESI number or salary account, and the rule on approving pay runs.',
+    how: 'Pay what is overdue from the pay run page (Record payment). Fix records on the employee page. Turn on approval to make every pay run need approving, by someone who did not prepare it, before it can be posted.',
+    where: 'Payroll. Due dates follow the common rules (PF and ESI by the 15th, TDS by the 7th, March TDS by 30 April) and need checking with a payroll adviser. Changing the approval rule needs org.manage.',
   },
   'payroll/bonus': {
     what: 'The statutory bonus each employee is owed for an April to March year under the Code on Wages, from posted payslips, with what has been paid and what is still to pay.',
@@ -1260,6 +1315,16 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Choose the measure, the months ahead and the two changes with their ranges and points (3 to 11 each), then draw it. Drag the surface or use the arrow keys to turn it, play the months, and choose any value in the table to mark it on the surface.',
     where: 'Planning, from the digital twin. Needs reports.read. Every point re-runs the twin from your actual months; nothing is saved or posted, and all of it is hypothetical.',
   },
+  'planning/models': {
+    what: 'Three-statement financial models: monthly profit and loss, balance sheet and cash flow projected from your own assumptions, starting from your books.',
+    how: 'Start a model from your books (opening balances at the end of last month and a three-month run rate as first guesses), change the assumptions and save. Unit economics works out contribution, customer payback and lifetime value from a few figures.',
+    where: 'Planning. Reading needs reports.read; creating and changing models needs budgets.manage. Nothing is posted; every figure is a projection.',
+  },
+  'planning/models/[id]': {
+    what: 'One financial model: projected statements by month, quarter or year that always balance, its assumptions, every saved version and how sensitive the result is to each driver.',
+    how: 'Change the assumptions and save a new version (older versions are never changed), compare two versions, roll the model forward to start from this month, and read which drivers move profit and cash most.',
+    where: 'Planning. Versions are kept for the record. Projections are hypothetical and are not reviewed by an accountant.',
+  },
   'planning/calculators': {
     what: 'Financial calculators: loan instalments (EMI) with the full repayment schedule, tax added to or taken out of a price, margin and markup (or the price for a margin you want), and break-even units and sales.',
     how: 'Type the figures; the answers update as you type. Amounts are exact decimals in your currency, rounded the way an invoice or a bank rounds them; the loan\'s last instalment takes the rounding so it ends at zero. To put a loan in the books, use Banking → Loans.',
@@ -1345,6 +1410,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     what: 'The books exactly as they were recorded at a past moment, beside the books now for the same dates, with every entry posted since that explains the difference.',
     how: 'Pick the moment (your local time) and the last date to include, then replay. Posted entries are never changed, so the replay shows what anyone could have seen then; back-dated entries, reversals and corrections posted later show as the difference.',
     where: 'Governance. Needs the audit trail permission. Each replay is kept in the audit trail; nothing here changes the books.',
+  },
+  'risk-checks': {
+    what: 'Patterns worth a second look over the last 12 months: bill and payment amounts against the first-digit law (Benford), round amounts, approvals given by the person who asked, within a minute, out of hours or always by the same approver, bills just under the level that needs approval, how much spending goes to a few suppliers, and payroll paid before joining, after leaving, well above the months before, or to two records with the same name.',
+    how: 'Open each record and check it. Most patterns have an ordinary explanation; the first-digit test needs at least 100 amounts to mean anything. Payroll anomalies are shown only to people who can read payroll.',
+    where: 'Governance. Needs the audit trail permission. Payment fraud signs, unusual expenses and bank activity, separation of duties and sign-in alerts have their own pages. Nothing here changes the books. The thresholds are starting points, not professional audit standards.',
   },
   'segregation-of-duties': {
     what: 'Places where one person did two jobs that should be split: a journal written and posted by the same person, a bill entered and posted by them, a payment batch they prepared and approved, a vendor paid by whoever changed the vendor\'s bank details, or a bank reconciled by whoever recorded its payments. It also shows which members\' roles let them do conflicting jobs together.',
@@ -1515,6 +1585,21 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
   'admin/announcements': { what: 'Announcements shown to users.', how: 'Write one, choose who sees it and for how long.', where: 'Platform administration.' },
   'admin/errors': { what: 'Errors the platform caught, grouped.', how: 'Open a group to see occurrences and mark it resolved.', where: 'Platform administration.' },
   'admin/system': { what: 'System health: API, database and background runners.', how: 'Check each part is up and runners are on time.', where: 'Platform administration.' },
+  'consolidation/[id]/treasury': {
+    what: 'Group treasury: bank and cash in each company of a consolidation group against the balance it keeps, the group total, the transfers from surplus to shortfall in the same currency that would save interest, and loans between group companies with their advances, interest and repayments.',
+    how: 'Set the balance each company keeps and the rates in Pool settings. Record a loan, then post each advance, interest charge and repayment: each is posted in both companies at once and eliminated in the consolidation. Only the latest event can be reversed.',
+    where: 'Opened from a consolidation group. Posting needs the right to post journals in both companies; the pool needs report access in every company. Talk2Tax never moves money.',
+  },
+  investments: {
+    what: 'Investments: mutual funds, listed shares, bonds, treasury bills and other investments kept at cost, with units held, weighted-average cost, income received, gains on sale and their value at the prices you record. The portfolio counts fixed deposits too, by kind, by issuer and by when they fall due.',
+    how: 'Add an investment with the accounts it posts to, then record each purchase, sale and dividend or interest; each is posted to the books. Record market prices to see the gain not yet realised. Talk2Tax never buys or sells.',
+    where: 'Banking. Reading needs journal access; recording needs the right to manage loans and deposits.',
+  },
+  'investments/[id]': {
+    what: 'One investment: units held, cost, value at the latest price, gains on sale and income, with every trade and price.',
+    how: 'Record purchases, sales, income and prices in date order. Only the latest trade can be reversed, which also reverses its journal; a price can be withdrawn.',
+    where: 'Opened from Investments.',
+  },
   'treasury/currency-risk': {
     what: 'Currency risk: the net position held or owed in each foreign currency, valued at the latest exchange rate, how each rate moved over 30 and 90 days, what a 5% or 10% move would change in the books, and warnings when a position is over its limit, a rate moved sharply, revaluing would lose money, or a rate is missing or old.',
     how: 'Set the limits in Currency warnings and press Check. Turn on the Foreign-currency exposure alert to be told when a warning appears. Talk2Tax never buys, sells or hedges currency; do that with your bank.',

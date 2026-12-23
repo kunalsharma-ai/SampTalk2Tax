@@ -21,6 +21,7 @@ A budget holds twelve monthly amounts for each revenue and expense account in a 
    * Only postable, active revenue and expense accounts can be budgeted.
    * Amounts have at most 2 decimals; blank cells in a row count as zero.
    * **Spread** splits an annual amount over the twelve months to the paisa: each month gets the amount rounded down, and the remaining paise go one each to the earliest months. So ₹100 becomes four months of ₹8.34 and eight of ₹8.33.
+   * **By quarter** (FPA-003): the same dialog takes one amount for each fiscal quarter and spreads each over its three months the same way. The API takes `quarters: [q1, q2, q3, q4]` instead of `amounts` on a line (`spreadQuarters` in the engine); variance can already be read by quarter.
    * Saving replaces the accounts that changed; an account can be taken out of the budget.
 4. **Approval.**
    * A draft can be renamed, changed, deleted or submitted. A version that another version was copied from is kept.
@@ -63,7 +64,7 @@ The person who submitted a version cannot approve it or send it back. The API re
 ## Not supported yet (do not rely on these)
 
 * **Budget shapes.** No budgets by department, project, location or other dimension, because Talk2Tax has no dimensions yet. No balance sheet or cash budgets, and no capital expenditure plan.
-* **Entry.** Budgets are entered by month only: no entry by quarter, no driver-based lines (headcount × salary, price × volume), no seasonal spread from last year's pattern, and no import or export from a spreadsheet.
+* **Entry.** Budgets are entered by month, or by quarter spread evenly; no driver-based lines (headcount × salary, price × volume), no seasonal spread from last year's pattern, and no import or export from a spreadsheet.
 * **Approval.** One approval step. No approval chains, comments per line or notifications.
 * **Forecasts.** No rolling forecasts and no forecast accuracy; budget versions are not forecasts. For cash, see [`CASH_FLOW_FORECAST.md`](CASH_FLOW_FORECAST.md).
 * **Reports.** No drill-down from a variance to the journals behind it, no export, and no budget figures on the dashboard yet.

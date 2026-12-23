@@ -1,10 +1,12 @@
 'use client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { D } from '@talk2tax/accounting-engine';
 import { Alert, Badge, Button, Card, CardHeader, Dialog, Field, Input, Select, Stat, Table, Td, Th } from '@talk2tax/ui';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Money } from '@/components/money';
+import { RunControlsCard } from '@/components/payroll/run-controls';
 import { PageHeader } from '@/components/shell';
 import { api, ApiError } from '@/lib/api';
 import { date, money, today } from '@/lib/format';
@@ -30,6 +32,7 @@ export default function PayRunPage() {
   const refresh = async (r?: PayRun) => {
     if (r) qc.setQueryData(key, r);
     await qc.invalidateQueries({ queryKey: ['pay-runs', orgId] });
+    await qc.invalidateQueries({ queryKey: ['pay-run-controls', orgId, runId] });
   };
   const recalc = useMutation({ mutationFn: () => api<PayRun>(`/v1/orgs/${orgId}/payroll/runs/${runId}/recalculate`, { method: 'POST', body: {} }), onSuccess: refresh });
   const post = useMutation({ mutationFn: () => api<PayRun>(`/v1/orgs/${orgId}/payroll/runs/${runId}/post`, { method: 'POST' }), onSuccess: refresh });
@@ -81,9 +84,11 @@ export default function PayRunPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Stat label="Gross pay" value={<Money value={t.gross} currency="INR" />} sub={`${r.payslips.length} employee${r.payslips.length === 1 ? '' : 's'}`} />
           <Stat label="Deductions" value={<Money value={t.deductions} currency="INR" />} sub="PF, ESI, professional tax and TDS" />
-          <Stat label="Net pay" value={<Money value={t.net} currency="INR" />} tone="positive" sub="Paid to employees" />
+          <Stat label="Net pay" value={<Money value={t.net} currency="INR" />} tone="positive" sub={!new D(r.loanRecoveries ?? 0).isZero() ? `${money(r.loanRecoveries!, 'INR')} of it recovers loans and advances` : 'Paid to employees'} />
           <Stat label="Cost to employer" value={<Money value={t.employerCost} currency="INR" />} sub="Gross plus employer PF and ESI" />
         </div>
+
+        {r.status !== 'VOID' ? <RunControlsCard orgId={orgId} runId={r.id} canApprove={draft && can(org.role, 'approvals.decide')} /> : null}
 
         <Card>
           <CardHeader title="Payslips" description="Pro-rated for days employed and loss of pay. Open one for the full payslip." />
@@ -149,7 +154,7 @@ export default function PayRunPage() {
         <p className="text-sm text-fg-muted"><Link className="text-accent hover:underline" href={`/orgs/${orgId}/payroll/runs`}>← All pay runs</Link></p>
       </div>
 
-      {adjusting ? <AdjustDialog run={r} slip={adjusting} onClose={(next) => { if (next) qc.setQueryData(key, next); setAdjusting(null); }} /> : null}
+      {adjusting ? <AdjustDialog run={r} slip={adjusting} onClose={(next) => { if (next) void refresh(next); setAdjusting(null); }} /> : null}
       {paying ? <PayDialog run={r} liability={paying} onClose={(next) => { if (next) void refresh(next); setPaying(null); }} /> : null}
       <VoidDialog
         open={voidingRun}
