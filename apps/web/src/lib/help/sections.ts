@@ -1001,4 +1001,6 @@ export const SECTION_HELP: Record<string, Help> = {
   'If rates move': { what: 'How much each position would gain or lose if its rate moved by 5% or 10% either way.', how: 'Use it to judge whether a position is worth reducing or hedging with your bank.' },
   'Rate movements': { what: 'The latest rate of each currency, its change over 30 and 90 days and its 90-day range.', how: 'Record rates often; an old rate makes every figure on the page less reliable.' },
   'Currency warnings': { what: 'Positions over the limit, sharp rate moves, revaluation losses and missing or old rates.', how: 'Change the limits and press Check. The alert of the same name uses its own limits, set on the Alerts page.' },
+  'Leakage checks': { what: 'Every revenue leakage check, with how many open findings it has, and the limits it uses.', how: 'A check marked Not checked needs a permission you do not have; ask an owner to look.' },
+  'Leakage findings': { what: 'Each finding, with how much revenue it affects and an estimate of what can still be recovered.', how: 'Show evidence lists the records and assumptions behind it. Mark it recovered once billed or claimed back, or dismiss it with the reason.' },
 };

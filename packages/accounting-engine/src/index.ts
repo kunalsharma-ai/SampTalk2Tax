@@ -215,3 +215,4 @@ export * from './group-treasury';
 export * from './investments';
 export * from './risk-centre';
 export * from './fx-risk';
+export * from './revenue-intelligence';

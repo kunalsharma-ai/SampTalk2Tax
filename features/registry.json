@@ -28108,9 +28108,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/revenue-intelligence.ts",
+        "packages/accounting-engine/test/revenue-intelligence.test.ts",
+        "apps/api/src/revenue-intelligence",
+        "apps/api/test/revenue-intelligence.e2e.test.ts",
+        "apps/web/e2e/revenue-leakage-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx",
+        "docs/REVENUE_INTELLIGENCE.md"
+      ],
+      "notes": "Revenue intelligence engine (revenue-intelligence.ts) and Sales > Revenue leakage: one report over twelve leakage checks, each finding with records, assumptions, affected and recoverable amounts; reviews (dismiss, recovered, reopen) kept as recorded."
     },
     {
       "id": "LEAK-002",
@@ -28133,9 +28141,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/revenue-intelligence.ts",
+        "packages/accounting-engine/test/revenue-intelligence.test.ts",
+        "apps/api/src/revenue-intelligence",
+        "apps/api/test/revenue-intelligence.e2e.test.ts",
+        "apps/web/e2e/revenue-leakage-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx",
+        "docs/REVENUE_INTELLIGENCE.md"
+      ],
+      "notes": "Unbilled work: unbilled revenue findings (orders, contract periods, drafts, pro formas, regular customers) and project time past the grace days on no invoice."
     },
     {
       "id": "LEAK-003",
@@ -28158,9 +28174,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/revenue-intelligence.ts",
+        "packages/accounting-engine/test/revenue-intelligence.test.ts",
+        "apps/api/src/revenue-intelligence",
+        "apps/api/test/revenue-intelligence.e2e.test.ts",
+        "apps/web/e2e/revenue-leakage-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx",
+        "docs/REVENUE_INTELLIGENCE.md"
+      ],
+      "notes": "Missed billing milestones: order and project milestones reached but not invoiced, overdue project milestones (nothing counted recoverable until confirmed), project drafts not posted."
     },
     {
       "id": "LEAK-004",
@@ -28183,9 +28207,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/revenue-intelligence.ts",
+        "packages/accounting-engine/test/revenue-intelligence.test.ts",
+        "apps/api/src/revenue-intelligence",
+        "apps/api/test/revenue-intelligence.e2e.test.ts",
+        "apps/web/e2e/revenue-leakage-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx",
+        "docs/REVENUE_INTELLIGENCE.md"
+      ],
+      "notes": "Underpriced contracts: contract lines more than 10% below the median price charged to other customers on at least 3 invoices; recoverable over a year of billing at the contract quantity."
     },
     {
       "id": "LEAK-005",
@@ -28208,9 +28240,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/revenue-intelligence.ts",
+        "packages/accounting-engine/test/revenue-intelligence.test.ts",
+        "apps/api/src/revenue-intelligence",
+        "apps/api/test/revenue-intelligence.e2e.test.ts",
+        "apps/web/e2e/revenue-leakage-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx",
+        "docs/REVENUE_INTELLIGENCE.md"
+      ],
+      "notes": "Duplicate discounts: the same discount twice on one invoice, or a discount credit note applied to an invoice that already had one."
     },
     {
       "id": "LEAK-006",
@@ -28233,9 +28273,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/revenue-intelligence.ts",
+        "packages/accounting-engine/test/revenue-intelligence.test.ts",
+        "apps/api/src/revenue-intelligence",
+        "apps/api/test/revenue-intelligence.e2e.test.ts",
+        "apps/web/e2e/revenue-leakage-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx",
+        "docs/REVENUE_INTELLIGENCE.md"
+      ],
+      "notes": "Uncollected charges: part-paid invoices with the balance open 60 days after the last payment; tax withheld at source excluded."
     },
     {
       "id": "LEAK-007",
@@ -28258,9 +28306,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/revenue-intelligence.ts",
+        "packages/accounting-engine/test/revenue-intelligence.test.ts",
+        "apps/api/src/revenue-intelligence",
+        "apps/api/test/revenue-intelligence.e2e.test.ts",
+        "apps/web/e2e/revenue-leakage-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx",
+        "docs/REVENUE_INTELLIGENCE.md"
+      ],
+      "notes": "Expired pricing agreements: invoices still at an ended contract's prices that are more than 10% below market."
     },
     {
       "id": "LEAK-008",
@@ -28283,9 +28339,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/revenue-intelligence.ts",
+        "packages/accounting-engine/test/revenue-intelligence.test.ts",
+        "apps/api/src/revenue-intelligence",
+        "apps/api/test/revenue-intelligence.e2e.test.ts",
+        "apps/web/e2e/revenue-leakage-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx",
+        "docs/REVENUE_INTELLIGENCE.md"
+      ],
+      "notes": "Incorrect invoice rates: an item billed more than 5% below the same customer's last price."
     },
     {
       "id": "LEAK-009",
@@ -28308,9 +28372,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/revenue-intelligence.ts",
+        "packages/accounting-engine/test/revenue-intelligence.test.ts",
+        "apps/api/src/revenue-intelligence",
+        "apps/api/test/revenue-intelligence.e2e.test.ts",
+        "apps/web/e2e/revenue-leakage-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx",
+        "docs/REVENUE_INTELLIGENCE.md"
+      ],
+      "notes": "Unrecovered project expenses: bills tagged to a time-and-materials or cost-plus project with no invoice to the project within 30 days."
     },
     {
       "id": "LEAK-010",
@@ -28333,9 +28405,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/revenue-intelligence.ts",
+        "packages/accounting-engine/test/revenue-intelligence.test.ts",
+        "apps/api/src/revenue-intelligence",
+        "apps/api/test/revenue-intelligence.e2e.test.ts",
+        "apps/web/e2e/revenue-leakage-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx",
+        "docs/REVENUE_INTELLIGENCE.md"
+      ],
+      "notes": "Supplier cost overruns: from vendor contract compliance (billed above contract price or over cap)."
     },
     {
       "id": "LEAK-011",
@@ -28358,9 +28438,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/revenue-intelligence.ts",
+        "packages/accounting-engine/test/revenue-intelligence.test.ts",
+        "apps/api/src/revenue-intelligence",
+        "apps/api/test/revenue-intelligence.e2e.test.ts",
+        "apps/web/e2e/revenue-leakage-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx",
+        "docs/REVENUE_INTELLIGENCE.md"
+      ],
+      "notes": "Low-margin customers: below a target margin (20% by default, changeable on the page), with the shortfall on trailing revenue."
     },
     {
       "id": "LEAK-012",
@@ -28383,9 +28471,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/revenue-intelligence.ts",
+        "packages/accounting-engine/test/revenue-intelligence.test.ts",
+        "apps/api/src/revenue-intelligence",
+        "apps/api/test/revenue-intelligence.e2e.test.ts",
+        "apps/web/e2e/revenue-leakage-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx",
+        "docs/REVENUE_INTELLIGENCE.md"
+      ],
+      "notes": "Unprofitable projects: open projects whose costs exceed revenue; fixed-price contracts count nothing as recoverable."
     },
     {
       "id": "LEAK-013",
@@ -28408,9 +28504,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/revenue-intelligence.ts",
+        "packages/accounting-engine/test/revenue-intelligence.test.ts",
+        "apps/api/src/revenue-intelligence",
+        "apps/api/test/revenue-intelligence.e2e.test.ts",
+        "apps/web/e2e/revenue-leakage-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx",
+        "docs/REVENUE_INTELLIGENCE.md"
+      ],
+      "notes": "Revenue recognition inconsistencies: voided invoices with open schedules, deferred revenue balance differing from open schedules, period-sounding lines taken to revenue at once."
     },
     {
       "id": "LEAK-014",
@@ -28433,9 +28537,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/revenue-intelligence.ts",
+        "packages/accounting-engine/test/revenue-intelligence.test.ts",
+        "apps/api/src/revenue-intelligence",
+        "apps/api/test/revenue-intelligence.e2e.test.ts",
+        "apps/web/e2e/revenue-leakage-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx",
+        "docs/REVENUE_INTELLIGENCE.md"
+      ],
+      "notes": "Every finding carries affected and estimated recoverable values (never more than affected), totalled per currency and category."
     },
     {
       "id": "LEAK-015",
@@ -28458,9 +28570,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/revenue-intelligence.ts",
+        "packages/accounting-engine/test/revenue-intelligence.test.ts",
+        "apps/api/src/revenue-intelligence",
+        "apps/api/test/revenue-intelligence.e2e.test.ts",
+        "apps/web/e2e/revenue-leakage-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx",
+        "docs/REVENUE_INTELLIGENCE.md"
+      ],
+      "notes": "Every finding names its source records (linked) and assumptions; a finding without them fails the report (leakFindingIssues). Thresholds are starting points and need review."
     },
     {
       "id": "RECOV-001",

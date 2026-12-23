@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 135 |
+| Not started | 120 |
 | Designed | 0 |
 | Implementing | 36 |
 | Implemented | 24 |
-| Tested | 1106 |
+| Tested | 1121 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -49,7 +49,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Dashboard design | M1 | 68 | 0 | 68 |
 | Executive financial command center | M4 | 38 | 0 | 38 |
 | AI financial war room | M7 | 17 | 1 | 16 |
-| Revenue leakage and profit optimization | M4 | 15 | 15 | 0 |
+| Revenue leakage and profit optimization | M4 | 15 | 0 | 15 |
 | Financial recovery planner | M7 | 11 | 0 | 11 |
 | Privacy-preserving financial benchmarking | M7 | 21 | 0 | 21 |
 | Internationalization | M8 | 16 | 0 | 16 |
@@ -10894,6 +10894,216 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/twin-flow.test.mjs
   - docs/DIGITAL_TWIN.md
   - apps/web/src/app/orgs/[orgId]/planning/twin/compare/page.tsx
+
+### LEAK-001 — Build a dedicated Revenue Intelligence Engine
+
+- Module: Revenue leakage and profit optimization
+- Status: **Tested**
+- Notes: Revenue intelligence engine (revenue-intelligence.ts) and Sales > Revenue leakage: one report over twelve leakage checks, each finding with records, assumptions, affected and recoverable amounts; reviews (dismiss, recovered, reopen) kept as recorded.
+- Evidence:
+  - packages/accounting-engine/src/revenue-intelligence.ts
+  - packages/accounting-engine/test/revenue-intelligence.test.ts
+  - apps/api/src/revenue-intelligence
+  - apps/api/test/revenue-intelligence.e2e.test.ts
+  - apps/web/e2e/revenue-leakage-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx
+  - docs/REVENUE_INTELLIGENCE.md
+
+### LEAK-002 — Unbilled work
+
+- Module: Revenue leakage and profit optimization
+- Status: **Tested**
+- Notes: Unbilled work: unbilled revenue findings (orders, contract periods, drafts, pro formas, regular customers) and project time past the grace days on no invoice.
+- Evidence:
+  - packages/accounting-engine/src/revenue-intelligence.ts
+  - packages/accounting-engine/test/revenue-intelligence.test.ts
+  - apps/api/src/revenue-intelligence
+  - apps/api/test/revenue-intelligence.e2e.test.ts
+  - apps/web/e2e/revenue-leakage-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx
+  - docs/REVENUE_INTELLIGENCE.md
+
+### LEAK-003 — Missed billing milestones
+
+- Module: Revenue leakage and profit optimization
+- Status: **Tested**
+- Notes: Missed billing milestones: order and project milestones reached but not invoiced, overdue project milestones (nothing counted recoverable until confirmed), project drafts not posted.
+- Evidence:
+  - packages/accounting-engine/src/revenue-intelligence.ts
+  - packages/accounting-engine/test/revenue-intelligence.test.ts
+  - apps/api/src/revenue-intelligence
+  - apps/api/test/revenue-intelligence.e2e.test.ts
+  - apps/web/e2e/revenue-leakage-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx
+  - docs/REVENUE_INTELLIGENCE.md
+
+### LEAK-004 — Underpriced contracts
+
+- Module: Revenue leakage and profit optimization
+- Status: **Tested**
+- Notes: Underpriced contracts: contract lines more than 10% below the median price charged to other customers on at least 3 invoices; recoverable over a year of billing at the contract quantity.
+- Evidence:
+  - packages/accounting-engine/src/revenue-intelligence.ts
+  - packages/accounting-engine/test/revenue-intelligence.test.ts
+  - apps/api/src/revenue-intelligence
+  - apps/api/test/revenue-intelligence.e2e.test.ts
+  - apps/web/e2e/revenue-leakage-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx
+  - docs/REVENUE_INTELLIGENCE.md
+
+### LEAK-005 — Duplicate discounts
+
+- Module: Revenue leakage and profit optimization
+- Status: **Tested**
+- Notes: Duplicate discounts: the same discount twice on one invoice, or a discount credit note applied to an invoice that already had one.
+- Evidence:
+  - packages/accounting-engine/src/revenue-intelligence.ts
+  - packages/accounting-engine/test/revenue-intelligence.test.ts
+  - apps/api/src/revenue-intelligence
+  - apps/api/test/revenue-intelligence.e2e.test.ts
+  - apps/web/e2e/revenue-leakage-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx
+  - docs/REVENUE_INTELLIGENCE.md
+
+### LEAK-006 — Uncollected charges
+
+- Module: Revenue leakage and profit optimization
+- Status: **Tested**
+- Notes: Uncollected charges: part-paid invoices with the balance open 60 days after the last payment; tax withheld at source excluded.
+- Evidence:
+  - packages/accounting-engine/src/revenue-intelligence.ts
+  - packages/accounting-engine/test/revenue-intelligence.test.ts
+  - apps/api/src/revenue-intelligence
+  - apps/api/test/revenue-intelligence.e2e.test.ts
+  - apps/web/e2e/revenue-leakage-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx
+  - docs/REVENUE_INTELLIGENCE.md
+
+### LEAK-007 — Expired pricing agreements
+
+- Module: Revenue leakage and profit optimization
+- Status: **Tested**
+- Notes: Expired pricing agreements: invoices still at an ended contract's prices that are more than 10% below market.
+- Evidence:
+  - packages/accounting-engine/src/revenue-intelligence.ts
+  - packages/accounting-engine/test/revenue-intelligence.test.ts
+  - apps/api/src/revenue-intelligence
+  - apps/api/test/revenue-intelligence.e2e.test.ts
+  - apps/web/e2e/revenue-leakage-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx
+  - docs/REVENUE_INTELLIGENCE.md
+
+### LEAK-008 — Incorrect invoice rates
+
+- Module: Revenue leakage and profit optimization
+- Status: **Tested**
+- Notes: Incorrect invoice rates: an item billed more than 5% below the same customer's last price.
+- Evidence:
+  - packages/accounting-engine/src/revenue-intelligence.ts
+  - packages/accounting-engine/test/revenue-intelligence.test.ts
+  - apps/api/src/revenue-intelligence
+  - apps/api/test/revenue-intelligence.e2e.test.ts
+  - apps/web/e2e/revenue-leakage-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx
+  - docs/REVENUE_INTELLIGENCE.md
+
+### LEAK-009 — Unrecovered project expenses
+
+- Module: Revenue leakage and profit optimization
+- Status: **Tested**
+- Notes: Unrecovered project expenses: bills tagged to a time-and-materials or cost-plus project with no invoice to the project within 30 days.
+- Evidence:
+  - packages/accounting-engine/src/revenue-intelligence.ts
+  - packages/accounting-engine/test/revenue-intelligence.test.ts
+  - apps/api/src/revenue-intelligence
+  - apps/api/test/revenue-intelligence.e2e.test.ts
+  - apps/web/e2e/revenue-leakage-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx
+  - docs/REVENUE_INTELLIGENCE.md
+
+### LEAK-010 — Supplier cost overruns
+
+- Module: Revenue leakage and profit optimization
+- Status: **Tested**
+- Notes: Supplier cost overruns: from vendor contract compliance (billed above contract price or over cap).
+- Evidence:
+  - packages/accounting-engine/src/revenue-intelligence.ts
+  - packages/accounting-engine/test/revenue-intelligence.test.ts
+  - apps/api/src/revenue-intelligence
+  - apps/api/test/revenue-intelligence.e2e.test.ts
+  - apps/web/e2e/revenue-leakage-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx
+  - docs/REVENUE_INTELLIGENCE.md
+
+### LEAK-011 — Low-margin customers
+
+- Module: Revenue leakage and profit optimization
+- Status: **Tested**
+- Notes: Low-margin customers: below a target margin (20% by default, changeable on the page), with the shortfall on trailing revenue.
+- Evidence:
+  - packages/accounting-engine/src/revenue-intelligence.ts
+  - packages/accounting-engine/test/revenue-intelligence.test.ts
+  - apps/api/src/revenue-intelligence
+  - apps/api/test/revenue-intelligence.e2e.test.ts
+  - apps/web/e2e/revenue-leakage-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx
+  - docs/REVENUE_INTELLIGENCE.md
+
+### LEAK-012 — Unprofitable projects
+
+- Module: Revenue leakage and profit optimization
+- Status: **Tested**
+- Notes: Unprofitable projects: open projects whose costs exceed revenue; fixed-price contracts count nothing as recoverable.
+- Evidence:
+  - packages/accounting-engine/src/revenue-intelligence.ts
+  - packages/accounting-engine/test/revenue-intelligence.test.ts
+  - apps/api/src/revenue-intelligence
+  - apps/api/test/revenue-intelligence.e2e.test.ts
+  - apps/web/e2e/revenue-leakage-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx
+  - docs/REVENUE_INTELLIGENCE.md
+
+### LEAK-013 — Revenue recognition inconsistencies
+
+- Module: Revenue leakage and profit optimization
+- Status: **Tested**
+- Notes: Revenue recognition inconsistencies: voided invoices with open schedules, deferred revenue balance differing from open schedules, period-sounding lines taken to revenue at once.
+- Evidence:
+  - packages/accounting-engine/src/revenue-intelligence.ts
+  - packages/accounting-engine/test/revenue-intelligence.test.ts
+  - apps/api/src/revenue-intelligence
+  - apps/api/test/revenue-intelligence.e2e.test.ts
+  - apps/web/e2e/revenue-leakage-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx
+  - docs/REVENUE_INTELLIGENCE.md
+
+### LEAK-014 — Provide estimated recoverable value
+
+- Module: Revenue leakage and profit optimization
+- Status: **Tested**
+- Notes: Every finding carries affected and estimated recoverable values (never more than affected), totalled per currency and category.
+- Evidence:
+  - packages/accounting-engine/src/revenue-intelligence.ts
+  - packages/accounting-engine/test/revenue-intelligence.test.ts
+  - apps/api/src/revenue-intelligence
+  - apps/api/test/revenue-intelligence.e2e.test.ts
+  - apps/web/e2e/revenue-leakage-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx
+  - docs/REVENUE_INTELLIGENCE.md
+
+### LEAK-015 — Every estimate must be supported by identifiable source records and assumptions
+
+- Module: Revenue leakage and profit optimization
+- Status: **Tested**
+- Notes: Every finding names its source records (linked) and assumptions; a finding without them fails the report (leakFindingIssues). Thresholds are starting points and need review.
+- Evidence:
+  - packages/accounting-engine/src/revenue-intelligence.ts
+  - packages/accounting-engine/test/revenue-intelligence.test.ts
+  - apps/api/src/revenue-intelligence
+  - apps/api/test/revenue-intelligence.e2e.test.ts
+  - apps/web/e2e/revenue-leakage-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/sales/revenue-leakage/page.tsx
+  - docs/REVENUE_INTELLIGENCE.md
 
 ### RECOV-001 — Create an AI-assisted business financial recovery workspace
 
