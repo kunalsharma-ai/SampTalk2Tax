@@ -130,6 +130,8 @@ import { SubledgerService } from './ledgers/subledger.service';
 import { TaxRatesController } from './tax-rates/tax-rates.controller';
 import { FxController } from './fx/fx.controller';
 import { FxService } from './fx/fx.service';
+import { FxRiskService } from './fx/fx-risk.service';
+import { FxRiskController } from './fx/fx-risk.controller';
 import { CountryModuleController, CountryModulesCatalogueController } from './country-modules/country-modules.controller';
 import { CountryModulesService } from './country-modules/country-modules.service';
 import { TaxRatesService } from './tax-rates/tax-rates.service';
@@ -239,6 +241,8 @@ import { MissingReceiptsController } from './missing-receipts/missing-receipts.c
 import { MissingReceiptsService } from './missing-receipts/missing-receipts.service';
 import { TransactionHistoryController } from './transaction-history/transaction-history.controller';
 import { TransactionHistoryService } from './transaction-history/transaction-history.service';
+import { RiskChecksController } from './risk-checks/risk-checks.controller';
+import { RiskChecksService } from './risk-checks/risk-checks.service';
 import { PaymentFraudService } from './payment-fraud/payment-fraud.service';
 import { PaymentPredictionsService } from './payment-predictions/payment-predictions.service';
 import { LedgerReplayService } from './ledger-replay/ledger-replay.service';
@@ -373,6 +377,8 @@ import { ReportExportsController } from './report-exports/report-exports.control
 import { ConsolidationController } from './consolidation/consolidation.controller';
 import { ConsolidationService } from './consolidation/consolidation.service';
 import { IntercompanyService } from './consolidation/intercompany.service';
+import { GroupTreasuryController } from './group-treasury/group-treasury.controller';
+import { GroupTreasuryService } from './group-treasury/group-treasury.service';
 import { IntegrationsController } from './integrations/integrations.controller';
 import { IntegrationsService } from './integrations/integrations.service';
 import { CfoController } from './cfo/cfo.controller';
@@ -407,6 +413,8 @@ import { ReportSchedulesRunnerService } from './report-schedules/report-schedule
 import { ReportSchedulesService } from './report-schedules/report-schedules.service';
 import { LoansService } from './loans/loans.service';
 import { DepositsService } from './deposits/deposits.service';
+import { InvestmentsController } from './investments/investments.controller';
+import { InvestmentsService } from './investments/investments.service';
 import { InventoryService } from './inventory/inventory.service';
 import { RequisitionsService } from './procurement/requisitions.service';
 import { ProcurementBudgetService } from './procurement/procurement-budget.service';
@@ -528,6 +536,7 @@ export class AppModule {
         PaymentPredictionsController,
         CollectionPrioritiesController,
         PaymentFraudController,
+        RiskChecksController,
         PaymentPrioritiesController,
         PredictivePaymentsController,
         PaymentPlansController,
@@ -552,6 +561,7 @@ export class AppModule {
         ContactsController,
         TaxRatesController,
         FxController,
+        FxRiskController,
         CountryModulesCatalogueController,
         CountryModuleController,
         SalesController,
@@ -660,6 +670,7 @@ export class AppModule {
         DeferralsController,
         LoansController,
         DepositsController,
+        InvestmentsController,
         InventoryController,
         RequisitionsController,
         ProcurementPolicyController,
@@ -722,6 +733,7 @@ export class AppModule {
         ReportExportsController,
         ReportSchedulesController,
         ConsolidationController,
+        GroupTreasuryController,
         TwinController,
         RecoveryController,
         CfoController,
@@ -792,6 +804,7 @@ export class AppModule {
         PaymentPredictionsService,
         CollectionPrioritiesService,
         PaymentFraudService,
+        RiskChecksService,
         PaymentPrioritiesService,
         PredictivePaymentsService,
         PaymentPlansService,
@@ -816,6 +829,7 @@ export class AppModule {
         TaxRatesService,
         TaxRateVersionsService,
         FxService,
+        FxRiskService,
         CountryModulesService,
         BillReaderService,
         BillReaderRunnerService,
@@ -920,6 +934,7 @@ export class AppModule {
         DeferralsService,
         LoansService,
         DepositsService,
+        InvestmentsService,
         InventoryService,
         RequisitionsService,
         ProcurementBudgetService,
@@ -991,6 +1006,7 @@ export class AppModule {
         ReportSchedulesRunnerService,
         ConsolidationService,
         IntercompanyService,
+        GroupTreasuryService,
         TwinService,
         RecoveryService,
         CfoService,

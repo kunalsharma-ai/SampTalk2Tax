@@ -211,4 +211,8 @@ export * from './employee-loans';
 export * from './employee-benefits';
 export * from './workforce-planning';
 export * from './payroll-calendar';
+export * from './group-treasury';
+export * from './investments';
+export * from './risk-centre';
+export * from './fx-risk';
 export * from './migration';

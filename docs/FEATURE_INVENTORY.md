@@ -422,14 +422,14 @@ Part 13 · M6 · priority P2 · depends on: GL, BANK
 | TRS-004 |  | capability | Cash-flow forecasting | Tested |
 | TRS-005 |  | capability | Liquidity monitoring | Tested |
 | TRS-006 |  | capability | Working capital management | Tested |
-| TRS-007 |  | capability | Cash pooling analysis | Not started |
-| TRS-008 |  | capability | Intercompany funding | Not started |
+| TRS-007 |  | capability | Cash pooling analysis | Tested |
+| TRS-008 |  | capability | Intercompany funding | Tested |
 | TRS-009 |  | capability | Debt management | Tested |
 | TRS-010 |  | capability | Loan schedules | Tested |
 | TRS-011 |  | capability | Interest calculations | Tested |
-| TRS-012 |  | capability | Investment tracking | Implementing |
+| TRS-012 |  | capability | Investment tracking | Tested |
 | TRS-013 |  | capability | Foreign exchange exposure | Tested |
-| TRS-014 |  | capability | Currency risk monitoring | Not started |
+| TRS-014 |  | capability | Currency risk monitoring | Tested |
 | TRS-015 |  | capability | Payment planning | Tested |
 | TRS-016 |  | capability | Treasury dashboards | Tested |
 | TRS-017 |  | capability | Bank relationship management | Tested |
@@ -437,7 +437,7 @@ Part 13 · M6 · priority P2 · depends on: GL, BANK
 | TRS-019 |  | capability | Debt covenant tracking | Tested |
 | TRS-020 | AI Treasury | capability | Liquidity shortage prediction | Tested |
 | TRS-021 | AI Treasury | capability | Optimal cash allocation suggestions | Tested |
-| TRS-022 | AI Treasury | capability | FX exposure alerts | Not started |
+| TRS-022 | AI Treasury | capability | FX exposure alerts | Tested |
 | TRS-023 | AI Treasury | capability | Payment timing optimization | Tested |
 | TRS-024 | AI Treasury | capability | Debt refinancing scenario analysis | Tested |
 | TRS-025 | AI Treasury | capability | Cash reserve recommendations | Tested |
@@ -791,22 +791,22 @@ Part 23 · M4 · priority P2 · depends on: GL, AP, BANK
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
 | RISK-001 |  | capability | Duplicate invoice detection | Tested |
-| RISK-002 |  | capability | Suspicious payment monitoring | Not started |
-| RISK-003 |  | capability | Vendor bank change alerts | Not started |
+| RISK-002 |  | capability | Suspicious payment monitoring | Tested |
+| RISK-003 |  | capability | Vendor bank change alerts | Tested |
 | RISK-004 |  | capability | Unusual journal detection | Tested |
-| RISK-005 |  | capability | Expense fraud indicators | Not started |
-| RISK-006 |  | capability | Payroll anomalies | Not started |
-| RISK-007 |  | capability | Unauthorized access detection | Not started |
-| RISK-008 |  | capability | Financial control violations | Not started |
-| RISK-009 |  | capability | Transaction pattern analysis | Not started |
-| RISK-010 |  | capability | Payment approval anomalies | Not started |
-| RISK-011 |  | capability | Supplier concentration risk | Not started |
+| RISK-005 |  | capability | Expense fraud indicators | Tested |
+| RISK-006 |  | capability | Payroll anomalies | Tested |
+| RISK-007 |  | capability | Unauthorized access detection | Tested |
+| RISK-008 |  | capability | Financial control violations | Tested |
+| RISK-009 |  | capability | Transaction pattern analysis | Tested |
+| RISK-010 |  | capability | Payment approval anomalies | Tested |
+| RISK-011 |  | capability | Supplier concentration risk | Tested |
 | RISK-012 |  | capability | Customer concentration risk | Tested |
 | RISK-013 |  | capability | Liquidity risk | Not started |
 | RISK-014 |  | capability | Currency exposure risk | Not started |
-| RISK-015 |  | capability | Credit risk | Not started |
-| RISK-016 |  | capability | Operational financial risk | Not started |
-| RISK-017 |  | rule | Use explainable risk scoring | Not started |
+| RISK-015 |  | capability | Credit risk | Tested |
+| RISK-016 |  | capability | Operational financial risk | Tested |
+| RISK-017 |  | rule | Use explainable risk scoring | Tested |
 | RISK-018 |  | rule | Provide evidence and reasons for alerts | Tested |
 | RISK-019 |  | rule | Do not automatically accuse individuals of fraud | Tested |
 

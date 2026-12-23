@@ -11085,9 +11085,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/group-treasury.ts",
+        "packages/accounting-engine/test/group-treasury.test.ts",
+        "apps/api/src/group-treasury/group-treasury.service.ts",
+        "apps/api/test/group-treasury.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/consolidation/[groupId]/treasury/page.tsx",
+        "apps/web/e2e/group-treasury-flow.test.mjs",
+        "docs/GROUP_TREASURY.md"
+      ],
+      "notes": "Group treasury: each group company's bank and cash against the balance it keeps, group cash in the group currency, same-currency sweeps from surplus to shortfall, and the interest a year they would save. Suggestions only; never moves money."
     },
     {
       "id": "TRS-008",
@@ -11110,9 +11118,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/group-treasury.ts",
+        "packages/accounting-engine/test/group-treasury.test.ts",
+        "apps/api/src/group-treasury/group-treasury.service.ts",
+        "apps/api/test/group-treasury.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/consolidation/[groupId]/treasury/page.tsx",
+        "apps/web/e2e/group-treasury-flow.test.mjs",
+        "docs/GROUP_TREASURY.md",
+        "apps/api/src/consolidation/consolidation.service.ts"
+      ],
+      "notes": "Intercompany loans between group companies: advances, interest worked out to the day and repayments posted in both companies at once, eliminated exactly in the consolidation, latest event reversible, overdue and interest flags. Same currency only."
     },
     {
       "id": "TRS-009",
@@ -11240,16 +11257,23 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/deposits.ts",
         "apps/api/src/deposits/deposits.service.ts",
         "apps/api/test/deposits.e2e.test.ts",
         "apps/web/src/app/orgs/[orgId]/deposits",
         "apps/web/e2e/deposits-flow.test.mjs",
-        "docs/LOANS_AND_TREASURY.md"
+        "docs/LOANS_AND_TREASURY.md",
+        "packages/accounting-engine/src/investments.ts",
+        "packages/accounting-engine/test/investments.test.ts",
+        "apps/api/src/investments/investments.service.ts",
+        "apps/api/test/investments.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/investments/page.tsx",
+        "apps/web/e2e/investments-flow.test.mjs",
+        "docs/INVESTMENTS.md"
       ],
-      "notes": "Fixed deposits: placing, interest to date and at maturity, accruals, closing at maturity or early with tax deducted, and reversal. Not built: mutual funds, bonds and shares, market values and gains."
+      "notes": "Fixed deposits: placing, interest to date and at maturity, accruals, closing at maturity or early with tax deducted, and reversal. Investments: mutual funds, shares, bonds, treasury bills and commercial paper at weighted-average cost, purchases, sales with the gain and income posted to the books, recorded prices showing the gain not yet realised, flags, and a portfolio with deposits by kind, issuer and maturity. Not built: price feeds, corporate actions, bond premium amortisation."
     },
     {
       "id": "TRS-013",
@@ -11307,9 +11331,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/fx-risk.ts",
+        "packages/accounting-engine/test/fx-risk.test.ts",
+        "apps/api/src/fx/fx-risk.service.ts",
+        "apps/api/test/fx-risk.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/currency-risk/page.tsx",
+        "apps/web/e2e/currency-risk-flow.test.mjs",
+        "docs/CURRENCY_RISK.md"
+      ],
+      "notes": "Currency risk page: net position per foreign currency at the latest rate against the books, 30 and 90-day rate moves and range, the effect of 5% and 10% moves, and warnings against limits. Read-only; never trades currency."
     },
     {
       "id": "TRS-015",
@@ -11561,9 +11593,20 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/fx-risk.ts",
+        "packages/accounting-engine/test/fx-risk.test.ts",
+        "apps/api/src/fx/fx-risk.service.ts",
+        "apps/api/test/fx-risk.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/currency-risk/page.tsx",
+        "apps/web/e2e/currency-risk-flow.test.mjs",
+        "docs/CURRENCY_RISK.md",
+        "packages/accounting-engine/src/alerts.ts",
+        "apps/api/src/alerts/alerts.service.ts",
+        "apps/api/test/alerts.e2e.test.ts"
+      ],
+      "notes": "Alert rule FX_EXPOSURE (Foreign-currency exposure): position over a limit per currency, a rate move over a set share in 30 days (critical when twice it and against the position), a revaluation loss over an amount, and missing or stale rates."
     },
     {
       "id": "TRS-023",
@@ -20381,9 +20424,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payment-fraud.ts",
+        "packages/accounting-engine/test/payment-fraud.test.ts",
+        "apps/api/src/payment-fraud",
+        "apps/api/test/payment-fraud.e2e.test.ts",
+        "apps/web/e2e/payment-fraud-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/purchases/payment-fraud/page.tsx"
+      ],
+      "notes": "Suspicious payment monitoring is the payment fraud checks (AP-028): every vendor payment waiting in a batch or made in the last 90 days is checked for a bank account shared with an employee or another vendor, bank details changed just before paying, duplicate amounts within a week, payments to new vendors against no bill and near-duplicate vendor names, with a level and the reason for each sign."
     },
     {
       "id": "RISK-003",
@@ -20407,9 +20457,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/payment-fraud.ts",
+        "packages/accounting-engine/test/payment-fraud.test.ts",
+        "apps/api/src/payment-fraud",
+        "apps/api/test/payment-fraud.e2e.test.ts",
+        "apps/web/e2e/payment-fraud-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/purchases/payment-fraud/page.tsx"
+      ],
+      "notes": "Vendor bank change alerts are part of the payment fraud checks (AP-028): a payment after bank details changed and not verified since, and the person who changed the details also making the payment, are high-level signs shown before the batch is paid."
     },
     {
       "id": "RISK-004",
@@ -20466,9 +20523,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/expense-risk.ts",
+        "packages/accounting-engine/test/expense-risk.test.ts",
+        "apps/api/src/expense-risk",
+        "apps/api/test/expense-risk.e2e.test.ts",
+        "apps/web/e2e/expense-risk-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/expenses/risk"
+      ],
+      "notes": "Expense fraud indicators are the expense risk page and alert (EXP-023/024): unusual amounts, weekend and holiday spending, split claims, round amounts, duplicate receipts and the same receipt file on several claims, each with a level and reason."
     },
     {
       "id": "RISK-006",
@@ -20492,9 +20556,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/risk-centre.ts",
+        "packages/accounting-engine/test/risk-centre.test.ts",
+        "apps/api/src/risk-checks",
+        "apps/api/test/risk-checks.e2e.test.ts",
+        "apps/web/e2e/risk-checks-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/risk-checks/page.tsx",
+        "docs/RISK_CHECKS.md"
+      ],
+      "notes": "Payroll anomalies on Risk checks: posted payslips paid for a month before joining or after leaving, gross pay over 25% above the average of the previous three months, and two employee records with the same name paid in the same month. Shown only to people who can read payroll. Thresholds are starting points and need review by an auditor or fraud examiner."
     },
     {
       "id": "RISK-007",
@@ -20518,9 +20590,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/src/security-monitor",
+        "apps/api/test/security-monitor.e2e.test.ts",
+        "apps/web/e2e/security-monitoring-flow.test.mjs",
+        "apps/web/src/app/admin/security/page.tsx"
+      ],
+      "notes": "Unauthorised access detection is the security monitor (SEC-023): repeated failed sign-ins, sign-ins from new places, refused access-rule attempts and token misuse raise security alerts for the platform team; organisations limit access by network, day and hour with access rules (SEC-004)."
     },
     {
       "id": "RISK-008",
@@ -20544,9 +20621,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/segregation-of-duties.ts",
+        "packages/accounting-engine/test/segregation-of-duties.test.ts",
+        "apps/api/src/segregation-of-duties",
+        "apps/api/test/segregation-of-duties.e2e.test.ts",
+        "apps/web/e2e/segregation-of-duties-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/segregation-of-duties/page.tsx"
+      ],
+      "notes": "Financial control violations are the segregation of duties checks (AUDIT-014) and the internal controls register (AUDIT-008/013); approval patterns on Risk checks (RISK-010) add self-approval and approvals just under a level."
     },
     {
       "id": "RISK-009",
@@ -20570,9 +20654,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/risk-centre.ts",
+        "packages/accounting-engine/test/risk-centre.test.ts",
+        "apps/api/src/risk-checks",
+        "apps/api/test/risk-checks.e2e.test.ts",
+        "apps/web/e2e/risk-checks-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/risk-checks/page.tsx",
+        "docs/RISK_CHECKS.md"
+      ],
+      "notes": "Transaction pattern analysis on Risk checks: 12 months of posted bill and payment amounts against the first-digit law (Benford) with the mean absolute deviation and Nigrini conformity bands (needs 100 amounts), and the share of round amounts of 10,000 or more. Thresholds are starting points and need review by an auditor or fraud examiner."
     },
     {
       "id": "RISK-010",
@@ -20596,9 +20688,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/risk-centre.ts",
+        "packages/accounting-engine/test/risk-centre.test.ts",
+        "apps/api/src/risk-checks",
+        "apps/api/test/risk-checks.e2e.test.ts",
+        "apps/web/e2e/risk-checks-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/risk-checks/page.tsx",
+        "docs/RISK_CHECKS.md"
+      ],
+      "notes": "Payment approval anomalies on Risk checks: approvals of documents and payment batches by the person who asked, within a minute, outside 07:00-21:00 or at a weekend (India time), one approver deciding 80% or more of one person's five or more requests, and posted bills within 5% under an approval level. People are named, never shown by id. Thresholds are starting points and need review by an auditor or fraud examiner."
     },
     {
       "id": "RISK-011",
@@ -20622,9 +20722,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/risk-centre.ts",
+        "packages/accounting-engine/test/risk-centre.test.ts",
+        "apps/api/src/risk-checks",
+        "apps/api/test/risk-checks.e2e.test.ts",
+        "apps/web/e2e/risk-checks-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/risk-checks/page.tsx",
+        "docs/RISK_CHECKS.md"
+      ],
+      "notes": "Supplier concentration risk on Risk checks: the five largest suppliers by posted bills in 12 months with their share, the top three's share and the Herfindahl-Hirschman index; high from 40% for one supplier or an index of 2,500, medium from 25% or 1,500. Thresholds are starting points and need review by an auditor or fraud examiner."
     },
     {
       "id": "RISK-012",
@@ -20733,9 +20841,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/customer-insights.ts",
+        "apps/api/src/db/guards",
+        "apps/api/src/db/constraints/catalog.json",
+        "apps/api/src/crm/customer-insights.service.ts",
+        "apps/api/test/customer-insights.e2e.test.ts",
+        "apps/web/e2e/customer-360-flow.test.mjs",
+        "apps/web/src/components/crm/customer-360.tsx",
+        "apps/web/src/app/orgs/[orgId]/sales/customer-insights/page.tsx",
+        "docs/CUSTOMER_360.md"
+      ],
+      "notes": "Credit risk is the customer credit risk in Customer 360 (CRM-012): a 0-100 score from explained factors, a rating, a suggested credit limit and credit hold; plus payment predictions for open invoices (AR-033)."
     },
     {
       "id": "RISK-016",
@@ -20759,9 +20877,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/risk-monitor.ts",
+        "packages/accounting-engine/test/risk-monitor.test.ts",
+        "apps/api/src/financial-visuals/risk-monitor.service.ts",
+        "apps/api/test/risk-monitor.e2e.test.ts",
+        "apps/web/e2e/risk-monitor-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/reports/risk-monitor"
+      ],
+      "notes": "Operational financial risk is the risk monitor (DASH-036): one explained score per area (cash, receivables, payables, compliance, fraud signs, expenses, bank activity, vendors) from the same checks as the alerts, with the trend over time."
     },
     {
       "id": "RISK-017",
@@ -20785,9 +20910,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/risk-monitor.ts",
+        "packages/accounting-engine/test/risk-monitor.test.ts",
+        "apps/api/test/risk-monitor.e2e.test.ts",
+        "apps/web/e2e/risk-monitor-flow.test.mjs"
+      ],
+      "notes": "Risk scores are explainable: the risk monitor lists every factor with its weight and the finding behind it; customer credit risk, payment predictions and supplier concentration show their factors and thresholds. No opaque model is used."
     },
     {
       "id": "RISK-018",

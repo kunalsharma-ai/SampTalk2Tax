@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 131 |
+| Not started | 115 |
 | Designed | 0 |
-| Implementing | 37 |
+| Implementing | 36 |
 | Implemented | 24 |
-| Tested | 1109 |
+| Tested | 1126 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -32,7 +32,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Payroll and workforce finance | M3 | 34 | 0 | 34 |
 | Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
-| Treasury management | M6 | 28 | 5 | 23 |
+| Treasury management | M6 | 28 | 1 | 27 |
 | Financial planning and analysis | M4 | 35 | 0 | 35 |
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
@@ -42,7 +42,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Inventory, manufacturing and service finance | M6 | 21 | 0 | 21 |
 | Project financial management | M6 | 33 | 0 | 33 |
 | CRM and finance integration | M6 | 13 | 2 | 11 |
-| Financial fraud and risk intelligence | M4 | 19 | 14 | 5 |
+| Financial fraud and risk intelligence | M4 | 19 | 2 | 17 |
 | Continuous audit and governance | M6 | 30 | 0 | 30 |
 | Document intelligence | M2 | 27 | 0 | 27 |
 | Advanced financial reporting | M6 | 41 | 0 | 41 |
@@ -4402,6 +4402,35 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/liquidity-flow.test.mjs
   - docs/TREASURY_LIQUIDITY.md
 
+### TRS-007 — Cash pooling analysis
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Group treasury: each group company's bank and cash against the balance it keeps, group cash in the group currency, same-currency sweeps from surplus to shortfall, and the interest a year they would save. Suggestions only; never moves money.
+- Evidence:
+  - packages/accounting-engine/src/group-treasury.ts
+  - packages/accounting-engine/test/group-treasury.test.ts
+  - apps/api/src/group-treasury/group-treasury.service.ts
+  - apps/api/test/group-treasury.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/consolidation/[groupId]/treasury/page.tsx
+  - apps/web/e2e/group-treasury-flow.test.mjs
+  - docs/GROUP_TREASURY.md
+
+### TRS-008 — Intercompany funding
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Intercompany loans between group companies: advances, interest worked out to the day and repayments posted in both companies at once, eliminated exactly in the consolidation, latest event reversible, overdue and interest flags. Same currency only.
+- Evidence:
+  - packages/accounting-engine/src/group-treasury.ts
+  - packages/accounting-engine/test/group-treasury.test.ts
+  - apps/api/src/group-treasury/group-treasury.service.ts
+  - apps/api/test/group-treasury.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/consolidation/[groupId]/treasury/page.tsx
+  - apps/web/e2e/group-treasury-flow.test.mjs
+  - docs/GROUP_TREASURY.md
+  - apps/api/src/consolidation/consolidation.service.ts
+
 ### TRS-009 — Debt management
 
 - Module: Treasury management
@@ -4453,8 +4482,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### TRS-012 — Investment tracking
 
 - Module: Treasury management
-- Status: **Implementing**
-- Notes: Fixed deposits: placing, interest to date and at maturity, accruals, closing at maturity or early with tax deducted, and reversal. Not built: mutual funds, bonds and shares, market values and gains.
+- Status: **Tested**
+- Notes: Fixed deposits: placing, interest to date and at maturity, accruals, closing at maturity or early with tax deducted, and reversal. Investments: mutual funds, shares, bonds, treasury bills and commercial paper at weighted-average cost, purchases, sales with the gain and income posted to the books, recorded prices showing the gain not yet realised, flags, and a portfolio with deposits by kind, issuer and maturity. Not built: price feeds, corporate actions, bond premium amortisation.
 - Evidence:
   - packages/accounting-engine/src/deposits.ts
   - apps/api/src/deposits/deposits.service.ts
@@ -4462,6 +4491,13 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/deposits
   - apps/web/e2e/deposits-flow.test.mjs
   - docs/LOANS_AND_TREASURY.md
+  - packages/accounting-engine/src/investments.ts
+  - packages/accounting-engine/test/investments.test.ts
+  - apps/api/src/investments/investments.service.ts
+  - apps/api/test/investments.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/investments/page.tsx
+  - apps/web/e2e/investments-flow.test.mjs
+  - docs/INVESTMENTS.md
 
 ### TRS-013 — Foreign exchange exposure
 
@@ -4478,6 +4514,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/fx/page.tsx
   - apps/web/e2e/fx-revaluation-flow.test.mjs
   - docs/MULTI_CURRENCY.md
+
+### TRS-014 — Currency risk monitoring
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Currency risk page: net position per foreign currency at the latest rate against the books, 30 and 90-day rate moves and range, the effect of 5% and 10% moves, and warnings against limits. Read-only; never trades currency.
+- Evidence:
+  - packages/accounting-engine/src/fx-risk.ts
+  - packages/accounting-engine/test/fx-risk.test.ts
+  - apps/api/src/fx/fx-risk.service.ts
+  - apps/api/test/fx-risk.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/currency-risk/page.tsx
+  - apps/web/e2e/currency-risk-flow.test.mjs
+  - docs/CURRENCY_RISK.md
 
 ### TRS-015 — Payment planning
 
@@ -4574,6 +4624,23 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
   - apps/web/e2e/liquidity-flow.test.mjs
   - docs/TREASURY_LIQUIDITY.md
+
+### TRS-022 — FX exposure alerts
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Alert rule FX_EXPOSURE (Foreign-currency exposure): position over a limit per currency, a rate move over a set share in 30 days (critical when twice it and against the position), a revaluation loss over an amount, and missing or stale rates.
+- Evidence:
+  - packages/accounting-engine/src/fx-risk.ts
+  - packages/accounting-engine/test/fx-risk.test.ts
+  - apps/api/src/fx/fx-risk.service.ts
+  - apps/api/test/fx-risk.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/currency-risk/page.tsx
+  - apps/web/e2e/currency-risk-flow.test.mjs
+  - docs/CURRENCY_RISK.md
+  - packages/accounting-engine/src/alerts.ts
+  - apps/api/src/alerts/alerts.service.ts
+  - apps/api/test/alerts.e2e.test.ts
 
 ### TRS-023 — Payment timing optimization
 
@@ -7637,6 +7704,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/alerts-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/alerts
 
+### RISK-002 — Suspicious payment monitoring
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Suspicious payment monitoring is the payment fraud checks (AP-028): every vendor payment waiting in a batch or made in the last 90 days is checked for a bank account shared with an employee or another vendor, bank details changed just before paying, duplicate amounts within a week, payments to new vendors against no bill and near-duplicate vendor names, with a level and the reason for each sign.
+- Evidence:
+  - packages/accounting-engine/src/payment-fraud.ts
+  - packages/accounting-engine/test/payment-fraud.test.ts
+  - apps/api/src/payment-fraud
+  - apps/api/test/payment-fraud.e2e.test.ts
+  - apps/web/e2e/payment-fraud-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/purchases/payment-fraud/page.tsx
+
+### RISK-003 — Vendor bank change alerts
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Vendor bank change alerts are part of the payment fraud checks (AP-028): a payment after bank details changed and not verified since, and the person who changed the details also making the payment, are high-level signs shown before the batch is paid.
+- Evidence:
+  - packages/accounting-engine/src/payment-fraud.ts
+  - packages/accounting-engine/test/payment-fraud.test.ts
+  - apps/api/src/payment-fraud
+  - apps/api/test/payment-fraud.e2e.test.ts
+  - apps/web/e2e/payment-fraud-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/purchases/payment-fraud/page.tsx
+
 ### RISK-004 — Unusual journal detection
 
 - Module: Financial fraud and risk intelligence
@@ -7650,6 +7743,99 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/alerts-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/alerts
 
+### RISK-005 — Expense fraud indicators
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Expense fraud indicators are the expense risk page and alert (EXP-023/024): unusual amounts, weekend and holiday spending, split claims, round amounts, duplicate receipts and the same receipt file on several claims, each with a level and reason.
+- Evidence:
+  - packages/accounting-engine/src/expense-risk.ts
+  - packages/accounting-engine/test/expense-risk.test.ts
+  - apps/api/src/expense-risk
+  - apps/api/test/expense-risk.e2e.test.ts
+  - apps/web/e2e/expense-risk-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/expenses/risk
+
+### RISK-006 — Payroll anomalies
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Payroll anomalies on Risk checks: posted payslips paid for a month before joining or after leaving, gross pay over 25% above the average of the previous three months, and two employee records with the same name paid in the same month. Shown only to people who can read payroll. Thresholds are starting points and need review by an auditor or fraud examiner.
+- Evidence:
+  - packages/accounting-engine/src/risk-centre.ts
+  - packages/accounting-engine/test/risk-centre.test.ts
+  - apps/api/src/risk-checks
+  - apps/api/test/risk-checks.e2e.test.ts
+  - apps/web/e2e/risk-checks-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/risk-checks/page.tsx
+  - docs/RISK_CHECKS.md
+
+### RISK-007 — Unauthorized access detection
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Unauthorised access detection is the security monitor (SEC-023): repeated failed sign-ins, sign-ins from new places, refused access-rule attempts and token misuse raise security alerts for the platform team; organisations limit access by network, day and hour with access rules (SEC-004).
+- Evidence:
+  - apps/api/src/security-monitor
+  - apps/api/test/security-monitor.e2e.test.ts
+  - apps/web/e2e/security-monitoring-flow.test.mjs
+  - apps/web/src/app/admin/security/page.tsx
+
+### RISK-008 — Financial control violations
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Financial control violations are the segregation of duties checks (AUDIT-014) and the internal controls register (AUDIT-008/013); approval patterns on Risk checks (RISK-010) add self-approval and approvals just under a level.
+- Evidence:
+  - packages/accounting-engine/src/segregation-of-duties.ts
+  - packages/accounting-engine/test/segregation-of-duties.test.ts
+  - apps/api/src/segregation-of-duties
+  - apps/api/test/segregation-of-duties.e2e.test.ts
+  - apps/web/e2e/segregation-of-duties-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/segregation-of-duties/page.tsx
+
+### RISK-009 — Transaction pattern analysis
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Transaction pattern analysis on Risk checks: 12 months of posted bill and payment amounts against the first-digit law (Benford) with the mean absolute deviation and Nigrini conformity bands (needs 100 amounts), and the share of round amounts of 10,000 or more. Thresholds are starting points and need review by an auditor or fraud examiner.
+- Evidence:
+  - packages/accounting-engine/src/risk-centre.ts
+  - packages/accounting-engine/test/risk-centre.test.ts
+  - apps/api/src/risk-checks
+  - apps/api/test/risk-checks.e2e.test.ts
+  - apps/web/e2e/risk-checks-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/risk-checks/page.tsx
+  - docs/RISK_CHECKS.md
+
+### RISK-010 — Payment approval anomalies
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Payment approval anomalies on Risk checks: approvals of documents and payment batches by the person who asked, within a minute, outside 07:00-21:00 or at a weekend (India time), one approver deciding 80% or more of one person's five or more requests, and posted bills within 5% under an approval level. People are named, never shown by id. Thresholds are starting points and need review by an auditor or fraud examiner.
+- Evidence:
+  - packages/accounting-engine/src/risk-centre.ts
+  - packages/accounting-engine/test/risk-centre.test.ts
+  - apps/api/src/risk-checks
+  - apps/api/test/risk-checks.e2e.test.ts
+  - apps/web/e2e/risk-checks-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/risk-checks/page.tsx
+  - docs/RISK_CHECKS.md
+
+### RISK-011 — Supplier concentration risk
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Supplier concentration risk on Risk checks: the five largest suppliers by posted bills in 12 months with their share, the top three's share and the Herfindahl-Hirschman index; high from 40% for one supplier or an index of 2,500, medium from 25% or 1,500. Thresholds are starting points and need review by an auditor or fraud examiner.
+- Evidence:
+  - packages/accounting-engine/src/risk-centre.ts
+  - packages/accounting-engine/test/risk-centre.test.ts
+  - apps/api/src/risk-checks
+  - apps/api/test/risk-checks.e2e.test.ts
+  - apps/web/e2e/risk-checks-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/risk-checks/page.tsx
+  - docs/RISK_CHECKS.md
+
 ### RISK-012 — Customer concentration risk
 
 - Module: Financial fraud and risk intelligence
@@ -7662,6 +7848,46 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/kpis.e2e.test.ts
   - apps/web/e2e/kpis-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/reports/kpis
+
+### RISK-015 — Credit risk
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Credit risk is the customer credit risk in Customer 360 (CRM-012): a 0-100 score from explained factors, a rating, a suggested credit limit and credit hold; plus payment predictions for open invoices (AR-033).
+- Evidence:
+  - packages/accounting-engine/src/customer-insights.ts
+  - apps/api/src/db/guards
+  - apps/api/src/db/constraints/catalog.json
+  - apps/api/src/crm/customer-insights.service.ts
+  - apps/api/test/customer-insights.e2e.test.ts
+  - apps/web/e2e/customer-360-flow.test.mjs
+  - apps/web/src/components/crm/customer-360.tsx
+  - apps/web/src/app/orgs/[orgId]/sales/customer-insights/page.tsx
+  - docs/CUSTOMER_360.md
+
+### RISK-016 — Operational financial risk
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Operational financial risk is the risk monitor (DASH-036): one explained score per area (cash, receivables, payables, compliance, fraud signs, expenses, bank activity, vendors) from the same checks as the alerts, with the trend over time.
+- Evidence:
+  - packages/accounting-engine/src/risk-monitor.ts
+  - packages/accounting-engine/test/risk-monitor.test.ts
+  - apps/api/src/financial-visuals/risk-monitor.service.ts
+  - apps/api/test/risk-monitor.e2e.test.ts
+  - apps/web/e2e/risk-monitor-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/reports/risk-monitor
+
+### RISK-017 — Use explainable risk scoring
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Risk scores are explainable: the risk monitor lists every factor with its weight and the finding behind it; customer credit risk, payment predictions and supplier concentration show their factors and thresholds. No opaque model is used.
+- Evidence:
+  - packages/accounting-engine/src/risk-monitor.ts
+  - packages/accounting-engine/test/risk-monitor.test.ts
+  - apps/api/test/risk-monitor.e2e.test.ts
+  - apps/web/e2e/risk-monitor-flow.test.mjs
 
 ### RISK-018 — Provide evidence and reasons for alerts
 

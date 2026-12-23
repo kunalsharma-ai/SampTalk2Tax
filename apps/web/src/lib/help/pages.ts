@@ -1411,6 +1411,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Pick the moment (your local time) and the last date to include, then replay. Posted entries are never changed, so the replay shows what anyone could have seen then; back-dated entries, reversals and corrections posted later show as the difference.',
     where: 'Governance. Needs the audit trail permission. Each replay is kept in the audit trail; nothing here changes the books.',
   },
+  'risk-checks': {
+    what: 'Patterns worth a second look over the last 12 months: bill and payment amounts against the first-digit law (Benford), round amounts, approvals given by the person who asked, within a minute, out of hours or always by the same approver, bills just under the level that needs approval, how much spending goes to a few suppliers, and payroll paid before joining, after leaving, well above the months before, or to two records with the same name.',
+    how: 'Open each record and check it. Most patterns have an ordinary explanation; the first-digit test needs at least 100 amounts to mean anything. Payroll anomalies are shown only to people who can read payroll.',
+    where: 'Governance. Needs the audit trail permission. Payment fraud signs, unusual expenses and bank activity, separation of duties and sign-in alerts have their own pages. Nothing here changes the books. The thresholds are starting points, not professional audit standards.',
+  },
   migrations: {
     what: 'Data migration: bring the books over from QuickBooks, Xero, Zoho Books, Tally, an Excel workbook or a CSV file. Three files can be read: the trial balance on the day the books move, the journal lines after it, and the old system\'s closing trial balance to check the result against.',
     how: 'Start a migration, choosing where the files come from so their column names and date order are read correctly. Add the files, map accounts, tax codes and names, read the checks and the preview, then post. Uncommitted work can be discarded.',
@@ -1590,4 +1595,24 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
   'admin/announcements': { what: 'Announcements shown to users.', how: 'Write one, choose who sees it and for how long.', where: 'Platform administration.' },
   'admin/errors': { what: 'Errors the platform caught, grouped.', how: 'Open a group to see occurrences and mark it resolved.', where: 'Platform administration.' },
   'admin/system': { what: 'System health: API, database and background runners.', how: 'Check each part is up and runners are on time.', where: 'Platform administration.' },
+  'consolidation/[id]/treasury': {
+    what: 'Group treasury: bank and cash in each company of a consolidation group against the balance it keeps, the group total, the transfers from surplus to shortfall in the same currency that would save interest, and loans between group companies with their advances, interest and repayments.',
+    how: 'Set the balance each company keeps and the rates in Pool settings. Record a loan, then post each advance, interest charge and repayment: each is posted in both companies at once and eliminated in the consolidation. Only the latest event can be reversed.',
+    where: 'Opened from a consolidation group. Posting needs the right to post journals in both companies; the pool needs report access in every company. Talk2Tax never moves money.',
+  },
+  investments: {
+    what: 'Investments: mutual funds, listed shares, bonds, treasury bills and other investments kept at cost, with units held, weighted-average cost, income received, gains on sale and their value at the prices you record. The portfolio counts fixed deposits too, by kind, by issuer and by when they fall due.',
+    how: 'Add an investment with the accounts it posts to, then record each purchase, sale and dividend or interest; each is posted to the books. Record market prices to see the gain not yet realised. Talk2Tax never buys or sells.',
+    where: 'Banking. Reading needs journal access; recording needs the right to manage loans and deposits.',
+  },
+  'investments/[id]': {
+    what: 'One investment: units held, cost, value at the latest price, gains on sale and income, with every trade and price.',
+    how: 'Record purchases, sales, income and prices in date order. Only the latest trade can be reversed, which also reverses its journal; a price can be withdrawn.',
+    where: 'Opened from Investments.',
+  },
+  'treasury/currency-risk': {
+    what: 'Currency risk: the net position held or owed in each foreign currency, valued at the latest exchange rate, how each rate moved over 30 and 90 days, what a 5% or 10% move would change in the books, and warnings when a position is over its limit, a rate moved sharply, revaluing would lose money, or a rate is missing or old.',
+    how: 'Set the limits in Currency warnings and press Check. Turn on the Foreign-currency exposure alert to be told when a warning appears. Talk2Tax never buys, sells or hedges currency; do that with your bank.',
+    where: 'Banking. It reads foreign-currency balances in posted journals and the exchange rates you record.',
+  },
 };
