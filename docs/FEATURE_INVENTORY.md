@@ -429,7 +429,7 @@ Part 13 · M6 · priority P2 · depends on: GL, BANK
 | TRS-011 |  | capability | Interest calculations | Tested |
 | TRS-012 |  | capability | Investment tracking | Tested |
 | TRS-013 |  | capability | Foreign exchange exposure | Tested |
-| TRS-014 |  | capability | Currency risk monitoring | Not started |
+| TRS-014 |  | capability | Currency risk monitoring | Tested |
 | TRS-015 |  | capability | Payment planning | Tested |
 | TRS-016 |  | capability | Treasury dashboards | Tested |
 | TRS-017 |  | capability | Bank relationship management | Tested |
@@ -437,7 +437,7 @@ Part 13 · M6 · priority P2 · depends on: GL, BANK
 | TRS-019 |  | capability | Debt covenant tracking | Tested |
 | TRS-020 | AI Treasury | capability | Liquidity shortage prediction | Tested |
 | TRS-021 | AI Treasury | capability | Optimal cash allocation suggestions | Tested |
-| TRS-022 | AI Treasury | capability | FX exposure alerts | Not started |
+| TRS-022 | AI Treasury | capability | FX exposure alerts | Tested |
 | TRS-023 | AI Treasury | capability | Payment timing optimization | Tested |
 | TRS-024 | AI Treasury | capability | Debt refinancing scenario analysis | Tested |
 | TRS-025 | AI Treasury | capability | Cash reserve recommendations | Tested |

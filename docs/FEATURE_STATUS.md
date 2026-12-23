@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 137 |
+| Not started | 135 |
 | Designed | 0 |
 | Implementing | 36 |
 | Implemented | 24 |
-| Tested | 1104 |
+| Tested | 1106 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -32,7 +32,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Payroll and workforce finance | M3 | 34 | 0 | 34 |
 | Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
-| Treasury management | M6 | 28 | 3 | 25 |
+| Treasury management | M6 | 28 | 1 | 27 |
 | Financial planning and analysis | M4 | 35 | 0 | 35 |
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
@@ -4515,6 +4515,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/fx-revaluation-flow.test.mjs
   - docs/MULTI_CURRENCY.md
 
+### TRS-014 — Currency risk monitoring
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Currency risk page: net position per foreign currency at the latest rate against the books, 30 and 90-day rate moves and range, the effect of 5% and 10% moves, and warnings against limits. Read-only; never trades currency.
+- Evidence:
+  - packages/accounting-engine/src/fx-risk.ts
+  - packages/accounting-engine/test/fx-risk.test.ts
+  - apps/api/src/fx/fx-risk.service.ts
+  - apps/api/test/fx-risk.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/currency-risk/page.tsx
+  - apps/web/e2e/currency-risk-flow.test.mjs
+  - docs/CURRENCY_RISK.md
+
 ### TRS-015 — Payment planning
 
 - Module: Treasury management
@@ -4610,6 +4624,23 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/treasury/liquidity/page.tsx
   - apps/web/e2e/liquidity-flow.test.mjs
   - docs/TREASURY_LIQUIDITY.md
+
+### TRS-022 — FX exposure alerts
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Alert rule FX_EXPOSURE (Foreign-currency exposure): position over a limit per currency, a rate move over a set share in 30 days (critical when twice it and against the position), a revaluation loss over an amount, and missing or stale rates.
+- Evidence:
+  - packages/accounting-engine/src/fx-risk.ts
+  - packages/accounting-engine/test/fx-risk.test.ts
+  - apps/api/src/fx/fx-risk.service.ts
+  - apps/api/test/fx-risk.e2e.test.ts
+  - apps/web/src/app/orgs/[orgId]/treasury/currency-risk/page.tsx
+  - apps/web/e2e/currency-risk-flow.test.mjs
+  - docs/CURRENCY_RISK.md
+  - packages/accounting-engine/src/alerts.ts
+  - apps/api/src/alerts/alerts.service.ts
+  - apps/api/test/alerts.e2e.test.ts
 
 ### TRS-023 — Payment timing optimization
 

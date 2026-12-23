@@ -1600,4 +1600,9 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Record purchases, sales, income and prices in date order. Only the latest trade can be reversed, which also reverses its journal; a price can be withdrawn.',
     where: 'Opened from Investments.',
   },
+  'treasury/currency-risk': {
+    what: 'Currency risk: the net position held or owed in each foreign currency, valued at the latest exchange rate, how each rate moved over 30 and 90 days, what a 5% or 10% move would change in the books, and warnings when a position is over its limit, a rate moved sharply, revaluing would lose money, or a rate is missing or old.',
+    how: 'Set the limits in Currency warnings and press Check. Turn on the Foreign-currency exposure alert to be told when a warning appears. Talk2Tax never buys, sells or hedges currency; do that with your bank.',
+    where: 'Banking. It reads foreign-currency balances in posted journals and the exchange rates you record.',
+  },
 };

@@ -1,3 +1,4 @@
+import { FxRiskService } from '../fx/fx-risk.service';
 import { HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 import {
   ALERT_RULES,
@@ -134,6 +135,7 @@ export class AlertsService {
     private readonly expenseRisk: ExpenseRiskService,
     private readonly vendorContracts: VendorContractsService,
     private readonly projectFinance: ProjectFinanceService,
+    private readonly fxRisk: FxRiskService,
   ) {}
 
   // ------------------------------------------------------------------ notifications
@@ -645,6 +647,32 @@ export class AlertsService {
               },
             };
           });
+      }
+      case 'FX_EXPOSURE': {
+        const r = await runInOrg(orgId, () => this.fxRisk.risk({ id: orgId, functionalCurrency: o.currency }, { movePercent: p.movePercent.toFixed(), maxOpen: p.maxOpen.toFixed(), lossAmount: p.lossAmount.toFixed() }, today));
+        return r.findings.map((f) => {
+          const pos = r.positions.find((x) => x.currency === f.currency)!;
+          const move = r.moves.find((x) => x.currency === f.currency);
+          return {
+            rule: def.key,
+            fingerprint: `${f.currency}:${f.kind}`,
+            severity: f.severity,
+            title: f.title,
+            summary: `${f.detail} Check the position on the currency risk page and decide whether to settle, hedge or record a current rate.`,
+            amount: f.amount ? new D(f.amount) : null,
+            evidence: {
+              facts: [
+                { label: 'Currency', value: f.currency },
+                { label: 'Net position', value: `${pos.foreign} ${f.currency}` },
+                { label: 'Value today', value: pos.atRate ? o.money(pos.atRate) : 'No rate' },
+                ...(pos.rate ? [{ label: 'Latest rate', value: `${pos.rate} on ${dateLabel(pos.rateDate!)}` }] : []),
+                ...(move?.change30 ? [{ label: 'Change in 30 days', value: `${move.change30}%` }] : []),
+                ...(pos.unrealised ? [{ label: 'Revaluation now', value: o.money(pos.unrealised) }] : []),
+              ],
+              links: [{ kind: 'PAGE' as const, path: '/treasury/currency-risk', label: 'Open currency risk' }, { kind: 'PAGE' as const, path: '/fx', label: 'Open exchange rates' }],
+            },
+          };
+        });
       }
       case 'PROJECT_BUDGET': {
         const LABEL: Record<string, string> = { MATERIALS: 'materials', LABOUR: 'labour', SUBCONTRACT: 'subcontractors', OVERHEAD: 'overhead', OTHER: 'other costs' };

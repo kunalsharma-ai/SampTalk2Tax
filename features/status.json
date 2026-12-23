@@ -15026,6 +15026,35 @@
         "apps/web/e2e/risk-monitor-flow.test.mjs"
       ],
       "notes": "Risk scores are explainable: the risk monitor lists every factor with its weight and the finding behind it; customer credit risk, payment predictions and supplier concentration show their factors and thresholds. No opaque model is used."
+    },
+    "TRS-014": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/fx-risk.ts",
+        "packages/accounting-engine/test/fx-risk.test.ts",
+        "apps/api/src/fx/fx-risk.service.ts",
+        "apps/api/test/fx-risk.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/currency-risk/page.tsx",
+        "apps/web/e2e/currency-risk-flow.test.mjs",
+        "docs/CURRENCY_RISK.md"
+      ],
+      "notes": "Currency risk page: net position per foreign currency at the latest rate against the books, 30 and 90-day rate moves and range, the effect of 5% and 10% moves, and warnings against limits. Read-only; never trades currency."
+    },
+    "TRS-022": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/fx-risk.ts",
+        "packages/accounting-engine/test/fx-risk.test.ts",
+        "apps/api/src/fx/fx-risk.service.ts",
+        "apps/api/test/fx-risk.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/treasury/currency-risk/page.tsx",
+        "apps/web/e2e/currency-risk-flow.test.mjs",
+        "docs/CURRENCY_RISK.md",
+        "packages/accounting-engine/src/alerts.ts",
+        "apps/api/src/alerts/alerts.service.ts",
+        "apps/api/test/alerts.e2e.test.ts"
+      ],
+      "notes": "Alert rule FX_EXPOSURE (Foreign-currency exposure): position over a limit per currency, a rate move over a set share in 30 days (critical when twice it and against the position), a revaluation loss over an amount, and missing or stale rates."
     }
   }
 }

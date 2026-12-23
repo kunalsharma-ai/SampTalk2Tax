@@ -59,6 +59,7 @@ export const ALERT_RULE_KEYS = [
   'UNUSUAL_EXPENSE',
   'CONTRACT_RENEWAL',
   'PROJECT_BUDGET',
+  'FX_EXPOSURE',
 ] as const;
 export type AlertRuleKey = (typeof ALERT_RULE_KEYS)[number];
 
@@ -180,6 +181,13 @@ export const ALERT_RULES: readonly AlertRuleDef[] = Object.freeze([
     name: 'Project near or over budget',
     description: 'A cost category on an open job or project cost sheet has used at least the set share of its budget. Critical once the category is over budget. Clears once the budget is revised or the sheet is closed.',
     params: [p('threshold', 'Warn at', 'percent', '50', '100', '90')],
+  },
+  {
+    key: 'FX_EXPOSURE',
+    area: 'CASH',
+    name: 'Foreign-currency exposure',
+    description: 'A net foreign-currency position is over the limit for one currency, its rate moved more than the set share in 30 days, revaluing it now would lose more than the set amount, or its rate is missing or more than 7 days old. Critical when a position is 50% over the limit or a rate moved twice the set share against it. A limit or loss of 0 is not checked.',
+    params: [p('movePercent', 'Rate moved by', 'percent', '1', '50', '3'), p('maxOpen', 'Limit per currency', 'amount', '0', '9999999999999', '0', false), p('lossAmount', 'Revaluation loss above', 'amount', '0', '9999999999999', '0', false)],
   },
 ] satisfies AlertRuleDef[]);
 
