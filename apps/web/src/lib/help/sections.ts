@@ -986,4 +986,11 @@ export const SECTION_HELP: Record<string, Help> = {
   'New intercompany loan': { what: 'The terms of a loan from one group company to another and the accounts each company posts to.', how: 'Use separate loan and interest accounts that no elimination rule uses. Interest-free loans raise transfer pricing and company-law questions: check with an adviser.' },
   'Intercompany loans': { what: 'Each loan with what was advanced, interest charged, repaid and still owed, interest due today, and warnings.', how: 'Post advances, interest and repayments as they happen. Leave the interest amount empty to work it out to the date.' },
   'Funding by company': { what: 'What each company has lent to and borrowed from the rest of the group.', how: 'A company with a large net borrowing depends on the group for funding.' },
+  Holdings: { what: 'Each investment with units, cost at weighted average, the latest recorded price, its value and the gain not yet realised.', how: 'Open one to record trades and prices. Investments without a price are counted at cost.' },
+  'By kind': { what: 'How the portfolio value splits across funds, shares, bonds, bills and fixed deposits.', how: 'Use it to check the mix against your investment policy.' },
+  'By issuer': { what: 'How much is with each bank, fund house or issuer, marked when one holds more than a quarter.', how: 'Spread money across issuers to limit the damage if one fails.' },
+  'Maturity ladder': { what: 'When bonds, bills and deposits fall due.', how: 'Match maturities to when the business will need the cash.' },
+  'New investment': { what: 'The investment and the accounts its purchases, sales, income and gains post to.', how: 'Use an other current asset account for investments held under a year and an other non-current asset account for longer ones.' },
+  'Record a trade or price': { what: 'A purchase, sale, income receipt or market price on a date.', how: 'Enter the total cost including charges for a purchase and the net proceeds for a sale. Prices are not posted.' },
+  'Trades and prices': { what: 'Every trade and price with its journal, cost of units sold and gain or loss.', how: 'Reverse the latest trade to correct a mistake; earlier ones must be reversed in turn.' },
 };

@@ -1585,4 +1585,14 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Set the balance each company keeps and the rates in Pool settings. Record a loan, then post each advance, interest charge and repayment: each is posted in both companies at once and eliminated in the consolidation. Only the latest event can be reversed.',
     where: 'Opened from a consolidation group. Posting needs the right to post journals in both companies; the pool needs report access in every company. Talk2Tax never moves money.',
   },
+  investments: {
+    what: 'Investments: mutual funds, listed shares, bonds, treasury bills and other investments kept at cost, with units held, weighted-average cost, income received, gains on sale and their value at the prices you record. The portfolio counts fixed deposits too, by kind, by issuer and by when they fall due.',
+    how: 'Add an investment with the accounts it posts to, then record each purchase, sale and dividend or interest; each is posted to the books. Record market prices to see the gain not yet realised. Talk2Tax never buys or sells.',
+    where: 'Banking. Reading needs journal access; recording needs the right to manage loans and deposits.',
+  },
+  'investments/[id]': {
+    what: 'One investment: units held, cost, value at the latest price, gains on sale and income, with every trade and price.',
+    how: 'Record purchases, sales, income and prices in date order. Only the latest trade can be reversed, which also reverses its journal; a price can be withdrawn.',
+    where: 'Opened from Investments.',
+  },
 };
