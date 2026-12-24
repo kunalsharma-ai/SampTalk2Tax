@@ -4,7 +4,7 @@ import { AccountsService } from '../accounts/accounts.service';
 import { AuditService } from '../audit/audit.service';
 import { DocumentStoreService } from '../common/document-store.service';
 import { DomainError } from '../common/errors';
-import { PrismaService } from '../common/prisma.service';
+import { PrismaService, type Tx } from '../common/prisma.service';
 import { organizations } from '../db/collections/tenancy';
 import { JournalsService } from '../journals/journals.service';
 
@@ -60,6 +60,13 @@ export class OpeningBalancesService {
   }
 
   async set(org: OrgInfo, actor: { id: string }, input: { date: string; lines: OpeningLineInput[] }) {
+    const plan = await this.prepare(org, actor, input.lines);
+    const id = await this.prisma.$transaction((tx) => this.setInTx(tx, org, actor, { date: input.date, plan }));
+    return { ...(await this.get(org)), journalId: id, warnings: plan.warnings };
+  }
+
+  /** Checks the balances and makes Opening Balance Equity when it is missing; nothing is posted yet. */
+  async prepare(org: OrgInfo, actor: { id: string }, lines: OpeningLineInput[]) {
     let { accounts, offset } = await this.eligible(org.id);
     if (!offset) {
       // Made the first time balances are saved, under the Equity heading when there is one.
@@ -67,28 +74,31 @@ export class OpeningBalancesService {
       const created = await this.accounts.create(org.id, actor.id, { code: OPENING_BALANCE_EQUITY.code, name: OPENING_BALANCE_EQUITY.name, type: 'EQUITY', subtype: OPENING_BALANCE_EQUITY.subtype, parentId: parent?.id ?? null, isPostable: true, description: 'Takes the difference in the opening balances. Clear it once the balances are agreed.' });
       offset = { id: created.id, code: created.code, name: created.name };
     }
-    const plan = planOpeningBalances({ currency: org.functionalCurrency, accounts, lines: input.lines, offsetAccountId: offset.id });
+    const plan = planOpeningBalances({ currency: org.functionalCurrency, accounts, lines, offsetAccountId: offset.id });
     if (plan.issues.length) throw new DomainError('INVALID_OPENING_BALANCES', plan.issues[0]!, HttpStatus.UNPROCESSABLE_ENTITY, { issues: plan.issues });
+    return plan;
+  }
+
+  /** Posts prepared balances inside the caller's transaction, reversing the current set first. */
+  async setInTx(tx: Tx, org: OrgInfo, actor: { id: string }, input: { date: string; plan: Awaited<ReturnType<OpeningBalancesService['prepare']>>; auditData?: Record<string, unknown> }) {
+    const { plan } = input;
     const current = await this.journals.currentByReference(org.id, 'OPENING', OPENING_REFERENCE);
-    const id = await this.prisma.$transaction(async (tx) => {
-      if (current) await this.journals.reverseInTx(tx, org, actor, current.id, { date: current.date, memo: `Opening balances replaced (JE-${current.entryNumber})` });
-      const created = await this.journals.createInTx(
-        tx,
-        org,
-        actor,
-        { date: input.date, type: 'OPENING', memo: 'Opening balances', reference: OPENING_REFERENCE, lines: plan.lines.map((l) => ({ accountId: l.accountId, debit: l.debit, credit: l.credit, description: l.description })) },
-        { post: true, requireApproval: true },
-      );
-      await this.audit.append(tx, {
-        orgId: org.id,
-        actorId: actor.id,
-        action: 'opening_balances.set',
-        entityType: 'journal_entry',
-        entityId: created.id,
-        data: { date: input.date, accounts: plan.lines.length, total: plan.totalDebit, difference: plan.difference, replaced: current?.id ?? null },
-      });
-      return created.id;
+    if (current) await this.journals.reverseInTx(tx, org, actor, current.id, { date: current.date, memo: `Opening balances replaced (JE-${current.entryNumber})` });
+    const created = await this.journals.createInTx(
+      tx,
+      org,
+      actor,
+      { date: input.date, type: 'OPENING', memo: 'Opening balances', reference: OPENING_REFERENCE, lines: plan.lines.map((l) => ({ accountId: l.accountId, debit: l.debit, credit: l.credit, description: l.description })) },
+      { post: true, requireApproval: true },
+    );
+    await this.audit.append(tx, {
+      orgId: org.id,
+      actorId: actor.id,
+      action: 'opening_balances.set',
+      entityType: 'journal_entry',
+      entityId: created.id,
+      data: { date: input.date, accounts: plan.lines.length, total: plan.totalDebit, difference: plan.difference, replaced: current?.id ?? null, ...input.auditData },
     });
-    return { ...(await this.get(org)), journalId: id, warnings: plan.warnings };
+    return created.id;
   }
 }

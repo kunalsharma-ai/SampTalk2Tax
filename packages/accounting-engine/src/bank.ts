@@ -15,6 +15,8 @@ import { assertIsoDate } from './periods';
 
 /** RFC 4180 CSV: quoted fields, doubled quotes, CRLF or LF, delimiter , ; or tab. */
 export function parseCsv(text: string, delimiter = ','): string[][] {
+  // Only ever a string: anything else (an array from a crafted body) would let its length run the loop.
+  if (typeof text !== 'string') return [];
   const rows: string[][] = [];
   let row: string[] = [];
   let field = '';
