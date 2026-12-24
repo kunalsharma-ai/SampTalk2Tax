@@ -1416,6 +1416,16 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Open each record and check it. Most patterns have an ordinary explanation; the first-digit test needs at least 100 amounts to mean anything. Payroll anomalies are shown only to people who can read payroll.',
     where: 'Governance. Needs the audit trail permission. Payment fraud signs, unusual expenses and bank activity, separation of duties and sign-in alerts have their own pages. Nothing here changes the books. The thresholds are starting points, not professional audit standards.',
   },
+  migrations: {
+    what: 'Data migration: bring the books over from QuickBooks, Xero, Zoho Books, Tally, an Excel workbook or a CSV file. Three files can be read: the trial balance on the day the books move, the journal lines after it, and the old system\'s closing trial balance to check the result against.',
+    how: 'Start a migration, choosing where the files come from so their column names and date order are read correctly. Add the files, map accounts, tax codes and names, read the checks and the preview, then post. Uncommitted work can be discarded.',
+    where: 'Accounting, beside Import data. Reading needs journals.read; staging and posting need journals.post. Posting only adds journals (source Data migration) and a reversal is the only way back: nothing already in the books is changed.',
+  },
+  'migrations/[id]': {
+    what: 'One migration: the source files with the columns read and any rows that could not be read, the account, tax and name mapping, the checks (unbalanced entries, unmapped accounts, currencies, duplicates, dates outside open periods, agreement with the old system\'s closing balances) and exactly what posting would add.',
+    how: 'Fix the problems marked Must fix, read the warnings, then choose Post the migration. If the files or mapping change after you looked at the preview, posting is refused until you look again. A posted migration can be reversed, which posts a reversing journal for each one. The migration report (CSV) lists the files with their fingerprints, every mapping decision, the journals posted and who did what.',
+    where: 'Accounting, Data migration. Receivables and payables come in as open invoices and bills, not as journals: their opening balances wait in Opening balance equity until then. Tax amounts are taken as the old system recorded them; have your accountant check the mapping.',
+  },
   'segregation-of-duties': {
     what: 'Places where one person did two jobs that should be split: a journal written and posted by the same person, a bill entered and posted by them, a payment batch they prepared and approved, a vendor paid by whoever changed the vendor\'s bank details, or a bank reconciled by whoever recorded its payments. It also shows which members\' roles let them do conflicting jobs together.',
     how: 'Pick the dates (up to 400 days; the last 90 by default). Open each record, then clear the finding with what you checked. Only an approver, owner or admin who was not involved can clear one, and each review is kept in the audit trail.',

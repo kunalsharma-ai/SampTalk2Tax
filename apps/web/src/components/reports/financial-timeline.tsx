@@ -41,6 +41,7 @@ export const SOURCE_LABEL: Record<string, string> = {
   ALLOCATION: 'Cost allocations',
   INVENTORY: 'Inventory',
   YEAR_END: 'Year end',
+  MIGRATION: 'Data migration',
   CLOSE: 'Month-end close',
 };
 export const sourceLabel = (s: string) => SOURCE_LABEL[s] ?? s;
