@@ -10,9 +10,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 |---|---|
 | Not started | 99 |
 | Designed | 0 |
-| Implementing | 34 |
+| Implementing | 33 |
 | Implemented | 24 |
-| Tested | 1144 |
+| Tested | 1145 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -3269,10 +3269,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### PAY-009 — Reimbursements
 
 - Module: Payroll and workforce finance
-- Status: **Implementing**
-- Notes: Expense reimbursements only; no payroll.
+- Status: **Tested**
+- Notes: Approved expense claims of employees are repaid with salary: added to net pay in a draft run, moved from reimbursements payable to net salaries payable when the run posts (one journal per claim), and marked reimbursed when net salaries are paid. Claims in a run cannot be reimbursed or voided on their own; voiding the run gives them back.
 - Evidence:
-  - apps/api/test/expenses.e2e.test.ts
+  - packages/accounting-engine/src/payroll-reimbursements.ts
+  - packages/accounting-engine/test/payroll-reimbursements.test.ts
+  - apps/api/src/payroll/payroll-reimbursements.service.ts
+  - apps/api/src/payroll/payroll-reimbursements.controller.ts
+  - apps/api/test/payroll-reimbursements.e2e.test.ts
+  - apps/web/src/components/payroll/run-reimbursements.tsx
+  - apps/web/e2e/payroll-reimbursements-flow.test.mjs
+  - docs/PAYROLL_INDIA.md
 
 ### PAY-010 — Overtime
 

@@ -312,7 +312,7 @@ Part 10 · M3 · priority P2 · depends on: GL, TAX, WFLOW
 | PAY-006 |  | capability | Deductions | Tested |
 | PAY-007 |  | capability | Bonuses | Tested |
 | PAY-008 |  | capability | Commissions | Tested |
-| PAY-009 |  | capability | Reimbursements | Implementing |
+| PAY-009 |  | capability | Reimbursements | Tested |
 | PAY-010 |  | capability | Overtime | Tested |
 | PAY-011 |  | capability | Leave-related adjustments | Tested |
 | PAY-012 |  | capability | Attendance integration | Tested |

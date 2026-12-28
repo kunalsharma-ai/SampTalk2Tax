@@ -34,6 +34,7 @@ import { PayrollControlsService } from './payroll-controls.service';
 import { EmployeeLoansService } from './employee-loans.service';
 import { PayrollInputsService } from './payroll-inputs.service';
 import { PayrollValidationService } from './payroll-validation.service';
+import { PayrollReimbursementsService } from './payroll-reimbursements.service';
 import { nextCounter } from '../db/counters';
 import { holdLock, lockRow } from '../db/locks';
 
@@ -142,6 +143,7 @@ export class PayrollService {
     private readonly inputs: PayrollInputsService,
     private readonly loans: EmployeeLoansService,
     private readonly validation: PayrollValidationService,
+    private readonly reimbursements: PayrollReimbursementsService,
   ) {}
 
   // ------------------------------------------------------------------ settings
@@ -326,6 +328,7 @@ export class PayrollService {
     return this.prisma.$transaction(async (tx) => {
       const run = await this.lockRun(tx, org.id, id);
       if (run.status !== 'DRAFT') throw new DomainError('PAY_RUN_POSTED', `${run.number} is posted; void it instead`, HttpStatus.CONFLICT);
+      await this.reimbursements.releaseInTx(tx, org, actor, id);
       await tx.payRun.delete({ where: { id } });
       await this.audit.append(tx, { orgId: org.id, actorId: actor.id, action: 'payroll.run_deleted', entityType: 'pay_run', entityId: id, data: { number: run.number, period: run.period } });
       return { deleted: true };
@@ -378,6 +381,8 @@ export class PayrollService {
       const je = await this.journals.postSystemEntry(tx, org, actor, { date: periodEnd(run.period), source: 'PAYROLL', memo: label, reference: run.number, lines });
       await this.controls.recordPostedInTx(tx, id, split.used);
       await this.loans.recordInTx(tx, planned, id, run.period);
+      // Expense claims paid with salaries (PAY-009): each moves into net salaries payable.
+      await this.reimbursements.postInTx(tx, org, actor, run, new Set(slips.map((s) => s.employeeId)), settings.netPayAccountId);
       await tx.payRun.update({ where: { id }, data: { status: 'POSTED', journalEntryId: je.id, postedAt: new Date(), postedById: actor.id } });
       await this.audit.append(tx, { orgId: org.id, actorId: actor.id, action: 'payroll.run_posted', entityType: 'pay_run', entityId: id, data: { number: run.number, period: run.period, gross: t.gross.toFixed(2), net: t.net.toFixed(2), journalEntryId: je.id } });
       return this.serializeRun(tx, org, id);
@@ -395,6 +400,7 @@ export class PayrollService {
       if (paid.length) throw new DomainError('PAY_RUN_PAID', `Void the payments recorded against ${run.number} first (${paid.map((p) => p.number).join(', ')})`, HttpStatus.CONFLICT);
       const rev = await this.journals.reverseSystemEntry(tx, org, actor, run.journalEntryId!, { date: input.date, memo: `Void ${run.number}: ${input.reason}` });
       await this.loans.releaseInTx(tx, id);
+      await this.reimbursements.releaseInTx(tx, org, actor, id, { date: input.date, number: run.number, reason: input.reason });
       await tx.payRun.update({ where: { id }, data: { status: 'VOID', voidJournalEntryId: rev.id, voidDate: toDbDate(input.date), voidReason: input.reason } });
       await this.audit.append(tx, { orgId: org.id, actorId: actor.id, action: 'payroll.run_voided', entityType: 'pay_run', entityId: id, data: { number: run.number, date: input.date, reason: input.reason, reversalEntryId: rev.id } });
       return this.serializeRun(tx, org, id);
@@ -410,7 +416,8 @@ export class PayrollService {
     if (!run) throw new NotFoundException({ error: 'NOT_FOUND', message: 'Pay run not found' });
     const slips = await this.prisma.payslip.findMany({ where: { payRunId: runId, orgId: org.id }, include: { employee: true } });
     const recovered = await this.recoveries(run, slips);
-    const toBank = (p: (typeof slips)[number]) => new D(p.net.toString()).minus(recovered.byEmployee.get(p.employeeId) ?? 0);
+    const repaid = await this.reimbursements.totals(runId);
+    const toBank = (p: (typeof slips)[number]) => new D(p.net.toString()).minus(recovered.byEmployee.get(p.employeeId) ?? 0).plus(repaid.byEmployee.get(p.employeeId) ?? 0);
     const rows = slips
       .filter((p) => toBank(p).gt(0))
       .map((p) => {
@@ -457,7 +464,7 @@ export class PayrollService {
       const live = await tx.payrollRemittance.findFirst({ where: { payRunId: runId, liability: input.liability, status: 'POSTED' } });
       if (live) throw new DomainError('ALREADY_PAID', `${LIABILITY_LABEL[input.liability]} for ${run.number} is already recorded as ${live.number}`, HttpStatus.CONFLICT);
       const owed = liabilities(sumSlips(await tx.payslip.findMany({ where: { payRunId: runId } })))[input.liability];
-      const amount = input.liability === 'NET_PAY' ? owed.minus((await this.loans.recovered(runId)).total) : owed;
+      const amount = input.liability === 'NET_PAY' ? owed.minus((await this.loans.recovered(runId)).total).plus((await this.reimbursements.totals(runId)).total) : owed;
       if (amount.isZero()) throw new DomainError('NOTHING_DUE', `${run.number} has no ${LIABILITY_LABEL[input.liability].toLowerCase()} to pay`);
       const bank = await tx.account.findFirst({ where: { id: input.bankAccountId, orgId: org.id } });
       if (!bank || !bank.isPostable || !bank.isActive || !['BANK', 'CASH'].includes(bank.subtype ?? '')) throw new DomainError('INVALID_BANK_ACCOUNT', 'Choose an active bank or cash account');
@@ -478,6 +485,7 @@ export class PayrollService {
       const r = await tx.payrollRemittance.create({
         data: { orgId: org.id, payRunId: runId, liability: input.liability, number, date: toDbDate(input.date), bankAccountId: bank.id, reference, amount: amount.toFixed(2), journalEntryId: je.id, createdById: actor.id },
       });
+      if (input.liability === 'NET_PAY') await this.reimbursements.paidInTx(tx, org, actor, runId, { id: r.id, number, date: input.date, bankAccountId: bank.id, reference });
       await this.audit.append(tx, { orgId: org.id, actorId: actor.id, action: 'payroll.paid', entityType: 'payroll_remittance', entityId: r.id, data: { number, liability: input.liability, payRun: run.number, amount: amount.toFixed(2), reference, journalEntryId: je.id } });
       return this.serializeRun(tx, org, runId);
     });
@@ -491,6 +499,7 @@ export class PayrollService {
       if (!locked.length || !(await tx.payrollRemittance.count({ where: { id: remittanceId, orgId: org.id, payRunId: runId } }))) throw new NotFoundException({ error: 'NOT_FOUND', message: 'Payment not found' });
       const r = await tx.payrollRemittance.findUniqueOrThrow({ where: { id: remittanceId } });
       if (r.status !== 'POSTED') throw new DomainError('ALREADY_VOID', 'Payment is already void', HttpStatus.CONFLICT);
+      if (r.liability === 'NET_PAY') await this.reimbursements.assertPaymentMayBeVoided(r.id);
       if (input.date < fromDbDate(r.date)) throw new DomainError('INVALID_DATE', 'The void date cannot be before the payment date');
       const rev = await this.journals.reverseSystemEntry(tx, org, actor, r.journalEntryId, { date: input.date, memo: `Void ${r.number}: ${input.reason}` });
       await tx.payrollRemittance.update({ where: { id: remittanceId }, data: { status: 'VOID', voidJournalEntryId: rev.id, voidDate: toDbDate(input.date), voidReason: input.reason } });
@@ -513,9 +522,10 @@ export class PayrollService {
       payRun: { id: slip.payRun.id, number: slip.payRun.number, period: slip.payRun.period, status: slip.payRun.status, payDate: fromDbDate(slip.payRun.payDate) },
       employee: this.employeeSummary(slip.employee),
       ...this.serializePayslip(slip),
-      ...(await this.recoveries(slip.payRun, [slip]).then((r) => {
+      ...(await this.recoveries(slip.payRun, [slip]).then(async (r) => {
         const loanRecovery = r.byEmployee.get(employeeId) ?? new D(0);
-        return { loanRecovery: loanRecovery.toFixed(2), paidToBank: new D(slip.net.toString()).minus(loanRecovery).toFixed(2) };
+        const reimbursements = (await this.reimbursements.totals(slip.payRun.id)).byEmployee.get(employeeId) ?? new D(0);
+        return { loanRecovery: loanRecovery.toFixed(2), reimbursements: reimbursements.toFixed(2), paidToBank: new D(slip.net.toString()).minus(loanRecovery).plus(reimbursements).toFixed(2) };
       })),
       yearToDate: { taxYear: ty.label, postedOnly: true, gross: MONEY(ytd._sum.gross ?? '0'), tds: MONEY(ytd._sum.tds ?? '0'), pfEmployee: MONEY(ytd._sum.pfEmployee ?? '0'), pt: MONEY(ytd._sum.pt ?? '0') },
     };
@@ -803,7 +813,8 @@ export class PayrollService {
     const t = sumSlips(run.payslips);
     const recovered = await this.recoveries(run, run.payslips);
     const due = liabilities(t);
-    due.NET_PAY = due.NET_PAY.minus(recovered.total);
+    const repaid = await this.reimbursements.totals(run.id);
+    due.NET_PAY = due.NET_PAY.minus(recovered.total).plus(repaid.total);
     const dates = payrollDueDates(run.period);
     const banks = await db.account.findMany({ where: { orgId: org.id, id: { in: [...new Set(run.remittances.map((r) => r.bankAccountId))] } }, select: { id: true, code: true, name: true } });
     const remittances = run.remittances.map((r) => ({
@@ -858,7 +869,8 @@ export class PayrollService {
         return { liability: l, label: LIABILITY_LABEL[l], amount: due[l].toFixed(2), dueDate: l === 'NET_PAY' ? fromDbDate(run.payDate) : dates[l], payment: paid };
       }),
       loanRecoveries: recovered.total.toFixed(2),
-      payslips: run.payslips.map((p) => ({ employee: this.employeeSummary(p.employee), ...this.serializePayslip(p), loanRecovery: (recovered.byEmployee.get(p.employeeId) ?? new D(0)).toFixed(2) })),
+      reimbursements: repaid.total.toFixed(2),
+      payslips: run.payslips.map((p) => ({ employee: this.employeeSummary(p.employee), ...this.serializePayslip(p), loanRecovery: (recovered.byEmployee.get(p.employeeId) ?? new D(0)).toFixed(2), reimbursement: (repaid.byEmployee.get(p.employeeId) ?? new D(0)).toFixed(2) })),
       missing,
       remittances,
     };
