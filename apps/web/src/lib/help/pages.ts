@@ -159,6 +159,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Start with Due now. Open each finding to bill it from its order, contract or draft. If something should not be billed, dismiss it with the reason; it comes back by itself if the amount grows.',
     where: 'Sales. Amounts are before tax in the record\'s currency. Nothing here posts or changes the books; billing happens on the order, contract or invoice.',
   },
+  'sales/revenue-leakage': {
+    what: 'Money the business earned but did not bill, billed too low, gave away twice or did not collect, found in your records: unbilled work and missed milestones, contracts priced below what other customers pay or still on old prices, invoice rates below the customer\'s last price, the same discount given twice, short payments nobody chased, project costs not recharged, suppliers charging above their contract, customers and projects below target margin, and revenue recognised in the wrong period.',
+    how: 'Start with the findings marked High. Show evidence lists the records each one rests on and what it assumes. Bill or claim back what is recoverable, then mark it recovered with the invoice or note you raised; dismiss what is not leakage with the reason. Change the target customer margin to see more or fewer customers.',
+    where: 'Sales. Amounts are before tax. Recoverable is an estimate of what can still be billed or claimed back. Nothing here posts or changes the books. Checks you cannot see (for example vendor contracts without purchases access) are listed as not checked.',
+  },
   'sales/revenue-recognition': {
     what: 'Revenue invoiced for services delivered over time (a year of support, a subscription billed up front), held as deferred revenue and recognised month by month, with a waterfall of what each month recognises.',
     how: 'Choose the deferred revenue account once. On a draft invoice, tick the lines delivered over time and give the service start, the months and whether to spread by days or evenly. Post the invoice, then run the monthly release under Prepaid and deferred.',

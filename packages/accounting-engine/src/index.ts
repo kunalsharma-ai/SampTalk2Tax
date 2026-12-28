@@ -216,3 +216,4 @@ export * from './investments';
 export * from './risk-centre';
 export * from './fx-risk';
 export * from './migration';
+export * from './revenue-intelligence';

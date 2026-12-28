@@ -1079,21 +1079,21 @@ Part 30 · M4 · priority P3 · depends on: AR, RPT
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| LEAK-001 |  | rule | Build a dedicated Revenue Intelligence Engine | Not started |
-| LEAK-002 |  | capability | Unbilled work | Not started |
-| LEAK-003 |  | capability | Missed billing milestones | Not started |
-| LEAK-004 |  | capability | Underpriced contracts | Not started |
-| LEAK-005 |  | capability | Duplicate discounts | Not started |
-| LEAK-006 |  | capability | Uncollected charges | Not started |
-| LEAK-007 |  | capability | Expired pricing agreements | Not started |
-| LEAK-008 |  | capability | Incorrect invoice rates | Not started |
-| LEAK-009 |  | capability | Unrecovered project expenses | Not started |
-| LEAK-010 |  | capability | Supplier cost overruns | Not started |
-| LEAK-011 |  | capability | Low-margin customers | Not started |
-| LEAK-012 |  | capability | Unprofitable projects | Not started |
-| LEAK-013 |  | capability | Revenue recognition inconsistencies | Not started |
-| LEAK-014 |  | rule | Provide estimated recoverable value | Not started |
-| LEAK-015 |  | rule | Every estimate must be supported by identifiable source records and assumptions | Not started |
+| LEAK-001 |  | rule | Build a dedicated Revenue Intelligence Engine | Tested |
+| LEAK-002 |  | capability | Unbilled work | Tested |
+| LEAK-003 |  | capability | Missed billing milestones | Tested |
+| LEAK-004 |  | capability | Underpriced contracts | Tested |
+| LEAK-005 |  | capability | Duplicate discounts | Tested |
+| LEAK-006 |  | capability | Uncollected charges | Tested |
+| LEAK-007 |  | capability | Expired pricing agreements | Tested |
+| LEAK-008 |  | capability | Incorrect invoice rates | Tested |
+| LEAK-009 |  | capability | Unrecovered project expenses | Tested |
+| LEAK-010 |  | capability | Supplier cost overruns | Tested |
+| LEAK-011 |  | capability | Low-margin customers | Tested |
+| LEAK-012 |  | capability | Unprofitable projects | Tested |
+| LEAK-013 |  | capability | Revenue recognition inconsistencies | Tested |
+| LEAK-014 |  | rule | Provide estimated recoverable value | Tested |
+| LEAK-015 |  | rule | Every estimate must be supported by identifiable source records and assumptions | Tested |
 
 ## Financial recovery planner
 
