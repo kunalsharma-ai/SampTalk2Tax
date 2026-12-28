@@ -1733,11 +1733,18 @@
       "notes": "PF/EPS/EDLI (with the Rs 25,000 ceiling from 17 Sep 2026), ESI, Maharashtra PT and new-regime TDS on salary. Not built: old regime, other states' PT, LWF, gratuity, perquisites. See docs/PAYROLL_INDIA.md."
     },
     "PAY-026": {
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
-        "docs/PAYROLL_INDIA.md"
+        "apps/api/src/payroll/payroll-validation.controller.ts",
+        "apps/api/src/payroll/payroll-validation.service.ts",
+        "apps/api/test/payroll-validation.e2e.test.ts",
+        "apps/web/e2e/payroll-flow.test.mjs",
+        "apps/web/src/components/payroll/rules-validation.tsx",
+        "docs/PAYROLL_INDIA.md",
+        "packages/tax-engine/src/india/payroll-validation.ts",
+        "packages/tax-engine/test/payroll-validation.test.ts"
       ],
-      "notes": "Every rate is cited to its source in the engine and on the settings page, but the rules have not been reviewed by a payroll professional; that review is required before real use."
+      "notes": "Every rate is cited to its source. Posting a pay run is refused until an owner or admin records who reviewed the current version of the India rules (INDIA_PAYROLL_RULES_VERSION), when and what they covered; a withdrawal or a change of rules blocks posting again. Runs can still be worked out and approved before sign-off. Demo organisations are exempt. Talk2Tax never records the sign-off itself."
     },
     "TAX-023": {
       "status": "Tested",

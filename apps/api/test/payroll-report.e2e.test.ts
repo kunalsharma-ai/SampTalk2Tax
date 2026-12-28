@@ -1,6 +1,6 @@
 import { fiscalYearForDate } from '@talk2tax/accounting-engine';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { bootApp, createOrg, Ctx, registerUser, TestUser, today } from './helpers';
+import { bootApp, createOrg, Ctx, registerUser, TestUser, today, validatePayroll } from './helpers';
 
 /**
  * Payroll reports (RPT-010) against the real API and database: two posted pay runs (one employee,
@@ -36,6 +36,7 @@ beforeAll(async () => {
   await ctx.http().post(`${org.base}/members`).set(owner.auth).send({ email: viewer.email, role: 'VIEWER' }).expect(201);
   for (const fy of new Set([M2, M1, M0].map((m) => fiscalYearForDate(`${m}-01`, 4)))) await ctx.http().post(`${org.base}/periods/fiscal-years`).set(owner.auth).send({ fiscalYear: fy });
   await ctx.http().put(`${org.base}/payroll/settings`).set(owner.auth).send({}).expect(200);
+  await validatePayroll(ctx, org.base, owner.auth);
   await ctx.http().post(`${org.base}/payroll/employees`).set(owner.auth).send({ code: 'E001', name: 'Asha Kulkarni', dateOfJoining: `${M2}-01`, structure: structure(M2, '30000'), bankAccountName: 'Asha Kulkarni', bankAccountNumber: '50100012345678', bankIfsc: 'HDFC0001234' }).expect(201);
   await ctx.http().post(`${org.base}/payroll/employees`).set(owner.auth).send({ code: 'E002', name: 'Ravi Shetty', dateOfJoining: `${M1}-01`, structure: structure(M1, '15000') }).expect(201);
   for (const m of [M2, M1, M0]) {

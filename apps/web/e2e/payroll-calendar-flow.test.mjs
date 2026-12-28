@@ -75,6 +75,7 @@ test("the payroll calendar shows each month and flags a late pay day", async () 
     await call(`${B}/periods/fiscal-years`, { fiscalYear: fy });
   consoleErrors.length = 0;
   await must(call(`${B}/payroll/settings`, {}, "PUT"));
+  await must(call(`${B}/payroll/rules-validation`, { action: "VALIDATED", validatedBy: "Test payroll reviewer", validatedOn: new Date(Date.now() + 5.5 * 3_600_000).toISOString().slice(0, 10), note: "Test organisation" }));
   await must(
     call(`${B}/payroll/employees`, {
       code: "E001",

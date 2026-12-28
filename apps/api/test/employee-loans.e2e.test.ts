@@ -6,6 +6,7 @@ import {
   registerUser,
   TestUser,
   today,
+  validatePayroll,
 } from "./helpers";
 
 // Salary advances and employee loans (PAY-013, PAY-014): paid from the bank, recovered from net
@@ -92,6 +93,7 @@ beforeAll(async () => {
     .set(owner.auth)
     .send({})
     .expect(200);
+  await validatePayroll(ctx, org.base, owner.auth);
   const structure = (basic: string) => ({
     effectiveFrom: `${APR}-01`,
     components: [

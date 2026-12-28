@@ -6,6 +6,7 @@ import {
   registerUser,
   TestUser,
   today,
+  validatePayroll,
 } from "./helpers";
 
 // Payroll controls (PAY-019 to PAY-032): approval before posting, cost allocation to departments
@@ -67,6 +68,7 @@ beforeAll(async () => {
       esiEmployerCode: "31000123450001001",
     })
     .expect(200);
+  await validatePayroll(ctx, org.base, owner.auth);
   for (const [type, code, name] of [
     ["DEPARTMENT", "D01", "Sales"],
     ["DEPARTMENT", "D02", "Operations"],

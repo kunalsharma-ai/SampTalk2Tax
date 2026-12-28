@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, Badge, Button, Card, CardHeader, Field, Input, Select, Table, Td, Th } from '@talk2tax/ui';
 import Link from 'next/link';
 import { useState } from 'react';
+import { RulesValidationCard } from '@/components/payroll/rules-validation';
 import { PageHeader } from '@/components/shell';
 import { api, ApiError } from '@/lib/api';
 import { date, money } from '@/lib/format';
@@ -131,6 +132,8 @@ export default function PayrollSettingsPage() {
           </Card>
         </div>
       ) : null}
+
+      {configured && !form ? <RulesValidationCard orgId={orgId} /> : null}
 
       {rules.data ? (
         <Card className="mt-6">

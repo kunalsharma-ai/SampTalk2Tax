@@ -1,7 +1,7 @@
 import { D } from '@talk2tax/accounting-engine';
 import { pfContributions } from '@talk2tax/tax-engine';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { bootApp, createOrg, Ctx, registerUser, TestUser, today } from './helpers';
+import { bootApp, createOrg, Ctx, registerUser, TestUser, today, validatePayroll } from './helpers';
 import { sqlWrite } from './sql-writes';
 
 // Months inside the fiscal year created at onboarding (April to March of the current year).
@@ -68,6 +68,7 @@ describe('setup', () => {
     expect((await ctx.http().get(`${org.base}/payroll/settings`).set(owner.auth).expect(200)).body).toEqual({ configured: false });
     expect((await ctx.http().post(`${org.base}/payroll/runs`).set(owner.auth).send({ period: APR, payDate: `${APR}-30` }).expect(409)).body.error).toBe('PAYROLL_NOT_CONFIGURED');
     const r = await ctx.http().put(`${org.base}/payroll/settings`).set(owner.auth).send({ pfEstablishmentCode: 'MHBAN0012345000', esiEmployerCode: '31000123450001001' }).expect(200);
+    await validatePayroll(ctx, org.base, owner.auth);
     expect(r.body.accounts).toMatchObject({
       salaryExpense: { code: '6100', name: 'Salaries and Wages' },
       employerContribution: { code: '6110', name: 'Employer PF and ESI' },

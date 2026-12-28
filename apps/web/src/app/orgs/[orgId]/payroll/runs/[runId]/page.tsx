@@ -7,6 +7,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Money } from '@/components/money';
 import { RunControlsCard } from '@/components/payroll/run-controls';
+import { useRulesValidation } from '@/components/payroll/rules-validation';
 import { PageHeader } from '@/components/shell';
 import { api, ApiError } from '@/lib/api';
 import { date, money, today } from '@/lib/format';
@@ -43,6 +44,7 @@ export default function PayRunPage() {
       router.push(`/orgs/${orgId}/payroll/runs`);
     },
   });
+  const validation = useRulesValidation(orgId);
   const [adjusting, setAdjusting] = useState<Slip | null>(null);
   const [paying, setPaying] = useState<PayrollLiability | null>(null);
   const [voidingRun, setVoidingRun] = useState(false);
@@ -78,6 +80,11 @@ export default function PayRunPage() {
       />
       <div className="flex flex-col gap-6">
         <ErrorAlert title="That did not work" error={mutError} />
+        {draft && validation.data && !validation.data.canPost ? (
+          <Alert tone="warning" title="Posting is blocked until the payroll rules are validated">
+            {validation.data.block} <Link className="text-accent hover:underline" href={`/orgs/${orgId}/settings/payroll`}>Payroll settings</Link>
+          </Alert>
+        ) : null}
         {draft ? <Alert tone="accent" title="Draft">Nothing is in the ledger yet. Adjust loss-of-pay days or add one-off earnings per employee, then post. Posting checks every payslip again against the latest salaries and earlier months.</Alert> : null}
         {r.missing.length ? <Alert tone="warning" title={`${r.missing.length} employee${r.missing.length === 1 ? ' is' : 's are'} not in this pay run`}>{r.missing.map((m) => `${m.name} (${m.code}): ${m.reason}`).join('; ')}. Add a salary on the employee page, then recalculate.</Alert> : null}
 

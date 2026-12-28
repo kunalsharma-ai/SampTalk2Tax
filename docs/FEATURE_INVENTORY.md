@@ -329,7 +329,7 @@ Part 10 · M3 · priority P2 · depends on: GL, TAX, WFLOW
 | PAY-023 |  | capability | Contractor payments | Tested |
 | PAY-024 |  | capability | Payroll reporting | Tested |
 | PAY-025 |  | rule | For India, design configurable statutory components covering applicable PF, ESI, professional tax, TDS and other payroll obligations | Implementing |
-| PAY-026 |  | rule | Country-specific payroll calculations must be activated only after appropriate regulatory validation | Implementing |
+| PAY-026 |  | rule | Country-specific payroll calculations must be activated only after appropriate regulatory validation | Tested |
 | PAY-027 | Payroll AI | capability | Payroll anomaly detection | Tested |
 | PAY-028 | Payroll AI | capability | Salary cost forecasting | Tested |
 | PAY-029 | Payroll AI | capability | Overtime prediction | Tested |

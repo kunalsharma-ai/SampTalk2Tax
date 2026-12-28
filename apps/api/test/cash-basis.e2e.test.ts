@@ -1,6 +1,6 @@
 import { addDays } from '@talk2tax/accounting-engine';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { bootApp, createOrg, Ctx, registerUser, TestUser, today } from './helpers';
+import { bootApp, createOrg, Ctx, registerUser, TestUser, today, validatePayroll } from './helpers';
 
 /**
  * Cash-basis profit and loss (GL-014) against the real API and database: invoices and bills
@@ -98,6 +98,7 @@ describe('payroll on a cash basis', () => {
     const lastMonth = addDays(`${T.slice(0, 7)}-01`, -1).slice(0, 7);
     const start = `${lastMonth}-01`;
     await ctx.http().put(`${o.base}/payroll/settings`).set(owner.auth).send({ pfEstablishmentCode: 'MHBAN0012345000', esiEmployerCode: '31000123450001001' }).expect(200);
+    await validatePayroll(ctx, o.base, owner.auth);
     await ctx.http().post(`${o.base}/payroll/employees`).set(owner.auth).send({
       code: 'E001', name: 'Synthetic Employee', dateOfJoining: start, workStateCode: '27',
       structure: { effectiveFrom: start, components: [{ code: 'BASIC', name: 'Basic', kind: 'WAGES', monthlyAmount: '20000' }, { code: 'HRA', name: 'House rent allowance', kind: 'EXCLUDED', monthlyAmount: '8000' }] },

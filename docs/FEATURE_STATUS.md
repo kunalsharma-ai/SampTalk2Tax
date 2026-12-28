@@ -10,9 +10,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 |---|---|
 | Not started | 99 |
 | Designed | 0 |
-| Implementing | 35 |
+| Implementing | 34 |
 | Implemented | 24 |
-| Tested | 1143 |
+| Tested | 1144 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -3470,10 +3470,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### PAY-026 — Country-specific payroll calculations must be activated only after appropriate regulatory validation
 
 - Module: Payroll and workforce finance
-- Status: **Implementing**
-- Notes: Every rate is cited to its source in the engine and on the settings page, but the rules have not been reviewed by a payroll professional; that review is required before real use.
+- Status: **Tested**
+- Notes: Every rate is cited to its source. Posting a pay run is refused until an owner or admin records who reviewed the current version of the India rules (INDIA_PAYROLL_RULES_VERSION), when and what they covered; a withdrawal or a change of rules blocks posting again. Runs can still be worked out and approved before sign-off. Demo organisations are exempt. Talk2Tax never records the sign-off itself.
 - Evidence:
+  - apps/api/src/payroll/payroll-validation.controller.ts
+  - apps/api/src/payroll/payroll-validation.service.ts
+  - apps/api/test/payroll-validation.e2e.test.ts
+  - apps/web/e2e/payroll-flow.test.mjs
+  - apps/web/src/components/payroll/rules-validation.tsx
   - docs/PAYROLL_INDIA.md
+  - packages/tax-engine/src/india/payroll-validation.ts
+  - packages/tax-engine/test/payroll-validation.test.ts
 
 ### PAY-027 — Payroll anomaly detection
 
