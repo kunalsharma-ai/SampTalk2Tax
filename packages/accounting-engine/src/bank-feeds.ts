@@ -32,6 +32,8 @@ export interface BankFeedLine {
   reference: string | null;
   /** Positive is money in, negative is money out. */
   amount: Dec;
+  /** The account's running balance after this transaction, when the bank sent one. */
+  balance: Dec | null;
 }
 
 export interface BankFeedRejection {
@@ -94,9 +96,19 @@ export function normaliseFeedTransactions(input: readonly unknown[], opts: { cur
     const reference = text(t.reference) || null;
     if (reference && reference.length > 100) reasons.push('reference longer than 100 characters');
     if (t.currency != null && text(t.currency).toUpperCase() !== opts.currency) reasons.push(`currency ${String(t.currency)}; this account is in ${opts.currency}`);
+    // The running balance after the transaction, when the bank sends one (TRS-002 intraday positions).
+    let balance: Dec | null = null;
+    if (t.balance != null) {
+      if (typeof t.balance === 'number') reasons.push('balance sent as a number; send it as a string, like "1250.00"');
+      else {
+        const b = text(t.balance).replace(/,/g, '');
+        if (!amountShape.test(b)) reasons.push(`balance "${String(t.balance)}"${scale === 0 ? ' (no decimals in this currency)' : ` (at most ${scale} decimals)`}`);
+        else balance = dec(b);
+      }
+    }
     if (id && id.length <= 100) seen.add(id);
     if (reasons.length || !amount) rejected.push({ position, id: id || null, reasons });
-    else lines.push({ externalId: id, date, description, reference, amount });
+    else lines.push({ externalId: id, date, description, reference, amount, balance });
   });
   return { lines, rejected };
 }

@@ -242,6 +242,8 @@ import { MissingReceiptsService } from './missing-receipts/missing-receipts.serv
 import { TransactionHistoryController } from './transaction-history/transaction-history.controller';
 import { TransactionHistoryService } from './transaction-history/transaction-history.service';
 import { RiskChecksController } from './risk-checks/risk-checks.controller';
+import { CashPositionController } from './treasury-cash/cash-position.controller';
+import { CashPositionService } from './treasury-cash/cash-position.service';
 import { RevenueIntelligenceController } from './revenue-intelligence/revenue-intelligence.controller';
 import { RevenueIntelligenceService } from './revenue-intelligence/revenue-intelligence.service';
 import { RiskChecksService } from './risk-checks/risk-checks.service';
@@ -538,7 +540,7 @@ export class AppModule {
         PaymentPredictionsController,
         CollectionPrioritiesController,
         PaymentFraudController,
-        RiskChecksController, RevenueIntelligenceController,
+        RiskChecksController, RevenueIntelligenceController, CashPositionController,
         PaymentPrioritiesController,
         PredictivePaymentsController,
         PaymentPlansController,
@@ -806,7 +808,7 @@ export class AppModule {
         PaymentPredictionsService,
         CollectionPrioritiesService,
         PaymentFraudService,
-        RiskChecksService, RevenueIntelligenceService,
+        RiskChecksService, RevenueIntelligenceService, CashPositionService,
         PaymentPrioritiesService,
         PredictivePaymentsService,
         PaymentPlansService,

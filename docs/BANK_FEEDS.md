@@ -33,7 +33,9 @@ On the app's own address (forwarded to the API's `/v1/bank-feed/...`), with
   1,000 at a time. Each has `id` (the sender's own, up to 100 characters), `date` (YYYY-MM-DD, not
   after tomorrow), `amount` as a string (signed, negative is money out; or unsigned with
   `direction` CREDIT or DEBIT), `description`, optional `reference` and `currency` (must be the
-  account's). JSON numbers are refused for amounts, since they can lose pennies.
+  account's), and optional `balance`, the account's running balance after the transaction, as a
+  string. JSON numbers are refused for amounts and balances, since they can lose pennies. Balances
+  give the intraday cash position (Treasury → Cash position).
 * `POST /api/bank-feed/statement` (feeds of kind STATEMENT_FILE): `{"fileName": "...", "content": "..."}`
   holding an OFX, QIF or MT940 file under 2 MB.
 

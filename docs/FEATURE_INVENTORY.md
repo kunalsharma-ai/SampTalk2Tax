@@ -416,8 +416,8 @@ Part 13 · M6 · priority P2 · depends on: GL, BANK
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| TRS-001 |  | rule | Implement enterprise-grade treasury capabilities | Not started |
-| TRS-002 |  | capability | Cash positioning | Implementing |
+| TRS-001 |  | rule | Implement enterprise-grade treasury capabilities | Tested |
+| TRS-002 |  | capability | Cash positioning | Tested |
 | TRS-003 |  | capability | Bank account visibility | Tested |
 | TRS-004 |  | capability | Cash-flow forecasting | Tested |
 | TRS-005 |  | capability | Liquidity monitoring | Tested |

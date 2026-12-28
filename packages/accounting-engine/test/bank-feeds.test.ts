@@ -40,6 +40,20 @@ describe('bank feed transactions', () => {
     expect(r.lines.map((l) => l.externalId)).toEqual(['b']);
     expect(r.rejected[0]!.reasons[0]).toMatch(/no decimals/);
   });
+
+  it('keeps a running balance sent as a string, and refuses one sent as a number or malformed', () => {
+    const r = normaliseFeedTransactions(
+      [
+        { id: 'a', date: '2026-01-01', amount: '100.00', description: 'x', balance: '1,250.50' },
+        { id: 'b', date: '2026-01-01', amount: '100.00', description: 'y', balance: 1250 },
+        { id: 'c', date: '2026-01-01', amount: '100.00', description: 'z', balance: '12.345' },
+        { id: 'd', date: '2026-01-01', amount: '100.00', description: 'w' },
+      ],
+      { currency: 'INR', today: '2026-01-02' },
+    );
+    expect(r.lines.map((l) => [l.externalId, l.balance?.toFixed() ?? null])).toEqual([['a', '1250.5'], ['d', null]]);
+    expect(r.rejected.map((x) => x.reasons[0])).toEqual(['balance sent as a number; send it as a string, like "1250.00"', 'balance "12.345" (at most 2 decimals)']);
+  });
 });
 
 describe('bank feed tokens, outcomes and health', () => {
