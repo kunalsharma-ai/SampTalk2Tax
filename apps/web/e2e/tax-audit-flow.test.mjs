@@ -77,7 +77,7 @@ test('Tax audit shows the Form 3CD working papers for the year', async () => {
   consoleErrors.length = 0;
 
   await page.goto(`${base}/tax/tax-audit`);
-  await page.getByRole('heading', { name: 'Tax audit' }).waitFor();
+  await page.getByRole('heading', { name: 'Tax audit', exact: true }).waitFor();
   await page.getByLabel('Financial year').selectOption('2026-27');
   const need = page.getByRole('region', { name: 'Is a tax audit needed' });
   await need.getByText('Tax audit needed', { exact: true }).waitFor();
