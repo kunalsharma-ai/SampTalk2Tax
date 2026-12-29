@@ -154,7 +154,7 @@ export class BankFeedsService {
     const { c, feedOrg, account } = await this.open(token, true, 'TRANSACTIONS');
     const payloadHash = hash(JSON.stringify(transactions));
     const checked = normaliseFeedTransactions(transactions, { currency: account.currency, today: todayIso() });
-    const lines = checked.lines.map((l) => ({ key: bankFeedLineKey(c.accountId, l.externalId), date: l.date, description: l.description, reference: l.reference, amount: l.amount }));
+    const lines = checked.lines.map((l) => ({ key: bankFeedLineKey(c.accountId, l.externalId), date: l.date, description: l.description, reference: l.reference, amount: l.amount, balance: l.balance }));
     const r = await this.banking.importFedLines(feedOrg, {
       accountId: c.accountId,
       importedById: c.createdById,

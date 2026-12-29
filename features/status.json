@@ -2854,17 +2854,24 @@
       "notes": "Treasury overview: cash and bank balances, borrowings (within 12 months and later), net cash or debt, installments due in 30 days and overdue, repayments by month for 12 months, interest paid this financial year, and a check of each loan account in the ledger against the loans. Not built: cash forecast on the same page (see the cash-flow forecast), investments, FX exposure, multi-entity cash pooling."
     },
     "TRS-002": {
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "apps/api/src/loans/loans.service.ts",
+        "apps/api/src/treasury-cash",
+        "apps/api/test/cash-position.e2e.test.ts",
         "apps/api/test/loans.e2e.test.ts",
-        "apps/web/src/app/orgs/[orgId]/treasury/page.tsx",
-        "apps/web/e2e/loans-flow.test.mjs",
-        "docs/LOANS_AND_TREASURY.md",
         "apps/api/test/treasury-currencies.e2e.test.ts",
-        "apps/web/e2e/treasury-currencies-flow.test.mjs"
+        "apps/web/e2e/cash-position-flow.test.mjs",
+        "apps/web/e2e/loans-flow.test.mjs",
+        "apps/web/e2e/treasury-currencies-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/treasury/cash-position/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/treasury/page.tsx",
+        "docs/LOANS_AND_TREASURY.md",
+        "docs/TREASURY_CASH_POSITION.md",
+        "packages/accounting-engine/src/cash-position.ts",
+        "packages/accounting-engine/test/cash-position.test.ts"
       ],
-      "notes": "Cash and bank balances from posted journals up to today, and net cash after borrowings, on the treasury overview. Cash is also shown by currency: accounts kept in another currency show their balance in that currency next to the functional amount, with a total and share per currency. Not built: intraday or bank-fed balances, balances by entity."
+      "notes": "Cash and bank balances from posted journals and by currency on the treasury overview. Treasury > Cash position adds each bank account's balance as the bank last reported it (bank feed transactions with running balances, feed statement files, or imported statements), its freshness, the difference from the books and the part unmatched statement lines do not explain. Balances by entity are on the group cash pool (TRS-007)."
     },
     "BANK-011": {
       "status": "Tested",
@@ -15550,6 +15557,33 @@
         "docs/REVENUE_INTELLIGENCE.md"
       ],
       "notes": "Every finding names its source records (linked) and assumptions; a finding without them fails the report (leakFindingIssues). Thresholds are starting points and need review."
+    },
+    "TRS-001": {
+      "status": "Tested",
+      "evidence": [
+        "docs/LOANS_AND_TREASURY.md",
+        "docs/TREASURY_LIQUIDITY.md",
+        "docs/TREASURY_DEBT.md",
+        "docs/GROUP_TREASURY.md",
+        "docs/TREASURY_CASH_POSITION.md",
+        "apps/web/src/app/orgs/[orgId]/treasury/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/treasury/cash-position/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/treasury/liquidity",
+        "apps/web/src/app/orgs/[orgId]/treasury/debt",
+        "apps/web/src/app/orgs/[orgId]/treasury/banks",
+        "apps/web/src/app/orgs/[orgId]/treasury/currency-risk",
+        "apps/web/src/app/orgs/[orgId]/investments",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/api/test/cash-position.e2e.test.ts",
+        "apps/web/e2e/cash-position-flow.test.mjs",
+        "apps/api/test/loans.e2e.test.ts",
+        "apps/api/test/treasury-debt.e2e.test.ts",
+        "apps/api/test/treasury-banks.e2e.test.ts",
+        "apps/api/test/group-treasury.e2e.test.ts",
+        "apps/api/test/investments.e2e.test.ts",
+        "apps/api/test/fx-risk.e2e.test.ts"
+      ],
+      "notes": "Umbrella: treasury is covered by TRS-002..028, all tested: cash positioning, liquidity and forecasting, working capital, cash pooling and intercompany funding, debt, covenants and refinancing, investments, currency risk, bank relationships and treasury risk, with nothing executed by the system (TRS-028)."
     }
   }
 }

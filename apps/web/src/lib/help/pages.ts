@@ -525,6 +525,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Enter the statement date and balance, tick the entries that have cleared, and finish when the difference is zero.',
     where: 'Opened from a bank account. Finished reconciliations are kept in its history.',
   },
+  'treasury/cash-position': {
+    what: 'What each bank account holds by the bank\'s own latest balance, from a bank feed or the last imported statement with a running balance, set against what the books carry, with how fresh each bank balance is.',
+    how: 'Read Position for the cash you can count on now. Where there is a difference, match the statement lines waiting on the account. Anything left as unexplained is a payment recorded in the books that has not reached the bank yet, or something missing from the statement: follow it up.',
+    where: 'Treasury. A feed balance is current while the feed delivers within its expected interval; a statement balance is current when dated today or yesterday. Nothing here posts. Balances by entity are on the group cash pool page.',
+  },
   'treasury/liquidity': {
     what: 'Liquidity: cash against the reserve the business should keep, when the cash forecast (after loan installments) falls below it or below zero, the invoices to chase and bills to move that would close the gap, how current each bank balance is, where surplus or idle cash could go, and the cash a working capital plan would release.',
     how: 'Set the reserve months and the working capital targets under Liquidity settings. Act on a suggestion through the usual screens: Talk2Tax never moves money, places deposits or borrows by itself.',

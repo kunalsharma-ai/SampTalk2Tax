@@ -1013,4 +1013,6 @@ export const SECTION_HELP: Record<string, Help> = {
   'Migration preview': { what: 'Exactly what posting adds: the opening balances journal and one journal per source entry by month, with the first entries and the contacts to create.', how: 'Post when nothing must be fixed. Posting refuses a preview that is out of date. The report (CSV) is the record for your auditor.' },
   'Leakage checks': { what: 'Every revenue leakage check, with how many open findings it has, and the limits it uses.', how: 'A check marked Not checked needs a permission you do not have; ask an owner to look.' },
   'Leakage findings': { what: 'Each finding, with how much revenue it affects and an estimate of what can still be recovered.', how: 'Show evidence lists the records and assumptions behind it. Mark it recovered once billed or claimed back, or dismiss it with the reason.' },
+  'Bank balances': { what: 'Each bank and cash account: the bank\'s latest balance and when it arrived, the books, the position, and the difference.', how: 'Match the lines waiting on an account to close the difference. Unexplained shows what matching will not close.' },
+  'Position by currency': { what: 'Totals of books and position in each account currency, without converting.', how: 'Use it to see how much is held in each currency by the bank\'s own figures.' },
 };

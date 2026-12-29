@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 100 |
+| Not started | 99 |
 | Designed | 0 |
-| Implementing | 36 |
+| Implementing | 35 |
 | Implemented | 24 |
-| Tested | 1141 |
+| Tested | 1143 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -32,7 +32,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Payroll and workforce finance | M3 | 34 | 0 | 34 |
 | Procurement and spend management | M2 | 30 | 0 | 30 |
 | Expense management | M2 | 27 | 0 | 27 |
-| Treasury management | M6 | 28 | 1 | 27 |
+| Treasury management | M6 | 28 | 0 | 28 |
 | Financial planning and analysis | M4 | 35 | 0 | 35 |
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
@@ -4333,19 +4333,54 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/expense-evidence-flow.test.mjs
   - docs/EXPENSE_EVIDENCE.md
 
+### TRS-001 — Implement enterprise-grade treasury capabilities
+
+- Module: Treasury management
+- Status: **Tested**
+- Notes: Umbrella: treasury is covered by TRS-002..028, all tested: cash positioning, liquidity and forecasting, working capital, cash pooling and intercompany funding, debt, covenants and refinancing, investments, currency risk, bank relationships and treasury risk, with nothing executed by the system (TRS-028).
+- Evidence:
+  - docs/LOANS_AND_TREASURY.md
+  - docs/TREASURY_LIQUIDITY.md
+  - docs/TREASURY_DEBT.md
+  - docs/GROUP_TREASURY.md
+  - docs/TREASURY_CASH_POSITION.md
+  - apps/web/src/app/orgs/[orgId]/treasury/page.tsx
+  - apps/web/src/app/orgs/[orgId]/treasury/cash-position/page.tsx
+  - apps/web/src/app/orgs/[orgId]/treasury/liquidity
+  - apps/web/src/app/orgs/[orgId]/treasury/debt
+  - apps/web/src/app/orgs/[orgId]/treasury/banks
+  - apps/web/src/app/orgs/[orgId]/treasury/currency-risk
+  - apps/web/src/app/orgs/[orgId]/investments
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/api/test/cash-position.e2e.test.ts
+  - apps/web/e2e/cash-position-flow.test.mjs
+  - apps/api/test/loans.e2e.test.ts
+  - apps/api/test/treasury-debt.e2e.test.ts
+  - apps/api/test/treasury-banks.e2e.test.ts
+  - apps/api/test/group-treasury.e2e.test.ts
+  - apps/api/test/investments.e2e.test.ts
+  - apps/api/test/fx-risk.e2e.test.ts
+
 ### TRS-002 — Cash positioning
 
 - Module: Treasury management
-- Status: **Implementing**
-- Notes: Cash and bank balances from posted journals up to today, and net cash after borrowings, on the treasury overview. Cash is also shown by currency: accounts kept in another currency show their balance in that currency next to the functional amount, with a total and share per currency. Not built: intraday or bank-fed balances, balances by entity.
+- Status: **Tested**
+- Notes: Cash and bank balances from posted journals and by currency on the treasury overview. Treasury > Cash position adds each bank account's balance as the bank last reported it (bank feed transactions with running balances, feed statement files, or imported statements), its freshness, the difference from the books and the part unmatched statement lines do not explain. Balances by entity are on the group cash pool (TRS-007).
 - Evidence:
   - apps/api/src/loans/loans.service.ts
+  - apps/api/src/treasury-cash
+  - apps/api/test/cash-position.e2e.test.ts
   - apps/api/test/loans.e2e.test.ts
-  - apps/web/src/app/orgs/[orgId]/treasury/page.tsx
-  - apps/web/e2e/loans-flow.test.mjs
-  - docs/LOANS_AND_TREASURY.md
   - apps/api/test/treasury-currencies.e2e.test.ts
+  - apps/web/e2e/cash-position-flow.test.mjs
+  - apps/web/e2e/loans-flow.test.mjs
   - apps/web/e2e/treasury-currencies-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/treasury/cash-position/page.tsx
+  - apps/web/src/app/orgs/[orgId]/treasury/page.tsx
+  - docs/LOANS_AND_TREASURY.md
+  - docs/TREASURY_CASH_POSITION.md
+  - packages/accounting-engine/src/cash-position.ts
+  - packages/accounting-engine/test/cash-position.test.ts
 
 ### TRS-003 — Bank account visibility
 

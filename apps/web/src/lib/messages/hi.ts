@@ -1277,4 +1277,18 @@ export const hi: Record<string, string> = {
   'Unrecovered project expenses': 'बिना वसूले परियोजना ख़र्च',
   'Supplier cost overruns': 'आपूर्तिकर्ता लागत अधिकता',
   'Revenue recognition inconsistencies': 'राजस्व मान्यता असंगतियाँ',
+  // Cash position
+  'Cash position': 'नकद स्थिति',
+  'From the bank': 'बैंक से',
+  'Out of date': 'पुराना',
+  'Bank balances': 'बैंक शेष',
+  'Bank balance': 'बैंक शेष',
+  'Books': 'बहियाँ',
+  'Position': 'स्थिति',
+  'Unexplained': 'अस्पष्ट',
+  'Current': 'ताज़ा',
+  'Books only': 'केवल बहियाँ',
+  'Position by currency': 'मुद्रा अनुसार स्थिति',
+  'No bank or cash accounts': 'कोई बैंक या नकद खाता नहीं',
+  'Could not load the cash position': 'नकद स्थिति लोड नहीं हो सकी',
 };
