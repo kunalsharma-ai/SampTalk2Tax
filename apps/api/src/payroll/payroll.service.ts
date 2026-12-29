@@ -35,6 +35,7 @@ import { EmployeeLoansService } from './employee-loans.service';
 import { PayrollInputsService } from './payroll-inputs.service';
 import { PayrollValidationService } from './payroll-validation.service';
 import { PayrollReimbursementsService } from './payroll-reimbursements.service';
+import { PtSchedulesService } from './pt-schedules.service';
 import { nextCounter } from '../db/counters';
 import { holdLock, lockRow } from '../db/locks';
 
@@ -144,6 +145,7 @@ export class PayrollService {
     private readonly loans: EmployeeLoansService,
     private readonly validation: PayrollValidationService,
     private readonly reimbursements: PayrollReimbursementsService,
+    private readonly ptSchedules: PtSchedulesService,
   ) {}
 
   // ------------------------------------------------------------------ settings
@@ -739,6 +741,8 @@ export class PayrollService {
       futureMonths = leftMonth <= period ? 0 : Math.min(futureMonths, monthDiff(period, leftMonth));
     }
 
+    // Professional tax slabs the organisation entered for a state that is not built in (PAY-025).
+    const ptSchedule = await this.ptSchedules.forPayslip(e.workStateCode, period);
     let r: PayslipResult;
     try {
       r = computePayslip({
@@ -749,7 +753,7 @@ export class PayrollService {
         oneOffs: [...adj.oneOffs, ...variable.oneOffs],
         pf: { member: e.pfMember, eps: e.epsMember, onFullWages: e.pfOnFullWages },
         esiCoveredForPeriod: firstInEsiPeriod ? firstInEsiPeriod.esiCovered : null,
-        pt: { stateCode: e.workStateCode, category: e.ptCategory },
+        pt: { stateCode: e.workStateCode, category: e.ptCategory, schedule: ptSchedule },
         tax: { incomeBefore: incomeBefore.toFixed(2), tdsBefore: tdsBefore.toFixed(2), futureMonths, hasPan: !!e.pan },
       });
     } catch (err) {

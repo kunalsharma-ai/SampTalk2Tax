@@ -82,6 +82,17 @@ Pay runs can be worked out, adjusted and approved at any time, but **posting is 
 
 Talk2Tax never records this sign-off on an organisation's behalf. Switching to a warning instead of a block is a one-line change in `PayrollService.postRun`.
 
+## Professional tax for other states (PAY-025)
+
+Maharashtra's professional tax is built in. For any other state, the organisation enters the slabs itself under Settings → Payroll → Professional tax for other states, with the source (the state's Act and schedule entry). Talk2Tax does not ship other states' rates, because it has not checked them.
+
+- A schedule is one state, a first month, slabs (monthly salary it starts above, monthly tax, February tax if different), optional separate slabs for women, and the source.
+- Talk2Tax checks the shape (known state code, slabs going up) and the Rs 2,500 yearly limit of Article 276(2) of the Constitution, not the rates. Maharashtra cannot be replaced.
+- Pay runs use the latest schedule that starts on or before the month for each employee's work state. The payslip's professional tax note names the state, the month the schedule applies from and its source. Without a schedule, nothing is deducted and the note says so; the settings card lists the states employees work in that have no schedule.
+- Schedules are kept as entered (`pt_schedules`, migration `20270427100000`). A rate change is a new schedule from a later month; a mistake is withdrawn with a reason. Both are audited (`payroll.pt_schedule_added`, `payroll.pt_schedule_withdrawn`).
+- `GET /v1/orgs/:orgId/payroll/pt-schedules` (payroll.read), `POST .../pt-schedules` and `POST .../pt-schedules/:id/withdraw` (payroll.manage).
+- Not built: due dates and returns for other states' professional tax (the compliance calendar still uses Maharashtra's), labour welfare fund.
+
 ## Expense claims paid with salaries (PAY-009)
 
 An approved expense claim of an employee can be repaid with their salary instead of on its own. The claimant is matched to an employee by email.
@@ -97,7 +108,7 @@ An approved expense claim of an employee can be repaid with their salary instead
 
 * The old tax regime, and declarations or proofs (HRA exemption, 80C, and so on). Every employee is taxed under the new regime.
 * Perquisites, arrears and relief under s.157 (formerly s.89).
-* Professional tax for states other than Maharashtra. The payslip shows "not built yet" and deducts nothing.
+* Professional tax rates for states other than Maharashtra are not shipped: the organisation enters them (see above). Their due dates and returns are not built.
 * Labour welfare fund, gratuity provision, allocable surplus and set-on or set-off for bonus, disqualification from bonus (leave the employee out), the ₹60 minimum bonus for employees under 15, leave carry-forward, monthly leave accrual, leave encashment, a holiday calendar, leave requests by employees, overtime, loans and advances.
 * Daily-wage ESI exemption (employees earning up to ₹176 a day), and the employer PF admin minimum.
 * ECR, ESIC, Form 24Q or Form 16 files. Nothing is filed or uploaded. The salary bank file uses one generic CSV layout; bank-specific formats (fixed width, H2H) are not built, and nothing is sent to the bank directly.
