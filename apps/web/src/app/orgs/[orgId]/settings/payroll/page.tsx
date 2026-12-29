@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, Badge, Button, Card, CardHeader, Field, Input, Select, Table, Td, Th } from '@talk2tax/ui';
 import Link from 'next/link';
 import { useState } from 'react';
+import { PtSchedulesCard } from '@/components/payroll/pt-schedules';
 import { RulesValidationCard } from '@/components/payroll/rules-validation';
 import { PageHeader } from '@/components/shell';
 import { api, ApiError } from '@/lib/api';
@@ -134,6 +135,7 @@ export default function PayrollSettingsPage() {
       ) : null}
 
       {configured && !form ? <RulesValidationCard orgId={orgId} /> : null}
+      {configured && !form ? <PtSchedulesCard orgId={orgId} canManage={canManage} /> : null}
 
       {rules.data ? (
         <Card className="mt-6">
@@ -147,7 +149,7 @@ export default function PayrollSettingsPage() {
                 ))}
                 <tr><Td>PF contributions</Td><Td className="num text-sm">Employee {rules.data.pfRates.employee}%, employer {rules.data.pfRates.employer}% (EPS {rules.data.pfRates.eps}% of capped wages), EDLI {rules.data.pfRates.edli}%, admin {rules.data.pfRates.admin}%</Td><Td className="text-xs text-fg-muted">{rules.data.pfRates.source}</Td></tr>
                 <tr><Td>ESI</Td><Td className="num text-sm">Covers wages up to {fmt(rules.data.esi.ceiling)}; employee {rules.data.esi.employee}%, employer {rules.data.esi.employer}%</Td><Td className="text-xs text-fg-muted">{rules.data.esi.source}</Td></tr>
-                <tr><Td>Professional tax</Td><Td className="text-sm">Maharashtra: {fmt('175')} above {fmt('7500')}; {fmt('200')} above {fmt('10000')} ({fmt('300')} in February); women nil up to {fmt('25000')}</Td><Td className="text-xs text-fg-muted">Maharashtra State Tax on Professions Act 1975, Schedule I. Other states are not built yet.</Td></tr>
+                <tr><Td>Professional tax</Td><Td className="text-sm">Maharashtra: {fmt('175')} above {fmt('7500')}; {fmt('200')} above {fmt('10000')} ({fmt('300')} in February); women nil up to {fmt('25000')}</Td><Td className="text-xs text-fg-muted">Maharashtra State Tax on Professions Act 1975, Schedule I. Other states: the slabs you enter below.</Td></tr>
                 {[...(rules.data.incomeTaxYears ?? [rules.data.incomeTax])].reverse().map((it) => (
                   <tr key={it.taxYear}>
                     <Td>TDS on salary, {it.taxYear}</Td>

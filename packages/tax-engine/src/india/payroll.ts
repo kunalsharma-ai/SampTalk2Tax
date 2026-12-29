@@ -1,5 +1,6 @@
 import { D, Dec, dec } from '@talk2tax/accounting-engine';
 import { taxYearOf } from './withholding';
+import { scheduledProfessionalTax, type PtScheduleInput } from './pt-schedules';
 
 /**
  * India monthly payroll: earnings, the Code on Social Security 2020 "wages",
@@ -272,7 +273,12 @@ export interface PayslipInput {
    * full-month wages.
    */
   esiCoveredForPeriod: boolean | null;
-  pt: { stateCode: string | null; category: PtCategory };
+  pt: {
+    stateCode: string | null;
+    category: PtCategory;
+    /** The organisation's own schedule for a state that is not built in (PAY-025). */
+    schedule?: PtScheduleInput | null;
+  };
   tax: {
     /** Taxable salary already paid this tax year (earlier payslips and any previous employer). */
     incomeBefore: string;
@@ -367,7 +373,7 @@ export function esiContributions(wages: Dec, covered: boolean): { employee: Dec;
 
 export function professionalTax(period: string, gross: Dec, stateCode: string | null, category: PtCategory): { amount: Dec; note: string } {
   if (!stateCode) return { amount: new D(0), note: 'No work state' };
-  if (stateCode !== '27') return { amount: new D(0), note: `Professional tax for state ${stateCode} is not built yet` };
+  if (stateCode !== '27') return { amount: new D(0), note: `Professional tax for state ${stateCode} is not built in; enter its slabs under Settings → Payroll` };
   if (category === 'EXEMPT') return { amount: new D(0), note: 'Exempt' };
   const slab = [...PT_MAHARASHTRA[category]].reverse().find((s) => s.above === null || gross.gt(s.above));
   if (!slab) return { amount: new D(0), note: category === 'WOMAN' ? 'Below the Maharashtra limit for women (Rs 25,000)' : 'Below the Maharashtra limit (Rs 7,500)' };
@@ -430,7 +436,10 @@ export function computePayslip(input: PayslipInput): PayslipResult {
   const covered = input.esiCoveredForPeriod ?? esiCovers(fullMonth);
   const esi = esiContributions(wages, covered);
 
-  const pt = professionalTax(input.period, gross, input.pt.stateCode, input.pt.category);
+  const pt =
+    input.pt.schedule && input.pt.stateCode === input.pt.schedule.stateCode && input.pt.stateCode !== '27'
+      ? scheduledProfessionalTax(input.period, gross, input.pt.category, input.pt.schedule)
+      : professionalTax(input.period, gross, input.pt.stateCode, input.pt.category);
 
   // Income tax: project the year's salary, tax it, and spread what is still due over the months left.
   // The rules are those of the tax year the month falls in (effective-dated, not today's).

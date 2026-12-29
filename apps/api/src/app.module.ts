@@ -246,6 +246,8 @@ import { PayrollValidationController } from './payroll/payroll-validation.contro
 import { PayrollValidationService } from './payroll/payroll-validation.service';
 import { PayrollReimbursementsController } from './payroll/payroll-reimbursements.controller';
 import { PayrollReimbursementsService } from './payroll/payroll-reimbursements.service';
+import { PtSchedulesController } from './payroll/pt-schedules.controller';
+import { PtSchedulesService } from './payroll/pt-schedules.service';
 import { CashPositionController } from './treasury-cash/cash-position.controller';
 import { CashPositionService } from './treasury-cash/cash-position.service';
 import { RevenueIntelligenceController } from './revenue-intelligence/revenue-intelligence.controller';
@@ -544,7 +546,7 @@ export class AppModule {
         PaymentPredictionsController,
         CollectionPrioritiesController,
         PaymentFraudController,
-        RiskChecksController, RevenueIntelligenceController, CashPositionController, PayrollValidationController, PayrollReimbursementsController,
+        RiskChecksController, RevenueIntelligenceController, CashPositionController, PayrollValidationController, PayrollReimbursementsController, PtSchedulesController,
         PaymentPrioritiesController,
         PredictivePaymentsController,
         PaymentPlansController,
@@ -812,7 +814,7 @@ export class AppModule {
         PaymentPredictionsService,
         CollectionPrioritiesService,
         PaymentFraudService,
-        RiskChecksService, RevenueIntelligenceService, CashPositionService, PayrollValidationService, PayrollReimbursementsService,
+        RiskChecksService, RevenueIntelligenceService, CashPositionService, PayrollValidationService, PayrollReimbursementsService, PtSchedulesService,
         PaymentPrioritiesService,
         PredictivePaymentsService,
         PaymentPlansService,

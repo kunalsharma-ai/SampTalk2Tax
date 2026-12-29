@@ -3469,10 +3469,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 - Module: Payroll and workforce finance
 - Status: **Implementing**
-- Notes: PF/EPS/EDLI (with the Rs 25,000 ceiling from 17 Sep 2026), ESI, Maharashtra PT and new-regime TDS on salary. Not built: old regime, other states' PT, LWF, gratuity, perquisites. See docs/PAYROLL_INDIA.md.
+- Notes: PF/EPS/EDLI (with the Rs 25,000 ceiling from 17 Sep 2026), ESI, Maharashtra PT and new-regime TDS on salary are built in. Professional tax for other states is configurable: the organisation enters each state's slabs with their source (checked against the Rs 2,500 limit of Article 276(2)). Not built: old regime, labour welfare fund, gratuity, perquisites, other states' PT due dates and returns. See docs/PAYROLL_INDIA.md.
 - Evidence:
-  - packages/tax-engine/test/payroll.test.ts
+  - apps/api/src/payroll/pt-schedules.service.ts
   - apps/api/test/payroll.e2e.test.ts
+  - apps/api/test/pt-schedules.e2e.test.ts
+  - apps/web/e2e/pt-schedules-flow.test.mjs
+  - apps/web/src/components/payroll/pt-schedules.tsx
+  - docs/PAYROLL_INDIA.md
+  - packages/tax-engine/src/india/pt-schedules.ts
+  - packages/tax-engine/test/payroll.test.ts
+  - packages/tax-engine/test/pt-schedules.test.ts
 
 ### PAY-026 — Country-specific payroll calculations must be activated only after appropriate regulatory validation
 
