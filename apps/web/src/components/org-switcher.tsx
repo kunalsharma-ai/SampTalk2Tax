@@ -88,7 +88,7 @@ export function OrgSwitcher({ orgs, current }: { orgs: Org[]; current: Org | und
         <div
           role="dialog"
           aria-label={t('Switch organisation')}
-          className="absolute left-0 top-full z-40 mt-1 w-[min(420px,calc(100vw-32px))] rounded-[var(--t2t-radius-lg)] border border-line bg-surface-raised p-2 shadow-2xl"
+          className="absolute inset-s-0 top-full z-40 mt-1 w-[min(420px,calc(100vw-32px))] rounded-[var(--t2t-radius-lg)] border border-line bg-surface-raised p-2 shadow-2xl"
         >
           <input
             ref={input}

@@ -88,7 +88,7 @@ export default function PaymentPredictionsPage() {
                       <Td numeric><Money value={i.outstanding} currency={c} /></Td>
                       <Td className="whitespace-nowrap">{date(i.predictedPayDate)}<div className="text-xs text-fg-muted">{days(i.expectedDaysLate)}</div></Td>
                       <Td numeric><Badge tone={TONE[i.band]}>{PREDICTION_BAND_LABEL[i.band]} · {i.lateChance}%</Badge><div className="text-xs text-fg-muted">Confidence: {PREDICTION_CONFIDENCE_LABEL[i.confidence].toLowerCase()}</div></Td>
-                      <Td><ul className="list-disc pl-4 text-xs">{i.reasons.map((r) => <li key={r}>{r}</li>)}</ul></Td>
+                      <Td><ul className="list-disc ps-4 text-xs">{i.reasons.map((r) => <li key={r}>{r}</li>)}</ul></Td>
                     </Tr>
                   ))}
                 </tbody>

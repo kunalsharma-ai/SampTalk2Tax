@@ -53,7 +53,7 @@ export default function LeadsPage() {
                 {s ? `${LEAD_STATUS_LABEL[s]} (${r.counts[s]})` : 'All'}
               </Button>
             ))}
-            <Input aria-label="Search leads" className="ml-auto w-60" placeholder="Search name, company or email" value={q} onChange={(e) => setQ(e.target.value)} />
+            <Input aria-label="Search leads" className="ms-auto w-60" placeholder="Search name, company or email" value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
           {r.leads.length ? (
             <Card className="overflow-x-auto">

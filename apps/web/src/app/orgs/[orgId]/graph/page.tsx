@@ -60,7 +60,7 @@ function Explorer() {
                   <li key={`${n.type}-${n.id}`}>
                     <button
                       type="button"
-                      className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-surface-hover"
+                      className="flex w-full items-center justify-between gap-3 px-3 py-2 text-start text-sm hover:bg-surface-hover"
                       onClick={() => {
                         setText('');
                         router.push(graphHref(orgId, n));
@@ -68,7 +68,7 @@ function Explorer() {
                     >
                       <span>
                         <span className="font-medium">{n.label}</span>
-                        {n.subtitle ? <span className="ml-2 text-fg-muted">{n.subtitle}</span> : null}
+                        {n.subtitle ? <span className="ms-2 text-fg-muted">{n.subtitle}</span> : null}
                       </span>
                       <Badge>{NODE_TYPE_LABEL[n.type]}</Badge>
                     </button>
@@ -115,7 +115,7 @@ function Explorer() {
                       <li key={`${e.node.type}-${e.node.id}`} className="flex items-start justify-between gap-3 px-5 py-3">
                         <div className="min-w-0">
                           <p className="text-sm font-medium">
-                            {e.node.label} <span className="ml-1 text-xs font-normal text-fg-muted">{NODE_TYPE_LABEL[e.node.type]}</span>
+                            {e.node.label} <span className="ms-1 text-xs font-normal text-fg-muted">{NODE_TYPE_LABEL[e.node.type]}</span>
                           </p>
                           <p className="text-sm text-fg-muted">{e.explanation}</p>
                         </div>

@@ -146,7 +146,7 @@ export function PolicyEditor({ orgId, catalogue, policy, ai, canDraft }: { orgId
                     <Button type="button" size="sm" onClick={useDraft}>
                       Use this draft
                     </Button>
-                    <span className="ml-2 text-xs text-fg-muted">Replaces the rules and tests below.</span>
+                    <span className="ms-2 text-xs text-fg-muted">Replaces the rules and tests below.</span>
                   </div>
                 </div>
               ) : null}

@@ -96,11 +96,11 @@ export default function JournalSuggestionsPage() {
                     <Badge tone={s.kind === 'ACCRUAL' ? 'violet' : 'accent'}>{KIND[s.kind]}</Badge>
                     <span className="font-medium">{s.title}</span>
                     <span className="text-sm text-fg-muted">{date(s.date)}</span>
-                    <span className="ml-auto font-medium"><Money value={s.total} currency={c} /></span>
+                    <span className="ms-auto font-medium"><Money value={s.total} currency={c} /></span>
                   </div>
                   <p className="mt-1 text-sm text-fg-muted">{s.reason}</p>
                   <p className="mt-1 text-xs text-fg-faint">
-                    {s.history.map((h) => <span key={h.month} className="mr-3">{short(h.month)}: <Money value={h.amount} currency={c} /></span>)}
+                    {s.history.map((h) => <span key={h.month} className="me-3">{short(h.month)}: <Money value={h.amount} currency={c} /></span>)}
                     {s.basedOn.length ? <span>Based on {s.basedOn.map((b, i) => <span key={b.id}>{i ? ', ' : ''}<Link className="text-accent hover:underline" href={`/orgs/${orgId}/journals/${b.id}`}>#{b.entryNumber ?? '—'}</Link></span>)}</span> : null}
                   </p>
                   <Table aria-label={`Lines of ${s.title}`} className="mt-2">

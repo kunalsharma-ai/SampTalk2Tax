@@ -89,7 +89,7 @@ export default function RevenueRecognitionPage() {
               <Tr><Td className="text-fg-muted">Before {monthLabel(from)}</Td><Td numeric className="text-fg-muted"><Money value={o.waterfall.before} currency={cur} /></Td><Td /></Tr>
               {o.waterfall.months.map((m) => (
                 <Tr key={m.month}>
-                  <Td>{monthLabel(m.month)}{m.month < today().slice(0, 7) ? null : <span className="ml-2 text-xs text-fg-muted">scheduled</span>}</Td>
+                  <Td>{monthLabel(m.month)}{m.month < today().slice(0, 7) ? null : <span className="ms-2 text-xs text-fg-muted">scheduled</span>}</Td>
                   <Td numeric><Money value={m.amount} currency={cur} /></Td>
                   <Td className="w-1/2"><div className="h-2 rounded bg-[var(--t2t-accent)]" style={{ width: barWidth(m.amount, max) }} /></Td>
                 </Tr>

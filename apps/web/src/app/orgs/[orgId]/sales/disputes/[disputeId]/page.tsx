@@ -112,7 +112,7 @@ export default function DisputePage() {
         </Card>
         <Card className="p-4">
           <p className="text-xs uppercase tracking-wide text-fg-muted">Settle by</p>
-          <p className="mt-2 text-sm">{d.targetDate ? date(d.targetDate) : '—'}{d.pastTarget ? <Badge tone="negative" className="ml-2">Past</Badge> : null}<span className="block text-xs text-fg-muted">Raised {date(d.openedOn)} by {d.openedBy}, {d.days} {d.days === 1 ? 'day' : 'days'}{d.status === 'OPEN' ? ' ago' : ' to settle'}</span></p>
+          <p className="mt-2 text-sm">{d.targetDate ? date(d.targetDate) : '—'}{d.pastTarget ? <Badge tone="negative" className="ms-2">Past</Badge> : null}<span className="block text-xs text-fg-muted">Raised {date(d.openedOn)} by {d.openedBy}, {d.days} {d.days === 1 ? 'day' : 'days'}{d.status === 'OPEN' ? ' ago' : ' to settle'}</span></p>
         </Card>
       </div>
       <Card>

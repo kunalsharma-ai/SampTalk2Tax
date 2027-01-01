@@ -44,7 +44,7 @@ function GatewayCard({ orgId, g, d, onSaved }: { orgId: string; g: OrgGateway; d
         <fieldset className="text-sm">
           <legend className="mb-1 text-xs font-medium uppercase tracking-wide text-fg-muted">Takes payments in</legend>
           {d.currencies.map((c) => (
-            <label key={c} className="mr-4 inline-flex items-center gap-2"><input type="checkbox" checked={form.currencies.includes(c)} onChange={() => toggle(c)} /> {c}</label>
+            <label key={c} className="me-4 inline-flex items-center gap-2"><input type="checkbox" checked={form.currencies.includes(c)} onChange={() => toggle(c)} /> {c}</label>
           ))}
         </fieldset>
         {g.provider === 'RAZORPAY' ? <Field label="Key id (rzp_…)">{(p) => <Input {...p} value={form.keyId} autoComplete="off" onChange={(e) => setForm({ ...form, keyId: e.target.value })} />}</Field> : null}

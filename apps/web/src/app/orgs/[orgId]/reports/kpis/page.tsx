@@ -56,7 +56,7 @@ function Kpis() {
         <>
           <p className="mb-4 text-sm text-fg-muted">
             {date(d.from)} to {date(d.to)}
-            {d.inProgress ? <Badge tone="warning" className="ml-2">Month in progress</Badge> : null} · compared with {monthLabel(d.previousMonth)} and {monthLabel(d.sameMonthLastYear)}.{' '}
+            {d.inProgress ? <Badge tone="warning" className="ms-2">Month in progress</Badge> : null} · compared with {monthLabel(d.previousMonth)} and {monthLabel(d.sameMonthLastYear)}.{' '}
             <Link className="text-accent hover:underline" href={`/orgs/${orgId}/reports/management/${d.month}`}>Management report for {monthLabel(d.month)}</Link>
           </p>
           {GROUPS.map((g) => (
@@ -119,7 +119,7 @@ function Kpis() {
 function KpiCard({ k, currency, onOpen }: { k: Kpi; currency: string; onOpen: () => void }) {
   const tone = k.target?.status === 'MISSED' ? 'var(--t2t-negative)' : k.target?.status === 'MET' ? 'var(--t2t-positive)' : chartSeries[0];
   return (
-    <button type="button" onClick={onOpen} aria-label={`${k.label}: ${formatKpi(k.value, k.unit, currency)}`} className="rounded-lg border border-line bg-surface p-4 text-left transition hover:border-line-strong hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+    <button type="button" onClick={onOpen} aria-label={`${k.label}: ${formatKpi(k.value, k.unit, currency)}`} className="rounded-lg border border-line bg-surface p-4 text-start transition hover:border-line-strong hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
       <div className="flex items-start justify-between gap-2">
         <span className="text-xs font-medium uppercase tracking-wide text-fg-muted">{k.label}</span>
         {k.target ? <Badge tone={STATUS[k.target.status].tone}>{STATUS[k.target.status].label}</Badge> : null}

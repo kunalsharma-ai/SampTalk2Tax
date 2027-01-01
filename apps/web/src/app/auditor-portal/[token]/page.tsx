@@ -88,7 +88,7 @@ export default function AuditorPortalPage() {
           <p className="mt-1 text-sm text-fg-muted">{e.objective}</p>
           <p className="mt-1 text-sm">Scope {date(e.scopeFrom)} to {date(e.scopeTo)} · Led by {e.lead}, reviewed by {e.reviewer} · <Badge tone={e.status === 'CLOSED' ? 'positive' : 'warning'}>{STATUS[e.status]}</Badge></p>
         </div>
-        <div className="sm:text-right">
+        <div className="sm:text-end">
           <p className="text-sm text-fg-muted">Read-only access for</p>
           <p className="text-lg font-medium">{p.auditor.name}{p.auditor.firm ? `, ${p.auditor.firm}` : ''}</p>
           <p className="text-sm text-fg-muted">until {date(p.link.expiresAt.slice(0, 10))}</p>

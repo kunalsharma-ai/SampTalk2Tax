@@ -98,7 +98,7 @@ function Compliance() {
             <Button variant="ghost" aria-label="Previous month" onClick={() => go(monthStart(month ? from : t, -1).slice(0, 7))}>←</Button>
             <span className="min-w-36 text-center text-sm font-medium">{month ? monthName(from) : `${date(from)} – ${date(to)}`}</span>
             <Button variant="ghost" aria-label="Next month" onClick={() => go(monthStart(month ? from : t, month ? 1 : 0).slice(0, 7))}>→</Button>
-            <span className="ml-auto flex flex-wrap gap-1.5 text-xs text-fg-muted">
+            <span className="ms-auto flex flex-wrap gap-1.5 text-xs text-fg-muted">
               {c.areas.gst ? <Badge tone="neutral">GST {c.gstReturnFrequency === 'QUARTERLY' ? 'QRMP' : 'monthly'}</Badge> : null}
               {c.areas.withholding ? <Badge tone="neutral">TDS/TCS</Badge> : null}
               {c.areas.payroll ? <Badge tone="neutral">Payroll</Badge> : null}
@@ -148,9 +148,9 @@ function Rows({ items, orgId, canManage, onFile, onVoid }: { items: ComplianceIt
         <tr>
           <Th>Due</Th>
           <Th>Obligation</Th>
-          <Th className="text-right">Amount</Th>
+          <Th className="text-end">Amount</Th>
           <Th>Status</Th>
-          <Th className="text-right"><span className="sr-only">Actions</span></Th>
+          <Th className="text-end"><span className="sr-only">Actions</span></Th>
         </tr>
       </thead>
       <tbody>
@@ -172,7 +172,7 @@ function Rows({ items, orgId, canManage, onFile, onVoid }: { items: ComplianceIt
                 ) : null}
                 {i.filing ? <span className="mt-1 block text-xs text-fg-muted">Filed {date(i.filing.filedOn)} · <span className="num">{i.filing.reference}</span></span> : null}
               </Td>
-              <Td className="whitespace-nowrap text-right align-top num">
+              <Td className="whitespace-nowrap text-end align-top num">
                 {i.amount !== null ? money(i.amount, 'INR') : '—'}
                 {i.outstanding && i.outstanding !== '0.00' && i.paid !== '0.00' ? <span className="block text-xs text-fg-muted">{money(i.outstanding, 'INR')} to pay</span> : null}
               </Td>
@@ -180,7 +180,7 @@ function Rows({ items, orgId, canManage, onFile, onVoid }: { items: ComplianceIt
                 <Badge tone={STATUS[i.status].tone}>{STATUS[i.status].label}</Badge>
                 <span className="block text-xs text-fg-muted">{i.detail}</span>
               </Td>
-              <Td className="whitespace-nowrap text-right align-top">
+              <Td className="whitespace-nowrap text-end align-top">
                 <span className="flex justify-end gap-1">
                   {wp && !(i.nature === 'PAYMENT' && (i.status === 'DONE' || i.status === 'NOTHING_DUE')) ? <Link className="rounded px-2 py-1 text-sm text-accent hover:underline" href={wp}>{i.nature === 'PAYMENT' ? 'Record' : 'Working paper'}</Link> : null}
                   {canManage && i.nature === 'RETURN' && !i.filing ? <Button variant="secondary" aria-label={`Mark ${i.name} ${i.periodLabel} filed`} onClick={() => onFile(i)}>{i.kind === 'ADVANCE_TAX' ? 'Mark paid' : 'Mark filed'}</Button> : null}

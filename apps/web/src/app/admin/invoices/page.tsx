@@ -85,7 +85,7 @@ export default function AdminInvoicesPage() {
                   <Td numeric><Money value={i.total} currency={i.currency} />{Number(i.taxTotal) ? <span className="block text-xs text-fg-faint">tax <Money value={i.taxTotal} currency={i.currency} /></span> : null}</Td>
                   <Td><Badge tone={i.status === 'PAID' ? 'positive' : i.status === 'OPEN' ? 'warning' : 'neutral'}>{i.status === 'OPEN' ? 'To pay' : i.status === 'PAID' ? 'Paid' : 'Void'}</Badge>{i.voidReason ? <span className="block text-xs text-fg-faint">{i.voidReason}</span> : null}</Td>
                   <Td className="text-sm">{i.paidAt ? <>{dateTime(i.paidAt)}<span className="block text-xs text-fg-muted">{i.gateway === 'MANUAL' ? 'By hand' : i.gateway?.toLowerCase()} · {i.paymentRef}</span></> : i.gateway ? <span className="text-xs text-fg-muted">via {i.gateway.toLowerCase()}</span> : '—'}</Td>
-                  <Td className="text-right">
+                  <Td className="text-end">
                     {manage && i.status === 'OPEN' ? (
                       <div className="flex justify-end gap-1">
                         {i.gateway && i.gateway !== 'MANUAL' ? <Button size="sm" variant="ghost" onClick={() => act.mutate({ kind: 'check', inv: i })}>Ask gateway</Button> : null}

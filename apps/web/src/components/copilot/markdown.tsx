@@ -58,11 +58,11 @@ function blocks(text: string): ReactNode[] {
         <div key={key} className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
             <thead>
-              <tr>{head.map((c, j) => <th key={j} className={`border-b border-line px-2 py-1 font-medium text-fg-muted ${numeric(j) ? 'text-right' : 'text-left'}`}>{inline(c, `${key}h${j}`)}</th>)}</tr>
+              <tr>{head.map((c, j) => <th key={j} className={`border-b border-line px-2 py-1 font-medium text-fg-muted ${numeric(j) ? 'text-end' : 'text-start'}`}>{inline(c, `${key}h${j}`)}</th>)}</tr>
             </thead>
             <tbody>
               {rows.map((r, ri) => (
-                <tr key={ri}>{head.map((_, j) => <td key={j} className={`border-b border-line/60 px-2 py-1 ${numeric(j) ? 'num text-right' : ''}`}>{inline(r[j] ?? '', `${key}r${ri}c${j}`)}</td>)}</tr>
+                <tr key={ri}>{head.map((_, j) => <td key={j} className={`border-b border-line/60 px-2 py-1 ${numeric(j) ? 'num text-end' : ''}`}>{inline(r[j] ?? '', `${key}r${ri}c${j}`)}</td>)}</tr>
               ))}
             </tbody>
           </table>
@@ -84,7 +84,7 @@ function blocks(text: string): ReactNode[] {
       }
       const List = ordered ? 'ol' : 'ul';
       out.push(
-        <List key={key} className={`space-y-1 pl-5 ${ordered ? 'list-decimal' : 'list-disc'}`}>
+        <List key={key} className={`space-y-1 ps-5 ${ordered ? 'list-decimal' : 'list-disc'}`}>
           {items.map((it, j) => <li key={j}>{inline(it, `${key}-${j}`)}</li>)}
         </List>,
       );

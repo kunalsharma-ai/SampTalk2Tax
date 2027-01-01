@@ -196,7 +196,7 @@ export default function ForecastLabPage() {
                     <Tr key={r.id}>
                       <Td>
                         <Link className="num text-accent hover:underline" href={`/orgs/${orgId}/planning/forecast-lab/runs/${r.id}`}>{r.number}</Link>
-                        {r.note ? <span className="ml-2 text-xs text-fg-muted">{r.note}</span> : null}
+                        {r.note ? <span className="ms-2 text-xs text-fg-muted">{r.note}</span> : null}
                       </Td>
                       <Td className="text-sm">{monthName(r.baseMonth)}</Td>
                       <Td className="text-sm">{r.forecastMonths.map(monthName).join(', ')}</Td>

@@ -87,7 +87,7 @@ export default function TaxRateHistoryPage() {
                     <Td>{e.effectiveTo ? date(e.effectiveTo) : '—'}</Td>
                     <Td><Badge tone={STATE[e.state].tone}>{STATE[e.state].label}</Badge></Td>
                     <Td>{e.reason ? <><div>{e.reason}</div><div className="text-xs text-fg-muted">{e.recordedBy}, {dateTime(e.recordedAt!)}</div></> : <span className="text-fg-muted">The rate as created</span>}</Td>
-                    <Td className="text-right">{canManage && e.canWithdraw ? <Button size="sm" variant="ghost" onClick={() => { withdraw.reset(); setWithdrawing({ entry: e, reason: '' }); }}>Withdraw</Button> : null}</Td>
+                    <Td className="text-end">{canManage && e.canWithdraw ? <Button size="sm" variant="ghost" onClick={() => { withdraw.reset(); setWithdrawing({ entry: e, reason: '' }); }}>Withdraw</Button> : null}</Td>
                   </Tr>
                 ))}
               </tbody>

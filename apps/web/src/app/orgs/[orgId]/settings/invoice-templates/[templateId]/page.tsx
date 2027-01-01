@@ -234,7 +234,7 @@ function SectionsEditor({ layout, onMove, setSection }: { layout: LayoutConfig; 
           <li key={s.key} className={`rounded-md border ${s.visible ? 'border-line' : 'border-dashed border-line opacity-70'}`}>
             <div className="flex items-center gap-2 p-2">
               <input type="checkbox" aria-label={`Show ${info.name}`} className="accent-[var(--t2t-accent)]" checked={s.visible} onChange={(e) => setSection(s.key, { visible: e.target.checked })} />
-              <button type="button" className="flex-1 text-left text-sm font-medium text-fg" aria-expanded={expanded} onClick={() => setOpen(expanded ? null : s.key)}>
+              <button type="button" className="flex-1 text-start text-sm font-medium text-fg" aria-expanded={expanded} onClick={() => setOpen(expanded ? null : s.key)}>
                 {info.name} {s.width === 'HALF' ? <span className="text-xs font-normal text-fg-faint">half width</span> : null}
               </button>
               <Button type="button" size="sm" variant="ghost" aria-label={`Move ${info.name} up`} disabled={i === 0} onClick={() => onMove(i, -1)}>↑</Button>

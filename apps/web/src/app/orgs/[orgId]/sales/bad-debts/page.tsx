@@ -152,13 +152,13 @@ function BadDebts() {
                 <tbody>
                   {o.invoices.map((i) => (
                     <Tr key={i.id}>
-                      <Td><Link className="text-accent hover:underline" href={`/orgs/${orgId}/sales/invoices/${i.id}`}>{i.number}</Link>{i.doubtful ? <Badge tone="negative" className="ml-2">Doubtful {i.doubtful.percent}%</Badge> : null}</Td>
+                      <Td><Link className="text-accent hover:underline" href={`/orgs/${orgId}/sales/invoices/${i.id}`}>{i.number}</Link>{i.doubtful ? <Badge tone="negative" className="ms-2">Doubtful {i.doubtful.percent}%</Badge> : null}</Td>
                       <Td>{i.contactName}</Td>
                       <Td>{date(i.dueDate)}<span className="block text-xs text-fg-muted">{i.daysOverdue ? `${i.daysOverdue} days overdue` : 'Not yet due'}</span></Td>
                       <Td className="text-sm">{o.labels[i.bucket]}</Td>
                       <Td numeric><Money value={i.open} currency={c} />{i.currency !== c ? <span className="block text-xs text-fg-muted"><Money value={i.foreignOpen} currency={i.currency} /></span> : null}</Td>
                       <Td numeric><Money value={i.provision} currency={c} /></Td>
-                      <Td className="whitespace-nowrap text-right">
+                      <Td className="whitespace-nowrap text-end">
                         {o.can.markDoubtful ? (
                           i.doubtful ? (
                             <Button size="sm" variant="ghost" onClick={() => clearDoubtful.mutate(i.id)}>Not doubtful</Button>
@@ -197,7 +197,7 @@ function BadDebts() {
                       <Td className="text-sm">{w.account ? `${w.account.code} ${w.account.name}` : '—'}</Td>
                       <Td className="max-w-xs text-sm">{w.reason}{w.reversalReason ? <span className="block text-xs text-fg-muted">Reversed: {w.reversalReason}</span> : null}</Td>
                       <Td numeric><Money value={w.amount} currency={w.currency} />{w.currency !== c ? <span className="block text-xs text-fg-muted"><Money value={w.functionalAmount} currency={c} /></span> : null}</Td>
-                      <Td className="text-right">{o.can.manage && w.status === 'ACTIVE' ? <Button size="sm" variant="ghost" onClick={() => setReverse(w)}>Reverse…</Button> : null}</Td>
+                      <Td className="text-end">{o.can.manage && w.status === 'ACTIVE' ? <Button size="sm" variant="ghost" onClick={() => setReverse(w)}>Reverse…</Button> : null}</Td>
                     </Tr>
                   ))}
                 </tbody>
@@ -278,7 +278,7 @@ function SettingsCard({ o, onDone, onCancel }: { o: BadDebtOverview; onDone: () 
             {AGEING_BUCKETS.map((b: AgeingBucket) => (
               <label key={b} className="flex flex-col gap-1 text-xs text-fg-muted">
                 {o.labels[b]}
-                <Input inputMode="decimal" className="text-right" value={rates[b]} onChange={(e) => /^\d{0,3}(\.\d{0,4})?$/.test(e.target.value) && setRates({ ...rates, [b]: e.target.value })} />
+                <Input inputMode="decimal" className="text-end" value={rates[b]} onChange={(e) => /^\d{0,3}(\.\d{0,4})?$/.test(e.target.value) && setRates({ ...rates, [b]: e.target.value })} />
               </label>
             ))}
           </div>
@@ -326,7 +326,7 @@ function WriteOffDialog({ inv, o, onClose, onDone }: { inv: BadDebtInvoice; o: B
       <div className="flex flex-col gap-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Date">{(p) => <Input {...p} type="date" min={inv.date} value={d} onChange={(e) => setD(e.target.value)} />}</Field>
-          <Field label={`Amount (${inv.currency})`}>{(p) => <Input {...p} inputMode="decimal" className="text-right" value={amount} onChange={(e) => /^\d{0,18}(\.\d{0,6})?$/.test(e.target.value) && setAmount(e.target.value)} />}</Field>
+          <Field label={`Amount (${inv.currency})`}>{(p) => <Input {...p} inputMode="decimal" className="text-end" value={amount} onChange={(e) => /^\d{0,18}(\.\d{0,6})?$/.test(e.target.value) && setAmount(e.target.value)} />}</Field>
         </div>
         <Field label="Charge it to">{(p) => (
           <Select {...p} value={against} onChange={(e) => setAgainst(e.target.value as 'EXPENSE' | 'ALLOWANCE')}>

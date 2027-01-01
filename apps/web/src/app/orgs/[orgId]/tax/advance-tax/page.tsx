@@ -93,7 +93,7 @@ export default function AdvanceTaxPage() {
               <tbody>
                 <Tr><Td>Profit before tax in the books, {date(d.from)} to {date(d.asOf)}</Td><Td numeric><Money value={d.income.profitToDate} currency={d.currency} signed /></Td></Tr>
                 {d.plan.method === 'ANNUALISE' ? <Tr><Td>Scaled to the full year ({d.income.daysElapsed} of {d.income.daysInYear} days)</Td><Td numeric><Money value={d.income.projected} currency={d.currency} signed /></Td></Tr> : <Tr><Td>Your estimate for the year</Td><Td numeric><Money value={d.income.projected} currency={d.currency} signed /></Td></Tr>}
-                {d.plan.adjustments.map((a, i) => <Tr key={i}><Td className="pl-8">{a.label}</Td><Td numeric><Money value={a.amount} currency={d.currency} signed /></Td></Tr>)}
+                {d.plan.adjustments.map((a, i) => <Tr key={i}><Td className="ps-8">{a.label}</Td><Td numeric><Money value={a.amount} currency={d.currency} signed /></Td></Tr>)}
                 <Tr><Td className="font-medium">Taxable income (rounded to tens; a loss counts as nil)</Td><Td numeric className="font-medium"><Money value={d.income.taxable} currency={d.currency} /></Td></Tr>
                 <Tr><Td>Tax at {d.regimes.find((r) => r.key === d.plan.regime)?.label.match(/\((\d+%)\)/)?.[1] ?? 'the rate'}</Td><Td numeric><Money value={d.tax.tax} currency={d.currency} /></Td></Tr>
                 <Tr><Td>Surcharge ({d.tax.surchargeRate}%)</Td><Td numeric><Money value={d.tax.surcharge} currency={d.currency} /></Td></Tr>
@@ -212,7 +212,7 @@ function PlanEditor({ orgId, data: d, onDone }: { orgId: string; data: AdvanceTa
             {f.adjustments.map((a, i) => (
               <div key={i} className="grid grid-cols-[1fr_10rem_auto] items-center gap-2">
                 <Input aria-label={`Adjustment ${i + 1}`} value={a.label} onChange={(e) => setAdj(i, { label: e.target.value })} placeholder="Penalties not allowed" maxLength={100} />
-                <Input aria-label={`Amount for adjustment ${i + 1}`} className="num text-right" inputMode="decimal" value={a.amount} onChange={(e) => setAdj(i, { amount: e.target.value })} placeholder="+ adds, - takes off" />
+                <Input aria-label={`Amount for adjustment ${i + 1}`} className="num text-end" inputMode="decimal" value={a.amount} onChange={(e) => setAdj(i, { amount: e.target.value })} placeholder="+ adds, - takes off" />
                 <Button type="button" size="sm" variant="ghost" aria-label={`Remove adjustment ${i + 1}`} onClick={() => setF({ ...f, adjustments: f.adjustments.filter((_, j) => j !== i) })}>Remove</Button>
               </div>
             ))}

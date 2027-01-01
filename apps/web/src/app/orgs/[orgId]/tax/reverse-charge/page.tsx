@@ -103,7 +103,7 @@ export default function ReverseChargePage() {
                         ) : (
                           <>
                             <Badge tone={x.selfInvoice.overdue ? 'negative' : 'warning'}>{x.selfInvoice.overdue ? 'Overdue' : 'To issue'}</Badge>
-                            <Link className="ml-2 underline" href={`/orgs/${orgId}/tax/reverse-charge/${x.id}`}>Due {date(x.selfInvoice.dueBy!)}</Link>
+                            <Link className="ms-2 underline" href={`/orgs/${orgId}/tax/reverse-charge/${x.id}`}>Due {date(x.selfInvoice.dueBy!)}</Link>
                           </>
                         )}
                       </Td>

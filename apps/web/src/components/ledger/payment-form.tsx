@@ -194,7 +194,7 @@ function Form({ l }: { l: LedgerConfig }) {
                     <Td numeric><Money value={d.total} currency={c} /></Td>
                     <Td numeric><Money value={d.amountDue} currency={c} /></Td>
                     <Td numeric>
-                      <Input aria-label={`Allocate to ${d.number}`} className="num text-right" inputMode="decimal" placeholder="0.00" value={alloc[d.id] ?? ''} onChange={(e) => AMT.test(e.target.value) && setAlloc({ ...alloc, [d.id]: e.target.value })} />
+                      <Input aria-label={`Allocate to ${d.number}`} className="num text-end" inputMode="decimal" placeholder="0.00" value={alloc[d.id] ?? ''} onChange={(e) => AMT.test(e.target.value) && setAlloc({ ...alloc, [d.id]: e.target.value })} />
                     </Td>
                   </Tr>
                 ))}

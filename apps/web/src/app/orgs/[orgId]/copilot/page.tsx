@@ -188,7 +188,7 @@ function Copilot() {
                   type="button"
                   onClick={() => open(c.id)}
                   aria-current={c.id === selected ? 'page' : undefined}
-                  className={`w-full rounded-[var(--t2t-radius-md)] px-3 py-2 text-left text-sm hover:bg-surface-hover ${c.id === selected ? 'bg-surface-hover font-medium' : ''}`}
+                  className={`w-full rounded-[var(--t2t-radius-md)] px-3 py-2 text-start text-sm hover:bg-surface-hover ${c.id === selected ? 'bg-surface-hover font-medium' : ''}`}
                 >
                   <span className="line-clamp-2">{c.title}</span>
                   <span className="mt-0.5 block text-xs text-fg-faint">
@@ -262,7 +262,7 @@ function Copilot() {
             />
             {listeningText !== null ? (
               <p className="mt-2 text-sm" role="status" aria-label="Listening">
-                <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-negative" aria-hidden />
+                <span className="me-2 inline-block h-2 w-2 animate-pulse rounded-full bg-negative" aria-hidden />
                 Listening… {listeningText ? <span className="text-fg-muted">“{listeningText}”</span> : <span className="text-fg-muted">speak your question</span>}
               </p>
             ) : null}
@@ -316,7 +316,7 @@ function Question({ m }: { m: CopilotMessage }) {
     <div className="flex justify-end">
       <div className="max-w-[85%] whitespace-pre-wrap rounded-[var(--t2t-radius-lg)] bg-surface-hover px-4 py-2 text-sm" role="group" aria-label="Question">
         {m.text}
-        <div className="mt-1 text-right text-caption text-fg-faint">
+        <div className="mt-1 text-end text-caption text-fg-faint">
           {m.channel === 'VOICE' ? 'Spoken · ' : ''}
           {when(m.createdAt)}
         </div>
@@ -362,7 +362,7 @@ function Answer({ m, orgId, onRetry, canRetry }: { m: CopilotMessage; orgId: str
         <div className="mt-3">
           <Alert tone="warning" title="Check these tax details">
             <p>{m.safety.taxClaims.notice}</p>
-            <ul className="mt-2 list-disc pl-5" aria-label="Not found in Talk2Tax">
+            <ul className="mt-2 list-disc ps-5" aria-label="Not found in Talk2Tax">
               {m.safety.taxClaims.unsupported.map((c, i) => (
                 <li key={i}>
                   <span className="font-medium">{c.text}</span>

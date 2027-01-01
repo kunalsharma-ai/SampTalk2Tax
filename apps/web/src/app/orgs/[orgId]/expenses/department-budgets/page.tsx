@@ -137,7 +137,7 @@ export default function DepartmentBudgetsPage() {
             }}
           >
             <Field label="Department">{(p) => <Select {...p} value={form.departmentId} onChange={(e) => pick(e.target.value)}><option value="">Choose…</option>{r.rows.map((x) => <option key={x.departmentId} value={x.departmentId}>{x.code} · {x.name}</option>)}</Select>}</Field>
-            <Field label="Budget for the year">{(p) => <Input {...p} className="num text-right" inputMode="decimal" placeholder="0.00" value={form.amount} onChange={(e) => AMOUNT.test(e.target.value) && setForm({ ...form, amount: e.target.value })} />}</Field>
+            <Field label="Budget for the year">{(p) => <Input {...p} className="num text-end" inputMode="decimal" placeholder="0.00" value={form.amount} onChange={(e) => AMOUNT.test(e.target.value) && setForm({ ...form, amount: e.target.value })} />}</Field>
             <Field label="Note">{(p) => <Input {...p} maxLength={500} placeholder="Optional" value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>
             <div className="flex items-end"><Button type="submit" disabled={!form.departmentId || !form.amount || save.isPending}>{save.isPending ? 'Saving…' : 'Save budget'}</Button></div>
             {save.error ? <div className="sm:col-span-4"><Alert tone="negative" title="Could not save the budget">{(save.error as Error).message}</Alert></div> : null}

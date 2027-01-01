@@ -341,8 +341,8 @@ export function DocumentForm({ l, kind, existing, contactId, debitNoteFor, prefi
                     <LineDimensions values={dims.data?.values} line={idx + 1} departmentId={x.departmentId} projectId={x.projectId} onChange={(p) => update(x.key, p)} />
                   </Td>
                   <Td><Input aria-label={`Description for line ${idx + 1}`} value={x.description} maxLength={500} onChange={(e) => update(x.key, { description: e.target.value })} /></Td>
-                  <Td numeric><Input aria-label={`Quantity for line ${idx + 1}`} className="num text-right" inputMode="decimal" value={x.quantity} onChange={(e) => QTY.test(e.target.value) && update(x.key, { quantity: e.target.value })} /></Td>
-                  <Td numeric><Input aria-label={`Unit price for line ${idx + 1}`} className="num text-right" inputMode="decimal" placeholder="0.00" value={x.unitPrice} onChange={(e) => QTY.test(e.target.value) && update(x.key, { unitPrice: e.target.value })} /></Td>
+                  <Td numeric><Input aria-label={`Quantity for line ${idx + 1}`} className="num text-end" inputMode="decimal" value={x.quantity} onChange={(e) => QTY.test(e.target.value) && update(x.key, { quantity: e.target.value })} /></Td>
+                  <Td numeric><Input aria-label={`Unit price for line ${idx + 1}`} className="num text-end" inputMode="decimal" placeholder="0.00" value={x.unitPrice} onChange={(e) => QTY.test(e.target.value) && update(x.key, { unitPrice: e.target.value })} /></Td>
                   {gstMode ? (
                     <Td><Input aria-label={`HSN or SAC for line ${idx + 1}`} className="num" inputMode="numeric" maxLength={8} placeholder="8471" value={x.hsnCode} onChange={(e) => /^\d{0,8}$/.test(e.target.value) && update(x.key, { hsnCode: e.target.value })} /></Td>
                   ) : null}
@@ -377,7 +377,7 @@ export function DocumentForm({ l, kind, existing, contactId, debitNoteFor, prefi
                   {kind === 'BILL' ? <BillCodingButton orgId={orgId} contactId={contact} lines={lines} taxIds={new Set(taxes.map((t) => t.id))} onApply={(patches) => setLines((ls) => ls.map((x) => (patches.has(x.key) ? { ...x, ...patches.get(x.key) } : x)))} /> : null}
                 </span>
               </Td>
-              <Td colSpan={2} className="whitespace-nowrap text-right text-sm text-fg-muted">
+              <Td colSpan={2} className="whitespace-nowrap text-end text-sm text-fg-muted">
                 <p>{gstMode ? 'Taxable value' : 'Subtotal'}</p>
                 {gstMode && calc.heads ? (
                   nature === 'INTRA' ? (<><p>CGST{reverseCharge ? ' (reverse charge)' : ''}</p><p>{stateLabel}{reverseCharge ? ' (reverse charge)' : ''}</p></>) : <p>IGST{reverseCharge ? ' (reverse charge)' : ''}</p>

@@ -110,9 +110,9 @@ export default function AccountsPage() {
                 <Td>
                   {!a.isActive ? <Badge>Inactive</Badge> : !a.isPostable ? <Badge tone="violet">Header</Badge> : <Badge tone="positive">Active</Badge>}
                 </Td>
-                <Td className="whitespace-nowrap text-right">
+                <Td className="whitespace-nowrap text-end">
                   {a.isPostable ? (
-                    <Link className="mr-3 text-xs text-accent hover:underline" href={`/orgs/${orgId}/reports/general-ledger?accountId=${a.id}`}>Ledger</Link>
+                    <Link className="me-3 text-xs text-accent hover:underline" href={`/orgs/${orgId}/reports/general-ledger?accountId=${a.id}`}>Ledger</Link>
                   ) : null}
                   {canManage ? (
                     <Button variant="ghost" size="sm" onClick={() => { save.reset(); setDraft({ id: a.id, code: a.code, name: a.name, type: a.type, subtype: a.subtype ?? '', parentId: a.parentId ?? '', isPostable: a.isPostable, isActive: a.isActive, description: a.description ?? '' }); }}>

@@ -55,7 +55,7 @@ export default function FindingPage() {
           <CardHeader title="Finding history" description="Every update, oldest first" />
           <ol className="space-y-3 p-4 text-sm" aria-label="Finding history">
             {f.updates.map((u, i) => (
-              <li key={i} className="border-l-2 border-line pl-3">
+              <li key={i} className="border-s-2 border-line ps-3">
                 <div><Badge tone={FINDING_STATUS[u.status].tone}>{FINDING_STATUS[u.status].label}</Badge> <span className="text-fg-muted">{u.by.name}, {dateTime(u.at)}</span></div>
                 <div>{u.note}</div>
               </li>

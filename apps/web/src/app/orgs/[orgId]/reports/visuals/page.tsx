@@ -77,7 +77,7 @@ export default function FinancialVisualsPage() {
               <tbody>
                 {v.waterfall.map((s) => (
                   <Tr key={s.key}>
-                    <Td className={s.kind === 'SUBTOTAL' ? 'font-semibold' : ''}>{s.accountIds.length ? <button type="button" className="text-left hover:text-accent" onClick={() => pickStep(s)}>{s.label}</button> : s.label}</Td>
+                    <Td className={s.kind === 'SUBTOTAL' ? 'font-semibold' : ''}>{s.accountIds.length ? <button type="button" className="text-start hover:text-accent" onClick={() => pickStep(s)}>{s.label}</button> : s.label}</Td>
                     <Td numeric className={s.kind === 'SUBTOTAL' ? 'font-semibold' : ''}><Money value={s.amount} currency={c} signed={s.kind === 'UP' || s.kind === 'DOWN'} /></Td>
                     <Td numeric><Money value={s.to} currency={c} /></Td>
                   </Tr>
@@ -127,7 +127,7 @@ export default function FinancialVisualsPage() {
               <tbody>
                 {v.treemap.groups.map((g) => (
                   <Tr key={g.key}>
-                    <Td><button type="button" className="text-left hover:text-accent" onClick={() => setPick({ title: g.label, accountIds: g.accounts.map((a) => a.accountId) })}>{g.label}</button></Td>
+                    <Td><button type="button" className="text-start hover:text-accent" onClick={() => setPick({ title: g.label, accountIds: g.accounts.map((a) => a.accountId) })}>{g.label}</button></Td>
                     <Td numeric><Money value={g.amount} currency={c} /></Td>
                     <Td numeric>{g.share}%</Td>
                   </Tr>

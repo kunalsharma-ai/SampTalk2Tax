@@ -15,7 +15,7 @@ const cell = (l: Level) => (
   <span className="whitespace-nowrap">
     <span className="font-mono tabular-nums">{l.used.toLocaleString('en-IN')}</span>
     <span className="text-fg-muted"> / {l.limit === null ? 'no limit' : l.limit.toLocaleString('en-IN')}</span>
-    {l.state === 'NEAR' || l.state === 'REACHED' ? <Badge className="ml-2" tone={TONE[l.state]}>{l.percent}%</Badge> : null}
+    {l.state === 'NEAR' || l.state === 'REACHED' ? <Badge className="ms-2" tone={TONE[l.state]}>{l.percent}%</Badge> : null}
   </span>
 );
 
@@ -54,7 +54,7 @@ export default function AdminUsagePage() {
                 <tbody>
                   {d.organisations.map((r) => (
                     <Tr key={r.org.id}>
-                      <Td>{r.org.name}{r.org.isDemo ? <Badge className="ml-2" tone="warning">Demo</Badge> : null}<div className="text-xs text-fg-muted">{r.org.countryCode}</div></Td>
+                      <Td>{r.org.name}{r.org.isDemo ? <Badge className="ms-2" tone="warning">Demo</Badge> : null}<div className="text-xs text-fg-muted">{r.org.countryCode}</div></Td>
                       <Td className="text-sm">{r.plan ? `${r.plan.name} (${r.plan.status.toLowerCase()})` : '—'}</Td>
                       <Td>{cell(r.ai)}</Td>
                       <Td numeric>{r.ai.tokens.toLocaleString('en-IN')}</Td>

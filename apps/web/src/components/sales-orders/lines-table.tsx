@@ -34,7 +34,7 @@ export function SalesLinesTable({ lines, currency, subtotal, tax, total }: { lin
         </tbody>
         <tfoot>
           <tr>
-            <Td colSpan={billing ? 8 : 6} className="text-right text-sm text-fg-muted"><p>Subtotal</p><p>Tax</p><p className="font-semibold text-fg">Total</p></Td>
+            <Td colSpan={billing ? 8 : 6} className="text-end text-sm text-fg-muted"><p>Subtotal</p><p>Tax</p><p className="font-semibold text-fg">Total</p></Td>
             <Td numeric className="text-sm"><p><Money value={subtotal} currency={currency} /></p><p><Money value={tax} currency={currency} /></p><p className="font-semibold"><Money value={total} currency={currency} /></p></Td>
           </tr>
         </tfoot>

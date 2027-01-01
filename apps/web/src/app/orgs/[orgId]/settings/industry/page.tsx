@@ -292,7 +292,7 @@ export default function IndustryConfigurationPage() {
               title="Workflows that suit this industry"
               description="How businesses in this industry usually use Talk2Tax."
             />
-            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
+            <ul className="mt-3 list-disc space-y-1 ps-5 text-sm">
               {c.notes.map((n) => (
                 <li key={n}>{n}</li>
               ))}

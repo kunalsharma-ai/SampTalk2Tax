@@ -341,7 +341,7 @@ export default function RevenueLeakagePage() {
                         <div className="mt-2 grid gap-3 text-sm sm:grid-cols-2">
                           <div>
                             <p className="font-medium">Records</p>
-                            <ul className="mt-1 list-disc pl-5">
+                            <ul className="mt-1 list-disc ps-5">
                               {f.sources.map((s) => {
                                 const path = sourcePath(s);
                                 return (
@@ -373,7 +373,7 @@ export default function RevenueLeakagePage() {
                           </div>
                           <div>
                             <p className="font-medium">Assumptions</p>
-                            <ul className="mt-1 list-disc pl-5">
+                            <ul className="mt-1 list-disc ps-5">
                               {f.assumptions.map((a) => (
                                 <li key={a}>{a}</li>
                               ))}

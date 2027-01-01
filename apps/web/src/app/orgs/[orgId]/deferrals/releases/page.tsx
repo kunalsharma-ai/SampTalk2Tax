@@ -67,7 +67,7 @@ export default function ReleasesPage() {
                         <Tr key={`${l.scheduleId}-${l.month}`}>
                           <Td><Link className="text-accent hover:underline" href={`/orgs/${orgId}/deferrals/${l.scheduleId}`}>{l.reference} {l.name}</Link></Td>
                           <Td><Badge tone={l.kind === 'PREPAID_EXPENSE' ? 'accent' : 'violet'}>{KIND[l.kind]}</Badge></Td>
-                          <Td>{shortMonth(l.month)}{l.catchUp ? <Badge className="ml-2" tone="warning">Catch-up</Badge> : null}</Td>
+                          <Td>{shortMonth(l.month)}{l.catchUp ? <Badge className="ms-2" tone="warning">Catch-up</Badge> : null}</Td>
                           <Td numeric><Money value={l.amount} currency={cur} /></Td>
                         </Tr>
                       ))}

@@ -116,9 +116,9 @@ export default function UsSalesTaxPage() {
                   <Tr>
                     <Th>State</Th>
                     <Th>Status</Th>
-                    <Th className="text-right">Sales {d.nexusYears.current}</Th>
-                    <Th className="text-right">Sales {d.nexusYears.previous}</Th>
-                    <Th className="text-right">Invoices</Th>
+                    <Th className="text-end">Sales {d.nexusYears.current}</Th>
+                    <Th className="text-end">Sales {d.nexusYears.previous}</Th>
+                    <Th className="text-end">Invoices</Th>
                     <Th>Threshold</Th>
                   </Tr>
                 </thead>
@@ -133,9 +133,9 @@ export default function UsSalesTaxPage() {
                         <Badge tone={TONE[n.status]}>{NEXUS_STATUS_LABEL[n.status]}</Badge>
                         {n.shareOfThreshold !== null && n.status !== 'REGISTERED' ? <span className="block text-xs text-fg-muted">{n.shareOfThreshold}% of the sales threshold</span> : null}
                       </Td>
-                      <Td className="text-right">{m(n.currentYearSales)}</Td>
-                      <Td className="text-right">{m(n.previousYearSales)}</Td>
-                      <Td className="text-right">{n.transactions}</Td>
+                      <Td className="text-end">{m(n.currentYearSales)}</Td>
+                      <Td className="text-end">{m(n.previousYearSales)}</Td>
+                      <Td className="text-end">{n.transactions}</Td>
                       <Td className="text-sm">
                         {n.salesThreshold
                           ? `${m(n.salesThreshold)}${n.transactionsThreshold ? ` ${n.combine === 'AND' ? 'and' : 'or'} ${n.transactionsThreshold} sales` : ''}`
@@ -177,7 +177,7 @@ export default function UsSalesTaxPage() {
                       <Td>{r.taxRate ? `${r.taxRate.name} (${r.taxRate.rate}%)` : 'Not linked'}</Td>
                       <Td>{FREQ[r.filingFrequency]}</Td>
                       {manage ? (
-                        <Td className="text-right">
+                        <Td className="text-end">
                           <Button size="sm" variant="ghost" loading={remove.isPending && remove.variables === r.state} onClick={() => remove.mutate(r.state)}>
                             Remove {r.name}
                           </Button>
@@ -267,10 +267,10 @@ export default function UsSalesTaxPage() {
                 <thead>
                   <Tr>
                     <Th>State</Th>
-                    <Th className="text-right">Gross sales</Th>
-                    <Th className="text-right">Taxable</Th>
-                    <Th className="text-right">Not taxed</Th>
-                    <Th className="text-right">Tax charged</Th>
+                    <Th className="text-end">Gross sales</Th>
+                    <Th className="text-end">Taxable</Th>
+                    <Th className="text-end">Not taxed</Th>
+                    <Th className="text-end">Tax charged</Th>
                   </Tr>
                 </thead>
                 <tbody>
@@ -283,10 +283,10 @@ export default function UsSalesTaxPage() {
                           {docs(s.documents)}
                         </span>
                       </Td>
-                      <Td className="text-right">{m(s.gross)}</Td>
-                      <Td className="text-right">{m(s.taxable)}</Td>
-                      <Td className="text-right">{m(s.nonTaxable)}</Td>
-                      <Td className="text-right">{m(s.tax)}</Td>
+                      <Td className="text-end">{m(s.gross)}</Td>
+                      <Td className="text-end">{m(s.taxable)}</Td>
+                      <Td className="text-end">{m(s.nonTaxable)}</Td>
+                      <Td className="text-end">{m(s.tax)}</Td>
                     </Tr>
                   ))}
                 </tbody>

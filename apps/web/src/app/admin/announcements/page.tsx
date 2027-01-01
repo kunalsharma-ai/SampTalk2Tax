@@ -59,12 +59,12 @@ export default function AdminAnnouncementsPage() {
             <tbody>
               {list.data.map((a) => (
                 <Tr key={a.id}>
-                  <Td className="max-w-[28rem]">{a.tone === 'WARNING' ? <Badge tone="warning" className="mr-2">Warning</Badge> : null}{a.message}</Td>
+                  <Td className="max-w-[28rem]">{a.tone === 'WARNING' ? <Badge tone="warning" className="me-2">Warning</Badge> : null}{a.message}</Td>
                   <Td>{a.state ? <Badge tone={STATE[a.state].tone}>{STATE[a.state].label}</Badge> : null}</Td>
                   <Td className="whitespace-nowrap text-sm">{dateTime(a.startsAt)}</Td>
                   <Td className="whitespace-nowrap text-sm">{a.endsAt ? dateTime(a.endsAt) : 'Until withdrawn'}</Td>
                   <Td className="text-sm text-fg-muted">{a.createdBy}</Td>
-                  <Td className="text-right">{manage && (a.state === 'SHOWING' || a.state === 'SCHEDULED') ? <Button variant="ghost" size="sm" onClick={() => withdraw.mutate(a.id)}>Withdraw</Button> : null}</Td>
+                  <Td className="text-end">{manage && (a.state === 'SHOWING' || a.state === 'SCHEDULED') ? <Button variant="ghost" size="sm" onClick={() => withdraw.mutate(a.id)}>Withdraw</Button> : null}</Td>
                 </Tr>
               ))}
             </tbody>

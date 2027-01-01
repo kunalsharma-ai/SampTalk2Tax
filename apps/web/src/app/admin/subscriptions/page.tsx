@@ -74,13 +74,13 @@ export default function AdminSubscriptionsPage() {
                 const until = r.access.level === 'FULL' ? r.access.until : r.access.since;
                 return (
                   <Tr key={r.orgId}>
-                    <Td><Link className="font-medium hover:text-accent" href={`/admin/organisations/${r.orgId}`}>{r.organisation}</Link> <span className="text-xs text-fg-faint">{r.countryCode}</span>{r.isDemo ? <Badge tone="warning" className="ml-2">Demo</Badge> : null}</Td>
+                    <Td><Link className="font-medium hover:text-accent" href={`/admin/organisations/${r.orgId}`}>{r.organisation}</Link> <span className="text-xs text-fg-faint">{r.countryCode}</span>{r.isDemo ? <Badge tone="warning" className="ms-2">Demo</Badge> : null}</Td>
                     <Td>{r.plan.name}{r.billingInterval ? <span className="block text-xs text-fg-muted">{r.billingInterval === 'ANNUAL' ? 'Annual' : 'Monthly'}{r.paymentReference ? ` · ref ${r.paymentReference}` : ''}</span> : null}</Td>
                     <Td>{st ? <Badge tone={st.tone}>{st.label}</Badge> : r.status}</Td>
                     <Td className="whitespace-nowrap">{until ? dateTime(until) : '—'}</Td>
                     <Td numeric>{r.price ? <Money value={r.price} currency={r.currency} /> : '—'}</Td>
                     <Td className="text-sm">{r.request ? <>{r.request.plan.name}, {r.request.interval === 'ANNUAL' ? 'annual' : 'monthly'}<span className="block text-xs text-fg-muted">{date(r.request.at.slice(0, 10))}</span></> : '—'}</Td>
-                    <Td className="whitespace-nowrap text-right">
+                    <Td className="whitespace-nowrap text-end">
                       {manage ? (
                         <>
                           {r.request ? <Button size="sm" aria-label={`Activate ${r.organisation}`} onClick={() => { const ref = ask(`Payment reference for ${r.organisation} (${r.request!.plan.name}, ${r.request!.interval.toLowerCase()})`); if (ref) act.mutate({ kind: 'activate', row: r, body: { paymentReference: ref } }); }}>Activate</Button> : null}

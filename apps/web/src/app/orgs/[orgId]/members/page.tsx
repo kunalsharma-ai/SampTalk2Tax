@@ -156,11 +156,11 @@ export default function MembersPage() {
                     ) : (
                       <Badge tone="violet">{label(m.role)}</Badge>
                     )}
-                    <span className="ml-2 text-xs text-fg-faint">{ROLE_HELP[m.role]}</span>
+                    <span className="ms-2 text-xs text-fg-faint">{ROLE_HELP[m.role]}</span>
                   </Td>
                   <Td>{m.twoStepOn ? <Badge tone="positive">On</Badge> : <Badge tone={security.data?.requireTwoStep ? 'warning' : 'neutral'}>Off</Badge>}</Td>
                   <Td className="text-fg-muted">{date(m.since.slice(0, 10))}</Td>
-                  <Td className="text-right">
+                  <Td className="text-end">
                     {editable ? <Button size="sm" variant="ghost" aria-label={`Remove ${m.name}`} onClick={() => { remove.reset(); setRemoving(m); }}>Remove</Button> : null}
                   </Td>
                 </Tr>
@@ -183,7 +183,7 @@ export default function MembersPage() {
                   <Td><Badge tone={STATUS_TONE[i.status]}>{i.status.toLowerCase()}</Badge></Td>
                   <Td className="text-fg-muted">{i.invitedBy ?? '—'}</Td>
                   <Td className="text-fg-muted">{i.status === 'PENDING' || i.status === 'EXPIRED' ? date(i.expiresAt.slice(0, 10)) : '—'}</Td>
-                  <Td className="whitespace-nowrap text-right">
+                  <Td className="whitespace-nowrap text-end">
                     {manage && (i.status === 'PENDING' || i.status === 'EXPIRED') && grantable(org.role, i.role) ? (
                       <>
                         <Button size="sm" variant="ghost" aria-label={`New link for ${i.email}`} loading={renew.isPending && renew.variables === i.id} onClick={() => renew.mutate(i.id)}>New link</Button>

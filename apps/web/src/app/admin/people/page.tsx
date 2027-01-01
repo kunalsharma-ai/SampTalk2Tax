@@ -67,7 +67,7 @@ export default function AdminPeoplePage() {
                       </Select>
                     ) : p.platformRole ? ROLE_LABEL[p.platformRole] : '—'}
                   </Td>
-                  <Td className="whitespace-nowrap text-right">
+                  <Td className="whitespace-nowrap text-end">
                     {manage && p.id !== me.data?.user.id ? (
                       <>
                         {p.openSessions ? <Button variant="ghost" size="sm" onClick={() => act.mutate({ kind: 'sign-out', p })}>Sign out</Button> : null}

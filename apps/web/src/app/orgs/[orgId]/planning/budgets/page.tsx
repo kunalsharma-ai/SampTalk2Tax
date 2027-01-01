@@ -49,7 +49,7 @@ function Budgets() {
                 {y.fiscalYear === d.currentFiscalYear ? ' (this year)' : ''}
               </Button>
             ))}
-            <span className="ml-auto text-sm text-fg-muted">
+            <span className="ms-auto text-sm text-fg-muted">
               {date(d.from)} – {date(d.to)}
             </span>
           </div>

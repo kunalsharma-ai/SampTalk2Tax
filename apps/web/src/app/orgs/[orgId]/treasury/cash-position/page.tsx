@@ -142,7 +142,7 @@ export default function CashPositionPage() {
                         <span className="num text-fg-muted">{a.code}</span>{" "}
                         {a.name}
                         {a.notes.length ? (
-                          <ul className="mt-1 max-w-md list-disc pl-5 text-xs text-fg-muted">
+                          <ul className="mt-1 max-w-md list-disc ps-5 text-xs text-fg-muted">
                             {a.notes.map((n) => (
                               <li key={n}>{n}</li>
                             ))}

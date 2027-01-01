@@ -147,7 +147,7 @@ export function PurchaseReturnsCard({
                   <Td className="font-medium">
                     {r.reference}
                     {gone ? (
-                      <Badge tone="negative" className="ml-2">
+                      <Badge tone="negative" className="ms-2">
                         Cancelled
                       </Badge>
                     ) : null}
@@ -305,7 +305,7 @@ export function PurchaseReturnsCard({
                   <Td numeric>
                     <Input
                       aria-label={`Returning on line ${l.lineNo}`}
-                      className="num w-24 text-right"
+                      className="num w-24 text-end"
                       inputMode="decimal"
                       value={qty[l.id] ?? ""}
                       onChange={(e) =>

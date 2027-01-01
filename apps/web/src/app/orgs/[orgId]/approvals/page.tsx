@@ -75,7 +75,7 @@ export default function ApprovalsPage() {
                     {r.decidedBy && r.status !== 'PENDING' ? <p className="mt-1 text-xs text-fg-muted">{r.decidedBy}{r.decisionNote ? `: ${r.decisionNote}` : ''}</p> : null}
                   </Td>
                   <Td className="text-fg-muted">{r.requestedBy}</Td>
-                  <Td className="text-right">
+                  <Td className="text-end">
                     <div className="flex justify-end gap-2">
                       {r.status === 'PENDING' && r.waitingFor === 'ANOTHER_APPROVER' ? <span className="text-xs text-fg-muted">You approved; needs a second approver</span> : r.status === 'PENDING' && r.waitingFor === 'OWNER_OR_ADMIN' ? <span className="text-xs text-fg-muted">Second approval by an owner or admin</span> : r.status === 'PENDING' && !r.canApprove && r.ownWork ? <span className="text-xs text-fg-muted">Needs someone else</span> : null}
                       <DecisionButtons r={r} currency={org.functionalCurrency} onDone={refresh} />

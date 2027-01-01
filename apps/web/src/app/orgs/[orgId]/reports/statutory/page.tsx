@@ -66,7 +66,7 @@ export default function StatutoryStatementsPage() {
         <tbody>
           {rows.map((r) => {
             const k = `${id}:${r.key}`;
-            const pad = r.level === 0 ? '' : r.level === 1 ? 'pl-6' : 'pl-10';
+            const pad = r.level === 0 ? '' : r.level === 1 ? 'ps-6' : 'ps-10';
             if (r.kind === 'HEADING') {
               return <tr key={k}><Td colSpan={3} className={`${pad} ${r.level === 0 ? 'bg-surface-raised/60 text-xs font-semibold uppercase tracking-wide text-fg-muted' : 'font-medium'}`}>{r.label}</Td></tr>;
             }
@@ -76,7 +76,7 @@ export default function StatutoryStatementsPage() {
                 <tr className="border-t border-line">
                   <Td className={`${pad} ${strong ? 'font-semibold' : ''}`}>
                     {r.accounts.length ? (
-                      <button type="button" className="text-left hover:text-accent print:hover:text-fg" aria-expanded={open.has(k)} onClick={() => toggle(k)}>
+                      <button type="button" className="text-start hover:text-accent print:hover:text-fg" aria-expanded={open.has(k)} onClick={() => toggle(k)}>
                         {r.label} <span className="text-xs text-fg-faint print:hidden">({r.accounts.length} {r.accounts.length === 1 ? 'account' : 'accounts'})</span>
                       </button>
                     ) : r.label}
@@ -87,7 +87,7 @@ export default function StatutoryStatementsPage() {
                 </tr>
                 {open.has(k) ? r.accounts.map((a) => (
                   <tr key={`${k}:${a.accountId}`} className="text-sm text-fg-muted">
-                    <Td className="pl-14"><Link className="hover:text-accent" href={`/orgs/${orgId}/reports/general-ledger?accountId=${a.accountId}&from=${s!.from}&to=${s!.to}`}><span className="num">{a.code}</span> {a.name}</Link></Td>
+                    <Td className="ps-14"><Link className="hover:text-accent" href={`/orgs/${orgId}/reports/general-ledger?accountId=${a.accountId}&from=${s!.from}&to=${s!.to}`}><span className="num">{a.code}</span> {a.name}</Link></Td>
                     <Td numeric><Money value={a.amount} currency={s!.currency} /></Td>
                     {s!.previous ? <Td /> : null}
                   </tr>

@@ -196,7 +196,7 @@ export default function RetainerPage() {
                   <Td>{i.number}</Td>
                   <Td>{i.dueDate ? date(i.dueDate) : '—'}</Td>
                   <Td numeric><Money value={i.open} currency={cur} /></Td>
-                  <Td numeric><Input aria-label={`Pay now for ${i.number}`} className="num text-right" inputMode="decimal" value={pay[i.id] ?? ''} onChange={(e) => MONEY.test(e.target.value) && setPay((x) => ({ ...x, [i.id]: e.target.value }))} /></Td>
+                  <Td numeric><Input aria-label={`Pay now for ${i.number}`} className="num text-end" inputMode="decimal" value={pay[i.id] ?? ''} onChange={(e) => MONEY.test(e.target.value) && setPay((x) => ({ ...x, [i.id]: e.target.value }))} /></Td>
                 </Tr>
               ))}
             </tbody>

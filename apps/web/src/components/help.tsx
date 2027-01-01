@@ -63,11 +63,11 @@ export function HelpTip({ help, title, kind = 'section', className }: { help: He
           id={id}
           role="dialog"
           aria-label={t('About {title}', { title: t(title) })}
-          className="absolute left-0 top-full z-40 mt-2 block w-80 max-w-[calc(100vw-2rem)] rounded-[var(--t2t-radius-lg)] border border-line bg-surface p-4 text-left text-sm font-normal not-italic tracking-normal text-fg shadow-lg"
+          className="absolute inset-s-0 top-full z-40 mt-2 block w-80 max-w-[calc(100vw-2rem)] rounded-[var(--t2t-radius-lg)] border border-line bg-surface p-4 text-start text-sm font-normal not-italic tracking-normal text-fg shadow-lg"
         >
           <span className="flex items-start justify-between gap-3">
             <span className="block font-semibold">{t(title)}</span>
-            <button type="button" aria-label={t('Close')} onClick={() => setOpen(false)} className="-mr-1 -mt-1 rounded px-1.5 text-fg-muted hover:bg-surface-hover hover:text-fg">
+            <button type="button" aria-label={t('Close')} onClick={() => setOpen(false)} className="-me-1 -mt-1 rounded px-1.5 text-fg-muted hover:bg-surface-hover hover:text-fg">
               ×
             </button>
           </span>

@@ -161,7 +161,7 @@ export default function TaxScenariosPage() {
                   <Stat label="GST on the change" value={money(r.gst.net)} sub={`Collected ${m(r.gst.output)}, input credit ${m(r.gst.input)}`} />
                   <Stat label="Cash effect" value={money(r.cashEffect)} tone={signedTone(r.cashEffect, false)} sub="Sales less expenses less the change in tax" />
                 </div>
-                {r.notes.length ? <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-fg-muted">{r.notes.map((n) => <li key={n}>{n}</li>)}</ul> : null}
+                {r.notes.length ? <ul className="mt-4 list-disc space-y-1 ps-5 text-sm text-fg-muted">{r.notes.map((n) => <li key={n}>{n}</li>)}</ul> : null}
                 {manage ? (
                   <form
                     className="mt-4 grid gap-3 sm:grid-cols-[16rem_1fr_auto]"

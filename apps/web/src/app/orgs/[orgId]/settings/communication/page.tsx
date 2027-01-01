@@ -43,7 +43,7 @@ export default function CommunicationPolicyPage() {
                 {o.policy.updatedAt ? `Last changed by ${o.policy.updatedBy} on ${dateTime(o.policy.updatedAt)}.` : 'Not changed yet: automations may email contacts who have not opted out.'}
                 {o.canManage ? null : ' Only owners and admins can change it.'}
               </p>
-              <ul className="list-disc pl-5 text-sm">
+              <ul className="list-disc ps-5 text-sm">
                 <li>Collection reminders are always drafted for a person to approve; they are never sent by themselves.</li>
                 <li>Every email is checked again just before it goes, so a contact who opts out after a draft was written is not emailed.</li>
                 <li>Each refused email is recorded in the audit trail.</li>

@@ -55,7 +55,7 @@ export default function YearEndPage() {
                     <Td numeric><Money value={y.closedToRetainedEarnings} currency={c} signed /></Td>
                     <Td numeric><Money value={y.leftToClose} currency={c} signed /></Td>
                     <Td><Badge tone={YEAR_END_STATUS[y.status].tone}>{YEAR_END_STATUS[y.status].label}</Badge>{!y.ended ? <span className="block text-xs text-fg-muted">Ends {date(y.endDate)}</span> : null}</Td>
-                    <Td className="whitespace-nowrap text-right">
+                    <Td className="whitespace-nowrap text-end">
                       {o.can.close && y.ended && (y.status === 'NOT_CLOSED' || y.status === 'OUT_OF_DATE') ? (
                         <Button size="sm" onClick={() => { setDone(null); setClosing(y); }}>{y.status === 'OUT_OF_DATE' ? 'Close again…' : 'Close the year…'}</Button>
                       ) : null}

@@ -164,7 +164,7 @@ export default function MySignaturePage() {
                 {([['DRAWN', 'Draw'], ['TYPED', 'Type'], ['UPLOADED', 'Upload']] as const).map(([m, label]) => (
                   <Button key={m} type="button" size="sm" role="tab" aria-selected={mode === m} variant={mode === m ? 'primary' : 'secondary'} onClick={() => { setMode(m); setImage(null); }}>{label}</Button>
                 ))}
-                <label className="ml-auto flex items-center gap-2 text-xs text-fg-muted">Ink <input type="color" aria-label="Ink colour" value={ink} onChange={(e) => setInk(e.target.value)} className="h-7 w-9 rounded border border-line bg-transparent" /></label>
+                <label className="ms-auto flex items-center gap-2 text-xs text-fg-muted">Ink <input type="color" aria-label="Ink colour" value={ink} onChange={(e) => setInk(e.target.value)} className="h-7 w-9 rounded border border-line bg-transparent" /></label>
               </div>
               {mode === 'DRAWN' ? <DrawPad key={`${padKey}-${ink}`} ink={ink} onChange={setImage} /> : null}
               {mode === 'TYPED' ? (

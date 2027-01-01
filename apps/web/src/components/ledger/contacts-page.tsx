@@ -218,8 +218,8 @@ export function ContactsPage({ l }: { l: LedgerConfig }) {
                 <Tr key={x.id}>
                   <Td>
                     <Link className="text-accent hover:underline" href={`/orgs/${orgId}/${l.contactsPath}/${x.id}`}>{x.name}</Link>
-                    {!x.isActive ? <Badge className="ml-2">Inactive</Badge> : null}
-                    {x.isCustomer && x.isVendor ? <Badge className="ml-2" tone="violet">Customer and vendor</Badge> : null}
+                    {!x.isActive ? <Badge className="ms-2">Inactive</Badge> : null}
+                    {x.isCustomer && x.isVendor ? <Badge className="ms-2" tone="violet">Customer and vendor</Badge> : null}
                     {x.gstin ? <p className="num text-xs text-fg-muted">GSTIN {x.gstin}</p> : x.pan ? <p className="num text-xs text-fg-muted">PAN {x.pan}</p> : null}
                   </Td>
                   <Td className="text-fg-muted">{x.email}</Td>

@@ -773,7 +773,7 @@ function CloseTable({ rows, label, orgId }: { rows: CloseRow[]; label: string; o
       <tbody>
         {rows.map((p) => {
           const st = CLOSE[p.closeStatus as keyof typeof CLOSE] ?? { label: p.closeStatus.toLowerCase(), tone: 'neutral' as const };
-          return <Tr key={p.id}><Td><Link className="text-accent hover:underline" href={`/orgs/${orgId}/close/${p.id}`}>{p.name}</Link>{p.current ? <span className="ml-2 text-xs text-fg-muted">this month</span> : null}</Td><Td><Badge tone={st.tone}>{st.label}</Badge></Td><Td>{p.closedBy ? `${p.closedBy}${p.closedAt ? `, ${date(p.closedAt.slice(0, 10))}` : ''}` : '—'}</Td></Tr>;
+          return <Tr key={p.id}><Td><Link className="text-accent hover:underline" href={`/orgs/${orgId}/close/${p.id}`}>{p.name}</Link>{p.current ? <span className="ms-2 text-xs text-fg-muted">this month</span> : null}</Td><Td><Badge tone={st.tone}>{st.label}</Badge></Td><Td>{p.closedBy ? `${p.closedBy}${p.closedAt ? `, ${date(p.closedAt.slice(0, 10))}` : ''}` : '—'}</Td></Tr>;
         })}
       </tbody>
     </Table>

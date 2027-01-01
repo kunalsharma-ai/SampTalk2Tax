@@ -83,7 +83,7 @@ export default function ControlPage() {
                   {outcome ? (
                     <div className="rounded-md border border-line p-3 text-sm" aria-label="Check outcome">
                       <Badge tone={outcome.result === 'PASS' ? 'positive' : 'negative'}>{outcome.result === 'PASS' ? 'Passes' : 'Fails'}</Badge> {outcome.period.label}: {outcome.summary}
-                      {outcome.exceptions.length ? <ul className="mt-2 list-disc pl-5">{outcome.exceptions.map((x) => <li key={x}>{x}</li>)}</ul> : null}
+                      {outcome.exceptions.length ? <ul className="mt-2 list-disc ps-5">{outcome.exceptions.map((x) => <li key={x}>{x}</li>)}</ul> : null}
                     </div>
                   ) : null}
                   <ErrorAlert title="The check did not run" error={run.error} />
@@ -152,7 +152,7 @@ export default function ControlPage() {
                   <Td>{t.method === 'AUTOMATIC' ? 'Checked against the books' : 'By hand'}</Td>
                   <Td className="text-sm">
                     {t.evidence ? <div>{t.evidence.summary}</div> : null}
-                    {t.evidence?.exceptions.length ? <ul className="list-disc pl-5 text-fg-muted">{t.evidence.exceptions.map((x) => <li key={x}>{x}</li>)}</ul> : null}
+                    {t.evidence?.exceptions.length ? <ul className="list-disc ps-5 text-fg-muted">{t.evidence.exceptions.map((x) => <li key={x}>{x}</li>)}</ul> : null}
                     {t.notes ? <div className="text-fg-muted">{t.notes}</div> : null}
                   </Td>
                   <Td className="text-sm">{t.testedBy.name}, {date(t.testedAt.slice(0, 10))}{t.selfTested ? <div><Badge tone="warning">Owner tested own control</Badge></div> : null}</Td>
