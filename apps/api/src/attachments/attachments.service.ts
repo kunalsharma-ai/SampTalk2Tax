@@ -14,7 +14,7 @@ import { ComplianceDocumentsService } from '../compliance-documents/compliance-d
 import { complianceDocuments } from '../db/collections/compliance-documents';
 import { vaultDocuments } from '../db/collections/document-vault';
 import { DomainError } from '../common/errors';
-import { PrismaService } from '../common/prisma.service';
+import { PrismaService, Tx } from '../common/prisma.service';
 import { DocumentStoreService } from '../common/document-store.service';
 import { ATTACHMENTS, attachments } from '../db/collections/sales';
 import { auditEngagements } from '../db/collections/audit-engagements';
@@ -131,6 +131,38 @@ export class AttachmentsService {
     });
     const elsewhere = await this.elsewhere(org, actor, [saved.sha256], { entityType: input.entityType, entityId: input.entityId });
     return { ...saved, alsoOn: elsewhere.get(saved.sha256) ?? [] };
+  }
+
+  /**
+   * A file Talk2Tax made itself (WFLOW-010: a document an automation generated), attached inside
+   * the caller's transaction. No member uploads it, so no one's access is checked; `byUserId` is the
+   * member who wrote the automation, and the audit entry has no actor. The record must exist.
+   */
+  async attachGeneratedInTx(tx: Tx, orgId: string, input: { entityType: AttachmentEntity; entityId: string; fileName: string; content: Buffer; byUserId: string; source: Record<string, string> }) {
+    const bytes = input.content;
+    if (!bytes.length || bytes.length > MAX_ATTACHMENT_BYTES || sniffContentType(bytes) !== 'application/pdf') throw new DomainError('UNSUPPORTED_FILE', 'The generated document is not a PDF of at most 5 MB');
+    const sha256 = createHash('sha256').update(bytes).digest('hex');
+    const count = await this.store.collection(attachments).count({ entityType: input.entityType, entityId: input.entityId, removedAt: null, replacedById: null });
+    if (count >= MAX_PER_RECORD) throw new DomainError('TOO_MANY_FILES', `The record already has ${MAX_PER_RECORD} files`, HttpStatus.CONFLICT);
+    const same = await this.store.collection(attachments).findOne({ entityType: input.entityType, entityId: input.entityId, sha256, removedAt: null, replacedById: null }, { projection: { id: 1 } });
+    if (same) throw new DomainError('DUPLICATE_FILE', 'The same document is already attached to this record', HttpStatus.CONFLICT);
+    await this.usage.takeUpload(tx, orgId, bytes.length);
+    const row = await this.moved.create<{ id: string; fileName: string }>(tx, ATTACHMENTS, orgId, {
+      entityType: input.entityType,
+      entityId: input.entityId,
+      fileName: cleanFileName(input.fileName),
+      contentType: 'application/pdf',
+      sizeBytes: bytes.length,
+      sha256,
+      ...this.vault.seal(bytes),
+      uploadedById: input.byUserId,
+      createdAt: new Date(),
+      removedAt: null,
+      removedById: null,
+      removedReason: null,
+    });
+    await this.audit.append(tx, { orgId, actorId: null, action: 'attachment.added', entityType: 'attachment', entityId: row.id, data: { on: input.entityType, entityId: input.entityId, fileName: row.fileName, sha256, sizeBytes: bytes.length, generatedBy: input.source } });
+    return { id: row.id, fileName: row.fileName, sizeBytes: bytes.length, sha256 };
   }
 
   /** The checks every uploaded file passes: not empty, at most 5 MB, a known type by its bytes, and scanned. */

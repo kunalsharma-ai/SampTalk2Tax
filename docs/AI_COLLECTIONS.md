@@ -85,6 +85,11 @@ the last 90 days (`packages/accounting-engine/src/collection-results.ts`):
   overdue then, since more is for other invoices.
 * Per currency: collected against overdue (and its share), how many were paid in full, part paid,
   not paid or waiting, and the average days to the first payment.
+* **The customer's reply** (WFLOW-019): the latest reply recorded for that customer under
+  Sales → Payment reminders (promise to pay, dispute, already paid, other) in the window after the
+  reminder, with the same same-day rule as receipts. A promise to pay is *kept* when the reminder
+  was paid in full by the promised day, *broken* when the day passed without it, and *open* before.
+  Per currency: how many reminders were replied to, and promises kept and broken.
 
 It shows what happened after a reminder, not that the reminder caused it.
 
@@ -138,7 +143,7 @@ Copilot questions are not shown: they stay private to the member who asked.
 ## Not supported yet
 
 * Not yet run against the live Claude API (no `ANTHROPIC_API_KEY`), nor against a real mail provider.
-* There are no reminder sequences, escalation by stage or scheduled drafting runs: a person starts each run. No replies are read or tracked (results come from receipts in the books only), and nothing is sent by WhatsApp, SMS or post.
+* There are no reminder sequences, escalation by stage or scheduled drafting runs: a person starts each run. Replies are those members record by hand: emails from customers are not read, and nothing is sent by WhatsApp, SMS or post.
 * Reminders contain no links or attachments (such as the invoice PDF or a payment link). There is no per-customer opt-out or "do not chase" flag, and no customer-specific tone settings.
 * The risk level is the model's assessment from the facts given. It is not a credit score, and it does not change credit limits or terms.
 * English only. Up to 20 customers per run.

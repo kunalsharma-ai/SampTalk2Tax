@@ -110,6 +110,16 @@ const MAX_SNIPPET = 500;
  * at a private address between the check and the request. Redirects are not followed.
  */
 export async function sendWebhook(rawUrl: string, body: string, headers: Record<string, string>, opts: WebhookOptions): Promise<WebhookResult> {
+  return sendHttp(rawUrl, { method: 'POST', body, headers, userAgent: 'Talk2Tax-Webhooks/1' }, opts);
+}
+
+/**
+ * One HTTP request with the same guards as a webhook (WFLOW-011 API calls use it): any method,
+ * a JSON body or none. Headers given here cannot replace content-type, content-length or host.
+ */
+export async function sendHttp(rawUrl: string, req: { method: string; body: string | null; headers: Record<string, string>; userAgent: string }, opts: WebhookOptions): Promise<WebhookResult> {
+  const body = req.body;
+  const headers = req.headers;
   const started = Date.now();
   const done = (r: Omit<WebhookResult, 'durationMs'>): WebhookResult => ({ ...r, durationMs: Date.now() - started });
   let url: URL;
@@ -134,11 +144,11 @@ export async function sendWebhook(rawUrl: string, body: string, headers: Record<
 
   return new Promise<WebhookResult>((resolve) => {
     const client = url.protocol === 'https:' ? https : http;
-    const req = client.request(
+    const request = client.request(
       url,
       {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'user-agent': 'Talk2Tax-Webhooks/1', 'content-length': Buffer.byteLength(body).toString(), ...headers },
+        method: req.method,
+        headers: { 'user-agent': req.userAgent, ...headers, ...(body === null ? {} : { 'content-type': 'application/json', 'content-length': Buffer.byteLength(body).toString() }) },
         lookup: lookup as never,
         timeout: opts.timeoutMs,
       },
@@ -159,11 +169,11 @@ export async function sendWebhook(rawUrl: string, body: string, headers: Record<
         res.on('error', (e) => resolve(done({ ok: false, status: null, responseSnippet: null, error: `The answer was cut off: ${e.message}` })));
       },
     );
-    req.on('timeout', () => req.destroy(Object.assign(new Error(`No answer within ${opts.timeoutMs / 1000} seconds`), { code: 'T2T_TIMEOUT' })));
-    req.on('error', (e: NodeJS.ErrnoException) => {
+    request.on('timeout', () => request.destroy(Object.assign(new Error(`No answer within ${opts.timeoutMs / 1000} seconds`), { code: 'T2T_TIMEOUT' })));
+    request.on('error', (e: NodeJS.ErrnoException) => {
       const message = e.code === 'T2T_TIMEOUT' || e.code === 'T2T_PRIVATE_ADDRESS' ? e.message : e.code === 'ENOTFOUND' ? `${url.hostname} was not found` : e.code === 'ECONNREFUSED' ? 'The connection was refused' : e.message || 'The request failed';
       resolve(done({ ok: false, status: null, responseSnippet: null, error: message.slice(0, 300) }));
     });
-    req.end(body);
+    request.end(body ?? undefined);
   });
 }
