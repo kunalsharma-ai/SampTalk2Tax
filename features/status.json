@@ -15585,6 +15585,19 @@
       ],
       "notes": "Umbrella: treasury is covered by TRS-002..028, all tested: cash positioning, liquidity and forecasting, working capital, cash pooling and intercompany funding, debt, covenants and refinancing, investments, currency risk, bank relationships and treasury risk, with nothing executed by the system (TRS-028)."
     },
+    "ADMIN-016": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/product-analytics.ts",
+        "packages/accounting-engine/test/product-analytics.test.ts",
+        "apps/api/src/product-analytics/product-analytics.service.ts",
+        "apps/web/src/app/admin/product-analytics/page.tsx",
+        "apps/api/test/product-analytics.e2e.test.ts",
+        "apps/web/e2e/admin-product-analytics-flow.test.mjs",
+        "docs/OPERATIONS.md"
+      ],
+      "notes": "Platform admin > Product analytics: active and new organisations, active people (day, 7, 30 days) and sign-ups, and adoption of 14 product areas with change against the period before, for 7, 30 or 90 days, from audit-trail action counts. Counts only, no organisation named. Not covered: page views, funnels, retention cohorts, per-plan breakdowns."
+    },
     "ADMIN-014": {
       "status": "Tested",
       "evidence": [

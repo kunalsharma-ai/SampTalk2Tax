@@ -219,4 +219,5 @@ export * from './fx-risk';
 export * from './migration';
 export * from './revenue-intelligence';
 export * from './cash-position';
+export * from './product-analytics';
 export * from './platform-integration-health';

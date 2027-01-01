@@ -902,6 +902,8 @@ export const SECTION_HELP: Record<string, Help> = {
   'GST payments recorded': { what: 'Each GST payment recorded, with its challan, cash, interest and the credit it used.', how: 'Open the number to see the journal. Void the latest one if it was entered wrongly; that reverses its journal.' },
   '4. Otherwise (optional)': { what: 'Actions done instead when the conditions do not hold, so one workflow can handle both cases.', how: 'Add a task, email or webhook for the other case, or leave it empty to do nothing then. Each run shows which branch it took.' },
   'What it does': { what: 'The workflow\'s trigger, conditions and actions in words.', how: 'Read it to check the workflow does what you mean.' },
+  'Use by product area': { what: 'For each part of the product, how many organisations used it in the period and the period before.', how: 'Share is of organisations active in the period. Change shows growth or decline.' },
+  'Actions without an area': { what: 'Audit actions no product area claims yet.', how: 'Add them to the area map so they count.' },
   'By integration': { what: 'Each outside service with how many connections work, fail or have not been checked.', how: 'Look at the ones marked failing first; Last failure shows when it last went wrong.' },
   'Needs attention': { what: 'Failing connections, newest first, with the reason.', how: 'Tell the organisation through support; they fix their own settings.' },
   'Find audit events': { what: 'Filters for the platform audit log.', how: 'Choose a kind, action, person, organisation or days, then Search. Clear shows everything again.' },
