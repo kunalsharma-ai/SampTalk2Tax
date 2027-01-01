@@ -1379,7 +1379,7 @@ Part 39 · M9 · priority P2 · depends on: SEC
 | ADMIN-010 |  | capability | API usage monitoring | Tested |
 | ADMIN-011 |  | capability | Infrastructure monitoring | Tested |
 | ADMIN-012 |  | capability | Support ticket management | Tested |
-| ADMIN-013 |  | capability | Audit log search | Not started |
+| ADMIN-013 |  | capability | Audit log search | Tested |
 | ADMIN-014 |  | capability | Integration health | Not started |
 | ADMIN-015 |  | capability | Billing management | Tested |
 | ADMIN-016 |  | capability | Product analytics | Not started |

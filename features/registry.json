@@ -36003,9 +36003,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/src/platform-audit/platform-audit.service.ts",
+        "apps/api/src/platform-audit/platform-audit.controller.ts",
+        "apps/web/src/app/admin/audit/page.tsx",
+        "apps/api/test/platform-audit.e2e.test.ts",
+        "apps/web/e2e/admin-audit-flow.test.mjs",
+        "docs/SECURITY.md"
+      ],
+      "notes": "Platform admin > Audit log search: staff actions (platform.*), support access, security events and security alerts from the audit trail, filtered by kind, action, person, organisation and days, paged by event id. Never an organisation's bookkeeping events; member-caused events show only safe details (IP, reason, roles, counts). No export or saved searches."
     },
     {
       "id": "ADMIN-014",

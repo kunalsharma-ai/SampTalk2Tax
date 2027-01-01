@@ -902,6 +902,8 @@ export const SECTION_HELP: Record<string, Help> = {
   'GST payments recorded': { what: 'Each GST payment recorded, with its challan, cash, interest and the credit it used.', how: 'Open the number to see the journal. Void the latest one if it was entered wrongly; that reverses its journal.' },
   '4. Otherwise (optional)': { what: 'Actions done instead when the conditions do not hold, so one workflow can handle both cases.', how: 'Add a task, email or webhook for the other case, or leave it empty to do nothing then. Each run shows which branch it took.' },
   'What it does': { what: 'The workflow\'s trigger, conditions and actions in words.', how: 'Read it to check the workflow does what you mean.' },
+  'Find audit events': { what: 'Filters for the platform audit log.', how: 'Choose a kind, action, person, organisation or days, then Search. Clear shows everything again.' },
+  'Audit events': { what: 'Events that match the search, newest first.', how: 'Show older events loads the next page. Details of events members caused are cut to a safe few.' },
   'Webhook signing': { what: 'The secret used to sign webhook calls this workflow makes.', how: 'Give it to the receiving system so it can check calls come from you.' },
   'API secret': { what: 'The key this automation puts into API-call headers written as {{secret}}. Kept encrypted and shown only by its last four characters.', how: 'Paste the key the other system gave you and save. Replace it when that system issues a new one; remove it to stop calls that need it.' },
   'The policy in words': { what: 'The policy as people read it.', how: 'Write it clearly; it is what people follow.' },
