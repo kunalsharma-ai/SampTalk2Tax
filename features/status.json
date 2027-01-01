@@ -2313,13 +2313,16 @@
       "notes": "One work queue for tasks from people, automations, the AI assistant (confirmed actions), alerts and the month-end close. Each task records its source (backfilled for earlier tasks), shows it, and the queue filters by it; tasks for a person or a role, due dates, overdue, links to the record, done or cancelled with a note, audit trail. Alert tasks close themselves."
     },
     "NAV-036": {
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "apps/web/e2e/automations-flow.test.mjs",
         "apps/web/e2e/automations-schedule-email.test.mjs",
-        "apps/web/src/app/orgs/[orgId]/automations"
+        "apps/web/src/app/orgs/[orgId]/automations",
+        "apps/web/src/components/workflows/flow-canvas.tsx",
+        "apps/web/e2e/workflow-visual-builder-flow.test.mjs",
+        "apps/web/e2e/automations-branches.test.mjs"
       ],
-      "notes": "Automations list, builder (events, schedules, dates), test (emails go to the tester only), run log with each email and webhook attempt, versions and webhook signing secret for owners and admins."
+      "notes": "Automation Studio: automations list, visual builder (the flow drawn while building, drag and drop between branches) over events, schedules and dates, conditions with an otherwise branch, tasks, parallel tasks, escalations, emails, webhooks, API calls and documents; test (emails go to the tester only), run log with each attempt, versions and signing secrets for owners and admins."
     },
     "WFLOW-003": {
       "status": "Tested",

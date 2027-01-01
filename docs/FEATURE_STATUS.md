@@ -10,9 +10,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 |---|---|
 | Not started | 84 |
 | Designed | 0 |
-| Implementing | 33 |
+| Implementing | 32 |
 | Implemented | 24 |
-| Tested | 1159 |
+| Tested | 1160 |
 | Integration pending | 43 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -16319,12 +16319,15 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### NAV-036 — Automation Studio
 
 - Module: Navigation structure
-- Status: **Implementing**
-- Notes: Automations list, builder (events, schedules, dates), test (emails go to the tester only), run log with each email and webhook attempt, versions and webhook signing secret for owners and admins.
+- Status: **Tested**
+- Notes: Automation Studio: automations list, visual builder (the flow drawn while building, drag and drop between branches) over events, schedules and dates, conditions with an otherwise branch, tasks, parallel tasks, escalations, emails, webhooks, API calls and documents; test (emails go to the tester only), run log with each attempt, versions and signing secrets for owners and admins.
 - Evidence:
   - apps/web/e2e/automations-flow.test.mjs
   - apps/web/e2e/automations-schedule-email.test.mjs
   - apps/web/src/app/orgs/[orgId]/automations
+  - apps/web/src/components/workflows/flow-canvas.tsx
+  - apps/web/e2e/workflow-visual-builder-flow.test.mjs
+  - apps/web/e2e/automations-branches.test.mjs
 
 ### NAV-037 — Financial Recovery
 
