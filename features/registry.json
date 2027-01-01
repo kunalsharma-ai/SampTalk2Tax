@@ -36034,9 +36034,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/platform-integration-health.ts",
+        "packages/accounting-engine/test/platform-integration-health.test.ts",
+        "apps/api/src/platform-integrations/platform-integrations.service.ts",
+        "apps/web/src/app/admin/integrations/page.tsx",
+        "apps/api/test/platform-integrations.e2e.test.ts",
+        "apps/web/e2e/admin-integration-health-flow.test.mjs",
+        "docs/OPERATIONS.md"
+      ],
+      "notes": "Platform admin > Integration health: AI and email settings by last test, connected apps by status and sync, bank provider keys and bank connections (sync errors, lapsed consent), and automation webhooks and API calls by each organisation's latest delivery in 7 days; counted per integration (healthy, some failing, mostly failing, not used) with a needs-attention list. Measured on request from recorded state; no active probing, history or alerts."
     },
     {
       "id": "ADMIN-015",
