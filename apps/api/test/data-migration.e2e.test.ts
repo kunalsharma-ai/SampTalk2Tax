@@ -490,6 +490,14 @@ describe("data migration", () => {
       ).lines[1].description,
     ).toBe("; no tax");
 
+    // Two changes saved at the same moment both stick: neither overwrites the other.
+    const put = (body: Record<string, unknown>) => ctx.http().put(`${R()}/${m.id}/mapping`).set(owner.auth).send(body).expect(200);
+    for (const [date, replace] of [["2026-03-31", true], ["2026-02-28", false], ["2026-01-31", true], ["2025-12-31", false]] as const) {
+      await Promise.all([put({ openingDate: date }), put({ replaceOpening: replace })]);
+      const now = (await ctx.http().get(`${R()}/${m.id}`).set(owner.auth).expect(200)).body;
+      expect([now.openingDate, now.replaceOpening]).toEqual([date, replace]);
+    }
+
     // Not a spreadsheet at all.
     expect(
       (

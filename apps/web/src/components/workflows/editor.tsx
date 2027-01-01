@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { api } from '@/lib/api';
-import type { Action, Catalogue, Condition, ConditionMatch, EmailTo, FactDef, TaskTemplate, TriggerDef, TriggerParams, Workflow } from '@/lib/workflows';
+import { API_METHODS, type Action, type ApiMethod, type Catalogue, type Condition, type ConditionMatch, type EmailTo, type FactDef, type TaskTemplate, type TriggerDef, type TriggerParams, type Workflow } from '@/lib/workflows';
 
 /** A condition being edited: the value is kept as typed until saving. */
 interface Draft {
@@ -217,8 +217,16 @@ function AddActionButtons({ t, full, onAdd, instead = false }: { t: TriggerDef; 
       <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'PARALLEL_TASKS', tasks: [blankTask('OWNER'), blankTask()], then: null })}>
         {label('tasks side by side', 'a set of')}
       </Button>
+      {t.attachesDocuments ? (
+        <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'GENERATE_DOCUMENT', fileName: '', title: '', body: '' })}>
+          {label('document', 'a')}
+        </Button>
+      ) : null}
       <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'WEBHOOK', url: '' })}>
         {label('webhook', 'a')}
+      </Button>
+      <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'CALL_API', method: 'POST', url: '', headers: [], body: '' })}>
+        {label('API call', 'an')}
       </Button>
       <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'SEND_EMAIL', to: t.emailsContact ? { contact: true } : { role: 'OWNER' }, subject: '', body: '' })}>
         {label('email', 'an')}
@@ -331,7 +339,7 @@ export function ActionCard({ index, label = 'Action', a, t, catalogue, onChange,
     <fieldset className="rounded-[var(--t2t-radius-md)] border border-line p-4" aria-label={n}>
       <div className="mb-3 flex items-center justify-between">
         <legend className="text-sm font-medium">
-          {n}: {a.type === 'CREATE_TASK' ? 'Create a task' : a.type === 'PARALLEL_TASKS' ? 'Tasks side by side' : a.type === 'SEND_EMAIL' ? 'Send an email' : 'Send a webhook'}
+          {n}: {a.type === 'CREATE_TASK' ? 'Create a task' : a.type === 'PARALLEL_TASKS' ? 'Tasks side by side' : a.type === 'GENERATE_DOCUMENT' ? 'Make a document' : a.type === 'SEND_EMAIL' ? 'Send an email' : a.type === 'CALL_API' ? 'Call an API' : 'Send a webhook'}
         </legend>
         <Button type="button" variant="ghost" size="sm" onClick={onRemove}>
           Remove
@@ -342,16 +350,73 @@ export function ActionCard({ index, label = 'Action', a, t, catalogue, onChange,
           <TaskFields t={a} catalogue={catalogue} onChange={(x) => onChange({ ...a, ...x })} />
           <EscalateFields a={a} catalogue={catalogue} onChange={onChange} />
         </div>
+      ) : a.type === 'GENERATE_DOCUMENT' ? (
+        <div className="grid gap-3">
+          <p className="text-sm text-fg-muted">A PDF made from this text with the event&apos;s values, attached to the record the event is about (the invoice, bill, payment, journal or expense claim).</p>
+          <Field label="File name" hint="Without .pdf. Placeholders such as {{number}} work here too.">{(p) => <Input {...p} value={a.fileName} maxLength={100} onChange={(e) => onChange({ ...a, fileName: e.target.value })} placeholder="Delivery note {{number}}" />}</Field>
+          <Field label="Document title">{(p) => <Input {...p} value={a.title} maxLength={200} onChange={(e) => onChange({ ...a, title: e.target.value })} placeholder="Delivery note for {{number}}" />}</Field>
+          <Field label="Document text" hint="Plain text. A blank line starts a new paragraph. Amounts and dates are written out in full.">{(p) => <Textarea {...p} rows={6} value={a.body} maxLength={8000} onChange={(e) => onChange({ ...a, body: e.target.value })} />}</Field>
+        </div>
       ) : a.type === 'PARALLEL_TASKS' ? (
         <ParallelFields a={a} n={n} catalogue={catalogue} onChange={onChange} />
       ) : a.type === 'SEND_EMAIL' ? (
         <EmailFields a={a} t={t} catalogue={catalogue} onChange={onChange} />
+      ) : a.type === 'CALL_API' ? (
+        <ApiCallFields a={a} n={n} catalogue={catalogue} onChange={onChange} />
       ) : (
         <Field label="Address" hint={`A POST with JSON, signed with the workflow's secret. Failed deliveries are tried ${catalogue.limits.webhookAttempts} times in all.${catalogue.webhooksMustBeHttps ? ' Must be a public https:// address.' : ''}`}>
           {(p) => <Input {...p} value={a.url} maxLength={500} onChange={(e) => onChange({ ...a, url: e.target.value })} placeholder="https://hooks.example.com/talk2tax" />}
         </Field>
       )}
     </fieldset>
+  );
+}
+
+/**
+ * An API call (WFLOW-011): method, address, up to five headers and a JSON body. Values go into the
+ * address URL-encoded and into the body JSON-escaped; {{secret}} in a header is the automation's
+ * API secret, set on the automation's page.
+ */
+function ApiCallFields({ a, n, catalogue, onChange }: { a: Extract<Action, { type: 'CALL_API' }>; n: string; catalogue: Catalogue; onChange: (a: Action) => void }) {
+  const hasBody = a.method !== 'GET' && a.method !== 'DELETE';
+  const setHeader = (i: number, h: { name: string; value: string }) => onChange({ ...a, headers: a.headers.map((x, j) => (j === i ? h : x)) });
+  return (
+    <div className="grid gap-3">
+      <p className="text-sm text-fg-muted">A request to another system with the event&apos;s values. It is never sent from a test. Failed calls are tried {catalogue.limits.webhookAttempts} times in all with the same t2t-delivery header, so the other system can ignore a repeat.</p>
+      <div className="grid gap-3 md:grid-cols-[8rem_1fr]">
+        <Field label="Method">
+          {(p) => (
+            <Select {...p} value={a.method} onChange={(e) => {
+                const method = e.target.value as ApiMethod;
+                onChange({ ...a, method, body: method === 'GET' || method === 'DELETE' ? null : (a.body ?? '') });
+              }}>
+              {API_METHODS.map((m) => <option key={m} value={m}>{m}</option>)}
+            </Select>
+          )}
+        </Field>
+        <Field label="API address" hint={`Placeholders such as {{number}} may go in the path or query, not the host.${catalogue.webhooksMustBeHttps ? ' Must be a public https:// address.' : ''}`}>
+          {(p) => <Input {...p} value={a.url} maxLength={500} onChange={(e) => onChange({ ...a, url: e.target.value })} placeholder="https://erp.example.com/api/invoices/{{number}}" />}
+        </Field>
+      </div>
+      <div className="flex flex-col gap-2" role="group" aria-label={`${n} headers`}>
+        {a.headers.map((h, i) => (
+          <div key={i} className="grid items-end gap-2 md:grid-cols-[12rem_1fr_auto]">
+            <Field label={`Header ${i + 1} name`}>{(p) => <Input {...p} value={h.name} maxLength={40} onChange={(e) => setHeader(i, { ...h, name: e.target.value })} placeholder="Authorization" />}</Field>
+            <Field label={`Header ${i + 1} value`}>{(p) => <Input {...p} value={h.value} maxLength={500} onChange={(e) => setHeader(i, { ...h, value: e.target.value })} placeholder="Bearer {{secret}}" />}</Field>
+            <Button type="button" variant="ghost" size="sm" onClick={() => onChange({ ...a, headers: a.headers.filter((_, j) => j !== i) })}>Remove header {i + 1}</Button>
+          </div>
+        ))}
+        <div>
+          <Button type="button" variant="secondary" size="sm" disabled={a.headers.length >= 5} onClick={() => onChange({ ...a, headers: [...a.headers, { name: '', value: '' }] })}>Add a header</Button>
+        </div>
+        <p className="text-xs text-fg-muted">Write {'{{secret}}'} in a header value for the automation&apos;s API secret. It is kept encrypted and never shown in runs.</p>
+      </div>
+      {hasBody ? (
+        <Field label="JSON body" hint="Placeholders go inside strings, for example {&quot;total&quot;: &quot;{{total}}&quot;}. Leave empty to send no body.">
+          {(p) => <Textarea {...p} rows={5} className="font-mono text-xs" value={a.body ?? ''} maxLength={5000} onChange={(e) => onChange({ ...a, body: e.target.value })} />}
+        </Field>
+      ) : null}
+    </div>
   );
 }
 
