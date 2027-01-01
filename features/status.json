@@ -1617,7 +1617,7 @@
       "notes": "TDS and TCS challans are recorded with due dates (7th of the next month, 30 April for March) and overdue amounts. GST payments settle a month from the books: input tax credit set off in the CGST Act's order (s.49, 49A, rule 88A), reverse-charge tax in cash, and the rest paid by PMT-06 challan (CPIN, CIN) posted as one journal and shown on the month's GSTR-3B in the compliance calendar. Advance tax payments are the debits to the advance tax account on the advance tax page (TAX-021). Not covered: cess, and the electronic cash and credit ledgers as separate balances."
     },
     "TAX-037": {
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/tax-engine/src/india/withholding.ts",
         "packages/accounting-engine/src/documents.ts",
@@ -1625,9 +1625,16 @@
         "packages/tax-engine/test/uk-cis.test.ts",
         "apps/api/test/cis.e2e.test.ts",
         "apps/web/e2e/cis-flow.test.mjs",
-        "docs/UK_CIS.md"
+        "docs/UK_CIS.md",
+        "packages/tax-engine/src/us/backup-withholding.ts",
+        "packages/tax-engine/test/us-backup-withholding.test.ts",
+        "apps/api/src/us-sales-tax/backup-withholding.service.ts",
+        "apps/api/test/us-backup-withholding.e2e.test.ts",
+        "apps/web/src/components/us-tax/backup-withholding.tsx",
+        "apps/web/e2e/us-backup-withholding-flow.test.mjs",
+        "docs/US_REPORTING.md"
       ],
-      "notes": "The engine supports one withholding (deduct or collect) per document with its own payable account. Jurisdictions: India TDS/TCS (sections, thresholds, PAN rules, deposits, certificates data) and the UK Construction Industry Scheme (subcontractor verification status 0/20/30%, deductions on bills without VAT less materials posted as a vendor credit to CIS deductions payable, tax months 6th to 5th, the monthly return and subcontractor statements; nothing sent to HMRC; rules need adviser review). Other countries' withholding (US backup withholding, other contractor schemes) is not built."
+      "notes": "The engine supports one withholding (deduct or collect) per document with its own payable account. Jurisdictions: India TDS/TCS (sections, thresholds, PAN rules, deposits, certificates data) and the UK Construction Industry Scheme (subcontractor verification status 0/20/30%, deductions on bills without VAT less materials posted as a vendor credit to CIS deductions payable, tax months 6th to 5th, the monthly return and subcontractor statements; nothing sent to HMRC; rules need adviser review). US backup withholding (24% for payees with no W-9, no TIN or an IRS notice; vendor credit to Backup withholding payable; Form 945 and 1099 box 4; nothing sent to the IRS; rules need adviser review). Other countries' contractor schemes are added one jurisdiction at a time."
     },
     "PAY-001": {
       "status": "Implementing",
