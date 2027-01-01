@@ -130,6 +130,80 @@ export interface CfoInput {
   alerts: { high: number; active: number };
   budget: { fiscalYear: number; approved: boolean; netVariance: string | null; revenueVariance: string | null; expensesVariance: string | null } | null;
   scenarios: { total: number; approved: number; inReview: number };
+  /** The organisation's own limits (VCFO-001); defaults where not set. */
+  thresholds?: Partial<CfoThresholds> | null;
+}
+
+/**
+ * VCFO-001: the limits the analyses judge against. Each organisation may set its own; anything not
+ * set uses the default, which is what the analyses used before thresholds could be changed. A
+ * WATCH limit must be less strict than its ACT limit.
+ */
+export const CFO_THRESHOLDS = [
+  { key: 'runwayActMonths', area: 'LIQUIDITY', label: 'Runway to act below', unit: 'MONTHS', default: 6, min: 1, max: 36, worseWhen: 'LOWER' },
+  { key: 'runwayWatchMonths', area: 'LIQUIDITY', label: 'Runway to watch below', unit: 'MONTHS', default: 12, min: 1, max: 60, worseWhen: 'LOWER' },
+  { key: 'currentRatioWatch', area: 'LIQUIDITY', label: 'Current ratio to watch below', unit: 'RATIO', default: 1.2, min: 0.5, max: 5, worseWhen: 'LOWER' },
+  { key: 'netMarginDropWatch', area: 'PROFITABILITY', label: 'Fall in net margin to watch (points)', unit: 'POINTS', default: 3, min: 0.5, max: 50, worseWhen: 'HIGHER' },
+  { key: 'dsoActDays', area: 'WORKING_CAPITAL', label: 'Days sales outstanding to act above', unit: 'DAYS', default: 60, min: 5, max: 365, worseWhen: 'HIGHER' },
+  { key: 'dsoWatchDays', area: 'WORKING_CAPITAL', label: 'Days sales outstanding to watch above', unit: 'DAYS', default: 45, min: 5, max: 365, worseWhen: 'HIGHER' },
+  { key: 'dsoRiseWatchDays', area: 'WORKING_CAPITAL', label: 'Rise in days sales outstanding to watch', unit: 'DAYS', default: 10, min: 1, max: 120, worseWhen: 'HIGHER' },
+  { key: 'overdueShareActPercent', area: 'WORKING_CAPITAL', label: 'Share of receivables overdue to act above', unit: 'PERCENT', default: 40, min: 5, max: 100, worseWhen: 'HIGHER' },
+  { key: 'revenueDropActPercent', area: 'GROWTH', label: 'Fall in revenue to act (%)', unit: 'PERCENT', default: 10, min: 1, max: 90, worseWhen: 'HIGHER' },
+  { key: 'topCustomerShareWatchPercent', area: 'GROWTH', label: 'Largest customer share of revenue to watch above', unit: 'PERCENT', default: 40, min: 5, max: 100, worseWhen: 'HIGHER' },
+  { key: 'costGrowthGapActPoints', area: 'COSTS', label: 'Costs growing faster than revenue to act (points)', unit: 'POINTS', default: 10, min: 1, max: 100, worseWhen: 'HIGHER' },
+  { key: 'interestCoverAct', area: 'DEBT', label: 'Interest cover to act below', unit: 'RATIO', default: 1.5, min: 0.5, max: 20, worseWhen: 'LOWER' },
+  { key: 'interestCoverWatch', area: 'DEBT', label: 'Interest cover to watch below', unit: 'RATIO', default: 3, min: 0.5, max: 20, worseWhen: 'LOWER' },
+  { key: 'debtToEquityWatch', area: 'DEBT', label: 'Debt to equity to watch above', unit: 'RATIO', default: 2, min: 0.1, max: 20, worseWhen: 'HIGHER' },
+  { key: 'dscrAct', area: 'DEBT', label: 'Debt service cover to act below', unit: 'RATIO', default: 1, min: 0.5, max: 10, worseWhen: 'LOWER' },
+  { key: 'dscrWatch', area: 'DEBT', label: 'Debt service cover to watch below', unit: 'RATIO', default: 1.25, min: 0.5, max: 10, worseWhen: 'LOWER' },
+] as const satisfies readonly { key: string; area: CfoArea; label: string; unit: 'MONTHS' | 'RATIO' | 'POINTS' | 'DAYS' | 'PERCENT'; default: number; min: number; max: number; worseWhen: 'LOWER' | 'HIGHER' }[];
+
+export type CfoThresholdKey = (typeof CFO_THRESHOLDS)[number]['key'];
+export type CfoThresholds = Record<CfoThresholdKey, number>;
+
+export const DEFAULT_CFO_THRESHOLDS = Object.fromEntries(CFO_THRESHOLDS.map((t) => [t.key, t.default])) as CfoThresholds;
+
+/** Pairs where the first (ACT) must be stricter than the second (WATCH). */
+const THRESHOLD_PAIRS: [CfoThresholdKey, CfoThresholdKey][] = [
+  ['runwayActMonths', 'runwayWatchMonths'],
+  ['dsoActDays', 'dsoWatchDays'],
+  ['interestCoverAct', 'interestCoverWatch'],
+  ['dscrAct', 'dscrWatch'],
+];
+
+/** Problems with a set of thresholds, in words; empty when they can be saved. */
+export function cfoThresholdIssues(t: Partial<Record<string, unknown>>): string[] {
+  const issues: string[] = [];
+  const known = new Set<string>(CFO_THRESHOLDS.map((x) => x.key));
+  for (const k of Object.keys(t)) if (!known.has(k)) issues.push(`Unknown threshold ${k}`);
+  for (const d of CFO_THRESHOLDS) {
+    const v = t[d.key];
+    if (v === undefined) continue;
+    if (typeof v !== 'number' || !Number.isFinite(v)) issues.push(`${d.label} must be a number`);
+    else if (v < d.min || v > d.max) issues.push(`${d.label} must be between ${d.min} and ${d.max}`);
+    else if (Math.round(v * 100) !== v * 100) issues.push(`${d.label} takes at most two decimal places`);
+  }
+  if (issues.length) return issues;
+  const full = resolveCfoThresholds(t as Partial<CfoThresholds>);
+  for (const [act, watch] of THRESHOLD_PAIRS) {
+    const a = CFO_THRESHOLDS.find((x) => x.key === act)!;
+    const w = CFO_THRESHOLDS.find((x) => x.key === watch)!;
+    const ok = a.worseWhen === 'LOWER' ? full[act] < full[watch] : full[act] > full[watch];
+    if (!ok) issues.push(`${a.label} (${full[act]}) must be ${a.worseWhen === 'LOWER' ? 'below' : 'above'} ${w.label.toLowerCase()} (${full[watch]})`);
+  }
+  return issues;
+}
+
+/** The thresholds to use: those set, the defaults for the rest. */
+export function resolveCfoThresholds(t: Partial<CfoThresholds> | null | undefined): CfoThresholds {
+  const out = { ...DEFAULT_CFO_THRESHOLDS };
+  if (t) for (const d of CFO_THRESHOLDS) if (typeof t[d.key] === 'number') out[d.key] = t[d.key]!;
+  return out;
+}
+
+/** The thresholds that differ from the defaults, described for the assumptions list. */
+export function customThresholdNotes(t: CfoThresholds, area: CfoArea): string[] {
+  return CFO_THRESHOLDS.filter((d) => d.area === area && t[d.key] !== d.default).map((d) => `Your threshold: ${d.label.toLowerCase()} ${t[d.key]} (default ${d.default}).`);
 }
 
 export interface CfoHealth {
@@ -241,6 +315,7 @@ export function cfoAssessment(input: CfoInput): CfoAssessment {
   const w = windows(input.months);
   const m = w.last;
   const b = balance(m);
+  const t = resolveCfoThresholds(input.thresholds);
   const findings: CfoFinding[] = [];
   const hasLast3 = w.last3.some(active);
   const hasPrev3 = w.prev3.some(active);
@@ -256,7 +331,7 @@ export function cfoAssessment(input: CfoInput): CfoAssessment {
   const minimum = input.minimumCash ? new D(input.minimumCash) : new D(0);
   const fcShort = fc ? D.max(0, minimum.minus(fc.lowest.amount)) : null;
   const liqVerdict: CfoVerdict =
-    m.cash.lessThanOrEqualTo(0) || (runway && runway.lessThan(6)) || (fcShort && fcShort.greaterThan(0)) ? 'ACT' : (currentRatio && currentRatio.lessThan(1.2)) || (runway && runway.lessThan(12)) ? 'WATCH' : 'GOOD';
+    m.cash.lessThanOrEqualTo(0) || (runway && runway.lessThan(t.runwayActMonths)) || (fcShort && fcShort.greaterThan(0)) ? 'ACT' : (currentRatio && currentRatio.lessThan(t.currentRatioWatch)) || (runway && runway.lessThan(t.runwayWatchMonths)) ? 'WATCH' : 'GOOD';
   findings.push({
     key: 'LIQUIDITY',
     area: 'LIQUIDITY',
@@ -279,7 +354,7 @@ export function cfoAssessment(input: CfoInput): CfoAssessment {
     ],
     period: { from: w.last3[0].from, to: m.to, label: `${range(w.last3).label}, balances at ${asOfLabel}` },
     method: 'Current ratio = current assets ÷ current liabilities. Quick ratio = (cash + receivables) ÷ current liabilities. Runway = cash ÷ average monthly fall in cash over the last three months. The forecast uses open invoices and bills at the dates customers and suppliers usually pay, and planned items.',
-    assumptions: ['Assets without a subtype count as non-current and liabilities without one as current.', 'The forecast assumes customers and suppliers keep paying as they have.', ...(input.minimumCash ? [`Minimum cash balance: ${f.money(input.minimumCash)}.`] : ['No minimum cash balance is set, so the forecast is compared with zero.'])],
+    assumptions: ['Assets without a subtype count as non-current and liabilities without one as current.', 'The forecast assumes customers and suppliers keep paying as they have.', ...(input.minimumCash ? [`Minimum cash balance: ${f.money(input.minimumCash)}.`] : ['No minimum cash balance is set, so the forecast is compared with zero.']), ...customThresholdNotes(t, 'LIQUIDITY')],
     confidence: fc ? 'HIGH' : 'MEDIUM',
     confidenceReason: fc ? 'Balances come straight from the ledger; the forecast is based on open items.' : 'Balances come from the ledger; there is no forecast to check against.',
     sources: [SRC.bs, SRC.kpis, SRC.cash],
@@ -307,7 +382,7 @@ export function cfoAssessment(input: CfoInput): CfoAssessment {
   };
   const [gm3, gmP3, nm3, nmP3, nmLy3] = [gm(w.last3), hasPrev3 ? gm(w.prev3) : null, nm(w.last3), hasPrev3 ? nm(w.prev3) : null, hasLy3 ? nm(w.ly3) : null];
   const net3 = net(w.last3);
-  const profVerdict: CfoVerdict = !hasLast3 ? 'NO_DATA' : net3.lessThan(0) ? 'ACT' : nm3 && nmP3 && nm3.minus(nmP3).lessThan(-3) ? 'WATCH' : 'GOOD';
+  const profVerdict: CfoVerdict = !hasLast3 ? 'NO_DATA' : net3.lessThan(0) ? 'ACT' : nm3 && nmP3 && nm3.minus(nmP3).lessThan(-t.netMarginDropWatch) ? 'WATCH' : 'GOOD';
   findings.push({
     key: 'PROFITABILITY',
     area: 'PROFITABILITY',
@@ -331,7 +406,7 @@ export function cfoAssessment(input: CfoInput): CfoAssessment {
     ],
     period: range(w.last3),
     method: 'Gross margin = (revenue − cost of sales) ÷ revenue. Net margin = net profit ÷ (revenue + other income). Three months are taken together so one unusual month counts less.',
-    assumptions: ['Only posted journals count; drafts and unposted documents are left out.', 'Expenses are grouped by their account subtype.'],
+    assumptions: ['Only posted journals count; drafts and unposted documents are left out.', 'Expenses are grouped by their account subtype.', ...customThresholdNotes(t, 'PROFITABILITY')],
     confidence: hasPrev3 ? 'HIGH' : 'MEDIUM',
     confidenceReason: hasPrev3 ? 'Figures come from posted journals and there is history to compare with.' : 'Figures come from posted journals but there is little history to compare with.',
     sources: [SRC.pl, SRC.kpis],
@@ -343,7 +418,7 @@ export function cfoAssessment(input: CfoInput): CfoAssessment {
   const cPrev = input.months.length > 3 ? cycle(input.months.slice(0, -3)) : null;
   const overdue = sum(input.customers.map((x) => new D(x.overdue)));
   const overdueShare = m.receivables.greaterThan(0) ? pct(overdue, m.receivables) : null;
-  const wcVerdict: CfoVerdict = c.dso === null ? 'NO_DATA' : (c.dso.greaterThan(60) || (overdueShare && overdueShare.greaterThan(40))) ? 'ACT' : c.dso.greaterThan(45) || (cPrev?.dso && c.dso.minus(cPrev.dso).greaterThan(10)) ? 'WATCH' : 'GOOD';
+  const wcVerdict: CfoVerdict = c.dso === null ? 'NO_DATA' : (c.dso.greaterThan(t.dsoActDays) || (overdueShare && overdueShare.greaterThan(t.overdueShareActPercent))) ? 'ACT' : c.dso.greaterThan(t.dsoWatchDays) || (cPrev?.dso && c.dso.minus(cPrev.dso).greaterThan(t.dsoRiseWatchDays)) ? 'WATCH' : 'GOOD';
   findings.push({
     key: 'WORKING_CAPITAL',
     area: 'WORKING_CAPITAL',
@@ -371,7 +446,7 @@ export function cfoAssessment(input: CfoInput): CfoAssessment {
     ],
     period: { from: w.last3[0].from, to: m.to, label: `Balances at ${asOfLabel}, activity ${range(w.last3).label}` },
     method: 'DSO = receivables ÷ revenue of the last three months × days in them. DPO = payables ÷ (cost of sales and operating expenses other than payroll and depreciation) × days. Days inventory = inventory ÷ cost of sales × days. Cash conversion cycle = DSO + days inventory − DPO.',
-    assumptions: ['Overdue amounts are from the receivables ageing today; balances are at the last month end.'],
+    assumptions: ['Overdue amounts are from the receivables ageing today; balances are at the last month end.', ...customThresholdNotes(t, 'WORKING_CAPITAL')],
     confidence: 'HIGH',
     confidenceReason: 'Balances and activity come straight from the ledger.',
     sources: [SRC.kpis, SRC.ar, SRC.ap],
@@ -389,7 +464,7 @@ export function cfoAssessment(input: CfoInput): CfoAssessment {
   const top = customers[0];
   const totalCustomers = sum(customers.map((x) => new D(x.revenue12)));
   const topShare = top && totalCustomers.greaterThan(0) ? pct(new D(top.revenue12), totalCustomers) : null;
-  const growthVerdict: CfoVerdict = !hasLast3 ? 'NO_DATA' : (g3 && g3.lessThan(-10)) || (gYoy && gYoy.lessThan(-10)) ? 'ACT' : (g3 && g3.lessThan(0)) || (topShare && topShare.greaterThan(40)) ? 'WATCH' : 'GOOD';
+  const growthVerdict: CfoVerdict = !hasLast3 ? 'NO_DATA' : (g3 && g3.lessThan(-t.revenueDropActPercent)) || (gYoy && gYoy.lessThan(-t.revenueDropActPercent)) ? 'ACT' : (g3 && g3.lessThan(0)) || (topShare && topShare.greaterThan(t.topCustomerShareWatchPercent)) ? 'WATCH' : 'GOOD';
   findings.push({
     key: 'GROWTH',
     area: 'GROWTH',
@@ -413,7 +488,7 @@ export function cfoAssessment(input: CfoInput): CfoAssessment {
     ],
     period: range(w.t12),
     method: 'Growth = (revenue in the period − revenue in the comparison period) ÷ revenue in the comparison period. Customer share uses posted invoices less credit notes over the last 12 months.',
-    assumptions: ['Revenue is operating revenue; other income is left out.', 'A comparison is only made when the earlier period has posted activity.'],
+    assumptions: ['Revenue is operating revenue; other income is left out.', 'A comparison is only made when the earlier period has posted activity.', ...customThresholdNotes(t, 'GROWTH')],
     confidence: hasLy3 ? 'HIGH' : hasPrev3 ? 'MEDIUM' : 'LOW',
     confidenceReason: hasLy3 ? 'More than a year of history.' : hasPrev3 ? 'Less than a year of history, so seasonality cannot be checked.' : 'Too little history to compare.',
     sources: [SRC.pl, SRC.kpis],
@@ -425,7 +500,7 @@ export function cfoAssessment(input: CfoInput): CfoAssessment {
   const opex3 = total(w.last3, 'operatingExpenses');
   const opexP3 = total(w.prev3, 'operatingExpenses');
   const opexG = hasPrev3 ? change(opex3, opexP3) : null;
-  const costVerdict: CfoVerdict = !hasLast3 ? 'NO_DATA' : opexG && g3 !== null && opexG.minus(g3).greaterThan(10) ? 'ACT' : costs.length ? 'WATCH' : 'GOOD';
+  const costVerdict: CfoVerdict = !hasLast3 ? 'NO_DATA' : opexG && g3 !== null && opexG.minus(g3).greaterThan(t.costGrowthGapActPoints) ? 'ACT' : costs.length ? 'WATCH' : 'GOOD';
   findings.push({
     key: 'COSTS',
     area: 'COSTS',
@@ -445,7 +520,7 @@ export function cfoAssessment(input: CfoInput): CfoAssessment {
     ],
     period: range(w.last3),
     method: 'Each expense account: the average of the last three months against the average of the six months before. Lines up by more than 15% and by more than 1% of monthly revenue are listed.',
-    assumptions: ['A growing cost may be planned (new staff, a new office); the list shows where to look, not what to cut.'],
+    assumptions: ['A growing cost may be planned (new staff, a new office); the list shows where to look, not what to cut.', ...customThresholdNotes(t, 'COSTS')],
     confidence: input.months.length >= 9 ? 'MEDIUM' : 'LOW',
     confidenceReason: input.months.length >= 9 ? 'Nine months of history per account.' : 'Short history per account.',
     sources: [SRC.pl],
@@ -473,7 +548,7 @@ export function cfoAssessment(input: CfoInput): CfoAssessment {
   const ebitda12 = sum(w.t12.map((x) => plFigures(x).operatingProfit.plus(x.depreciation)));
   const service = bo ? new D(bo.repaymentsNext12).plus(bo.interestNext12) : new D(0);
   const dscr = service.greaterThan(0) ? ebitda12.dividedBy(service) : null;
-  const debtVerdict: CfoVerdict = b.equity.lessThanOrEqualTo(0) || (cover && cover.lessThan(1.5)) || (dscr && dscr.lessThan(1)) ? 'ACT' : (cover && cover.lessThan(3)) || (de && de.greaterThan(2)) || (dscr && dscr.lessThan(1.25)) ? 'WATCH' : 'GOOD';
+  const debtVerdict: CfoVerdict = b.equity.lessThanOrEqualTo(0) || (cover && cover.lessThan(t.interestCoverAct)) || (dscr && dscr.lessThan(t.dscrAct)) ? 'ACT' : (cover && cover.lessThan(t.interestCoverWatch)) || (de && de.greaterThan(t.debtToEquityWatch)) || (dscr && dscr.lessThan(t.dscrWatch)) ? 'WATCH' : 'GOOD';
   findings.push({
     key: 'DEBT',
     area: 'DEBT',
@@ -497,7 +572,7 @@ export function cfoAssessment(input: CfoInput): CfoAssessment {
     ],
     period: range(w.t12),
     method: 'Interest cover = operating profit ÷ interest expense over the last 12 months. Debt service cover = EBITDA of the last 12 months ÷ principal and interest due in the next 12 months from the loan schedules. Liabilities ÷ equity at the last month end.',
-    assumptions: ['The next 12 months are assumed to earn what the last 12 did.', 'Only loans recorded in Talk2Tax have schedules.'],
+    assumptions: ['The next 12 months are assumed to earn what the last 12 did.', 'Only loans recorded in Talk2Tax have schedules.', ...customThresholdNotes(t, 'DEBT')],
     confidence: bo ? 'HIGH' : 'MEDIUM',
     confidenceReason: bo ? 'Repayments come from the loan schedules.' : 'There are no loan schedules to read repayments from.',
     sources: [SRC.loans, SRC.bs, SRC.pl],
@@ -516,7 +591,7 @@ export function cfoAssessment(input: CfoInput): CfoAssessment {
     title: 'Capital allocation and expansion',
     verdict: capVerdict,
     summary: free.greaterThan(0)
-      ? `After keeping a reserve of ${f.money(reserve)} (three months of fixed costs${input.minimumCash ? ' or the minimum balance, whichever is higher' : ''}), ${f.money(free)} of cash is free to invest, repay debt or fund growth. It would pay for an expansion that adds a fifth to fixed costs for about ${expansionMonths!.toDecimalPlaces(0).toFixed(0)} months before it earns anything.`
+      ? `After keeping a reserve of ${f.money(reserve)} (three months of fixed costs${input.minimumCash ? ' or the minimum balance, whichever is higher' : ''}), ${f.money(free)} of cash is free to invest, repay debt or fund growth.${expansionMonths ? ` It would pay for an expansion that adds a fifth to fixed costs for about ${expansionMonths.toDecimalPlaces(0).toFixed(0)} months before it earns anything.` : ' There are no fixed costs yet to size an expansion against.'}`
       : `Cash of ${f.money(m.cash)} is below a reserve of ${f.money(reserve)} (three months of fixed costs${input.minimumCash ? ' or the minimum balance' : ''}), so there is no free cash to commit to new spending.`,
     figures: [
       { label: 'Cash and bank', value: f.m(m.cash), unit: 'MONEY' },

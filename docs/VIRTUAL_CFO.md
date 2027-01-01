@@ -66,6 +66,19 @@ The analysis uses 24 months of posted figures up to the last complete month, tod
 | Risks | Runway under six months, forecast below the minimum, a loss, negative equity, low interest cover, customer concentration, overdue filings, high-severity alerts | Action on any high risk |
 | Planning | Year-to-date variance against the approved budget, scenarios saved, approved and waiting | Watch without an approved budget or when net profit is behind it |
 
+## Thresholds
+
+The numbers in the verdict rules above are defaults. Each organisation can set its own on the **Alert thresholds** card at the foot of the Virtual CFO page (`budgets.manage`):
+
+* runway to act and to watch below, current ratio to watch below;
+* the fall in net margin to watch;
+* DSO to act and to watch above, the rise in DSO to watch, the share of receivables overdue to act;
+* the fall in revenue to act, the largest customer's share to watch;
+* how much faster costs may grow than revenue before action;
+* interest cover and debt service cover to act and to watch below, debt to equity to watch above.
+
+Each has an allowed range and takes at most two decimals. A watch limit must be less strict than its act limit, so runway to act must be below runway to watch, for example. Only values that differ from the default are kept (`cfo_settings`, one document per organisation), so a later change of default still reaches the rest. An analysis judged against a changed limit says so in its assumptions ("Your threshold: ..."). Changes are audited as `cfo_thresholds.changed` with the values before and after. Board packs keep the assessment as it stood, so changing a threshold does not change a finished pack.
+
 ## Questions
 
 | Question | How it is answered |
@@ -126,6 +139,7 @@ The tool set version is now 2, so conversations started before this change are c
 * Answers that list customers' or vendors' records also need `sales.read` (late invoices, clients) or `purchases.read` (vendor prices).
 * Preparing, refreshing, commenting on, summarising, finalising and deleting packs needs the new `cfo.reports` permission (owners, admins and accountants).
 * `cfo_reports` is a tenant table with forced row-level security.
+* Changing the alert thresholds needs `budgets.manage`.
 
 Everything is audited: `cfo_report.created`, `.refreshed`, `.commentary_saved`, `.summary_started`, `.summarised`, `.summary_failed`, `.finalised` and `.deleted`.
 
@@ -137,6 +151,8 @@ All routes are under `v1/orgs/:orgId/cfo`.
 |---|---|
 | `GET assessment` | Health, headline, findings, recommendations, and the questions this member can ask |
 | `GET questions/:key` | One worked answer |
+| `GET thresholds` | Every threshold: area, label, unit, range, default, the value in use and whether it is the organisation's own |
+| `PUT thresholds` `{ thresholds: { key: number } }` | Replace the organisation's thresholds; keys left out use the default (`budgets.manage`; 422 `INVALID_CFO_THRESHOLDS` with `details.issues`) |
 | `GET ai` | Whether an AI summary can be written now, and why not |
 | `GET reports`, `POST reports` `{ kind: BOARD \| INVESTOR }` | List, and prepare for the last complete month (409 `REPORT_EXISTS` with `details.id`) |
 | `GET reports/:id` | The pack |
@@ -169,15 +185,13 @@ All routes are under `v1/orgs/:orgId/cfo`.
   * the audit trail;
   * the copilot tools;
   * no journals created.
+* `apps/api/test/cfo-thresholds.e2e.test.ts` (5) covers the defaults, a custom limit changing a verdict and named in the assumptions, refused limits, the permission, the audit event and going back to the defaults. The engine test covers the same rules and the capital analysis with free cash and no fixed costs.
 * `apps/web/e2e/cfo-flow.test.mjs` does the whole flow in the browser, against the Anthropic stand-in.
 
 ## Not built yet
 
 * **Benchmarking**: the health score and area verdicts compare with the organisation's own history. Peers appear in the "How do we compare with similar businesses?" answer and on the Benchmarking page ([`BENCHMARKING.md`](BENCHMARKING.md)), only for organisations that join.
-* **Profit by client** needs costs per client. Today the answer ranks clients by revenue.
-* **Benchmarking**: the CFO's verdicts compare only with the organisation's own history. Peer comparison is on the Benchmarking page ([`BENCHMARKING.md`](BENCHMARKING.md)).
 * **Profit by client** counts only costs tagged with a client's own projects; overheads are not shared out between clients.
-* **Questions** are the nine listed above. For anything else, use the copilot, which can combine these answers with the reports.
-* **Thresholds** are fixed rules of thumb. They cannot be set per organisation yet.
+* **Questions** are the ten listed above. For anything else, use the copilot, which can combine these answers with the reports.
 * **Packs** have no PDF export. Use **Print** to make one.
 * **The AI summary** has been tested only against the local stand-in. It needs a live check with a Claude key.

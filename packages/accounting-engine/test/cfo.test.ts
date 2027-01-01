@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   cashNextQuarter,
   cfoAssessment,
+  cfoThresholdIssues,
+  DEFAULT_CFO_THRESHOLDS,
+  resolveCfoThresholds,
   checkSummaryFigures,
   clientProfitability,
   costIncreases,
@@ -260,5 +263,52 @@ describe('AI summary figure check', () => {
     expect(checkSummaryFigures('Cash is ₹7,00,000 and margin 42.5%.', facts)).toEqual(['700000', '42.5']);
     // 100 is not shortened to 1 when checking.
     expect(checkSummaryFigures('Score 100.', 'Score 1.')).toEqual(['100']);
+  });
+});
+
+describe('virtual CFO thresholds (VCFO-001)', () => {
+  const verdicts = (i: CfoInput) => Object.fromEntries(cfoAssessment(i).findings.map((f) => [f.key, f.verdict]));
+
+  it('judges exactly as before when nothing is set', () => {
+    expect(cfoAssessment({ ...base, thresholds: null })).toEqual(cfoAssessment(base));
+    expect(cfoAssessment({ ...base, thresholds: { ...DEFAULT_CFO_THRESHOLDS } })).toEqual(cfoAssessment(base));
+  });
+
+  it('uses the organisation’s own limits and says so in the assumptions', () => {
+    // Days sales outstanding is 33: fine against the default 45, a watch point against 30.
+    expect(verdicts(base).WORKING_CAPITAL).toBe('GOOD');
+    const tight = cfoAssessment({ ...base, thresholds: { dsoWatchDays: 30 } });
+    const wc = tight.findings.find((f) => f.key === 'WORKING_CAPITAL')!;
+    expect(wc.verdict).toBe('WATCH');
+    expect(wc.assumptions).toContain('Your threshold: days sales outstanding to watch above 30 (default 45).');
+    expect(tight.findings.find((f) => f.key === 'LIQUIDITY')!.assumptions.join(' ')).not.toContain('Your threshold');
+  });
+
+  it('can relax a limit: the largest customer at 60% is fine when the limit is 70%', () => {
+    expect(verdicts(base).GROWTH).toBe('WATCH');
+    expect(verdicts({ ...base, thresholds: { topCustomerShareWatchPercent: 70 } }).GROWTH).toBe('GOOD');
+  });
+
+  it('does not fail when there is free cash but no fixed costs yet', () => {
+    const quiet = base.months.map((m) => ({ ...m, operatingExpenses: new D(0), payroll: new D(0), costOfSales: new D(0), interest: new D(0) }));
+    const cap = cfoAssessment({ ...base, months: quiet, minimumCash: null }).findings.find((f) => f.key === 'CAPITAL')!;
+    expect(cap.summary).toContain('There are no fixed costs yet to size an expansion against.');
+  });
+
+  it('fills in defaults for anything not set', () => {
+    const t = resolveCfoThresholds({ runwayActMonths: 3 });
+    expect(t.runwayActMonths).toBe(3);
+    expect(t.runwayWatchMonths).toBe(12);
+  });
+
+  it('refuses unknown keys, values out of range, too many decimals and a watch limit stricter than act', () => {
+    expect(cfoThresholdIssues({})).toEqual([]);
+    expect(cfoThresholdIssues({ runwayActMonths: 3, dsoWatchDays: 50 })).toEqual([]);
+    expect(cfoThresholdIssues({ nope: 1 })).toEqual(['Unknown threshold nope']);
+    expect(cfoThresholdIssues({ dsoActDays: 1 })).toEqual(['Days sales outstanding to act above must be between 5 and 365']);
+    expect(cfoThresholdIssues({ currentRatioWatch: 1.234 })).toEqual(['Current ratio to watch below takes at most two decimal places']);
+    expect(cfoThresholdIssues({ currentRatioWatch: '1' })).toEqual(['Current ratio to watch below must be a number']);
+    expect(cfoThresholdIssues({ runwayActMonths: 12 })).toEqual(['Runway to act below (12) must be below runway to watch below (12)']);
+    expect(cfoThresholdIssues({ dsoWatchDays: 90 })).toEqual(['Days sales outstanding to act above (60) must be above days sales outstanding to watch above (90)']);
   });
 });

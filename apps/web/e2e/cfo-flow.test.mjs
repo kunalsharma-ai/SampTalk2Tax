@@ -122,6 +122,29 @@ test('an owner reads the CFO assessment, asks questions and finalises a board pa
   // Listed on the CFO page; nothing posted.
   await page.getByRole('link', { name: 'Virtual CFO', exact: true }).first().click();
   await page.getByRole('table', { name: 'Packs' }).getByText('Final', { exact: true }).waitFor();
+
+  // Alert thresholds (VCFO-001): set one, see it named in the analysis, then go back to the defaults.
+  const limits = page.getByRole('region', { name: 'Alert thresholds' });
+  await limits.getByText('All are the defaults.', { exact: false }).waitFor();
+  const dsoWatch = limits.getByLabel('Days sales outstanding to watch above');
+  assert.equal(await dsoWatch.inputValue({ timeout: 10000 }), '45');
+  await dsoWatch.fill('50');
+  await limits.getByRole('button', { name: 'Save thresholds' }).click();
+  await limits.getByText('1 set by you; the rest are the defaults.', { exact: false }).waitFor();
+  await limits.getByText('Yours', { exact: true }).waitFor();
+  const wc = page.getByLabel('Working capital', { exact: true });
+  await wc.getByText('How this was worked out').click();
+  await wc.getByText('Your threshold: days sales outstanding to watch above 50 (default 45).').waitFor();
+  await limits.getByLabel('Runway to act below').fill('20');
+  await limits.getByRole('button', { name: 'Save thresholds' }).click();
+  await limits.getByText(/Runway to act below \(20\) must be below runway to watch below \(12\)/).waitFor();
+  await limits.getByRole('button', { name: 'Use the defaults' }).click();
+  await limits.getByText('All are the defaults.', { exact: false }).waitFor();
+  // The form is rebuilt from the saved values; read it once it has settled.
+  for (let i = 0; (await dsoWatch.inputValue({ timeout: 10000 })) !== '45'; i++) {
+    assert.ok(i < 50, 'the field did not go back to its default');
+    await page.waitForTimeout(100);
+  }
   const after = (await call(`${base}/journals?limit=100`)).body;
   assert.equal((Array.isArray(after) ? after : after.items).length, countBefore);
   assert.deepEqual(consoleErrors.filter((e) => !/favicon|Failed to load resource/.test(e)), []);
