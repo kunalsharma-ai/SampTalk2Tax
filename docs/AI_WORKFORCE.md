@@ -19,6 +19,15 @@ number. Agents read as the member who asked, so they see only what that member m
 | Global tax agent (AGENT-011) | Cross-border report (TAX-038) | `reports.read` |
 | Compliance monitoring agent (AGENT-012) | Compliance deadline predictions (TAX-047) | `reports.read` |
 | Tax audit agent (AGENT-013) | Tax audit preparation (TAX-051): missing items and items needing attention | `reports.read` |
+| Virtual CFO agent (AGENT-014) | Virtual CFO assessment: health score, areas to act on, recommendations | `reports.read` |
+| Cash-flow forecasting agent (AGENT-015) | Cash needed next quarter and the liquidity check | `reports.read` |
+| Budget planning agent (AGENT-016) | Budgets this year and next, budget-versus-actual check | `reports.read` |
+| Profitability agent (AGENT-017) | Why profit changed last month; profitability, cost and growth checks | `reports.read` |
+| Working capital agent (AGENT-018) | Working capital check | `reports.read` |
+| Financial risk agent (AGENT-019) | Risk, debt, capital and liquidity checks | `reports.read` |
+| Financial digital twin agent (AGENT-020) | Digital twin baseline, 6 months back to 12 ahead: risks and missing facts | `reports.read` |
+| Customer profitability agent (AGENT-038) | Client ranking: concentration, late payers, revenue drops | `sales.read` |
+| Project profitability agent (AGENT-039) | Projects that lost money over 12 months | `reports.read` |
 | Revenue leakage agent (AGENT-021) | Revenue leakage checks (LEAK-001..015): open findings, recoverable value, checks skipped for lack of permission | `reports.read` |
 | Expense audit agent (AGENT-027) | Unusual expenses and fraud risk (EXP-023/024) over the last 90 days | `expenses.read` |
 | Fraud detection agent (AGENT-030) | Payment fraud checks (AP-028) | `reports.read` |

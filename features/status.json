@@ -15996,6 +15996,114 @@
         "docs/AI_WORKFORCE.md"
       ],
       "notes": "Tax audit agent in the AI workforce: reads tax audit preparation (TAX-051) for the year and reports missing items (with a follow-up task) and items needing attention."
+    },
+    "AGENT-014": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Virtual CFO agent in the AI workforce: runs the Virtual CFO assessment over 24 months, reports the health score and every area to act on or watch, and turns the CFO's recommendations into follow-up tasks for an admin."
+    },
+    "AGENT-015": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Cash-flow forecasting agent in the AI workforce: answers 'how much cash will we need next quarter' from the cash-flow forecast and reads the liquidity check, with follow-up tasks when cash falls below the minimum."
+    },
+    "AGENT-016": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Budget planning agent in the AI workforce: flags a year with no approved budget, a coming year without one in its last 60 days, and the Virtual CFO's budget-versus-actual check."
+    },
+    "AGENT-017": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Profitability agent in the AI workforce: explains why profit moved last month account by account and reads the profitability, cost and growth checks."
+    },
+    "AGENT-018": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Working capital agent in the AI workforce: reads the Virtual CFO working capital check (days to collect and pay, cash tied up)."
+    },
+    "AGENT-019": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Financial risk agent in the AI workforce: reads the risk, debt, capital and liquidity checks of the Virtual CFO assessment."
+    },
+    "AGENT-020": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Financial digital twin agent in the AI workforce: projects 12 months from the last six with the digital twin and reports its risks (follow-up task for high ones) and the facts it is missing."
+    },
+    "AGENT-038": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Customer profitability agent in the AI workforce (sales.read): ranks customers over 12 months and flags revenue concentration, customers paying over 30 days late and revenue drops of 25% or more."
+    },
+    "AGENT-039": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Project profitability agent in the AI workforce: reports each project that lost money over 12 months with its margin and a follow-up task to review pricing and costs."
     }
   }
 }

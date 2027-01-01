@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 72 |
+| Not started | 63 |
 | Designed | 0 |
 | Implementing | 33 |
 | Implemented | 24 |
-| Tested | 1172 |
+| Tested | 1181 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -36,7 +36,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Financial planning and analysis | M4 | 35 | 0 | 35 |
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
-| Multi-agent AI finance workforce | M5 | 60 | 22 | 38 |
+| Multi-agent AI finance workforce | M5 | 60 | 13 | 47 |
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
 | Inventory, manufacturing and service finance | M6 | 21 | 0 | 21 |
@@ -6399,6 +6399,97 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/agent-workforce.e2e.test.ts
   - docs/AI_WORKFORCE.md
 
+### AGENT-014 — Virtual CFO Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Virtual CFO agent in the AI workforce: runs the Virtual CFO assessment over 24 months, reports the health score and every area to act on or watch, and turns the CFO's recommendations into follow-up tasks for an admin.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-015 — Cash-Flow Forecasting Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Cash-flow forecasting agent in the AI workforce: answers 'how much cash will we need next quarter' from the cash-flow forecast and reads the liquidity check, with follow-up tasks when cash falls below the minimum.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-016 — Budget Planning Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Budget planning agent in the AI workforce: flags a year with no approved budget, a coming year without one in its last 60 days, and the Virtual CFO's budget-versus-actual check.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-017 — Profitability Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Profitability agent in the AI workforce: explains why profit moved last month account by account and reads the profitability, cost and growth checks.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-018 — Working Capital Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Working capital agent in the AI workforce: reads the Virtual CFO working capital check (days to collect and pay, cash tied up).
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-019 — Financial Risk Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Financial risk agent in the AI workforce: reads the risk, debt, capital and liquidity checks of the Virtual CFO assessment.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-020 — Financial Digital Twin Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Financial digital twin agent in the AI workforce: projects 12 months from the last six with the digital twin and reports its risks (follow-up task for high ones) and the facts it is missing.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
 ### AGENT-021 — Revenue Leakage Agent
 
 - Module: Multi-agent AI finance workforce
@@ -6495,6 +6586,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx
   - apps/web/e2e/ai-workforce-flow.test.mjs
   - apps/api/src/db/migrations/20270501100000_agent_workforce.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-038 — Customer Profitability Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Customer profitability agent in the AI workforce (sales.read): ranks customers over 12 months and flags revenue concentration, customers paying over 30 days late and revenue drops of 25% or more.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-039 — Project Profitability Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Project profitability agent in the AI workforce: reports each project that lost money over 12 months with its margin and a follow-up task to review pricing and costs.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
   - docs/AI_WORKFORCE.md
 
 ### AGENT-042 — Assigns tasks to appropriate agents

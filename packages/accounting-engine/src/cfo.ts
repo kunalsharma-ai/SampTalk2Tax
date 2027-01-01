@@ -482,7 +482,7 @@ export function cfoAssessment(input: CfoInput): CfoAssessment {
     title: 'Capital allocation and expansion',
     verdict: capVerdict,
     summary: free.greaterThan(0)
-      ? `After keeping a reserve of ${f.money(reserve)} (three months of fixed costs${input.minimumCash ? ' or the minimum balance, whichever is higher' : ''}), ${f.money(free)} of cash is free to invest, repay debt or fund growth. It would pay for an expansion that adds a fifth to fixed costs for about ${expansionMonths!.toDecimalPlaces(0).toFixed(0)} months before it earns anything.`
+      ? `After keeping a reserve of ${f.money(reserve)} (three months of fixed costs${input.minimumCash ? ' or the minimum balance, whichever is higher' : ''}), ${f.money(free)} of cash is free to invest, repay debt or fund growth.${expansionMonths ? ` It would pay for an expansion that adds a fifth to fixed costs for about ${expansionMonths.toDecimalPlaces(0).toFixed(0)} months before it earns anything.` : ''}`
       : `Cash of ${f.money(m.cash)} is below a reserve of ${f.money(reserve)} (three months of fixed costs${input.minimumCash ? ' or the minimum balance' : ''}), so there is no free cash to commit to new spending.`,
     figures: [
       { label: 'Cash and bank', value: f.m(m.cash), unit: 'MONEY' },

@@ -5,8 +5,14 @@ import {
   type AgentFinding,
   type AgentReport,
   type AgentFindingSeverity,
+  type CfoAssessment,
+  type CfoFigure,
+  type CfoFinding,
   type WorkforceAgentId,
 } from "@talk2tax/accounting-engine";
+import { BudgetsService } from "../budgets/budgets.service";
+import { CfoService } from "../cfo/cfo.service";
+import { TwinService } from "../twin/twin.service";
 import type { OrgContext } from "../auth/decorators";
 import { AccountReconciliationsService } from "../account-reconciliations/account-reconciliations.service";
 import { DomainError } from "../common/errors";
@@ -43,6 +49,33 @@ const lastMonthEnd = (today: string) => new Date(Date.parse(`${today.slice(0, 7)
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const docPath = (kind: string | null, id: string | null) =>
   !id ? null : kind === "BILL" || kind === "VENDOR_CREDIT" ? `/purchases/bills/${id}` : kind === "INVOICE" || kind === "CREDIT_NOTE" ? `/sales/invoices/${id}` : null;
+
+/** A CFO figure as text, with its unit. */
+const cfoValue = (f: CfoFigure, currency: string) =>
+  f.value === null ? "Not known" : f.unit === "MONEY" ? `${currency} ${f.value}` : f.unit === "PERCENT" ? `${f.value}%` : f.unit === "DAYS" ? `${f.value} days` : f.unit === "MONTHS" ? `${f.value} months` : f.value;
+
+/**
+ * A Virtual CFO finding as an agent finding: "act" is high, "watch" medium; good news and areas
+ * without data are not findings. Each suggested action becomes a follow-up task for an admin.
+ */
+function fromCfo(f: CfoFinding, fallbackLink: string): AgentFinding | null {
+  if (f.verdict !== "ACT" && f.verdict !== "WATCH") return null;
+  const link = f.actions.find((a) => a.path)?.path ?? f.sources[0]?.path ?? fallbackLink;
+  return {
+    key: `cfo:${f.key}`,
+    severity: f.verdict === "ACT" ? "HIGH" : "MEDIUM",
+    title: f.title,
+    detail: joined([f.summary, f.period.label ? `Period: ${f.period.label}.` : null, f.assumptions.length ? `Assumes ${f.assumptions.join("; ")}.` : null]),
+    link,
+    proposals: f.actions.slice(0, 3).map((a, i) => ({
+      kind: "FOLLOW_UP_TASK" as const,
+      title: (a.approval ? `${a.text} (${a.approval})` : a.text).slice(0, 280),
+      target: `cfo:${f.key}:${f.period.to}:${i}`,
+      role: "ADMIN" as const,
+      link: a.path ?? link,
+    })),
+  };
+}
 
 /**
  * A check that does not apply to this organisation (not set up, another country) is reported as
@@ -82,6 +115,9 @@ export class AgentReadersService {
     private readonly crossBorder: CrossBorderService,
     private readonly deadlines: CompliancePredictionsService,
     private readonly taxAudit: TaxAuditPreparationService,
+    private readonly cfo: CfoService,
+    private readonly budgets: BudgetsService,
+    private readonly twin: TwinService,
   ) {}
 
   readonly readers: Record<WorkforceAgentId, AgentReader> = {
@@ -100,6 +136,15 @@ export class AgentReadersService {
     GLOBAL_TAX: (org) => this.globalTax(org),
     COMPLIANCE_MONITORING: (org) => this.compliance(org),
     TAX_AUDIT: (org) => this.taxAuditAgent(org),
+    VIRTUAL_CFO: (org) => this.virtualCfo(org),
+    CASH_FLOW: (org) => this.cfoAgent(org, ["LIQUIDITY"], "CASH_NEXT_QUARTER"),
+    BUDGET_PLANNING: (org) => this.budgetPlanning(org),
+    PROFITABILITY: (org) => this.cfoAgent(org, ["PROFITABILITY", "COSTS", "GROWTH"], "PROFIT_CHANGE"),
+    WORKING_CAPITAL: (org) => this.cfoAgent(org, ["WORKING_CAPITAL"], null),
+    FINANCIAL_RISK: (org) => this.cfoAgent(org, ["RISK", "DEBT", "CAPITAL", "LIQUIDITY"], null),
+    DIGITAL_TWIN: (org) => this.digitalTwin(org),
+    CUSTOMER_PROFITABILITY: (org) => this.customerProfitability(org),
+    PROJECT_PROFITABILITY: (org) => this.projectProfitability(org),
   };
 
   private async revenueLeakage(org: OrgContext): Promise<AgentReport> {
@@ -648,5 +693,163 @@ export class AgentReadersService {
         skipped: [],
       };
     });
+  }
+
+  private async virtualCfo(org: OrgContext): Promise<AgentReport> {
+    const a: CfoAssessment = await this.cfo.assessment(org);
+    const findings = a.findings.map((f) => fromCfo(f, "/cfo")).filter((f): f is AgentFinding => !!f);
+    // Recommendations not already carried by a finding's own actions.
+    const carried = new Set(findings.flatMap((f) => (f.proposals ?? []).map((p) => p.title)));
+    for (const [i, r] of a.recommendations.entries()) {
+      if (carried.has(r.text) || findings.length >= 40) continue;
+      findings.push({
+        key: `cfo-recommendation:${i}`,
+        severity: r.priority === "HIGH" ? "HIGH" : "MEDIUM",
+        title: r.text,
+        detail: r.why,
+        link: r.path ?? "/cfo",
+        proposals: [{ kind: "FOLLOW_UP_TASK", title: (r.approval ? `${r.text} (${r.approval})` : r.text).slice(0, 280), target: `cfo-recommendation:${a.lastMonth}:${r.area}:${i}`, role: "ADMIN", link: r.path ?? "/cfo" }],
+      });
+    }
+    return {
+      summary: `${a.headline} Health ${a.health.score}/100 (${a.health.grade.toLowerCase()}).`,
+      findings: sortFindings(findings),
+      figures: [{ label: "Health score", value: `${a.health.score}/100` }, ...a.health.components.map((c) => ({ label: c.label, value: `${c.points}/${c.max}` }))],
+      sources: [`Virtual CFO assessment to ${a.lastMonth}`],
+      skipped: [],
+    };
+  }
+
+  /** An agent that reads some areas of the CFO assessment, and optionally one CFO question. */
+  private async cfoAgent(org: OrgContext, areas: string[], question: Parameters<CfoService["ask"]>[1] | null): Promise<AgentReport> {
+    const a: CfoAssessment = await this.cfo.assessment(org);
+    const picked = a.findings.filter((f) => areas.includes(f.area) || areas.includes(f.key));
+    let answer: (CfoFinding & { question: string }) | null = null;
+    const skipped: string[] = [];
+    if (question) {
+      try {
+        answer = await this.cfo.ask(org, question);
+      } catch (e) {
+        if (e instanceof DomainError) skipped.push(e.message);
+        else if (e instanceof Error && /needed|No months/.test(e.message)) skipped.push(`Not enough history yet: ${e.message.toLowerCase()}`);
+        else throw e;
+      }
+    }
+    const all = [...(answer ? [answer] : []), ...picked];
+    const findings = all.map((f) => fromCfo(f, "/cfo")).filter((f): f is AgentFinding => !!f);
+    const lead = answer ?? picked[0];
+    return {
+      summary: joined([lead?.summary ?? "No figures for this area yet.", ...picked.filter((f) => f !== lead).slice(0, 2).map((f) => f.summary)]),
+      findings: sortFindings(findings),
+      figures: all.flatMap((f) => f.figures).slice(0, 8).map((f) => ({ label: f.label, value: cfoValue(f, a.currency) })),
+      sources: [question && answer ? `Virtual CFO: ${answer.question}` : `Virtual CFO assessment to ${a.lastMonth}`],
+      skipped,
+    };
+  }
+
+  private async budgetPlanning(org: OrgContext): Promise<AgentReport> {
+    const [a, now] = await Promise.all([this.cfo.assessment(org) as Promise<CfoAssessment>, this.budgets.overview(org.id)]);
+    const findings = a.findings.filter((f) => f.area === "PLANNING").map((f) => fromCfo(f, "/planning/budgets")).filter((f): f is AgentFinding => !!f);
+    const approved = (fy: number, list: { fiscalYear: number; status: string }[]) => list.some((b) => b.fiscalYear === fy && b.status === "APPROVED");
+    const fy = now.currentFiscalYear;
+    if (!approved(fy, now.budgets)) {
+      findings.push({ key: `budget:${fy}`, severity: "MEDIUM", title: `There is no approved budget for FY${fy}`, detail: now.budgets.length ? `FY${fy} has ${plural(now.budgets.length, "budget")} in progress, none approved.` : `Nothing to measure results against for ${now.from} to ${now.to}.`, link: "/planning/budgets", proposals: [{ kind: "FOLLOW_UP_TASK", title: `Prepare and approve the FY${fy} budget`, target: `budget:${fy}`, role: "ADMIN", link: "/planning/budgets" }] });
+    }
+    const daysLeft = Math.round((Date.parse(`${now.to}T00:00:00Z`) - Date.parse(`${todayIst()}T00:00:00Z`)) / 86_400_000);
+    if (daysLeft <= 60) {
+      const next = await this.budgets.overview(org.id, fy + 1);
+      if (!approved(fy + 1, next.budgets)) findings.push({ key: `budget:${fy + 1}`, severity: "LOW", title: `FY${fy + 1} starts in ${plural(daysLeft + 1, "day")} without an approved budget`, detail: `FY${fy + 1} runs ${next.from} to ${next.to}.`, link: "/planning/budgets", proposals: [{ kind: "FOLLOW_UP_TASK", title: `Prepare the FY${fy + 1} budget`, target: `budget:${fy + 1}`, role: "ADMIN", link: "/planning/budgets" }] });
+    }
+    const current = now.budgets.find((b) => b.status === "APPROVED") ?? now.budgets[0];
+    return {
+      summary: current ? `FY${fy}: ${current.status === "APPROVED" ? "approved" : "draft"} budget for revenue ${now.currency} ${current.revenue}, expenses ${current.expenses}.` : `FY${fy} has no budget.`,
+      findings: sortFindings(findings),
+      figures: [
+        { label: "Fiscal year", value: `FY${fy}` },
+        { label: "Budgets this year", value: String(now.budgets.length) },
+        { label: `Budgeted net income (${now.currency})`, value: current?.netIncome ?? "None" },
+      ],
+      sources: [`Budgets for FY${fy}`, `Virtual CFO planning check to ${a.lastMonth}`],
+      skipped: [],
+    };
+  }
+
+  private digitalTwin(org: OrgContext): Promise<AgentReport> {
+    return orSkip(["Digital twin projection"], async () => {
+      const r = await this.twin.baseline(org.id, { baselineMonths: 6, horizonMonths: 12 });
+      const p = r.projection;
+      const actualFrom = r.actualMonths[0]?.month ?? null;
+      const actualTo = r.actualMonths[r.actualMonths.length - 1]?.month ?? null;
+      const findings: AgentFinding[] = r.risks.map((x) => ({
+        key: `twin:${x.code}`,
+        severity: level(x.level),
+        title: x.message,
+        detail: `Projected from ${actualFrom ?? "the last six months"} to ${actualTo ?? "last month"}, 12 months ahead, with no changes.`,
+        link: "/planning/twin",
+        proposals: x.level === "HIGH" ? [{ kind: "FOLLOW_UP_TASK" as const, title: `Plan a response to: ${x.message}`.slice(0, 280), target: `twin:${x.code}:${actualTo}`, role: "ADMIN" as const, link: "/planning/twin" }] : [],
+      }));
+      return {
+        summary: `If the last six months carry on, net profit over the next 12 months is ${r.currency} ${p.totals.netProfit} and cash ends at ${p.closingCash}, lowest ${p.minimumCash.amount} in ${p.minimumCash.month}.`,
+        findings: sortFindings(findings),
+        figures: [
+          { label: `Net profit, 12 months (${r.currency})`, value: p.totals.netProfit },
+          { label: "Net margin", value: p.totals.netMarginPercent === null ? "Not known" : `${p.totals.netMarginPercent}%` },
+          { label: `Closing cash (${r.currency})`, value: p.closingCash },
+          { label: `Lowest cash (${r.currency})`, value: `${p.minimumCash.amount} in ${p.minimumCash.month}` },
+        ],
+        sources: ["Digital twin baseline, 6 months to 12 months ahead"],
+        skipped: r.missing.map((m) => m.question),
+      };
+    });
+  }
+
+  private async customerProfitability(org: OrgContext): Promise<AgentReport> {
+    const a = await this.cfo.ask(org, "CLIENT_PROFITABILITY");
+    const cur = org.functionalCurrency;
+    const findings: AgentFinding[] = [];
+    for (const row of a.table?.rows ?? []) {
+      const name = String(row.client);
+      const late = typeof row.late === "number" ? row.late : null;
+      const share = row.share === null ? null : new D(String(row.share));
+      const change = row.change === null ? null : new D(String(row.change));
+      const overdue = new D(String(row.overdue ?? "0"));
+      if (share && share.gte(40)) findings.push({ key: `client-share:${name}`, severity: "MEDIUM", title: `${name} brings ${share.toFixed()}% of revenue`, detail: "Losing one customer this large would hurt: worth spreading the revenue or securing a longer agreement.", amount: String(row.revenue), link: "/cfo" });
+      if (late !== null && late > 30) findings.push({ key: `client-late:${name}`, severity: overdue.gt(0) ? "HIGH" : "MEDIUM", title: `${name} pays ${late} days late on average`, detail: joined([`Revenue ${cur} ${row.revenue} over 12 months.`, overdue.gt(0) ? `${cur} ${overdue.toFixed()} is overdue now.` : null]), amount: overdue.gt(0) ? overdue.toFixed() : null, link: "/sales/collections", proposals: [{ kind: "FOLLOW_UP_TASK", title: `Review payment terms with ${name}`, target: `client-terms:${name}`, role: "ACCOUNTANT", link: "/sales/collections" }] });
+      if (change && change.lte(-25)) findings.push({ key: `client-drop:${name}`, severity: "MEDIUM", title: `Revenue from ${name} fell ${change.abs().toFixed()}% on the year before`, detail: `${cur} ${row.revenue} over the last 12 months.`, amount: String(row.revenue), link: "/cfo", proposals: [{ kind: "FOLLOW_UP_TASK", title: `Find out why ${name} is buying less`, target: `client-drop:${name}`, role: "ADMIN", link: "/cfo" }] });
+    }
+    return {
+      summary: a.summary,
+      findings: sortFindings(findings),
+      figures: a.figures.map((f) => ({ label: f.label, value: cfoValue(f, cur) })),
+      sources: [`Virtual CFO: ${a.question}`],
+      skipped: [],
+    };
+  }
+
+  private async projectProfitability(org: OrgContext): Promise<AgentReport> {
+    const a = await this.cfo.ask(org, "PROJECT_LOSSES");
+    const cur = org.functionalCurrency;
+    const link = a.actions[0]?.path ?? a.sources[0]?.path ?? "/reports/profit-by-dimension";
+    const findings: AgentFinding[] = (a.table?.rows ?? [])
+      .filter((r) => new D(String(r.net)).lt(0))
+      .map((r) => {
+        const margin = r.margin === null ? null : new D(String(r.margin));
+        return {
+          key: `project:${r.project}`,
+          severity: margin !== null && margin.lt(-20) ? ("HIGH" as const) : ("MEDIUM" as const),
+          title: `${r.project} lost ${cur} ${new D(String(r.net)).abs().toFixed()}`,
+          detail: joined([`Revenue ${r.revenue}, expenses ${r.expenses} over ${a.period.label}.`, margin !== null ? `Margin ${margin.toFixed()}%.` : null]),
+          amount: new D(String(r.net)).abs().toFixed(),
+          link,
+          proposals: [{ kind: "FOLLOW_UP_TASK" as const, title: `Review pricing and costs on ${r.project}`, target: `project:${r.project}:${a.period.to}`, role: "ADMIN" as const, link }],
+        };
+      });
+    return {
+      summary: a.summary,
+      findings: sortFindings(findings),
+      figures: a.figures.map((f) => ({ label: f.label, value: cfoValue(f, cur) })),
+      sources: [`Virtual CFO: ${a.question}`],
+      skipped: [],
+    };
   }
 }

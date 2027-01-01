@@ -583,13 +583,13 @@ Part 17 · M5 · priority P3 · depends on: AIGW, WFLOW
 | AGENT-011 | Tax Agents | capability | Global Tax Agent | Tested |
 | AGENT-012 | Tax Agents | capability | Compliance Monitoring Agent | Tested |
 | AGENT-013 | Tax Agents | capability | Tax Audit Agent | Tested |
-| AGENT-014 | Finance Agents | capability | Virtual CFO Agent | Not started |
-| AGENT-015 | Finance Agents | capability | Cash-Flow Forecasting Agent | Not started |
-| AGENT-016 | Finance Agents | capability | Budget Planning Agent | Not started |
-| AGENT-017 | Finance Agents | capability | Profitability Agent | Not started |
-| AGENT-018 | Finance Agents | capability | Working Capital Agent | Not started |
-| AGENT-019 | Finance Agents | capability | Financial Risk Agent | Not started |
-| AGENT-020 | Finance Agents | capability | Financial Digital Twin Agent | Not started |
+| AGENT-014 | Finance Agents | capability | Virtual CFO Agent | Tested |
+| AGENT-015 | Finance Agents | capability | Cash-Flow Forecasting Agent | Tested |
+| AGENT-016 | Finance Agents | capability | Budget Planning Agent | Tested |
+| AGENT-017 | Finance Agents | capability | Profitability Agent | Tested |
+| AGENT-018 | Finance Agents | capability | Working Capital Agent | Tested |
+| AGENT-019 | Finance Agents | capability | Financial Risk Agent | Tested |
+| AGENT-020 | Finance Agents | capability | Financial Digital Twin Agent | Tested |
 | AGENT-021 | Finance Agents | capability | Revenue Leakage Agent | Tested |
 | AGENT-022 | Operations Agents | capability | Accounts Payable Agent | Tested |
 | AGENT-023 | Operations Agents | capability | Accounts Receivable Agent | Tested |
@@ -607,8 +607,8 @@ Part 17 · M5 · priority P3 · depends on: AIGW, WFLOW
 | AGENT-035 | Governance Agents | capability | AI Quality Assurance Agent | Not started |
 | AGENT-036 | Business Intelligence Agents | capability | Executive Reporting Agent | Not started |
 | AGENT-037 | Business Intelligence Agents | capability | Financial Benchmarking Agent | Not started |
-| AGENT-038 | Business Intelligence Agents | capability | Customer Profitability Agent | Not started |
-| AGENT-039 | Business Intelligence Agents | capability | Project Profitability Agent | Not started |
+| AGENT-038 | Business Intelligence Agents | capability | Customer Profitability Agent | Tested |
+| AGENT-039 | Business Intelligence Agents | capability | Project Profitability Agent | Tested |
 | AGENT-040 | Business Intelligence Agents | capability | Strategic Planning Agent | Not started |
 | AGENT-041 | Business Intelligence Agents | capability | Business Opportunity Agent | Not started |
 | AGENT-042 | Agent Orchestration | capability | Assigns tasks to appropriate agents | Tested |

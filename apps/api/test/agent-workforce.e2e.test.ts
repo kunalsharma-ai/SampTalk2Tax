@@ -184,6 +184,15 @@ describe("agents and their levels", () => {
       "GLOBAL_TAX",
       "COMPLIANCE_MONITORING",
       "TAX_AUDIT",
+      "VIRTUAL_CFO",
+      "CASH_FLOW",
+      "BUDGET_PLANNING",
+      "PROFITABILITY",
+      "WORKING_CAPITAL",
+      "FINANCIAL_RISK",
+      "DIGITAL_TWIN",
+      "CUSTOMER_PROFITABILITY",
+      "PROJECT_PROFITABILITY",
       "REVENUE_LEAKAGE",
       "EXPENSE_AUDIT",
       "FRAUD_DETECTION",
@@ -812,6 +821,50 @@ describe("accounting and tax agents (AGENT-002, 003, 006..013)", () => {
       expect(r.body.agent, request).toBe(agent);
       await ctx.http().post(`${W()}/tasks/${r.body.id}/cancel`).set(owner.auth).send({ reason: "Test only" });
     }
+  });
+});
+
+describe("planning and analysis agents (AGENT-014..020, AGENT-038, AGENT-039)", () => {
+  const runAgent = async (agent: string) => {
+    const r = await create({ agent, request: "How are we doing?" }).expect(201);
+    await run();
+    return get(r.body.id);
+  };
+
+  it("each one reads the Virtual CFO, budgets or digital twin and finishes", async () => {
+    for (const agent of [
+      "VIRTUAL_CFO",
+      "CASH_FLOW",
+      "BUDGET_PLANNING",
+      "PROFITABILITY",
+      "WORKING_CAPITAL",
+      "FINANCIAL_RISK",
+      "DIGITAL_TWIN",
+      "CUSTOMER_PROFITABILITY",
+      "PROJECT_PROFITABILITY",
+    ]) {
+      const t = await runAgent(agent);
+      expect(t.status, `${agent}: ${JSON.stringify(t.lastError)}`).toBe("DONE");
+      expect(t.result!.summary.length, agent).toBeGreaterThan(10);
+      expect(t.result!.sources.length, agent).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it("the Virtual CFO agent reports the health score", async () => {
+    const t = await runAgent("VIRTUAL_CFO");
+    expect(t.result!.summary).toMatch(/Health \d+\/100/);
+  });
+
+  it("the budget agent asks for a budget when the year has none approved", async () => {
+    const t = await runAgent("BUDGET_PLANNING");
+    const f = t.result!.findings.find((x) => /^budget:\d+$/.test(x.key) && x.severity === "MEDIUM");
+    expect(f!.title).toMatch(/no approved budget for FY\d+/);
+    expect(t.proposals.some((p) => /^Prepare and approve the FY\d+ budget$/.test(p.title))).toBe(true);
+  });
+
+  it("the customer profitability agent needs sales access", async () => {
+    const r = await create({ agent: "CUSTOMER_PROFITABILITY", request: "Best customers?" }, employee);
+    expect(r.status).toBe(403);
   });
 });
 
