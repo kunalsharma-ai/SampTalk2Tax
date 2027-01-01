@@ -270,7 +270,7 @@ export default function MigrationPage() {
           <Card className="mb-4">
             <CardHeader
               title="Source files"
-              description="CSV or Excel (.xlsx) exports from the old system. Each kind is optional; a new file replaces the one before. The bytes' fingerprint is kept for the report."
+              description="CSV or Excel (.xlsx) exports from the old system, or Tally's own XML export (ledger masters for the trial balances, the Day Book for transactions). Each kind is optional; a new file replaces the one before. The bytes' fingerprint is kept for the report."
             />
             <Table aria-label="Source files">
               <thead>
@@ -296,7 +296,9 @@ export default function MigrationPage() {
                         {f ? (
                           <>
                             {f.fileName}{" "}
-                            <Badge tone="neutral">{f.format}</Badge>
+                            <Badge tone="neutral">
+                              {f.format === "TALLY_XML" ? "Tally XML" : f.format}
+                            </Badge>
                           </>
                         ) : (
                           "None"
@@ -308,6 +310,14 @@ export default function MigrationPage() {
                         {f?.ignored.length ? (
                           <div className="text-fg-muted">
                             Not used: {f.ignored.join(", ")}
+                          </div>
+                        ) : null}
+                        {f?.skipped.length ? (
+                          <div className="text-fg-muted">
+                            Left out: {f.skipped.slice(0, 5).join("; ")}
+                            {f.skipped.length > 5
+                              ? ` and ${f.skipped.length - 5} more`
+                              : ""}
                           </div>
                         ) : null}
                       </Td>
@@ -341,7 +351,7 @@ export default function MigrationPage() {
                                 type="file"
                                 className="sr-only"
                                 aria-label={`${k.label} file`}
-                                accept=".csv,.txt,.tsv,.xlsx"
+                                accept=".csv,.txt,.tsv,.xlsx,.xml"
                                 onChange={(e) => {
                                   const file = e.target.files?.[0];
                                   e.target.value = "";

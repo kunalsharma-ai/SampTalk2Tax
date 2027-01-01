@@ -30794,9 +30794,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/tally-xml.ts",
+        "apps/api/src/data-migration/data-migration.service.ts",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "packages/accounting-engine/test/tally-xml.test.ts",
+        "apps/api/test/tally-xml-import.e2e.test.ts",
+        "apps/web/e2e/tally-xml-import-flow.test.mjs",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Tally's own XML exports (UTF-16 or UTF-8) go straight into a data migration: ledger masters as opening or closing trial balances, vouchers as journals. Cancelled, deleted and optional vouchers are left out and listed. Stock items, cost centres and bill-wise details are not brought in."
     },
     {
       "id": "INTG-016",

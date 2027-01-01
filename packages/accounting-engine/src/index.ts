@@ -218,6 +218,7 @@ export * from './investments';
 export * from './risk-centre';
 export * from './fx-risk';
 export * from './migration';
+export * from './tally-xml';
 export * from './revenue-intelligence';
 export * from './cash-position';
 export * from './product-analytics';
