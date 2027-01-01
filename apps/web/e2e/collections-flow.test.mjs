@@ -119,6 +119,9 @@ test('an owner has reminders drafted, fixes a wrong amount the checks catch, sen
 
   // What the reminder achieved: Saffron pays 10,000 of the 25,000 after it.
   assert.equal((await call(`${base}/sales/payments`, { contactId: saffron.id, date: T, bankAccountId: accounts['1120'], amount: '10000.00', allocations: [{ documentId: inv.id, amount: '10000.00' }], post: true })).status, 201);
+  // Saffron answers with a promise to pay the rest; a member records it under Payment reminders.
+  const promised = new Date(Date.parse(`${T}T00:00:00Z`) + 7 * 86_400_000).toISOString().slice(0, 10);
+  assert.equal((await call(`${base}/collections/replies`, { contactId: saffron.id, kind: 'PROMISED_TO_PAY', promisedFor: promised, note: 'Rest next week' })).status, 201);
   await page.getByRole('link', { name: 'Collections', exact: true }).click();
   const results = page.getByRole('region', { name: 'What reminders achieved' });
   await results.getByText('40.0% of the overdue reminded about').waitFor();
@@ -127,6 +130,8 @@ test('an owner has reminders drafted, fixes a wrong amount the checks catch, sen
   await resultRow.getByText('₹10,000.00').waitFor();
   await resultRow.getByText('Same day').waitFor();
   await resultRow.getByText('Part paid').waitFor();
+  await resultRow.getByText(/^Promised to pay for /).waitFor();
+  await resultRow.getByText('open', { exact: true }).waitFor();
   if (process.env.SHOTS_DIR) {
     await results.scrollIntoViewIfNeeded();
     await page.screenshot({ path: `${process.env.SHOTS_DIR}/collections-results.png` });
