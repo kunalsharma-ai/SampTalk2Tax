@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 99 |
+| Not started | 98 |
 | Designed | 0 |
 | Implementing | 35 |
 | Implemented | 24 |
-| Tested | 1143 |
+| Tested | 1144 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -58,7 +58,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | User experience and onboarding | M1 | 22 | 0 | 22 |
 | Accounting data migration | M6 | 20 | 0 | 20 |
 | Subscription and monetization engine | M9 | 32 | 2 | 30 |
-| Platform super admin | M9 | 22 | 5 | 17 |
+| Platform super admin | M9 | 22 | 4 | 18 |
 | Mobile experience | M8 | 16 | 14 | 2 |
 | Performance and scalability | M9 | 21 | 0 | 21 |
 | Testing and quality assurance | M1 | 31 | 0 | 31 |
@@ -14493,6 +14493,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/admin/support/[ticketId]/page.tsx
   - apps/web/e2e/support-flow.test.mjs
   - docs/SUPPORT.md
+
+### ADMIN-014 — Integration health
+
+- Module: Platform super admin
+- Status: **Tested**
+- Notes: Platform admin > Integration health: AI and email settings by last test, connected apps by status and sync, bank provider keys and bank connections (sync errors, lapsed consent), and automation webhooks and API calls by each organisation's latest delivery in 7 days; counted per integration (healthy, some failing, mostly failing, not used) with a needs-attention list. Measured on request from recorded state; no active probing, history or alerts.
+- Evidence:
+  - packages/accounting-engine/src/platform-integration-health.ts
+  - packages/accounting-engine/test/platform-integration-health.test.ts
+  - apps/api/src/platform-integrations/platform-integrations.service.ts
+  - apps/web/src/app/admin/integrations/page.tsx
+  - apps/api/test/platform-integrations.e2e.test.ts
+  - apps/web/e2e/admin-integration-health-flow.test.mjs
+  - docs/OPERATIONS.md
 
 ### ADMIN-015 — Billing management
 

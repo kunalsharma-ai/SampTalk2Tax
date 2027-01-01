@@ -124,3 +124,14 @@ every 30 seconds through `/api/status`.
 - Flags for more modules, and flags by plan or country (plans and country modules already gate
   modules on their own).
 - Product analytics.
+
+## Integration health (ADMIN-014)
+
+Platform admin → **Integration health** (`GET /v1/admin/integrations/health`, needs `platform.read`) shows how organisations' connections to outside services are doing, from what the app already records:
+
+* **AI provider** and **Email**: an organisation's own settings (Settings → Integrations), by their last test.
+* **Connected apps**: each enabled connection, by its status and last sync.
+* **Bank data provider keys** and **Bank connections**: by the last key check, the last sync, and consent that expired, was suspended or was refused.
+* **Automation webhooks** and **Automation API calls**: each organisation's latest finished delivery in the last 7 days.
+
+Each connection is working, failing or not checked. An integration is *mostly failing* when at least half its checked connections fail, *some failing* when any do. **Needs attention** lists failing connections newest first with the reason, cut to one line of 200 characters with long tokens masked. Connection details only: no records, amounts, account names or secrets are read out.
