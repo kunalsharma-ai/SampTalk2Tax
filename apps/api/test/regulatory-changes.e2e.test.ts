@@ -13,6 +13,9 @@ let viewer: TestUser;
 let de: Awaited<ReturnType<typeof createOrg>>;
 const R = () => `${de.base}/tax/regulatory-changes`;
 const next = new Date(Date.now() + 40 * 86_400_000).toISOString().slice(0, 10);
+// The German changes take effect on fixed dates; those still ahead of today are upcoming.
+const todayIst = new Date(Date.now() + 5.5 * 3_600_000).toISOString().slice(0, 10);
+const upcomingDe = ['2027-01-01', '2028-01-01'].filter((d) => d > todayIst).length;
 
 beforeAll(async () => {
   ctx = await bootApp();
@@ -39,7 +42,7 @@ describe('regulatory change monitoring', () => {
     expect(o.rules.map((r: { key: string }) => r.key)).toEqual(expect.arrayContaining(['country:DE', 'invoice:DE']));
     expect(o.rules.every((r: { countries: string[] }) => r.countries.length === 0 || r.countries.includes('DE'))).toBe(true);
     expect(o.rateChanges).toEqual([expect.objectContaining({ name: 'Synthetic standard 19%', from: '19', to: '21', effectiveFrom: next })]);
-    expect(o.summary).toMatchObject({ toReview: 2, upcoming: 2, scheduledRateChanges: 1 });
+    expect(o.summary).toMatchObject({ toReview: 2, upcoming: upcomingDe, scheduledRateChanges: 1 });
   });
 
   it('records a change as dealt with once, audited', async () => {
