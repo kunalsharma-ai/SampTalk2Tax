@@ -1174,7 +1174,7 @@ Part 34 · M6 · priority P2 · depends on: SEC
 | INTG-002 | Banking | capability | Open banking providers | Integration pending |
 | INTG-003 | Banking | capability | Bank statement feeds | Tested |
 | INTG-004 | Banking | capability | Payment initiation providers | Integration pending |
-| INTG-005 | Banking | capability | Bank account verification | Not started |
+| INTG-005 | Banking | capability | Bank account verification | Integration pending |
 | INTG-006 | Banking | capability | Banking reconciliation | Tested |
 | INTG-007 | Payments | capability | Stripe | Integration pending |
 | INTG-008 | Payments | capability | PayPal | Integration pending |

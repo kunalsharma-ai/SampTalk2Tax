@@ -6,6 +6,7 @@ import { PrismaService } from '../common/prisma.service';
 import { runAsSystem, runInOrg } from '../common/tenant-context';
 import { AppConfig, CONFIG } from '../config';
 import { bankProviderSettings } from '../db/collections/bank-providers';
+import { bankVerificationSettings } from '../db/collections/bank-verification';
 import { userMfa } from '../db/collections/identity';
 import { workflowApiSecrets } from '../db/collections/workflow-api-secrets';
 import { SecretBox, secretBoxFor } from '../integrations/secret-box';
@@ -203,6 +204,12 @@ export class KeyRotationService {
         name: 'Banking data provider keys',
         rows: async () => (await runAsSystem(() => this.store.collection(bankProviderSettings).find({}))).map((b) => ({ id: b.id, orgId: b.orgId, values: { secret: { cipher: b.secretCipher, keyId: b.secretKeyId } } })),
         write: (r, _f, s) => runAsSystem(() => this.store.collection(bankProviderSettings).updateOne({ id: r.id }, { $set: { secretCipher: s.cipher!, secretKeyId: s.keyId!, updatedAt: new Date() } }).then(() => undefined)),
+      },
+      {
+        key: 'bank-verification',
+        name: 'Bank account verification provider keys',
+        rows: async () => (await runAsSystem(() => this.store.collection(bankVerificationSettings).find({}))).map((b) => ({ id: b.id, orgId: b.orgId, values: { secret: { cipher: b.secretCipher, keyId: b.secretKeyId } } })),
+        write: (r, _f, s) => runAsSystem(() => this.store.collection(bankVerificationSettings).updateOne({ id: r.id }, { $set: { secretCipher: s.cipher!, secretKeyId: s.keyId!, updatedAt: new Date() } }).then(() => undefined)),
       },
     ];
   }
