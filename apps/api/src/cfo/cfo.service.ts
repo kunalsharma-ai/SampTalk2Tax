@@ -5,6 +5,10 @@ import {
   cfoAssessment,
   CFO_QUESTIONS,
   checkSummaryFigures,
+  CFO_THRESHOLDS,
+  cfoThresholdIssues,
+  resolveCfoThresholds,
+  type CfoThresholds,
   clientProfitability,
   peerComparison,
   projectOwners,
@@ -55,6 +59,8 @@ import { SubledgerService } from '../ledgers/subledger.service';
 import { LoansService } from '../loans/loans.service';
 import { TwinService } from '../twin/twin.service';
 import { lockRow } from '../db/locks';
+import { cfoSettings } from '../db/collections/cfo-settings';
+import { isDuplicateKeyError } from '@talk2tax/document-db';
 
 type Actor = { id: string };
 export interface CfoOrg {
@@ -316,7 +322,50 @@ export class CfoService {
       alerts: { high: alerts.summary.critical, active: alerts.summary.open + alerts.summary.acknowledged },
       budget: { fiscalYear: fy, approved: !!variance, netVariance: variance?.netIncome.yearToDate.variance ?? null, revenueVariance: variance?.revenue.yearToDate.variance ?? null, expensesVariance: variance?.expenses.yearToDate.variance ?? null },
       scenarios: { total: scenarios.reduce((a, x) => a + x._count._all, 0), approved: n('APPROVED'), inReview: n('SUBMITTED') },
+      thresholds: await this.savedThresholds(org.id),
     };
+  }
+
+  // ------------------------------------------------------------------ thresholds (VCFO-001)
+
+  private async savedThresholds(orgId: string): Promise<Partial<CfoThresholds>> {
+    const doc = await this.store.collection(cfoSettings).findOne({ orgId });
+    return (doc?.thresholds ?? {}) as Partial<CfoThresholds>;
+  }
+
+  /** Every threshold with its default, the value in use and whether the organisation set it. */
+  async thresholds(orgId: string) {
+    const saved = await this.savedThresholds(orgId);
+    const inUse = resolveCfoThresholds(saved);
+    return {
+      thresholds: CFO_THRESHOLDS.map((d) => ({ key: d.key, area: d.area, label: d.label, unit: d.unit, min: d.min, max: d.max, default: d.default, value: inUse[d.key], custom: typeof saved[d.key] === 'number' })),
+    };
+  }
+
+  /**
+   * Replace the organisation's thresholds. Keys left out go back to the default. Refused with the
+   * reasons when a value is out of range or a watch limit is stricter than its act limit.
+   */
+  async saveThresholds(orgId: string, actorId: string, next: Record<string, number>) {
+    const issues = cfoThresholdIssues(next);
+    if (issues.length) throw new DomainError('INVALID_CFO_THRESHOLDS', issues.join('; '), HttpStatus.UNPROCESSABLE_ENTITY, { issues });
+    // Only keep the ones that differ from the default, so a later change of default reaches them.
+    const keep = Object.fromEntries(CFO_THRESHOLDS.filter((d) => typeof next[d.key] === 'number' && next[d.key] !== d.default).map((d) => [d.key, next[d.key]]));
+    const before = await this.savedThresholds(orgId);
+    const col = this.store.collection(cfoSettings);
+    const now = new Date();
+    const set = { thresholds: keep, updatedById: actorId, updatedAt: now };
+    const done = await col.updateOne({ orgId }, { $set: set });
+    if (!done.matched) {
+      try {
+        await col.insertOne({ orgId, ...set, createdAt: now });
+      } catch (e) {
+        if (!isDuplicateKeyError(e)) throw e;
+        await col.updateOne({ orgId }, { $set: set });
+      }
+    }
+    await this.prisma.$transaction((tx) => this.audit.append(tx, { orgId, actorId, action: 'cfo_thresholds.changed', entityType: 'cfo_settings', entityId: orgId, data: { before, after: keep } }));
+    return this.thresholds(orgId);
   }
 
   async assessment(org: CfoOrg) {
