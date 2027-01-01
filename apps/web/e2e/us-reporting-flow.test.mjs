@@ -107,6 +107,7 @@ test('a US company sees its 1099s and state sales tax returns', async () => {
     w9ReceivedOn: day,
     formKind: 'NEC',
     isAttorney: false,
+    irsNoticeOn: null,
   });
 
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export 1099 CSV' }).click()]);

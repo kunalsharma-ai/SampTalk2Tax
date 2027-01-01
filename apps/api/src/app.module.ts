@@ -162,6 +162,7 @@ import { TaxDocumentsController } from './tax-documents/tax-documents.controller
 import { TaxDocumentsService } from './tax-documents/tax-documents.service';
 import { UsReportingController } from './us-sales-tax/us-reporting.controller';
 import { UsReportingService } from './us-sales-tax/us-reporting.service';
+import { BackupWithholdingService } from './us-sales-tax/backup-withholding.service';
 import { UsSalesTaxController } from './us-sales-tax/us-sales-tax.controller';
 import { UsSalesTaxService } from './us-sales-tax/us-sales-tax.service';
 import { CrossBorderController } from './cross-border/cross-border.controller';
@@ -933,6 +934,7 @@ export class AppModule {
         CrossBorderService,
         UsSalesTaxService,
         UsReportingService,
+        BackupWithholdingService,
         TaxDocumentsService,
         ReceiptReadingService,
         RegulatoryChangesService,

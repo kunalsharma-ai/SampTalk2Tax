@@ -1,9 +1,10 @@
-import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Put, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 import { AuthUser, CurrentOrg, CurrentUser, OrgContext, RequirePermission } from '../auth/decorators';
 import { isoDate, ZodPipe } from '../common/zod';
 import { FORM_1099_KINDS, W9_CLASSIFICATIONS } from '@talk2tax/tax-engine';
+import { BackupWithholdingService } from './backup-withholding.service';
 import { UsReportingService } from './us-reporting.service';
 
 const Year = z.object({ year: z.coerce.number().int().min(2020).max(2100).optional() }).strict();
@@ -19,15 +20,21 @@ const Profile = z
     w9ReceivedOn: isoDate.nullable().optional(),
     formKind: z.enum(FORM_1099_KINDS),
     isAttorney: z.boolean().optional(),
+    /** TAX-037: the day an IRS notice (B notice or incorrect TIN) arrived; null once it is resolved. */
+    irsNoticeOn: isoDate.nullable().optional(),
   })
   .strict();
+const Withhold = z.object({ date: isoDate }).strict();
 
 /** US federal (1099) and state (sales tax return) reporting (TAX-029). */
 @ApiTags('tax')
 @ApiBearerAuth()
 @Controller('v1/orgs/:orgId/tax/us-reporting')
 export class UsReportingController {
-  constructor(private readonly s: UsReportingService) {}
+  constructor(
+    private readonly s: UsReportingService,
+    private readonly backup: BackupWithholdingService,
+  ) {}
 
   /** The 1099s due for a calendar year's vendor payments and the state sales tax returns for the year (this year by default). */
   @Get()
@@ -54,5 +61,20 @@ export class UsReportingController {
   @RequirePermission('accounts.manage')
   removeProfile(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Param('contactId', ParseUUIDPipe) contactId: string) {
     return this.s.removeProfile(org, user, contactId);
+  }
+
+  /** US backup withholding (TAX-037): vendors that need it, bills waiting for it, and the year's Form 945. */
+  @Get('backup-withholding')
+  @RequirePermission('reports.read')
+  backupWithholding(@CurrentOrg() org: OrgContext, @Query(new ZodPipe(Year)) q: z.infer<typeof Year>) {
+    return this.backup.overview(org, q);
+  }
+
+  /** Takes 24% backup withholding from a posted bill: a vendor credit moves it to Backup withholding payable. */
+  @Post('backup-withholding/bills/:billId')
+  @HttpCode(201)
+  @RequirePermission('purchases.manage')
+  withhold(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Param('billId', ParseUUIDPipe) billId: string, @Body(new ZodPipe(Withhold)) body: z.infer<typeof Withhold>) {
+    return this.backup.withhold(org, user, billId, body);
   }
 }

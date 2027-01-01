@@ -10,9 +10,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 |---|---|
 | Not started | 81 |
 | Designed | 0 |
-| Implementing | 26 |
+| Implementing | 25 |
 | Implemented | 24 |
-| Tested | 1169 |
+| Tested | 1170 |
 | Integration pending | 43 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -2935,8 +2935,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### TAX-037 — Withholding taxes
 
 - Module: Global taxation engine
-- Status: **Implementing**
-- Notes: The engine supports one withholding (deduct or collect) per document with its own payable account. Jurisdictions: India TDS/TCS (sections, thresholds, PAN rules, deposits, certificates data) and the UK Construction Industry Scheme (subcontractor verification status 0/20/30%, deductions on bills without VAT less materials posted as a vendor credit to CIS deductions payable, tax months 6th to 5th, the monthly return and subcontractor statements; nothing sent to HMRC; rules need adviser review). Other countries' withholding (US backup withholding, other contractor schemes) is not built.
+- Status: **Tested**
+- Notes: The engine supports one withholding (deduct or collect) per document with its own payable account. Jurisdictions: India TDS/TCS (sections, thresholds, PAN rules, deposits, certificates data) and the UK Construction Industry Scheme (subcontractor verification status 0/20/30%, deductions on bills without VAT less materials posted as a vendor credit to CIS deductions payable, tax months 6th to 5th, the monthly return and subcontractor statements; nothing sent to HMRC; rules need adviser review). US backup withholding (24% for payees with no W-9, no TIN or an IRS notice; vendor credit to Backup withholding payable; Form 945 and 1099 box 4; nothing sent to the IRS; rules need adviser review). Other countries' contractor schemes are added one jurisdiction at a time.
 - Evidence:
   - packages/tax-engine/src/india/withholding.ts
   - packages/accounting-engine/src/documents.ts
@@ -2945,6 +2945,13 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/cis.e2e.test.ts
   - apps/web/e2e/cis-flow.test.mjs
   - docs/UK_CIS.md
+  - packages/tax-engine/src/us/backup-withholding.ts
+  - packages/tax-engine/test/us-backup-withholding.test.ts
+  - apps/api/src/us-sales-tax/backup-withholding.service.ts
+  - apps/api/test/us-backup-withholding.e2e.test.ts
+  - apps/web/src/components/us-tax/backup-withholding.tsx
+  - apps/web/e2e/us-backup-withholding-flow.test.mjs
+  - docs/US_REPORTING.md
 
 ### TAX-038 — Cross-border tax reporting
 
