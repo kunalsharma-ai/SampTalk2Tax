@@ -771,14 +771,14 @@ Part 22 · M6 · priority P3 · depends on: AR, INTG
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
 | CRM-001 |  | rule | Provide native lightweight CRM functionality and integration APIs for external CRM systems | Tested |
-| CRM-002 |  | capability | Customer records | Not started |
+| CRM-002 |  | capability | Customer records | Tested |
 | CRM-003 |  | capability | Leads | Tested |
 | CRM-004 |  | capability | Opportunities | Tested |
 | CRM-005 |  | capability | Quotations | Tested |
 | CRM-006 |  | capability | Contracts | Tested |
 | CRM-007 |  | capability | Sales orders | Tested |
 | CRM-008 |  | capability | Billing | Tested |
-| CRM-009 |  | capability | Collections | Not started |
+| CRM-009 |  | capability | Collections | Tested |
 | CRM-010 |  | capability | Customer profitability | Tested |
 | CRM-011 |  | capability | Customer lifetime value | Tested |
 | CRM-012 |  | capability | Credit risk | Tested |
@@ -802,8 +802,8 @@ Part 23 · M4 · priority P2 · depends on: GL, AP, BANK
 | RISK-010 |  | capability | Payment approval anomalies | Tested |
 | RISK-011 |  | capability | Supplier concentration risk | Tested |
 | RISK-012 |  | capability | Customer concentration risk | Tested |
-| RISK-013 |  | capability | Liquidity risk | Not started |
-| RISK-014 |  | capability | Currency exposure risk | Not started |
+| RISK-013 |  | capability | Liquidity risk | Tested |
+| RISK-014 |  | capability | Currency exposure risk | Tested |
 | RISK-015 |  | capability | Credit risk | Tested |
 | RISK-016 |  | capability | Operational financial risk | Tested |
 | RISK-017 |  | rule | Use explainable risk scoring | Tested |
@@ -1375,7 +1375,7 @@ Part 39 · M9 · priority P2 · depends on: SEC
 | ADMIN-006 |  | capability | Plan management | Tested |
 | ADMIN-007 |  | capability | Feature flags | Tested |
 | ADMIN-008 |  | capability | AI usage monitoring | Tested |
-| ADMIN-009 |  | capability | AI model configuration | Not started |
+| ADMIN-009 |  | capability | AI model configuration | Tested |
 | ADMIN-010 |  | capability | API usage monitoring | Tested |
 | ADMIN-011 |  | capability | Infrastructure monitoring | Tested |
 | ADMIN-012 |  | capability | Support ticket management | Tested |
@@ -1384,7 +1384,7 @@ Part 39 · M9 · priority P2 · depends on: SEC
 | ADMIN-015 |  | capability | Billing management | Tested |
 | ADMIN-016 |  | capability | Product analytics | Not started |
 | ADMIN-017 |  | capability | Error monitoring | Tested |
-| ADMIN-018 |  | capability | Security alerts | Not started |
+| ADMIN-018 |  | capability | Security alerts | Tested |
 | ADMIN-019 |  | capability | System announcements | Tested |
 | ADMIN-020 |  | capability | Maintenance controls | Tested |
 | ADMIN-021 |  | rule | Super Admin access must not automatically grant unrestricted access to tenant financial data | Tested |
