@@ -22,6 +22,9 @@ import {
   WorkflowDefinition,
   documentFileName,
   type GenerateDocumentAction,
+  type CallApiAction,
+  renderApiBody,
+  renderApiUrl,
   WorkflowTrigger,
 } from '@talk2tax/accounting-engine';
 import { Prisma } from '@talk2tax/database';
@@ -33,7 +36,10 @@ import { HeartbeatsService } from '../operations/heartbeats.service';
 import { addDays, type Assignee, ROLE_LABELS, TasksService, todayIst } from '../tasks/tasks.service';
 import { EMAIL_NOT_SET_UP, MailerService } from './email';
 import { CommunicationPolicyService } from '../communication-policy/communication-policy.service';
-import { sendWebhook, signPayload, WebhookResult } from './webhook';
+import { checkWebhookUrl, sendHttp, sendWebhook, signPayload, WebhookAddressError, WebhookResult } from './webhook';
+import { workflowApiSecrets } from '../db/collections/workflow-api-secrets';
+import { runInOrg } from '../common/tenant-context';
+import { secretBoxFor } from '../integrations/secret-box';
 import { AttachmentEntity } from '@talk2tax/database';
 import { AttachmentsService } from '../attachments/attachments.service';
 import { documentPdf } from './document-pdf';
@@ -79,6 +85,17 @@ type RunSource = { eventId: bigint } | { occurrenceKey: string };
 
 /** Where a generated document is attached, by the kind of record the event is about. */
 const ATTACH_ON: Partial<Record<string, AttachmentEntity>> = { DOCUMENT: 'DOCUMENT', PAYMENT: 'PAYMENT', JOURNAL: 'JOURNAL_ENTRY', EXPENSE_CLAIM: 'EXPENSE_CLAIM' };
+
+/** What an API call (WFLOW-011) sends. `{{secret}}` stays as written: the secret is put in only when sending. */
+export interface ApiCallPreview {
+  method: string;
+  url: string;
+  headers: { name: string; value: string }[];
+  body: string | null;
+  usesSecret: boolean;
+  problem: string | null;
+}
+const SECRET_PLACEHOLDER = /\{\{\s*secret\s*\}\}/g;
 
 export interface DocumentPreview {
   fileName: string;
@@ -369,6 +386,22 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
     };
   }
 
+  /** The request an API call would send for these facts: raw values, URL-encoded in the address, JSON-escaped in the body. */
+  async previewApiCall(orgId: string, workflowId: string, a: CallApiAction, ev: EventFacts): Promise<ApiCallPreview> {
+    const url = renderApiUrl(a.url, ev.facts);
+    const headers = a.headers.map((h) => ({ name: h.name, value: renderTemplate(h.value.replace(SECRET_PLACEHOLDER, '\u0000secret\u0000'), ev.facts).replace(/[\r\n]+/g, ' ').replaceAll('\u0000secret\u0000', '{{secret}}') }));
+    const usesSecret = a.headers.some((h) => /\{\{\s*secret\s*\}\}/.test(h.value));
+    let problem: string | null = null;
+    try {
+      checkWebhookUrl(url, this.config.WEBHOOK_ALLOW_PRIVATE_NETWORKS);
+    } catch (e) {
+      if (!(e instanceof WebhookAddressError)) throw e;
+      problem = e.message;
+    }
+    if (!problem && usesSecret && !(await runInOrg(orgId, () => this.store.collection(workflowApiSecrets).findOne({ workflowId }, { projection: { hint: 1 } })))) problem = 'Set the API secret of this automation first';
+    return { method: a.method, url, headers, body: a.body === null ? null : renderApiBody(a.body, ev.facts), usesSecret, problem };
+  }
+
   /**
    * What an email action would send for these facts: the addresses, and the subject and body
    * with amounts and dates written for people. Emails to members end with a link to the
@@ -491,6 +524,14 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
           if (!(e instanceof DomainError)) throw e;
           await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'FAILED', input, attempts: 1, error: e.message, finishedAt: now } });
         }
+      } else if (a.type === 'CALL_API') {
+        // API call (WFLOW-011): sent by the delivery queue with retries, like a webhook.
+        const preview = await this.previewApiCall(orgId, w.id, a, ev);
+        await tx.workflowActionRun.create({
+          data: preview.problem
+            ? { orgId, runId: run.id, position, type: a.type, status: 'FAILED', input: preview as unknown as Prisma.InputJsonValue, attempts: 0, error: preview.problem, finishedAt: now }
+            : { orgId, runId: run.id, position, type: a.type, status: 'PENDING', input: preview as unknown as Prisma.InputJsonValue, nextAttemptAt: now },
+        });
       } else if (a.type === 'WEBHOOK') {
         await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'PENDING', input: { url: a.url }, nextAttemptAt: now } });
       }
@@ -539,7 +580,7 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
   /** Claims webhooks and emails that are due and sends them. Returns how many were attempted. */
   async deliverDue(): Promise<number> {
     const now = new Date();
-    const claimed = await claimRecords(this.prisma, 'WorkflowActionRun', { status: 'PENDING', type: { $in: ['WEBHOOK', 'SEND_EMAIL'] }, nextAttemptAt: { $lte: now }, $or: [{ lockedUntil: null }, { lockedUntil: { $lt: now } }] }, 'nextAttemptAt', DELIVERY_BATCH, { lockedUntil: new Date(now.getTime() + CLAIM_SECONDS * 1000) });
+    const claimed = await claimRecords(this.prisma, 'WorkflowActionRun', { status: 'PENDING', type: { $in: ['WEBHOOK', 'SEND_EMAIL', 'CALL_API'] }, nextAttemptAt: { $lte: now }, $or: [{ lockedUntil: null }, { lockedUntil: { $lt: now } }] }, 'nextAttemptAt', DELIVERY_BATCH, { lockedUntil: new Date(now.getTime() + CLAIM_SECONDS * 1000) });
     for (const c of claimed) {
       try {
         await tenantStorage.run({ orgId: c.org_id }, () => this.deliverOne(c.org_id, c.id));
@@ -561,6 +602,12 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
       await this.recordAttempt(a.id, a.runId, attempt, { status: res.status, ok: res.ok, durationMs: res.durationMs, error: res.error, responseSnippet: res.responseSnippet }, res.ok ? null : nextDeliveryAttempt(attempt, res.retryable, now), now);
       return;
     }
+    if (a.type === 'CALL_API') {
+      const res = await this.callApi(orgId, a.run.workflow.id, a.id, attempt, a.input as unknown as ApiCallPreview);
+      const now = new Date();
+      await this.recordAttempt(a.id, a.runId, attempt, { status: res.status, ok: res.ok, durationMs: res.durationMs, error: res.error, responseSnippet: res.responseSnippet }, res.ok || res.final ? null : nextWebhookAttempt(attempt, res.status, now), now);
+      return;
+    }
     const body = this.webhookBody({
       deliveryId: a.id,
       orgId,
@@ -575,6 +622,24 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
     const res = await this.send(a.run.workflow.signingSecret, (a.input as { url: string }).url, a.id, a.run.trigger, attempt, body);
     const now = new Date();
     await this.recordAttempt(a.id, a.runId, attempt, { status: res.status, ok: res.ok, durationMs: res.durationMs, error: res.error, responseSnippet: res.responseSnippet }, res.ok ? null : nextWebhookAttempt(attempt, res.status, now), now);
+  }
+
+  /**
+   * Sends one API call. The secret is read and opened here, put into the headers that ask for it,
+   * and never written anywhere. `t2t-delivery` is the same on every attempt, so the receiver can
+   * ignore a repeat.
+   */
+  async callApi(orgId: string, workflowId: string, deliveryId: string, attempt: number, p: ApiCallPreview): Promise<WebhookResult & { final?: boolean }> {
+    let secret: string | null = null;
+    if (p.usesSecret) {
+      const row = await runInOrg(orgId, () => this.store.collection(workflowApiSecrets).findOne({ workflowId }));
+      secret = row ? secretBoxFor(this.config).open(row.secretCipher, row.secretKeyId) : null;
+      if (secret === null) return { ok: false, status: null, durationMs: 0, responseSnippet: null, error: row ? 'The API secret could not be opened; set it again' : 'Set the API secret of this automation first', final: true };
+    }
+    const headers: Record<string, string> = {};
+    for (const h of p.headers) headers[h.name.toLowerCase()] = secret === null ? h.value : h.value.replace(SECRET_PLACEHOLDER, () => secret!);
+    Object.assign(headers, { 't2t-delivery': deliveryId, 't2t-attempt': String(attempt), 't2t-workflow': workflowId });
+    return sendHttp(p.url, { method: p.method, body: p.body, headers, userAgent: 'Talk2Tax-Automations/1' }, { allowPrivateNetworks: this.config.WEBHOOK_ALLOW_PRIVATE_NETWORKS, timeoutMs: this.config.WEBHOOK_TIMEOUT_SECONDS * 1000 });
   }
 
   /** Records one delivery attempt: done, waiting for the next try, or failed for good. */

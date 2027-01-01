@@ -130,3 +130,27 @@ describe('document generation action', () => {
     expect(documentFileName('report.PDF')).toBe('report.pdf');
   });
 });
+
+describe('API call action', () => {
+  it('checks method, address, headers and body, and fills values safely', async () => {
+    const { validateWorkflow, renderApiUrl, renderApiBody } = await import('../src/workflows');
+    const ok = validateWorkflow({
+      trigger: 'INVOICE_POSTED',
+      conditions: [],
+      actions: [{ type: 'CALL_API', method: 'POST', url: 'https://erp.example.com/invoices/{{number}}', headers: [{ name: 'Authorization', value: 'Bearer {{secret}}' }], body: '{"number":"{{number}}","total":"{{total}}"}' }],
+    });
+    expect(ok.actions[0]).toMatchObject({ type: 'CALL_API', method: 'POST', headers: [{ name: 'Authorization', value: 'Bearer {{secret}}' }] });
+    expect(() =>
+      validateWorkflow({
+        trigger: 'INVOICE_POSTED',
+        conditions: [],
+        actions: [{ type: 'CALL_API', method: 'GET', url: 'https://{{number}}.example.com/x', headers: [{ name: 'Host', value: 'a' }, { name: 'X-Key', value: '{{secret}}' }], body: '{"a":1}' }],
+      }),
+    ).toThrow(expect.objectContaining({ issues: ['Action 1: placeholders can go in the path or query, not the host', 'Action 1, header 1: Host is set by Talk2Tax', 'Action 1: GET requests have no body'] }));
+    expect(() => validateWorkflow({ trigger: 'INVOICE_POSTED', conditions: [], actions: [{ type: 'CALL_API', method: 'POST', url: 'https://a.example.com', headers: [], body: '{"n": {{number}}}' }] })).toThrow(
+      expect.objectContaining({ issues: ['Action 1: the body must be JSON, with placeholders inside strings'] }),
+    );
+    expect(renderApiUrl('https://a.example.com/c/{{contactName}}?n={{number}}', { contactName: 'A & B/C', number: 'INV-1' })).toBe('https://a.example.com/c/A%20%26%20B%2FC?n=INV-1');
+    expect(JSON.parse(renderApiBody('{"name":"{{contactName}}"}', { contactName: 'Say "hi"\\' }))).toEqual({ name: 'Say "hi"\\' });
+  });
+});

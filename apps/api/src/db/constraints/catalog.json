@@ -1656,7 +1656,7 @@
   ],
   "workflow_action_runs": [
    {
-    "def": "CHECK (((\"position\" >= 0) AND ((type)::text = ANY ((ARRAY['CREATE_TASK'::character varying, 'WEBHOOK'::character varying, 'SEND_EMAIL'::character varying, 'PARALLEL_TASKS'::character varying, 'GENERATE_DOCUMENT'::character varying])::text[])) AND (jsonb_typeof(input) = 'object'::text) AND (jsonb_typeof(result) = 'object'::text) AND (attempts >= 0) AND (attempts <= 20) AND ((status = 'PENDING'::\"WorkflowActionStatus\") = (finished_at IS NULL)) AND ((status <> 'FAILED'::\"WorkflowActionStatus\") OR (error IS NOT NULL))))",
+    "def": "CHECK (((\"position\" >= 0) AND ((type)::text = ANY ((ARRAY['CREATE_TASK'::character varying, 'WEBHOOK'::character varying, 'SEND_EMAIL'::character varying, 'PARALLEL_TASKS'::character varying, 'GENERATE_DOCUMENT'::character varying, 'CALL_API'::character varying])::text[])) AND (jsonb_typeof(input) = 'object'::text) AND (jsonb_typeof(result) = 'object'::text) AND (attempts >= 0) AND (attempts <= 20) AND ((status = 'PENDING'::\"WorkflowActionStatus\") = (finished_at IS NULL)) AND ((status <> 'FAILED'::\"WorkflowActionStatus\") OR (error IS NOT NULL))))",
     "name": "workflow_action_runs_chk"
    }
   ],

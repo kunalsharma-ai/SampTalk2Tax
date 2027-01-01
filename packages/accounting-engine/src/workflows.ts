@@ -531,8 +531,34 @@ export interface GenerateDocumentAction {
   title: string;
   body: string;
 }
-export type WorkflowAction = CreateTaskAction | WebhookAction | SendEmailAction | ParallelTasksAction | GenerateDocumentAction;
-export const WORKFLOW_ACTION_TYPES = ['CREATE_TASK', 'WEBHOOK', 'SEND_EMAIL', 'PARALLEL_TASKS', 'GENERATE_DOCUMENT'] as const;
+/**
+ * An API call (WFLOW-011): a request to another system with the method, address, headers and JSON
+ * body chosen here, filled with the event's values. `{{secret}}` in a header value stands for the
+ * workflow's API secret, kept encrypted and put in only when the request is sent.
+ */
+export interface CallApiAction {
+  type: 'CALL_API';
+  method: (typeof API_METHODS)[number];
+  url: string;
+  headers: { name: string; value: string }[];
+  /** JSON text; placeholders go inside strings. Null for GET and DELETE. */
+  body: string | null;
+}
+export const API_METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] as const;
+export const MAX_API_HEADERS = 5;
+/** Headers Talk2Tax sets itself or that would change how the request travels. */
+const RESERVED_HEADERS = new Set(['host', 'content-length', 'content-type', 'connection', 'transfer-encoding', 'cookie', 'user-agent', 'expect', 'upgrade', 'te', 'trailer', 'proxy-authorization']);
+export type WorkflowAction = CreateTaskAction | WebhookAction | SendEmailAction | ParallelTasksAction | GenerateDocumentAction | CallApiAction;
+export const WORKFLOW_ACTION_TYPES = ['CREATE_TASK', 'WEBHOOK', 'SEND_EMAIL', 'PARALLEL_TASKS', 'GENERATE_DOCUMENT', 'CALL_API'] as const;
+
+/** The address with each placeholder filled and URL-encoded. */
+export function renderApiUrl(template: string, facts: Facts): string {
+  return template.replace(/\{\{\s*([a-zA-Z]+)\s*\}\}/g, (_m, key: string) => encodeURIComponent(facts[key] ?? ''));
+}
+/** The JSON body with each placeholder filled as JSON string content (quotes and backslashes escaped). */
+export function renderApiBody(template: string, facts: Facts): string {
+  return template.replace(/\{\{\s*([a-zA-Z]+)\s*\}\}/g, (_m, key: string) => JSON.stringify(facts[key] ?? '').slice(1, -1));
+}
 /** Triggers whose record can hold a file, so a generated document has somewhere to go. */
 export const DOCUMENT_TRIGGERS: readonly WorkflowTrigger[] = ['INVOICE_POSTED', 'BILL_POSTED', 'DOCUMENT_VOIDED', 'RECEIPT_RECORDED', 'VENDOR_PAYMENT_RECORDED', 'JOURNAL_POSTED', 'EXPENSE_CLAIM_SUBMITTED', 'INVOICE_OVERDUE', 'BILL_DUE_SOON'];
 export const MAX_DOCUMENT_BODY = 8000;
@@ -673,6 +699,50 @@ export function validateWorkflow(def: WorkflowDefinition, opts: { allowHttp?: bo
       if (!a.assignTo || ('role' in a.assignTo ? !(ASSIGNABLE_ROLES as readonly string[]).includes(a.assignTo.role) : !/^[0-9a-f-]{36}$/i.test(a.assignTo.userId ?? ''))) issues.push(`${n}: choose who the task is for`);
       if (a.dueInDays !== null && (!Number.isInteger(a.dueInDays) || a.dueInDays < 0 || a.dueInDays > 365)) issues.push(`${n}: due in 0 to 365 days, or no due date`);
       return { type: 'CREATE_TASK', title, ...(description ? { description } : {}), assignTo: a.assignTo, dueInDays: a.dueInDays, ...(a.escalate ? { escalate: { afterDays: a.escalate.afterDays, to: { role: a.escalate.to.role } } } : {}) };
+    }
+    if (a.type === 'CALL_API') {
+      const method = a.method;
+      if (!(API_METHODS as readonly string[]).includes(method)) issues.push(`${n}: choose GET, POST, PUT, PATCH or DELETE`);
+      const url = (a.url ?? '').trim();
+      // Placeholders may sit in the path or query, never in the host.
+      const probe = url.replace(PLACEHOLDER, 'x');
+      const m = /^([a-z][a-z0-9+.-]*):\/\/(?:([^/?#@\s]*)@)?([^/?#@\s:]+)(?::(\d{1,5}))?(?:[/?#]\S*)?$/i.exec(probe);
+      if (!m) issues.push(`${n}: enter a web address`);
+      else {
+        if (m[1].toLowerCase() !== 'https' && !(opts.allowHttp && m[1].toLowerCase() === 'http')) issues.push(`${n}: the address must start with https://`);
+        if (m[2] !== undefined) issues.push(`${n}: put no user name or password in the address`);
+        const host = /^[a-z][a-z0-9+.-]*:\/\/([^/?#]*)/i.exec(url)?.[1] ?? '';
+        if (PLACEHOLDER.test(host)) issues.push(`${n}: placeholders can go in the path or query, not the host`);
+        PLACEHOLDER.lastIndex = 0;
+      }
+      if (url.length > 500) issues.push(`${n}: keep the address under 500 characters`);
+      placeholders(url, n);
+      const list = Array.isArray(a.headers) ? a.headers : [];
+      if (list.length > MAX_API_HEADERS) issues.push(`${n}: at most ${MAX_API_HEADERS} headers`);
+      const headers = list.map((h, i) => {
+        const name = (h?.name ?? '').trim();
+        const value = (h?.value ?? '').trim();
+        if (!/^[A-Za-z0-9-]{1,40}$/.test(name)) issues.push(`${n}, header ${i + 1}: a header name is letters, digits and dashes`);
+        else if (RESERVED_HEADERS.has(name.toLowerCase()) || /^t2t-/i.test(name)) issues.push(`${n}, header ${i + 1}: ${name} is set by Talk2Tax`);
+        if (!value || value.length > 500 || /[\r\n]/.test(value)) issues.push(`${n}, header ${i + 1}: give a value on one line, under 500 characters`);
+        placeholders(value.replace(/\{\{\s*secret\s*\}\}/g, ''), `${n}, header ${i + 1}`);
+        return { name, value };
+      });
+      let body: string | null = typeof a.body === 'string' && a.body.trim() ? a.body.trim() : null;
+      if (method === 'GET' || method === 'DELETE') {
+        if (body) issues.push(`${n}: ${method} requests have no body`);
+        body = null;
+      } else if (body) {
+        if (body.length > 5000) issues.push(`${n}: keep the body under 5,000 characters`);
+        if (/\{\{\s*secret\s*\}\}/.test(body)) issues.push(`${n}: the secret can go in a header only`);
+        placeholders(body.replace(/\{\{\s*secret\s*\}\}/g, ''), n);
+        try {
+          JSON.parse(body.replace(PLACEHOLDER, 'x'));
+        } catch {
+          issues.push(`${n}: the body must be JSON, with placeholders inside strings`);
+        }
+      }
+      return { type: 'CALL_API', method, url, headers, body };
     }
     if (a.type === 'GENERATE_DOCUMENT') {
       const fileName = (a.fileName ?? '').trim();

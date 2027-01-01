@@ -155,6 +155,8 @@ function actionWords(a: WorkflowAction): string {
     }
     case 'GENERATE_DOCUMENT':
       return `make the document "${a.title}" and attach it to the record`;
+    case 'CALL_API':
+      return `call ${a.method} ${a.url}`;
   }
 }
 
