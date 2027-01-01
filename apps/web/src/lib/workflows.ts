@@ -11,6 +11,8 @@ export interface TriggerDef {
   description: string;
   kind: 'event' | 'schedule';
   emailsContact: boolean;
+  /** Whether the event's record can hold a generated document. */
+  attachesDocuments?: boolean;
   facts: FactDef[];
 }
 export interface TriggerParams {
@@ -55,6 +57,7 @@ export interface TaskTemplate {
 export type Action =
   | { type: 'CREATE_TASK'; title: string; description?: string; assignTo: AssignTo; dueInDays: number | null; escalate?: TaskEscalation | null }
   | { type: 'PARALLEL_TASKS'; tasks: TaskTemplate[]; then?: TaskTemplate | null }
+  | { type: 'GENERATE_DOCUMENT'; fileName: string; title: string; body: string }
   | { type: 'WEBHOOK'; url: string }
   | { type: 'SEND_EMAIL'; to: EmailTo; subject: string; body: string };
 export type ActionType = Action['type'];
@@ -122,6 +125,9 @@ export interface Run {
       /** Parallel tasks: the tasks made at once, and the one made once all are done. */
       tasks?: { title: string; assigneeLabel: string; dueDate: string | null }[];
       then?: { title: string; assigneeLabel: string } | null;
+      /** A generated document: its file name, the record it goes on, and why it could not be made. */
+      fileName?: string;
+      attachTo?: string | null;
     };
     taskId: string | null;
     attempts: number;
@@ -207,7 +213,7 @@ export function dueWords(d: number | null): string {
   return d === null ? '' : `, due ${d === 0 ? 'the same day' : `in ${d} day${d === 1 ? '' : 's'}`}`;
 }
 
-export const ACTION_LABEL: Record<ActionType, string> = { CREATE_TASK: 'Task', PARALLEL_TASKS: 'Tasks side by side', WEBHOOK: 'Webhook', SEND_EMAIL: 'Email' };
+export const ACTION_LABEL: Record<ActionType, string> = { CREATE_TASK: 'Task', PARALLEL_TASKS: 'Tasks side by side', GENERATE_DOCUMENT: 'Document', WEBHOOK: 'Webhook', SEND_EMAIL: 'Email' };
 
 export type PathState = 'done' | 'failed' | 'skipped' | 'waiting';
 export interface PathStep {

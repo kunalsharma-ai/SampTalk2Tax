@@ -199,6 +199,8 @@ function ActionList({ actions, cat, contactWord }: { actions: Action[]; cat: Cat
               Task “{a.title}” for {assigneeLabel(a.assignTo, cat)}{dueWords(a.dueInDays)}
               {a.escalate ? `; escalated to ${assigneeLabel(a.escalate.to, cat)} if still open ${a.escalate.afterDays} day${a.escalate.afterDays === 1 ? '' : 's'} after it is due` : ''}
             </>
+          ) : a.type === 'GENERATE_DOCUMENT' ? (
+            <>Document “{a.title}” as {a.fileName}.pdf, attached to the record</>
           ) : a.type === 'PARALLEL_TASKS' ? (
             <>
               At the same time: {a.tasks.map((t) => `“${t.title}” for ${assigneeLabel(t.assignTo, cat)}`).join(', ')}
@@ -317,6 +319,16 @@ function RunBody({ run, retry, narrow }: { run: Run; retry?: (position: number) 
                 </div>
                 {a.type === 'CREATE_TASK' ? (
                   <p className="mt-1">“{a.input.title}” for {a.input.assigneeLabel}{a.input.dueDate ? `, due ${a.input.dueDate}` : ''}</p>
+                ) : a.type === 'GENERATE_DOCUMENT' ? (
+                  <div className="mt-1 flex flex-col gap-1" aria-label={`Document ${a.position + 1}`}>
+                    <p>
+                      {a.input.fileName}
+                      {a.input.attachTo ? <span className="text-fg-muted"> on {a.input.attachTo}</span> : null}
+                    </p>
+                    <p className="font-medium">{a.input.title}</p>
+                    <pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded bg-surface-hover p-2 font-sans text-xs">{a.input.body}</pre>
+                    {a.input.problem && !a.error ? <p className="text-xs text-negative">{a.input.problem}</p> : null}
+                  </div>
                 ) : a.type === 'PARALLEL_TASKS' ? (
                   <ul className="mt-1 flex flex-col gap-0.5" aria-label={`Tasks ${a.position + 1}`}>
                     {(a.input.tasks ?? []).map((t, i) => <li key={i}>“{t.title}” for {t.assigneeLabel}{t.dueDate ? `, due ${t.dueDate}` : ''}</li>)}

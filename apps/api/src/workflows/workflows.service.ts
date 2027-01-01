@@ -11,6 +11,7 @@ import {
   istDate,
   latestOccurrence,
   MAX_ACTIONS,
+  DOCUMENT_TRIGGERS,
   MAX_ESCALATION_DAYS,
   MAX_PARALLEL_TASKS,
   MAX_CONDITIONS,
@@ -100,7 +101,7 @@ export class WorkflowsService {
   async catalogue(orgId: string) {
     const members = await this.prisma.membership.findMany({ where: { orgId }, select: { userId: true, role: true, user: { select: { name: true, email: true } } }, orderBy: { createdAt: 'asc' } });
     return {
-      triggers: WORKFLOW_TRIGGER_DEFS.map((t) => ({ key: t.key, label: t.label, description: t.description, kind: t.kind, emailsContact: t.emailsContact, facts: t.facts })),
+      triggers: WORKFLOW_TRIGGER_DEFS.map((t) => ({ key: t.key, label: t.label, description: t.description, kind: t.kind, emailsContact: t.emailsContact, attachesDocuments: DOCUMENT_TRIGGERS.includes(t.key), facts: t.facts })),
       schedule: { frequencies: SCHEDULE_FREQUENCIES, weekdays: WEEKDAYS.map((label, i) => ({ value: i + 1, label })), timeZone: 'Asia/Kolkata' },
       email: await this.mailer.status(orgId),
       matches: CONDITION_MATCHES.map((m) => ({ value: m, label: m === 'ALL' ? 'All of the conditions hold' : 'Any one of the conditions holds' })),
@@ -410,7 +411,7 @@ export class WorkflowsService {
       const chosen = chooseBranch(versionDef(v), found.facts.facts);
       const actions = chosen.branch ? chosen.actions : (v.actions as unknown as WorkflowAction[]);
       const previews = await Promise.all(
-        actions.map((a) => (a.type === 'CREATE_TASK' ? this.runner.previewTask(tx, org.id, a, found.facts.facts, found.at) : a.type === 'PARALLEL_TASKS' ? this.runner.previewParallel(tx, org.id, a, found.facts.facts, found.at) : a.type === 'SEND_EMAIL' ? this.runner.previewEmail(tx, org.id, w.name, a, found.facts) : null)),
+        actions.map((a) => (a.type === 'CREATE_TASK' ? this.runner.previewTask(tx, org.id, a, found.facts.facts, found.at) : a.type === 'PARALLEL_TASKS' ? this.runner.previewParallel(tx, org.id, a, found.facts.facts, found.at) : a.type === 'SEND_EMAIL' ? this.runner.previewEmail(tx, org.id, w.name, a, found.facts) : a.type === 'GENERATE_DOCUMENT' ? this.runner.previewDocument(tx, org.id, w.name, a, found.facts, found.at) : null)),
       );
       return { ...found, previews, chosen, actions };
     });
@@ -431,7 +432,7 @@ export class WorkflowsService {
     const actionRows: Prisma.WorkflowActionRunCreateManyInput[] = [];
     const send = input.sendWebhooks && result.branch !== null;
     for (const [position, a] of actions.entries()) {
-      if (a.type === 'CREATE_TASK' || a.type === 'PARALLEL_TASKS') {
+      if (a.type === 'CREATE_TASK' || a.type === 'PARALLEL_TASKS' || a.type === 'GENERATE_DOCUMENT') {
         actionRows.push({ orgId: org.id, runId, position, type: a.type, status: 'SKIPPED', input: previews[position] as unknown as Prisma.InputJsonValue, finishedAt: now });
         continue;
       }

@@ -116,3 +116,17 @@ describe("parallel tasks and escalations (WFLOW-007, WFLOW-008)", () => {
     expect(words).toMatch(/escalated to .* if still open 2 days later/);
   });
 });
+
+describe('document generation action', () => {
+  it('is checked like the others and only where the record can hold a file', async () => {
+    const { validateWorkflow, documentFileName } = await import('../src/workflows');
+    const ok = validateWorkflow({ trigger: 'INVOICE_POSTED', conditions: [], actions: [{ type: 'GENERATE_DOCUMENT', fileName: ' Note {{number}} ', title: 'Delivery note', body: 'For {{contactName}}' }] });
+    expect(ok.actions[0]).toEqual({ type: 'GENERATE_DOCUMENT', fileName: 'Note {{number}}', title: 'Delivery note', body: 'For {{contactName}}' });
+    expect(() => validateWorkflow({ trigger: 'ALERT_OPENED', conditions: [], actions: [{ type: 'GENERATE_DOCUMENT', fileName: 'x', title: '', body: '{{nope}}' }] })).toThrow(
+      expect.objectContaining({ issues: ['Action 1: an alert opens has no record to attach a document to', 'Action 1: give the document a title', 'Action 1: {{nope}} is not available for an alert opens'] }),
+    );
+    expect(documentFileName('Note INV/0001: Acme')).toBe('Note INV-0001-Acme.pdf');
+    expect(documentFileName('...')).toBe('document.pdf');
+    expect(documentFileName('report.PDF')).toBe('report.pdf');
+  });
+});

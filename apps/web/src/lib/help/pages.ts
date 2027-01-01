@@ -1538,7 +1538,7 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
   },
   automations: {
     what: 'Workflows that run by themselves: when something happens or on a schedule, do actions.',
-    how: 'Create a workflow with a trigger, conditions and actions such as creating a task or sending an email. Tasks can go to several people side by side, with a task for when all are done, and a task can be escalated to a role if it is still open after its due date. Turn it on and check its runs.',
+    how: 'Create a workflow with a trigger, conditions and actions such as creating a task or sending an email. Tasks can go to several people side by side, with a task for when all are done, a task can be escalated to a role if it is still open after its due date, and a PDF document can be made from your text and attached to the invoice, bill, payment, journal or expense claim. Turn it on and check its runs.',
     where: 'Governance. Runs are logged with every action they took.',
   },
   'governance/policies': {

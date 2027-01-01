@@ -20,6 +20,8 @@ import {
   triggerDef,
   WorkflowAction,
   WorkflowDefinition,
+  documentFileName,
+  type GenerateDocumentAction,
   WorkflowTrigger,
 } from '@talk2tax/accounting-engine';
 import { Prisma } from '@talk2tax/database';
@@ -32,6 +34,9 @@ import { addDays, type Assignee, ROLE_LABELS, TasksService, todayIst } from '../
 import { EMAIL_NOT_SET_UP, MailerService } from './email';
 import { CommunicationPolicyService } from '../communication-policy/communication-policy.service';
 import { sendWebhook, signPayload, WebhookResult } from './webhook';
+import { AttachmentEntity } from '@talk2tax/database';
+import { AttachmentsService } from '../attachments/attachments.service';
+import { documentPdf } from './document-pdf';
 import { dueDocuments, EventFacts, loadDueDocumentFacts, loadEventFacts, loadScheduleFacts, WATCHED_ACTIONS } from './workflow-facts';
 
 /** A stored version as a definition; versions saved before branches existed are ALL with no otherwise actions. */
@@ -71,6 +76,19 @@ export interface EmailPreview {
 
 /** Where a live run came from: an audit event, or an occurrence of a schedule trigger. */
 type RunSource = { eventId: bigint } | { occurrenceKey: string };
+
+/** Where a generated document is attached, by the kind of record the event is about. */
+const ATTACH_ON: Partial<Record<string, AttachmentEntity>> = { DOCUMENT: 'DOCUMENT', PAYMENT: 'PAYMENT', JOURNAL: 'JOURNAL_ENTRY', EXPENSE_CLAIM: 'EXPENSE_CLAIM' };
+
+export interface DocumentPreview {
+  fileName: string;
+  title: string;
+  body: string;
+  footer: string;
+  /** The record it is attached to, in words; null when the event has none. */
+  attachTo: string | null;
+  problem: string | null;
+}
 
 export interface TaskPreview {
   title: string;
@@ -115,6 +133,7 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
     private readonly heartbeats: HeartbeatsService,
     private readonly communication: CommunicationPolicyService,
     private readonly store: DocumentStoreService,
+    private readonly attachments: AttachmentsService,
   ) {}
 
   onApplicationBootstrap() {
@@ -334,6 +353,22 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
     return { tasks, then: then ? { ...then, dueDate: null } : null };
   }
 
+  /** What a document action would make for these facts, with amounts and dates written for people. */
+  async previewDocument(tx: Tx, orgId: string, workflowName: string, a: GenerateDocumentAction, ev: EventFacts, at: Date): Promise<DocumentPreview> {
+    const org = await tx.organization.findUniqueOrThrow({ where: { id: orgId }, select: { name: true, functionalCurrency: true } });
+    const types = new Map(triggerDef(ev.trigger).facts.map((f) => [f.key, f.type]));
+    const format = (key: string, value: string) => (types.get(key) === 'money' ? formatAmountText(value, org.functionalCurrency) : types.get(key) === 'date' ? formatDateText(value) : value);
+    const attachTo = ev.link && ATTACH_ON[ev.link.type] ? ev.link.label : null;
+    return {
+      fileName: documentFileName(renderTemplate(a.fileName, ev.facts)),
+      title: renderTemplate(a.title, ev.facts, format).replace(/[\r\n]+/g, ' ').slice(0, 200),
+      body: renderTemplate(a.body, ev.facts, format).slice(0, 8000),
+      footer: `Made by the automation "${workflowName}" in Talk2Tax for ${org.name} on ${formatDateText(todayIst(at))}.`,
+      attachTo,
+      problem: attachTo ? null : 'This event has no record a document can be attached to',
+    };
+  }
+
   /**
    * What an email action would send for these facts: the addresses, and the subject and body
    * with amounts and dates written for people. Emails to members end with a link to the
@@ -443,6 +478,19 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
             ? { orgId, runId: run.id, position, type: a.type, status: 'FAILED', input: preview as unknown as Prisma.InputJsonValue, attempts: 0, error: problem, finishedAt: now }
             : { orgId, runId: run.id, position, type: a.type, status: 'PENDING', input: preview as unknown as Prisma.InputJsonValue, nextAttemptAt: now },
         });
+      } else if (a.type === 'GENERATE_DOCUMENT') {
+        // Document generation (WFLOW-010): made and attached in the run's transaction.
+        const preview = await this.previewDocument(tx, orgId, w.name, a, ev, eventDate);
+        const input = preview as unknown as Prisma.InputJsonValue;
+        try {
+          if (preview.problem || !ev.link) throw new DomainError('NO_RECORD', preview.problem ?? 'No record to attach to');
+          const content = await documentPdf({ title: preview.title, body: preview.body, footer: preview.footer, createdAt: now });
+          const file = await this.attachments.attachGeneratedInTx(tx, orgId, { entityType: ATTACH_ON[ev.link.type]!, entityId: ev.link.id, fileName: preview.fileName, content, byUserId: v.createdById, source: { workflowId: w.id, runId: run.id } });
+          await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'SUCCEEDED', input, result: { attachmentId: file.id, sizeBytes: file.sizeBytes }, attempts: 1, finishedAt: now } });
+        } catch (e) {
+          if (!(e instanceof DomainError)) throw e;
+          await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'FAILED', input, attempts: 1, error: e.message, finishedAt: now } });
+        }
       } else if (a.type === 'WEBHOOK') {
         await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'PENDING', input: { url: a.url }, nextAttemptAt: now } });
       }

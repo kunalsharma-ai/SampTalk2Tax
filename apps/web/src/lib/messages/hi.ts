@@ -1299,4 +1299,8 @@ export const hi: Record<string, string> = {
   'Add a task for when all are done': 'सब पूरे होने पर एक कार्य जोड़ें',
   'When all are done': 'जब सब पूरे हों',
   'Remove the task after': 'बाद वाला कार्य हटाएँ',
+  'Make a document': 'दस्तावेज़ बनाएँ',
+  'File name': 'फ़ाइल का नाम',
+  'Document title': 'दस्तावेज़ का शीर्षक',
+  'Document text': 'दस्तावेज़ का पाठ',
 };

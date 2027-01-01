@@ -38,6 +38,7 @@ export const ActionBody = z.discriminatedUnion('type', [
     })
     .strict(),
   z.object({ type: z.literal('WEBHOOK'), url: z.string().max(500) }).strict(),
+  z.object({ type: z.literal('GENERATE_DOCUMENT'), fileName: z.string().max(200), title: z.string().max(400), body: z.string().max(10000) }).strict(),
   z
     .object({
       type: z.literal('SEND_EMAIL'),

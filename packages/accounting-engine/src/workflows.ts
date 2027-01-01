@@ -520,8 +520,28 @@ export interface SendEmailAction {
   subject: string;
   body: string;
 }
-export type WorkflowAction = CreateTaskAction | WebhookAction | SendEmailAction | ParallelTasksAction;
-export const WORKFLOW_ACTION_TYPES = ['CREATE_TASK', 'WEBHOOK', 'SEND_EMAIL', 'PARALLEL_TASKS'] as const;
+/**
+ * Document generation (WFLOW-010): a PDF made from a title and text with {{fact}} placeholders,
+ * attached to the record the event is about (an invoice, bill, payment, journal or expense claim).
+ */
+export interface GenerateDocumentAction {
+  type: 'GENERATE_DOCUMENT';
+  /** The file name without ".pdf"; placeholders allowed. */
+  fileName: string;
+  title: string;
+  body: string;
+}
+export type WorkflowAction = CreateTaskAction | WebhookAction | SendEmailAction | ParallelTasksAction | GenerateDocumentAction;
+export const WORKFLOW_ACTION_TYPES = ['CREATE_TASK', 'WEBHOOK', 'SEND_EMAIL', 'PARALLEL_TASKS', 'GENERATE_DOCUMENT'] as const;
+/** Triggers whose record can hold a file, so a generated document has somewhere to go. */
+export const DOCUMENT_TRIGGERS: readonly WorkflowTrigger[] = ['INVOICE_POSTED', 'BILL_POSTED', 'DOCUMENT_VOIDED', 'RECEIPT_RECORDED', 'VENDOR_PAYMENT_RECORDED', 'JOURNAL_POSTED', 'EXPENSE_CLAIM_SUBMITTED', 'INVOICE_OVERDUE', 'BILL_DUE_SOON'];
+export const MAX_DOCUMENT_BODY = 8000;
+
+/** A safe file name for a generated document: letters, digits, spaces, dots, dashes and underscores, ending in .pdf. */
+export function documentFileName(rendered: string): string {
+  const base = rendered.replace(/\.pdf$/i, '').replace(/[^A-Za-z0-9 ._-]+/g, '-').replace(/ *-[- ]*/g, '-').replace(/^[-. ]+|[-. ]+$/g, '').slice(0, 100);
+  return `${base || 'document'}.pdf`;
+}
 export const MAX_PARALLEL_TASKS = 5;
 export const MAX_ESCALATION_DAYS = 90;
 
@@ -653,6 +673,22 @@ export function validateWorkflow(def: WorkflowDefinition, opts: { allowHttp?: bo
       if (!a.assignTo || ('role' in a.assignTo ? !(ASSIGNABLE_ROLES as readonly string[]).includes(a.assignTo.role) : !/^[0-9a-f-]{36}$/i.test(a.assignTo.userId ?? ''))) issues.push(`${n}: choose who the task is for`);
       if (a.dueInDays !== null && (!Number.isInteger(a.dueInDays) || a.dueInDays < 0 || a.dueInDays > 365)) issues.push(`${n}: due in 0 to 365 days, or no due date`);
       return { type: 'CREATE_TASK', title, ...(description ? { description } : {}), assignTo: a.assignTo, dueInDays: a.dueInDays, ...(a.escalate ? { escalate: { afterDays: a.escalate.afterDays, to: { role: a.escalate.to.role } } } : {}) };
+    }
+    if (a.type === 'GENERATE_DOCUMENT') {
+      const fileName = (a.fileName ?? '').trim();
+      const title = (a.title ?? '').trim();
+      const body = (a.body ?? '').trim();
+      if (!DOCUMENT_TRIGGERS.includes(t.key)) issues.push(`${n}: ${t.label.toLowerCase()} has no record to attach a document to`);
+      if (!fileName) issues.push(`${n}: give the document a file name`);
+      if (fileName.length > 100) issues.push(`${n}: keep the file name under 100 characters`);
+      if (!title) issues.push(`${n}: give the document a title`);
+      if (title.length > 200) issues.push(`${n}: keep the title under 200 characters`);
+      if (!body) issues.push(`${n}: write the document`);
+      if (body.length > MAX_DOCUMENT_BODY) issues.push(`${n}: keep the document under 8,000 characters`);
+      placeholders(fileName, n);
+      placeholders(title, n);
+      placeholders(body, n);
+      return { type: 'GENERATE_DOCUMENT', fileName, title, body };
     }
     if (a.type === 'WEBHOOK') {
       const url = (a.url ?? '').trim();

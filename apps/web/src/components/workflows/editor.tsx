@@ -217,6 +217,11 @@ function AddActionButtons({ t, full, onAdd, instead = false }: { t: TriggerDef; 
       <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'PARALLEL_TASKS', tasks: [blankTask('OWNER'), blankTask()], then: null })}>
         {label('tasks side by side', 'a set of')}
       </Button>
+      {t.attachesDocuments ? (
+        <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'GENERATE_DOCUMENT', fileName: '', title: '', body: '' })}>
+          {label('document', 'a')}
+        </Button>
+      ) : null}
       <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'WEBHOOK', url: '' })}>
         {label('webhook', 'a')}
       </Button>
@@ -331,7 +336,7 @@ export function ActionCard({ index, label = 'Action', a, t, catalogue, onChange,
     <fieldset className="rounded-[var(--t2t-radius-md)] border border-line p-4" aria-label={n}>
       <div className="mb-3 flex items-center justify-between">
         <legend className="text-sm font-medium">
-          {n}: {a.type === 'CREATE_TASK' ? 'Create a task' : a.type === 'PARALLEL_TASKS' ? 'Tasks side by side' : a.type === 'SEND_EMAIL' ? 'Send an email' : 'Send a webhook'}
+          {n}: {a.type === 'CREATE_TASK' ? 'Create a task' : a.type === 'PARALLEL_TASKS' ? 'Tasks side by side' : a.type === 'GENERATE_DOCUMENT' ? 'Make a document' : a.type === 'SEND_EMAIL' ? 'Send an email' : 'Send a webhook'}
         </legend>
         <Button type="button" variant="ghost" size="sm" onClick={onRemove}>
           Remove
@@ -341,6 +346,13 @@ export function ActionCard({ index, label = 'Action', a, t, catalogue, onChange,
         <div className="flex flex-col gap-3">
           <TaskFields t={a} catalogue={catalogue} onChange={(x) => onChange({ ...a, ...x })} />
           <EscalateFields a={a} catalogue={catalogue} onChange={onChange} />
+        </div>
+      ) : a.type === 'GENERATE_DOCUMENT' ? (
+        <div className="grid gap-3">
+          <p className="text-sm text-fg-muted">A PDF made from this text with the event&apos;s values, attached to the record the event is about (the invoice, bill, payment, journal or expense claim).</p>
+          <Field label="File name" hint="Without .pdf. Placeholders such as {{number}} work here too.">{(p) => <Input {...p} value={a.fileName} maxLength={100} onChange={(e) => onChange({ ...a, fileName: e.target.value })} placeholder="Delivery note {{number}}" />}</Field>
+          <Field label="Document title">{(p) => <Input {...p} value={a.title} maxLength={200} onChange={(e) => onChange({ ...a, title: e.target.value })} placeholder="Delivery note for {{number}}" />}</Field>
+          <Field label="Document text" hint="Plain text. A blank line starts a new paragraph. Amounts and dates are written out in full.">{(p) => <Textarea {...p} rows={6} value={a.body} maxLength={8000} onChange={(e) => onChange({ ...a, body: e.target.value })} />}</Field>
         </div>
       ) : a.type === 'PARALLEL_TASKS' ? (
         <ParallelFields a={a} n={n} catalogue={catalogue} onChange={onChange} />
