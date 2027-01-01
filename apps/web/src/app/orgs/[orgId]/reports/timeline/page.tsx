@@ -167,7 +167,7 @@ export default function FinancialTimelinePage() {
                 <tbody>
                   {t.buckets.map((b) => (
                     <Tr key={b.start} className={picked === b.start ? 'bg-surface-hover' : ''}>
-                      <Td><button type="button" className="text-left hover:text-accent" aria-pressed={picked === b.start} onClick={() => setPicked((p) => (p === b.start ? null : b.start))}>{bucketLabel(b, t.size)}</button></Td>
+                      <Td><button type="button" className="text-start hover:text-accent" aria-pressed={picked === b.start} onClick={() => setPicked((p) => (p === b.start ? null : b.start))}>{bucketLabel(b, t.size)}</button></Td>
                       <Td numeric>{b.entries}</Td>
                       <Td numeric><Money value={b.cashIn} currency={c} /></Td>
                       <Td numeric><Money value={b.cashOut} currency={c} /></Td>

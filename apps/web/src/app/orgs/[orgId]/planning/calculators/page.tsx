@@ -42,7 +42,7 @@ function Result({ rows }: { rows: [string, React.ReactNode][] }) {
       {rows.map(([k, v]) => (
         <div key={k} className="contents">
           <dt className="text-fg-muted">{k}</dt>
-          <dd className="text-right font-mono tabular-nums">{v}</dd>
+          <dd className="text-end font-mono tabular-nums">{v}</dd>
         </div>
       ))}
     </dl>

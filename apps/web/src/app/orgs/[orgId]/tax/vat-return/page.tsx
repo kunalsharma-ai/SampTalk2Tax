@@ -111,7 +111,7 @@ export default function VatReturnPage() {
                 <Tr key={p.end} className={p.end === end ? 'bg-surface-hover' : undefined}>
                   <Td>{date(p.start)} to {date(p.end)}</Td>
                   <Td>{date(p.due)}</Td>
-                  <Td><Badge tone={STATUS[p.status].tone}>{STATUS[p.status].label}</Badge>{p.submittedOn ? <span className="ml-2 text-xs text-fg-muted">on {date(p.submittedOn)}</span> : null}</Td>
+                  <Td><Badge tone={STATUS[p.status].tone}>{STATUS[p.status].label}</Badge>{p.submittedOn ? <span className="ms-2 text-xs text-fg-muted">on {date(p.submittedOn)}</span> : null}</Td>
                   <Td numeric>{p.net ? <>{cash(p.net)} <span className="text-xs text-fg-muted">{p.direction === 'RECLAIM' ? 'to reclaim' : p.direction === 'PAY' ? 'to pay' : ''}</span></> : '—'}</Td>
                   <Td><Button size="sm" variant="ghost" aria-label={`Open the period ending ${date(p.end)}`} onClick={() => setEnd(p.end)}>Open</Button></Td>
                 </Tr>
@@ -181,7 +181,7 @@ function SettingsCard({ data, j, manage, orgId, onSaved }: { data: Settings; j: 
               <tbody>
                 {data.rates.map((r) => (
                   <Tr key={r.id}>
-                    <Td>{r.name}{r.isActive ? null : <Badge className="ml-2">Inactive</Badge>}</Td>
+                    <Td>{r.name}{r.isActive ? null : <Badge className="ms-2">Inactive</Badge>}</Td>
                     <Td numeric>{r.rate}%</Td>
                     <Td>
                       <Select aria-label={`${j.taxName} treatment of ${r.name}`} value={set[r.id] ?? ''} onChange={(e) => setSet({ ...set, [r.id]: e.target.value as Treatment | '' })}>
@@ -300,7 +300,7 @@ function ReturnView({ r, j, cash, treatments, manage, orgId, onRecorded }: { r: 
               {[...sales, ...purchases].map((b) => (
                 <Tr key={`${b.side}${b.treatment}`}>
                   <Td>{b.side === 'SALES' ? 'Sales' : 'Purchases'}</Td>
-                  <Td>{b.label}{b.counted ? null : <Badge className="ml-2">Not on the return</Badge>}</Td>
+                  <Td>{b.label}{b.counted ? null : <Badge className="ms-2">Not on the return</Badge>}</Td>
                   <Td numeric>{b.lines}</Td>
                   <Td numeric>{cash(b.net)}</Td>
                   <Td numeric>{cash(b.vat)}</Td>
@@ -344,7 +344,7 @@ function ReturnView({ r, j, cash, treatments, manage, orgId, onRecorded }: { r: 
               {r.entries.slice(0, 300).map((e, i) => (
                 <Tr key={`${e.id}${i}`}>
                   <Td>{date(e.date)}</Td>
-                  <Td>{SOURCE[e.source] ?? e.source} {e.number}{e.reversal ? <Badge tone="warning" className="ml-2">Voided</Badge> : null}</Td>
+                  <Td>{SOURCE[e.source] ?? e.source} {e.number}{e.reversal ? <Badge tone="warning" className="ms-2">Voided</Badge> : null}</Td>
                   <Td className="text-sm">{treatments[e.treatment] ?? 'Not chosen yet'}</Td>
                   <Td numeric>{e.rate}%</Td>
                   <Td numeric>{cash(signed(e, e.net))}</Td>

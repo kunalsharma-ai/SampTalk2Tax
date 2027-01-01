@@ -173,7 +173,7 @@ export default function FinancialLandscapePage() {
                     aria-label="Show months up to"
                     aria-valuetext={monthLabel(d.months[last])}
                   />
-                  <span className="w-16 text-right font-medium" aria-live="polite" data-testid="landscape-month">
+                  <span className="w-16 text-end font-medium" aria-live="polite" data-testid="landscape-month">
                     {monthLabel(d.months[last])}
                   </span>
                 </label>
@@ -210,7 +210,7 @@ export default function FinancialLandscapePage() {
                     {d.rows.map((r, ri) => (
                       <Tr key={r.key}>
                         <Th scope="row" className="whitespace-nowrap normal-case">
-                          <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full" style={{ background: rowColour(ri) }} aria-hidden="true" />
+                          <span className="me-2 inline-block h-2.5 w-2.5 rounded-full" style={{ background: rowColour(ri) }} aria-hidden="true" />
                           {r.label}
                         </Th>
                         {r.values.map((v, ci) => {
@@ -228,7 +228,7 @@ export default function FinancialLandscapePage() {
                                 <Money value={v} currency={d.currency} />
                               </button>
                               {on && href ? (
-                                <Link className="ml-2 text-xs text-accent hover:underline" href={href}>
+                                <Link className="ms-2 text-xs text-accent hover:underline" href={href}>
                                   Ledger
                                 </Link>
                               ) : null}

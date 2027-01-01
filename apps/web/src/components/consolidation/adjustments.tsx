@@ -109,15 +109,15 @@ export function AdjustmentsTab({ orgId, groupId, base, manage, currency }: { org
                         {TYPES.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
                       </Select>
                     </Td>
-                    <Td numeric><Input aria-label={`Line ${i + 1} debit`} inputMode="decimal" value={l.debit} onChange={(e) => set(i, { debit: e.target.value })} className="w-32 text-right" /></Td>
-                    <Td numeric><Input aria-label={`Line ${i + 1} credit`} inputMode="decimal" value={l.credit} onChange={(e) => set(i, { credit: e.target.value })} className="w-32 text-right" /></Td>
+                    <Td numeric><Input aria-label={`Line ${i + 1} debit`} inputMode="decimal" value={l.debit} onChange={(e) => set(i, { debit: e.target.value })} className="w-32 text-end" /></Td>
+                    <Td numeric><Input aria-label={`Line ${i + 1} credit`} inputMode="decimal" value={l.credit} onChange={(e) => set(i, { credit: e.target.value })} className="w-32 text-end" /></Td>
                     <Td>{lines.length > 2 ? <Button type="button" size="sm" variant="ghost" aria-label={`Remove line ${i + 1}`} onClick={() => setLines((xs) => xs.filter((_, j) => j !== i))}>Remove</Button> : null}</Td>
                   </Tr>
                 ))}
               </tbody>
               <tfoot>
                 <tr>
-                  <Td colSpan={3} className="font-semibold">Total {debits.equals(credits) ? null : <span className="ml-2 text-xs font-normal text-negative">Debits and credits differ by {debits.minus(credits).abs().toFixed(2)}</span>}</Td>
+                  <Td colSpan={3} className="font-semibold">Total {debits.equals(credits) ? null : <span className="ms-2 text-xs font-normal text-negative">Debits and credits differ by {debits.minus(credits).abs().toFixed(2)}</span>}</Td>
                   <Td numeric className="font-semibold">{debits.toFixed(2)}</Td>
                   <Td numeric className="font-semibold">{credits.toFixed(2)}</Td>
                   <Td />

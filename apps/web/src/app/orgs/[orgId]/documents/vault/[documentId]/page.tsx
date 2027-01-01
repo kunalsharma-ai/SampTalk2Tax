@@ -133,7 +133,7 @@ export default function VaultDocumentPage() {
               <CardHeader title="Key sentences" />
               {d.summary.length ? (
                 <ul
-                  className="list-disc pl-5 text-sm"
+                  className="list-disc ps-5 text-sm"
                   aria-label="Key sentences"
                 >
                   {d.summary.map((s, i) => (

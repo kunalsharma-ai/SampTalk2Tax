@@ -63,7 +63,7 @@ function FlagCard({ flag, orgs, manage }: { flag: FlagRow; orgs: AdminOrg[]; man
                   <Td><Badge tone={o.enabled ? 'positive' : 'negative'}>{o.enabled ? 'Always on' : 'Always off'}</Badge></Td>
                   <Td className="text-sm">{o.reason}</Td>
                   <Td className="text-sm text-fg-muted">{o.createdBy} · {dateTime(o.createdAt)}</Td>
-                  <Td className="text-right">{manage ? <Button variant="ghost" size="sm" onClick={() => removeOverride.mutate(o.orgId)}>Remove</Button> : null}</Td>
+                  <Td className="text-end">{manage ? <Button variant="ghost" size="sm" onClick={() => removeOverride.mutate(o.orgId)}>Remove</Button> : null}</Td>
                 </Tr>
               ))}
             </tbody>

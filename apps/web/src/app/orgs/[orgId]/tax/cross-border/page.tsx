@@ -135,10 +135,10 @@ export default function CrossBorderPage() {
                 <thead>
                   <Tr>
                     <Th>Country</Th>
-                    <Th className="text-right">Sales</Th>
-                    <Th className="text-right">Tax on sales</Th>
-                    <Th className="text-right">Purchases</Th>
-                    <Th className="text-right">Tax on purchases</Th>
+                    <Th className="text-end">Sales</Th>
+                    <Th className="text-end">Tax on sales</Th>
+                    <Th className="text-end">Purchases</Th>
+                    <Th className="text-end">Tax on purchases</Th>
                     <Th>Currencies</Th>
                   </Tr>
                 </thead>
@@ -152,16 +152,16 @@ export default function CrossBorderPage() {
                           {c.euMember ? ', EU' : ''}
                         </span>
                       </Td>
-                      <Td className="text-right">
+                      <Td className="text-end">
                         {m(c.sales.net)}
                         <span className="block text-xs text-fg-muted">{docs(c.sales.documents)}</span>
                       </Td>
-                      <Td className="text-right">{m(c.sales.tax)}</Td>
-                      <Td className="text-right">
+                      <Td className="text-end">{m(c.sales.tax)}</Td>
+                      <Td className="text-end">
                         {m(c.purchases.net)}
                         <span className="block text-xs text-fg-muted">{docs(c.purchases.documents)}</span>
                       </Td>
-                      <Td className="text-right">{m(c.purchases.tax)}</Td>
+                      <Td className="text-end">{m(c.purchases.tax)}</Td>
                       <Td>{c.currencies.join(', ')}</Td>
                     </Tr>
                   ))}
@@ -185,7 +185,7 @@ export default function CrossBorderPage() {
                       <Th>Customer</Th>
                       <Th>Country</Th>
                       <Th>VAT ID</Th>
-                      <Th className="text-right">Net</Th>
+                      <Th className="text-end">Net</Th>
                     </Tr>
                   </thead>
                   <tbody>
@@ -198,7 +198,7 @@ export default function CrossBorderPage() {
                         </Td>
                         <Td>{e.countryName}</Td>
                         <Td>{e.vatId ?? <Badge tone="warning">Missing</Badge>}</Td>
-                        <Td className="text-right">
+                        <Td className="text-end">
                           {m(e.net)}
                           <span className="block text-xs text-fg-muted">{docs(e.documents)}</span>
                         </Td>

@@ -141,7 +141,7 @@ export function AttachmentsPanel({ entityType, entityId, canManage, description,
                   {(a.version ?? 1) > 1 ? ` · version ${a.version}: ${a.versionNote ?? ''}` : ''}
                 </p>
                 {historyOf === a.id ? (
-                  <ol className="mt-2 space-y-1 border-l-2 border-border pl-3 text-xs" aria-label={`Versions of ${a.fileName}`}>
+                  <ol className="mt-2 space-y-1 border-s-2 border-border ps-3 text-xs" aria-label={`Versions of ${a.fileName}`}>
                     {history.error ? <li className="text-negative">{(history.error as Error).message}</li> : null}
                     {(history.data ?? []).map((v) => (
                       <li key={v.id}>

@@ -46,7 +46,7 @@ export function ThemePicker({ value, onChange }: { value: InvoiceTheme; onChange
           aria-checked={value === t.id}
           title={t.description}
           onClick={() => onChange(t.id)}
-          className={`rounded-md border p-2 text-left text-xs ${value === t.id ? 'border-accent bg-accent/10 text-fg' : 'border-line text-fg-muted hover:bg-surface-hover'}`}
+          className={`rounded-md border p-2 text-start text-xs ${value === t.id ? 'border-accent bg-accent/10 text-fg' : 'border-line text-fg-muted hover:bg-surface-hover'}`}
         >
           <ThemeSketch theme={t.id} />
           <span className="mt-1 block font-medium">{t.name}</span>

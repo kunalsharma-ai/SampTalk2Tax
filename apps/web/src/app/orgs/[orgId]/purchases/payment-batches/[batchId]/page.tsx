@@ -112,7 +112,7 @@ export default function PaymentBatchPage() {
       {blocked && (b.status === 'DRAFT' || b.status === 'APPROVED') ? (
         <div className="mt-4">
           <Alert tone="warning" title="This batch cannot go ahead yet">
-            <ul className="list-disc pl-5">{b.issues.map((i) => <li key={`${i.documentId}-${i.issue}`}>{i.issue}</li>)}</ul>
+            <ul className="list-disc ps-5">{b.issues.map((i) => <li key={`${i.documentId}-${i.issue}`}>{i.issue}</li>)}</ul>
           </Alert>
         </div>
       ) : null}

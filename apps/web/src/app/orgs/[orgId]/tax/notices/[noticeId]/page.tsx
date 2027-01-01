@@ -17,7 +17,7 @@ const KIND: Record<TaxNotice['history'][number]['kind'], string> = { RECEIVED: '
 type Step = 'note' | 'respond' | 'close' | 'reopen';
 
 function Issues({ error }: { error: unknown }) {
-  return error instanceof ApiError && error.issues.length ? <ul className="mt-1 list-disc pl-5">{error.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null;
+  return error instanceof ApiError && error.issues.length ? <ul className="mt-1 list-disc ps-5">{error.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null;
 }
 
 export default function TaxNoticePage() {

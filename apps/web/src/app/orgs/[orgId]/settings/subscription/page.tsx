@@ -214,7 +214,7 @@ function Subscription() {
             ) : null}
             {s.coupon ? (
               <p className="border-t border-line px-5 py-3 text-sm" data-testid="subscription-coupon">
-                <Badge tone="violet">Coupon {s.coupon.code}</Badge> <span className="ml-1">{s.coupon.terms}{s.coupon.description ? ` (${s.coupon.description})` : ''}: used on {s.coupon.paymentsUsed} payment{s.coupon.paymentsUsed === 1 ? '' : 's'}{s.coupon.paymentsLeft === null ? ', and on every renewal' : s.coupon.paymentsLeft ? `, ${s.coupon.paymentsLeft} more to come` : ', none left'}.</span>
+                <Badge tone="violet">Coupon {s.coupon.code}</Badge> <span className="ms-1">{s.coupon.terms}{s.coupon.description ? ` (${s.coupon.description})` : ''}: used on {s.coupon.paymentsUsed} payment{s.coupon.paymentsUsed === 1 ? '' : 's'}{s.coupon.paymentsLeft === null ? ', and on every renewal' : s.coupon.paymentsLeft ? `, ${s.coupon.paymentsLeft} more to come` : ', none left'}.</span>
               </p>
             ) : null}
             {s.access.level === 'READ_ONLY' ? (
@@ -331,7 +331,7 @@ function Subscription() {
                     <fieldset className="mb-3 text-sm" aria-label="Add-on modules">
                       <legend className="mb-1 text-xs font-medium uppercase tracking-wide text-fg-muted">Add modules {chosen?.name} does not include</legend>
                       {offers.map((o) => (
-                        <label key={o.feature} className="mr-5 inline-flex items-center gap-2">
+                        <label key={o.feature} className="me-5 inline-flex items-center gap-2">
                           <input type="checkbox" checked={extras.includes(o.feature)} onChange={(e) => setExtras(e.target.checked ? [...extras, o.feature] : extras.filter((f) => f !== o.feature))} />
                           {o.label} <span className="text-fg-muted">(+<Money value={interval === 'ANNUAL' ? o.annual : o.monthly} currency={s.currency} /> {interval === 'ANNUAL' ? 'a year' : 'a month'})</span>
                         </label>
@@ -354,15 +354,15 @@ function Subscription() {
                         <p className="text-fg-muted">{dateTime(quote.data.periodStart!)} to {dateTime(quote.data.periodEnd!)}</p>
                         <table className="mt-2 w-full max-w-sm text-sm" aria-label="Amount">
                           <tbody>
-                            <tr><td>Subscription{quote.data.addOnLines?.length ? <span className="block text-xs text-fg-muted">{quote.data.kind === 'UPGRADE' ? 'The difference for the days left, with ' : `${quote.data.plan.name} with `}{quote.data.addOnLines.map((l) => `${l.label} (+${l.price})`).join(', ')}</span> : null}</td><td className="text-right num align-top"><Money value={quote.data.amount!} currency={quote.data.currency!} /></td></tr>
+                            <tr><td>Subscription{quote.data.addOnLines?.length ? <span className="block text-xs text-fg-muted">{quote.data.kind === 'UPGRADE' ? 'The difference for the days left, with ' : `${quote.data.plan.name} with `}{quote.data.addOnLines.map((l) => `${l.label} (+${l.price})`).join(', ')}</span> : null}</td><td className="text-end num align-top"><Money value={quote.data.amount!} currency={quote.data.currency!} /></td></tr>
                             {quote.data.coupon ? (
                               <>
-                                <tr><td>{quote.data.coupon.promotion ? 'Offer' : 'Coupon'} {quote.data.coupon.code} <span className="text-xs text-fg-muted">({quote.data.coupon.terms})</span></td><td className="text-right num">−<Money value={quote.data.discount!} currency={quote.data.currency!} /></td></tr>
-                                <tr className="border-t border-line"><td>Taxable value</td><td className="text-right num"><Money value={quote.data.subtotal!} currency={quote.data.currency!} /></td></tr>
+                                <tr><td>{quote.data.coupon.promotion ? 'Offer' : 'Coupon'} {quote.data.coupon.code} <span className="text-xs text-fg-muted">({quote.data.coupon.terms})</span></td><td className="text-end num">−<Money value={quote.data.discount!} currency={quote.data.currency!} /></td></tr>
+                                <tr className="border-t border-line"><td>Taxable value</td><td className="text-end num"><Money value={quote.data.subtotal!} currency={quote.data.currency!} /></td></tr>
                               </>
                             ) : null}
-                            {quote.data.lines!.map((l) => <tr key={l.code}><td>{l.code} {l.rate}%</td><td className="text-right num"><Money value={l.amount} currency={quote.data!.currency!} /></td></tr>)}
-                            <tr className="border-t border-line font-semibold"><td>Total</td><td className="text-right num"><Money value={quote.data.total!} currency={quote.data.currency!} /></td></tr>
+                            {quote.data.lines!.map((l) => <tr key={l.code}><td>{l.code} {l.rate}%</td><td className="text-end num"><Money value={l.amount} currency={quote.data!.currency!} /></td></tr>)}
+                            <tr className="border-t border-line font-semibold"><td>Total</td><td className="text-end num"><Money value={quote.data.total!} currency={quote.data.currency!} /></td></tr>
                           </tbody>
                         </table>
                         {quote.data.note ? <p className="mt-1 text-xs text-fg-faint">{quote.data.note}</p> : null}
@@ -405,7 +405,7 @@ function Subscription() {
                       <Td className="whitespace-nowrap text-sm">{dateTime(i.periodStart)} to {dateTime(i.periodEnd)}</Td>
                       <Td numeric><Money value={i.total} currency={i.currency} /></Td>
                       <Td><Badge tone={INVOICE_TONE[i.status]}>{i.status === 'OPEN' ? 'To pay' : i.status === 'PAID' ? `Paid ${dateTime(i.paidAt!)}` : 'Void'}</Badge></Td>
-                      <Td className="text-right"><Link className="text-sm underline" href={`/orgs/${orgId}/settings/subscription/invoices/${i.id}`}>{i.status === 'PAID' ? 'Tax invoice' : 'View'}</Link></Td>
+                      <Td className="text-end"><Link className="text-sm underline" href={`/orgs/${orgId}/settings/subscription/invoices/${i.id}`}>{i.status === 'PAID' ? 'Tax invoice' : 'View'}</Link></Td>
                     </Tr>
                   ))}
                 </tbody>

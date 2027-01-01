@@ -365,7 +365,7 @@ function CommandCenterView() {
               ? ` Shown in ${d.currency.display} at ${d.currency.rate} ${d.currency.functional} per ${d.currency.display} (rate of ${date(d.currency.rateDate!)}).`
               : ""}
           </p>
-          <ul className="mb-4 list-disc pl-5 text-xs text-fg-faint">
+          <ul className="mb-4 list-disc ps-5 text-xs text-fg-faint">
             {d.notSplit.map((n) => (
               <li key={n}>{n}</li>
             ))}
@@ -723,7 +723,7 @@ function SliceCard({
                 <Td>
                   <button
                     type="button"
-                    className="text-left text-accent hover:underline"
+                    className="text-start text-accent hover:underline"
                     onClick={() => onPick(r.id)}
                     aria-pressed={selected === r.id}
                   >
@@ -892,7 +892,7 @@ function ExplainPanel({
                 What to look into
               </h3>
               <ul
-                className="list-disc pl-5 text-sm"
+                className="list-disc ps-5 text-sm"
                 aria-label="What to look into"
               >
                 {x.investigate.map((s) => (
@@ -906,7 +906,7 @@ function ExplainPanel({
               </h3>
               {x.actions.length ? (
                 <ul
-                  className="list-disc pl-5 text-sm"
+                  className="list-disc ps-5 text-sm"
                   aria-label="What could be done"
                 >
                   {x.actions.map((s) => (

@@ -26,6 +26,11 @@ export const RULES = [
     re: /\btext-\[\d+(?:\.\d+)?(?:px|rem)\]/,
   },
   {
+    id: "physical-side",
+    why: "a left or right class does not mirror in right-to-left languages (I18N-012); use ms-/me-, ps-/pe-, inset-s-/inset-e-, border-s/border-e, rounded-s/rounded-e or text-start/text-end",
+    re: /(?:^|[\s'"`{:!(])-?(?:ml|mr|pl|pr|left|right)-(?:\d|px\b|full\b|auto\b|\[)|(?:^|[\s'"`{:!(])(?:text-(?:left|right)|border-[lr]|rounded-[lr])(?![a-z-])/,
+  },
+  {
     id: "glass",
     why: "a blurred glass surface; kept to the fixed chrome (header, navigation, dialog backdrop)",
     re: /\bbackdrop-blur\b|backdrop-filter\s*:/,

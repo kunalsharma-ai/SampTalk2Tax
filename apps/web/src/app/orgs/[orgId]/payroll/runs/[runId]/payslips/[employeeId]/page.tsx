@@ -22,7 +22,7 @@ function Row({ label, value, hint, strong }: { label: ReactNode; value: string; 
         {label}
         {hint ? <span className="block text-xs font-normal text-fg-muted">{hint}</span> : null}
       </Td>
-      <Td className="text-right num">{money(value)}</Td>
+      <Td className="text-end num">{money(value)}</Td>
     </tr>
   );
 }
@@ -95,7 +95,7 @@ export default function PayslipPage() {
             <CardHeader title="Earnings" />
             <Table>
               <thead>
-                <tr><Th>Component</Th><Th className="text-right">Amount</Th></tr>
+                <tr><Th>Component</Th><Th className="text-end">Amount</Th></tr>
               </thead>
               <tbody>
                 {p.earnings.map((x) => (
@@ -113,7 +113,7 @@ export default function PayslipPage() {
             <CardHeader title="Deductions" />
             <Table>
               <thead>
-                <tr><Th>Deduction</Th><Th className="text-right">Amount</Th></tr>
+                <tr><Th>Deduction</Th><Th className="text-end">Amount</Th></tr>
               </thead>
               <tbody>
                 <Row label="Provident fund (employee 12%)" value={p.pf.employee} hint={isZero(p.pf.wages) ? 'Not a PF member' : `On PF wages of ${money(p.pf.wages)}`} />

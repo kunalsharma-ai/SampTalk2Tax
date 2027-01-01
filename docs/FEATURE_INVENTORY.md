@@ -1158,7 +1158,7 @@ Part 33 · M8 · priority P2 · depends on: none
 | I18N-009 |  | capability | Regional document templates | Tested |
 | I18N-010 |  | capability | Configurable fiscal years | Implemented |
 | I18N-011 |  | capability | Localization framework | Tested |
-| I18N-012 |  | capability | Right-to-left layout support where needed | Implementing |
+| I18N-012 |  | capability | Right-to-left layout support where needed | Tested |
 | I18N-013 |  | capability | English | Tested |
 | I18N-014 |  | capability | Hindi | Implementing |
 | I18N-015 |  | rule | Architect for later support of additional languages | Tested |

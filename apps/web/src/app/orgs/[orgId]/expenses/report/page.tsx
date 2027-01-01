@@ -107,7 +107,7 @@ function Group({ title, label, currency, rows, empty }: { title: string; label: 
           <tbody>
             {rows.map((r) => (
               <Tr key={r.key}>
-                <Td>{r.pick ? <button type="button" className="text-left text-accent underline" onClick={r.pick}>{r.name}</button> : r.name}</Td>
+                <Td>{r.pick ? <button type="button" className="text-start text-accent underline" onClick={r.pick}>{r.name}</button> : r.name}</Td>
                 <Td numeric>{r.g.claims}</Td>
                 <Td numeric><Money value={r.g.total} currency={currency} /></Td>
                 <Td numeric>

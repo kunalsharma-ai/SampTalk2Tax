@@ -164,7 +164,7 @@ export function PaymentDetail({ l }: { l: LedgerConfig }) {
                   {c !== p.functionalCurrency ? (
                     <Td numeric>{a.fxGain ? <Link className="hover:underline" href={`/orgs/${orgId}/journals/${a.fxJournalEntryId}`}><span className={Number(a.fxGain) > 0 ? 'text-positive' : 'text-negative'}>{Number(a.fxGain) > 0 ? 'Gain ' : 'Loss '}{money(a.fxGain.replace('-', ''), p.functionalCurrency)}</span></Link> : <span className="text-fg-faint">None</span>}</Td>
                   ) : null}
-                  <Td className="text-right">{canManage ? <Button size="sm" variant="ghost" onClick={() => confirm('Remove this application?') && unallocate.mutate(a.id)}>Remove</Button> : null}</Td>
+                  <Td className="text-end">{canManage ? <Button size="sm" variant="ghost" onClick={() => confirm('Remove this application?') && unallocate.mutate(a.id)}>Remove</Button> : null}</Td>
                 </Tr>
               ))}
             </tbody>
@@ -186,7 +186,7 @@ export function PaymentDetail({ l }: { l: LedgerConfig }) {
                       <Td className="num">{d.number}</Td>
                       <Td>{date(d.dueDate)}</Td>
                       <Td numeric><Money value={d.amountDue} currency={c} /></Td>
-                      <Td numeric><Input aria-label={`Apply to ${d.number}`} className="num text-right" inputMode="decimal" placeholder="0.00" value={alloc[d.id] ?? ''} onChange={(e) => /^\d{0,18}(\.\d{0,2})?$/.test(e.target.value) && setAlloc({ ...alloc, [d.id]: e.target.value })} /></Td>
+                      <Td numeric><Input aria-label={`Apply to ${d.number}`} className="num text-end" inputMode="decimal" placeholder="0.00" value={alloc[d.id] ?? ''} onChange={(e) => /^\d{0,18}(\.\d{0,2})?$/.test(e.target.value) && setAlloc({ ...alloc, [d.id]: e.target.value })} /></Td>
                     </Tr>
                   ))}
                 </tbody>

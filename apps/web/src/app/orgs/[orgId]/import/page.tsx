@@ -165,7 +165,7 @@ export default function ImportPage() {
           {result ? (
             <Alert tone={result.failed.length ? 'warning' : 'positive'} title={`Imported ${result.created} ${result.created === 1 ? 'row' : 'rows'}${result.skipped ? `, skipped ${result.skipped} already there` : ''}`}>
               {result.failed.length ? (
-                <ul className="list-disc pl-5">{result.failed.map((f) => <li key={f.row}>Row {f.row}: {f.message}</li>)}</ul>
+                <ul className="list-disc ps-5">{result.failed.map((f) => <li key={f.row}>Row {f.row}: {f.message}</li>)}</ul>
               ) : null}
               <Link className="text-accent hover:underline" href={`/orgs/${orgId}${LINKS[result.kind][0]}`}>{LINKS[result.kind][1]}</Link>
             </Alert>
@@ -178,7 +178,7 @@ export default function ImportPage() {
               />
               {fileProblems.length ? (
                 <div className="px-5 pt-4"><Alert title="Fix the file first">
-                  <ul className="list-disc pl-5">{fileProblems.map((i, n) => <li key={n}>{i.message}</li>)}</ul>
+                  <ul className="list-disc ps-5">{fileProblems.map((i, n) => <li key={n}>{i.message}</li>)}</ul>
                 </Alert></div>
               ) : null}
               {plan.totals ? (

@@ -147,7 +147,7 @@ export default function DashboardPage() {
                           {j.displayNumber ?? 'Draft'} · {date(j.date)}
                         </p>
                       </div>
-                      <div className="text-right">
+                      <div className="text-end">
                         <Money value={j.totalDebit} currency={c} className="text-sm" />
                         <div>{j.status === 'DRAFT' ? <Badge tone="warning">Draft</Badge> : j.type === 'REVERSING' ? <Badge tone="violet">Reversal</Badge> : null}</div>
                       </div>

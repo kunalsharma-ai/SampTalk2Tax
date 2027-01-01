@@ -182,8 +182,8 @@ export default function UsReportingPage() {
                     <Th>Vendor</Th>
                     <Th>Decision</Th>
                     <Th>Form</Th>
-                    <Th className="text-right">Paid</Th>
-                    <Th className="text-right">To report</Th>
+                    <Th className="text-end">Paid</Th>
+                    <Th className="text-end">To report</Th>
                     <Th>TIN</Th>
                     <Th>Why</Th>
                   </Tr>
@@ -203,8 +203,8 @@ export default function UsReportingPage() {
                         <Badge tone={TONE[r.status]}>{VENDOR_1099_STATUS_LABEL[r.status]}</Badge>
                       </Td>
                       <Td className="align-top">{r.form ? `1099-${r.form} box ${r.box}` : '—'}</Td>
-                      <Td className="align-top text-right">{m(r.totalPaid)}</Td>
-                      <Td className="align-top text-right">{m(r.reportable)}</Td>
+                      <Td className="align-top text-end">{m(r.totalPaid)}</Td>
+                      <Td className="align-top text-end">{m(r.reportable)}</Td>
                       <Td className="align-top">{r.tinLast4 ? `${r.tinType} ending ${r.tinLast4}` : '—'}</Td>
                       <Td className="align-top text-sm">{r.reason}</Td>
                     </Tr>
@@ -257,7 +257,7 @@ export default function UsReportingPage() {
                       <Td className="text-sm">{v.profile ? FORM_1099_KIND_LABEL[v.profile.formKind] : '—'}</Td>
                       <Td>{v.profile?.w9ReceivedOn ? date(v.profile.w9ReceivedOn) : '—'}</Td>
                       {manage ? (
-                        <Td className="whitespace-nowrap text-right">
+                        <Td className="whitespace-nowrap text-end">
                           <Button size="sm" variant="ghost" onClick={() => edit(v)}>
                             {v.profile ? 'Edit' : 'Add'} W-9 for {v.name}
                           </Button>
@@ -351,9 +351,9 @@ export default function UsReportingPage() {
                     <Th>State</Th>
                     <Th>Period</Th>
                     <Th>Status</Th>
-                    <Th className="text-right">Net sales</Th>
-                    <Th className="text-right">Tax charged</Th>
-                    <Th className="text-right">Invoices</Th>
+                    <Th className="text-end">Net sales</Th>
+                    <Th className="text-end">Tax charged</Th>
+                    <Th className="text-end">Invoices</Th>
                   </Tr>
                 </thead>
                 <tbody>
@@ -367,9 +367,9 @@ export default function UsReportingPage() {
                         </span>
                       </Td>
                       <Td>{TIMING[p.timing]}</Td>
-                      <Td className="text-right">{m(p.netSales)}</Td>
-                      <Td className="text-right">{m(p.tax)}</Td>
-                      <Td className="text-right">{p.invoices}</Td>
+                      <Td className="text-end">{m(p.netSales)}</Td>
+                      <Td className="text-end">{m(p.tax)}</Td>
+                      <Td className="text-end">{p.invoices}</Td>
                     </Tr>
                   ))}
                 </tbody>

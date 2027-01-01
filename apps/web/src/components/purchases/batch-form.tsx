@@ -92,7 +92,7 @@ export function BatchForm({ batchId, preset }: { batchId?: string; preset?: { pa
                   <Td numeric><Money value={b.due} currency={b.currency} /></Td>
                   <Td numeric>
                     {b.id in picked ? (
-                      <Input aria-label={`Amount for ${b.number}`} inputMode="decimal" className="w-32 text-right" value={picked[b.id]} onChange={(e) => /^\d{0,18}(\.\d{0,2})?$/.test(e.target.value) && setPicked({ ...picked, [b.id]: e.target.value })} />
+                      <Input aria-label={`Amount for ${b.number}`} inputMode="decimal" className="w-32 text-end" value={picked[b.id]} onChange={(e) => /^\d{0,18}(\.\d{0,2})?$/.test(e.target.value) && setPicked({ ...picked, [b.id]: e.target.value })} />
                     ) : null}
                   </Td>
                   <Td>{!b.bank ? <Badge tone="negative">None</Badge> : b.bank.verified ? <Badge tone="positive">Verified {b.bank.accountNumberMasked.slice(-4)}</Badge> : <Badge tone="warning">Not verified</Badge>}</Td>

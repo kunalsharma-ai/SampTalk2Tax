@@ -65,7 +65,7 @@ export default function PurchaseOrdersPage() {
                       <Td><Link className="font-medium text-accent hover:underline" href={`/orgs/${orgId}/purchases/orders/${o.id}`}>{o.reference}</Link></Td>
                       <Td>{o.contact?.name}</Td>
                       <Td>{date(o.orderDate)}</Td>
-                      <Td>{o.expectedDate ? date(o.expectedDate) : '—'}{o.late ? <Badge tone="negative" className="ml-2">Late</Badge> : null}</Td>
+                      <Td>{o.expectedDate ? date(o.expectedDate) : '—'}{o.late ? <Badge tone="negative" className="ms-2">Late</Badge> : null}</Td>
                       <Td numeric><Money value={o.total} currency={o.currency} /></Td>
                       <Td numeric><Money value={o.toReceive} currency={o.currency} /></Td>
                       <Td numeric><Money value={o.toBill} currency={o.currency} /></Td>

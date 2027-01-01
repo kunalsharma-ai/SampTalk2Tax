@@ -93,7 +93,7 @@ export default function AdminCouponsPage() {
             <fieldset className="text-sm sm:col-span-2 xl:col-span-4">
               <legend className="mb-1 text-xs font-medium uppercase tracking-wide text-fg-muted">For plans (none ticked: every plan)</legend>
               {plans.data?.map((p) => (
-                <label key={p.code} className="mr-4 inline-flex items-center gap-2"><input type="checkbox" checked={f.planCodes.includes(p.code)} onChange={() => togglePlan(p.code)} /> {p.name}</label>
+                <label key={p.code} className="me-4 inline-flex items-center gap-2"><input type="checkbox" checked={f.planCodes.includes(p.code)} onChange={() => togglePlan(p.code)} /> {p.name}</label>
               ))}
             </fieldset>
             <label className="inline-flex items-center gap-2 text-sm sm:col-span-2 xl:col-span-4"><input type="checkbox" checked={f.autoApply} onChange={(e) => setF({ ...f, autoApply: e.target.checked })} /> Apply automatically at checkout: a promotion, no code needed, shown beside the plans</label>
@@ -116,7 +116,7 @@ export default function AdminCouponsPage() {
                 {q.data.map((c) => (
                   <Tr key={c.id}>
                     <Td className="align-top">
-                      <span className="font-mono font-medium">{c.code}</span>{c.autoApply ? <Badge className="ml-2" tone="violet">Promotion</Badge> : null}
+                      <span className="font-mono font-medium">{c.code}</span>{c.autoApply ? <Badge className="ms-2" tone="violet">Promotion</Badge> : null}
                       {c.description ? <p className="text-xs text-fg-muted">{c.description}</p> : null}
                     </Td>
                     <Td className="align-top text-sm">{c.terms}</Td>
@@ -135,7 +135,7 @@ export default function AdminCouponsPage() {
                     </Td>
                     <Td numeric className="align-top">{c.discountGiven.length ? c.discountGiven.map((g) => <div key={g.currency}><Money value={g.amount} currency={g.currency} /></div>) : '—'}</Td>
                     <Td className="align-top"><Badge tone={c.isActive ? 'positive' : 'neutral'}>{c.isActive ? 'On offer' : 'Switched off'}</Badge></Td>
-                    <Td className="align-top text-right">
+                    <Td className="align-top text-end">
                       {manage ? <Button size="sm" variant="ghost" loading={active.isPending && active.variables?.id === c.id} onClick={() => active.mutate({ id: c.id, active: !c.isActive })}>{c.isActive ? 'Switch off' : 'Switch on'}</Button> : null}
                     </Td>
                   </Tr>

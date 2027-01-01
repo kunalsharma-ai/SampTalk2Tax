@@ -224,8 +224,8 @@ export function PurchaseOrderForm({ existing, contactId }: { existing?: Purchase
                     </Select>
                   </Td>
                   <Td><Input aria-label={`Description for line ${idx + 1}`} value={x.description} maxLength={500} onChange={(e) => update(x.key, { description: e.target.value })} /></Td>
-                  <Td numeric><Input aria-label={`Quantity for line ${idx + 1}`} className="num text-right" inputMode="decimal" value={x.quantity} onChange={(e) => QTY.test(e.target.value) && update(x.key, { quantity: e.target.value })} /></Td>
-                  <Td numeric><Input aria-label={`Unit price for line ${idx + 1}`} className="num text-right" inputMode="decimal" placeholder="0.00" value={x.unitPrice} onChange={(e) => QTY.test(e.target.value) && update(x.key, { unitPrice: e.target.value })} /></Td>
+                  <Td numeric><Input aria-label={`Quantity for line ${idx + 1}`} className="num text-end" inputMode="decimal" value={x.quantity} onChange={(e) => QTY.test(e.target.value) && update(x.key, { quantity: e.target.value })} /></Td>
+                  <Td numeric><Input aria-label={`Unit price for line ${idx + 1}`} className="num text-end" inputMode="decimal" placeholder="0.00" value={x.unitPrice} onChange={(e) => QTY.test(e.target.value) && update(x.key, { unitPrice: e.target.value })} /></Td>
                   {gstMode ? <Td><Input aria-label={`HSN or SAC for line ${idx + 1}`} className="num" inputMode="numeric" maxLength={8} placeholder="4819" value={x.hsnCode} onChange={(e) => /^\d{0,8}$/.test(e.target.value) && update(x.key, { hsnCode: e.target.value })} /></Td> : null}
                   <Td>
                     <Select aria-label={`Tax for line ${idx + 1}`} value={x.taxRateId} onChange={(e) => update(x.key, { taxRateId: e.target.value })}>
@@ -249,7 +249,7 @@ export function PurchaseOrderForm({ existing, contactId }: { existing?: Purchase
           <tfoot>
             <tr>
               <Td colSpan={gstMode ? 4 : 3}><Button type="button" variant="secondary" size="sm" onClick={() => setLines((ls) => [...ls, blank(nextKey.current++)])}>+ Add line</Button></Td>
-              <Td colSpan={2} className="whitespace-nowrap text-right text-sm text-fg-muted">
+              <Td colSpan={2} className="whitespace-nowrap text-end text-sm text-fg-muted">
                 <p>{gstMode ? 'Taxable value' : 'Subtotal'}</p>
                 {gstMode && calc.heads ? (nature === 'INTRA' ? <><p>CGST</p><p>{stateLabel}</p></> : <p>IGST</p>) : <p>Tax</p>}
                 <p className="font-semibold text-fg">Total</p>

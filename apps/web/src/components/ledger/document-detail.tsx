@@ -264,24 +264,24 @@ export function DocumentDetail({ l }: { l: LedgerConfig }) {
           </tbody>
           <tfoot>
             <tr>
-              <Td colSpan={d.gst ? 7 : 6} className="text-right text-fg-muted">Subtotal and tax</Td>
+              <Td colSpan={d.gst ? 7 : 6} className="text-end text-fg-muted">Subtotal and tax</Td>
               <Td numeric><Money value={d.subtotal} currency={c} /></Td>
               <Td numeric><Money value={d.taxTotal} currency={c} /></Td>
             </tr>
             {d.reverseCharge ? (
               <tr>
-                <Td colSpan={d.gst ? 8 : 7} className="text-right text-fg-muted">GST under reverse charge (you pay it; not owed to {d.contact.name})</Td>
+                <Td colSpan={d.gst ? 8 : 7} className="text-end text-fg-muted">GST under reverse charge (you pay it; not owed to {d.contact.name})</Td>
                 <Td numeric className="text-fg-muted"><Money value={d.reverseChargeTax} currency={c} /></Td>
               </tr>
             ) : null}
             {d.withholding && d.withholding.amount !== '0.00' ? (
               <tr>
-                <Td colSpan={d.gst ? 8 : 7} className="text-right text-fg-muted">{d.withholding.kind === 'TDS' ? 'Less TDS' : 'Add TCS'} {d.withholding.section.code}</Td>
+                <Td colSpan={d.gst ? 8 : 7} className="text-end text-fg-muted">{d.withholding.kind === 'TDS' ? 'Less TDS' : 'Add TCS'} {d.withholding.section.code}</Td>
                 <Td numeric>{d.withholding.kind === 'TDS' ? '−' : '+'} <Money value={d.withholding.amount} currency={c} /></Td>
               </tr>
             ) : null}
             <tr>
-              <Td colSpan={d.gst ? 8 : 7} className="text-right font-semibold">{d.withholding && d.withholding.amount !== '0.00' ? (d.withholding.kind === 'TDS' ? 'Payable to vendor' : 'Customer pays') : 'Total'}</Td>
+              <Td colSpan={d.gst ? 8 : 7} className="text-end font-semibold">{d.withholding && d.withholding.amount !== '0.00' ? (d.withholding.kind === 'TDS' ? 'Payable to vendor' : 'Customer pays') : 'Total'}</Td>
               <Td numeric className="font-semibold"><Money value={d.total} currency={c} /></Td>
             </tr>
           </tfoot>
@@ -328,7 +328,7 @@ export function DocumentDetail({ l }: { l: LedgerConfig }) {
                         ) : <span className="text-fg-faint">None</span>}
                       </Td>
                     ) : null}
-                    <Td className="text-right">
+                    <Td className="text-end">
                       {canManage && !writeOff ? <Button size="sm" variant="ghost" loading={unallocate.isPending && unallocate.variables === a.id} onClick={() => confirm('Remove this application? The amount becomes open again.') && unallocate.mutate(a.id)}>Remove</Button> : null}
                     </Td>
                   </Tr>

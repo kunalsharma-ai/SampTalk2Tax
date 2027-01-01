@@ -51,7 +51,7 @@ export function PortalLinksCard({ orgId, contactId, customerName, canManage, act
                   <Td className="text-sm">{l.expiresAt ? date(l.expiresAt.slice(0, 10)) : 'No expiry'}</Td>
                   <Td className="text-sm">{l.viewCount ? <>{l.viewCount} {l.viewCount === 1 ? 'time' : 'times'}<span className="block text-xs text-fg-muted">last {dateTime(l.lastSeenAt!)}</span></> : 'Not yet'}</Td>
                   <Td><Badge tone={TONE[l.state]}>{LABEL[l.state]}</Badge>{l.revokedBy ? <span className="block text-xs text-fg-muted">by {l.revokedBy}</span> : null}</Td>
-                  <Td className="text-right">{canManage && l.state === 'ACTIVE' ? <Button size="sm" variant="ghost" loading={revoke.isPending && revoke.variables === l.id} onClick={() => confirm('Revoke this link? It stops working at once.') && revoke.mutate(l.id)}>Revoke</Button> : null}</Td>
+                  <Td className="text-end">{canManage && l.state === 'ACTIVE' ? <Button size="sm" variant="ghost" loading={revoke.isPending && revoke.variables === l.id} onClick={() => confirm('Revoke this link? It stops working at once.') && revoke.mutate(l.id)}>Revoke</Button> : null}</Td>
                 </Tr>
               ))}
             </tbody>

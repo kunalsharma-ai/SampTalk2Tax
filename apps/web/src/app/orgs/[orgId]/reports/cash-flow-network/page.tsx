@@ -132,7 +132,7 @@ export default function CashFlowNetworkPage() {
                   aria-label="Month to show"
                   aria-valuetext={index < 0 ? 'All months' : monthLabel(d.months[index].month)}
                 />
-                <span className="w-24 text-right font-medium" aria-live="polite" data-testid="cash-period">
+                <span className="w-24 text-end font-medium" aria-live="polite" data-testid="cash-period">
                   {index < 0 ? 'All months' : monthLabel(period.month)}
                 </span>
               </label>

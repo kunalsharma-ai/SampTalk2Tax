@@ -42,7 +42,7 @@ export default function AdminOrganisationsPage() {
                 <Tr key={o.id}>
                   <Td>
                     <Link className="font-medium hover:text-accent" href={`/admin/organisations/${o.id}`}>{o.name}</Link>
-                    {o.isDemo ? <Badge tone="warning" className="ml-2">Demo</Badge> : null}
+                    {o.isDemo ? <Badge tone="warning" className="ms-2">Demo</Badge> : null}
                   </Td>
                   <Td>{o.countryCode} · {o.functionalCurrency}</Td>
                   <Td className="num text-fg-muted">{o.dataRegion ?? '—'}</Td>

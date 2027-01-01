@@ -10,9 +10,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 |---|---|
 | Not started | 79 |
 | Designed | 0 |
-| Implementing | 22 |
+| Implementing | 21 |
 | Implemented | 24 |
-| Tested | 1174 |
+| Tested | 1175 |
 | Integration pending | 44 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -11858,7 +11858,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 - Module: Internationalization
 - Status: **Implementing**
-- Notes: Each person chooses the interface language (English or Hindi) on Account and preferences; the navigation, header, roles and the preferences page are translated; other pages are still in English and fall back to English text.
+- Notes: Each person chooses the interface language (English, Hindi or Arabic) on Account and preferences; the navigation, header, roles and the preferences page are translated; other pages are still in English and fall back to English text.
 - Evidence:
   - packages/accounting-engine/src/locale.ts
   - packages/accounting-engine/test/locale.test.ts
@@ -12044,8 +12044,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### I18N-012 — Right-to-left layout support where needed
 
 - Module: Internationalization
-- Status: **Implementing**
-- Notes: The page direction (dir) comes from the language's metadata, so a right-to-left language can be added; no right-to-left language is offered yet and layouts are not yet mirrored.
+- Status: **Tested**
+- Notes: Arabic is offered as the first right-to-left language: the page direction comes from the language, every screen uses logical sides (ms/me, ps/pe, inset-s/inset-e, border-s/e, rounded-s/e, text-start/end), so in Arabic the navigation moves to the right and amounts line up at the end of the line. A design check refuses new left/right classes. Charts keep time left to right and figures keep Latin digits. The Arabic text covers the navigation, header, roles, preferences, the guide and common words; not yet reviewed by a professional translator.
 - Evidence:
   - packages/accounting-engine/src/locale.ts
   - packages/accounting-engine/test/locale.test.ts
@@ -12057,6 +12057,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/test/i18n.test.ts
   - apps/web/e2e/display-preferences-flow.test.mjs
   - docs/LANGUAGES_AND_FORMATS.md
+  - apps/web/src/lib/messages/ar.ts
+  - scripts/check-design-quality.mjs
+  - scripts/check-design-quality.test.mjs
+  - apps/api/src/db/migrations/20270809100000_arabic_language.ts
+  - apps/web/e2e/rtl-arabic-flow.test.mjs
 
 ### I18N-013 — English
 

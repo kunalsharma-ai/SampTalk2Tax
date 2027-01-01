@@ -62,7 +62,7 @@ export function KnownDevicesCard() {
               <Td className="text-fg-muted">{dateTime(d.lastSeenAt)}</Td>
               <Td className="text-fg-muted">{d.lastIp ?? '—'}</Td>
               <Td>{d.trustedUntil ? <Badge tone="positive">Until {date(istDay(d.trustedUntil))}</Badge> : <span className="text-fg-faint">No</span>}</Td>
-              <Td className="whitespace-nowrap text-right">
+              <Td className="whitespace-nowrap text-end">
                 {d.trustedUntil ? (
                   <Button size="sm" variant="ghost" aria-label={`Stop trusting ${d.label}`} loading={untrust.isPending && untrust.variables === d.id} onClick={() => untrust.mutate(d.id)}>
                     Stop trusting

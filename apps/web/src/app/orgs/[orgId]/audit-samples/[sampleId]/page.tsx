@@ -58,13 +58,13 @@ export default function SamplePage() {
       <Card>
         <CardHeader title="Sampled items" description="Open each item, test it, then record whether it was right. Each result is kept as recorded." />
         <Table aria-label="Sampled items">
-          <thead><Tr><Th>Item</Th><Th>Date</Th><Th className="text-right">Amount</Th><Th>Picked as</Th><Th>Result</Th></Tr></thead>
+          <thead><Tr><Th>Item</Th><Th>Date</Th><Th className="text-end">Amount</Th><Th>Picked as</Th><Th>Result</Th></Tr></thead>
           <tbody>
             {s.items.map((i) => (
               <Tr key={i.refId}>
                 <Td><Link className="hover:text-accent" href={itemHref(orgId, s.population, i.refId)}>{i.label}</Link></Td>
                 <Td className="whitespace-nowrap">{date(i.date)}</Td>
-                <Td className="num text-right">{money(i.amount, cur)}</Td>
+                <Td className="num text-end">{money(i.amount, cur)}</Td>
                 <Td className="text-sm">{REASONS[i.reason]}</Td>
                 <Td className="text-sm">
                   {i.result ? (

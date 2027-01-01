@@ -37,7 +37,7 @@ export function SupportAccessCard({ orgId, tickets, ticketId }: { orgId: string;
         {active ? (
           <div role="status" className="mb-4 flex flex-wrap items-center gap-3 rounded-[var(--t2t-radius-md)] border border-positive/30 bg-positive/10 px-4 py-3 text-sm">
             <span>Support can read your books until <strong>{dateTime(active.expiresAt)}</strong>. Reason: {active.reason}</span>
-            <Button variant="secondary" size="sm" className="ml-auto" loading={revoke.isPending} onClick={() => revoke.mutate(active.id)}>End access now</Button>
+            <Button variant="secondary" size="sm" className="ms-auto" loading={revoke.isPending} onClick={() => revoke.mutate(active.id)}>End access now</Button>
           </div>
         ) : (
           <form className="mb-4 flex flex-wrap items-end gap-3" aria-label="Give support access" onSubmit={(e) => { e.preventDefault(); grant.mutate(); }}>

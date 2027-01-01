@@ -165,7 +165,7 @@ export default function RevenueGlobePage() {
                     aria-label="Choose a month"
                     aria-valuetext={month === null ? 'All months' : monthLabel(d.months[month])}
                   />
-                  <span className="w-24 text-right font-medium" aria-live="polite" data-testid="globe-period">
+                  <span className="w-24 text-end font-medium" aria-live="polite" data-testid="globe-period">
                     {month === null ? 'All months' : monthLabel(d.months[month])}
                   </span>
                 </label>
@@ -207,7 +207,7 @@ export default function RevenueGlobePage() {
                             {p.lat !== null && p.lon !== null ? (
                               <button
                                 type="button"
-                                className="text-left hover:underline"
+                                className="text-start hover:underline"
                                 aria-pressed={on}
                                 onClick={() => {
                                   if (on) return setSelected(null);

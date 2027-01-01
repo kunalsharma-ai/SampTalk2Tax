@@ -222,7 +222,7 @@ export function ClaimForm({ existing, onCancel }: { existing?: ExpenseClaim; onC
                       <Td><Input aria-label={`Merchant for line ${n}`} maxLength={200} value={x.merchant} onChange={(e) => update(x.key, { merchant: e.target.value })} /></Td>
                       <Td><Input aria-label={`Description for line ${n}`} maxLength={500} value={x.description} onChange={(e) => update(x.key, { description: e.target.value })} /></Td>
                       <Td numeric>
-                        <Input aria-label={`Amount for line ${n}`} className="num text-right" inputMode="decimal" placeholder="0.00" value={x.amount} onChange={(e) => AMOUNT.test(e.target.value) && update(x.key, { amount: e.target.value })} />
+                        <Input aria-label={`Amount for line ${n}`} className="num text-end" inputMode="decimal" placeholder="0.00" value={x.amount} onChange={(e) => AMOUNT.test(e.target.value) && update(x.key, { amount: e.target.value })} />
                         {computed && computed.taxAmount.gt(0) ? <p className="mt-1 text-xs text-fg-muted">incl. tax {money(computed.taxAmount.toFixed(2), c)}</p> : null}
                       </Td>
                       <Td>
@@ -252,7 +252,7 @@ export function ClaimForm({ existing, onCancel }: { existing?: ExpenseClaim; onC
                       </Td>
                       <Td><Input aria-label={`Purpose for line ${n}`} placeholder="Purpose of the trip" maxLength={200} value={x.purpose} onChange={(e) => update(x.key, { purpose: e.target.value })} /></Td>
                       <Td numeric>
-                        <Input aria-label={`${x.kind === 'MILEAGE' ? 'Kilometres' : 'Days'} for line ${n}`} className="num text-right" inputMode="decimal" placeholder={x.kind === 'MILEAGE' ? 'km' : 'days'} value={x.quantity} onChange={(e) => QTY.test(e.target.value) && update(x.key, { quantity: e.target.value })} />
+                        <Input aria-label={`${x.kind === 'MILEAGE' ? 'Kilometres' : 'Days'} for line ${n}`} className="num text-end" inputMode="decimal" placeholder={x.kind === 'MILEAGE' ? 'km' : 'days'} value={x.quantity} onChange={(e) => QTY.test(e.target.value) && update(x.key, { quantity: e.target.value })} />
                         <p className="mt-1 text-xs text-fg-muted">{computed ? `= ${money(computed.amount.toFixed(2), c)}` : x.kind === 'MILEAGE' ? 'kilometres' : 'whole or half days'}</p>
                       </Td>
                       <Td className="text-xs text-fg-faint">No tax</Td>
@@ -284,11 +284,11 @@ export function ClaimForm({ existing, onCancel }: { existing?: ExpenseClaim; onC
       {save.error ? (
         <Alert title="Could not save">
           {save.error.message}
-          {save.error instanceof ApiError && save.error.issues.length ? <ul className="mt-1 list-disc pl-5">{save.error.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null}
+          {save.error instanceof ApiError && save.error.issues.length ? <ul className="mt-1 list-disc ps-5">{save.error.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null}
         </Alert>
       ) : null}
       {!calc.ok && filled.length > 0 ? (
-        <ul className="list-disc pl-5 text-sm text-fg-muted" aria-label="Before you can save">{calc.issues.map((i) => <li key={i}>{i}</li>)}</ul>
+        <ul className="list-disc ps-5 text-sm text-fg-muted" aria-label="Before you can save">{calc.issues.map((i) => <li key={i}>{i}</li>)}</ul>
       ) : null}
       <div className="flex justify-end gap-2">
         {onCancel ? <Button type="button" variant="ghost" onClick={onCancel}>Cancel</Button> : null}

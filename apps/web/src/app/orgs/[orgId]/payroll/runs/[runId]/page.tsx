@@ -115,7 +115,7 @@ export default function PayRunPage() {
                     <Td numeric><Money value={s.tds.amount} currency="INR" /></Td>
                     <Td numeric className="font-semibold"><Money value={s.net} currency="INR" /></Td>
                     <Td numeric><Money value={s.employerCost} currency="INR" /></Td>
-                    <Td className="text-right">{draft && canManage ? <Button size="sm" variant="ghost" aria-label={`Adjust ${s.employee.name}`} onClick={() => setAdjusting(s)}>Adjust</Button> : null}</Td>
+                    <Td className="text-end">{draft && canManage ? <Button size="sm" variant="ghost" aria-label={`Adjust ${s.employee.name}`} onClick={() => setAdjusting(s)}>Adjust</Button> : null}</Td>
                   </tr>
                 ))}
                 {r.payslips.length === 0 ? <tr><Td colSpan={10} className="py-6 text-center text-fg-muted">No one with a salary was employed in {monthLabel(r.period)}.</Td></tr> : null}
@@ -147,9 +147,9 @@ export default function PayRunPage() {
                       <Td className="font-medium">{l.label}{l.liability === 'PF' ? <span className="block text-xs font-normal text-fg-muted">Employee <span className="num">{money(t.pfEmployee, 'INR')}</span> · employer <span className="num">{money(t.pfEmployer, 'INR')}</span> · EDLI and admin <span className="num">{money((Number(t.edli) + Number(t.pfAdmin)).toFixed(2), 'INR')}</span></span> : l.liability === 'ESI' && Number(l.amount) ? <span className="block text-xs font-normal text-fg-muted">Employee <span className="num">{money(t.esiEmployee, 'INR')}</span> · employer <span className="num">{money(t.esiEmployer, 'INR')}</span></span> : null}</Td>
                       <Td className="text-sm text-fg-muted">{LIABILITY_HINT[l.liability]}</Td>
                       <Td numeric><Money value={l.amount} currency="INR" /></Td>
-                      <Td className="whitespace-nowrap">{date(l.dueDate)}{overdue ? <Badge tone="negative" className="ml-1">Overdue</Badge> : null}</Td>
+                      <Td className="whitespace-nowrap">{date(l.dueDate)}{overdue ? <Badge tone="negative" className="ms-1">Overdue</Badge> : null}</Td>
                       <Td className="text-sm">{l.payment ? <><Link className="num text-accent hover:underline" href={`/orgs/${orgId}/journals/${l.payment.journalEntryId}`}>{l.payment.number}</Link> · {date(l.payment.date)} · {l.payment.reference}</> : Number(l.amount) ? <span className="text-fg-muted">{r.status === 'POSTED' ? 'Not paid' : '—'}</span> : <span className="text-fg-faint">Nothing due</span>}</Td>
-                      <Td className="text-right whitespace-nowrap">
+                      <Td className="text-end whitespace-nowrap">
                         {r.status === 'POSTED' && canPost && !l.payment && Number(l.amount) > 0 ? <Button size="sm" variant="secondary" aria-label={`Pay ${l.label}`} onClick={() => setPaying(l.liability)}>Record payment</Button> : null}
                         {r.status === 'POSTED' && canReverse && l.payment ? <Button size="sm" variant="ghost" aria-label={`Void ${l.payment.number}`} onClick={() => setVoidingPayment(l.payment)}>Void</Button> : null}
                       </Td>
@@ -299,7 +299,7 @@ function AdjustDialog({ run, slip, onClose }: { run: PayRun; slip: Slip; onClose
                 <option value="EXCLUDED">Excluded (bonus, overtime)</option>
                 <option value="WAGES">Counts as wages</option>
               </Select>
-              <Input aria-label={`One-off ${i + 1} amount`} className="num text-right" inputMode="decimal" value={o.amount} onChange={(e) => AMT.test(e.target.value) && setOneOffs(oneOffs.map((x, j) => (j === i ? { ...x, amount: e.target.value } : x)))} />
+              <Input aria-label={`One-off ${i + 1} amount`} className="num text-end" inputMode="decimal" value={o.amount} onChange={(e) => AMT.test(e.target.value) && setOneOffs(oneOffs.map((x, j) => (j === i ? { ...x, amount: e.target.value } : x)))} />
               <button type="button" aria-label={`Remove one-off ${i + 1}`} className="text-fg-faint hover:text-negative" onClick={() => setOneOffs(oneOffs.filter((_, j) => j !== i))}>×</button>
             </div>
           ))}

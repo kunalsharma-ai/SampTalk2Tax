@@ -32,7 +32,7 @@ export default function SystemHealthPage() {
         actions={d ? <Badge tone={STATUS[d.status].tone}>{STATUS[d.status].label}</Badge> : null}
       />
       {d?.problems.length ? (
-        <div className="mb-6"><Alert tone={d.status === 'DOWN' ? 'negative' : 'warning'} title="Needs attention"><ul className="list-disc pl-5">{d.problems.map((p) => <li key={p}>{p}</li>)}</ul></Alert></div>
+        <div className="mb-6"><Alert tone={d.status === 'DOWN' ? 'negative' : 'warning'} title="Needs attention"><ul className="list-disc ps-5">{d.problems.map((p) => <li key={p}>{p}</li>)}</ul></Alert></div>
       ) : null}
       {d ? (
         <>
@@ -113,16 +113,16 @@ export default function SystemHealthPage() {
           <Card aria-label="Routes">
             <CardHeader title="Routes" description="The 50 routes with the most server errors, then the slowest. Ids in paths are replaced, so each row is one route for every organisation." />
             <Table>
-              <thead><tr><Th>Route</Th><Th className="text-right">Requests</Th><Th className="text-right">4xx</Th><Th className="text-right">5xx</Th><Th className="text-right">p50</Th><Th className="text-right">p95</Th></tr></thead>
+              <thead><tr><Th>Route</Th><Th className="text-end">Requests</Th><Th className="text-end">4xx</Th><Th className="text-end">5xx</Th><Th className="text-end">p50</Th><Th className="text-end">p95</Th></tr></thead>
               <tbody>
                 {d.requests.routes.map((r) => (
                   <Tr key={r.route}>
                     <Td className="font-mono text-xs">{r.route}</Td>
-                    <Td className="text-right font-mono tabular-nums">{r.requests}</Td>
-                    <Td className="text-right font-mono tabular-nums">{r.clientErrors}</Td>
-                    <Td className={r.serverErrors ? 'text-right font-mono tabular-nums text-negative' : 'text-right font-mono tabular-nums'}>{r.serverErrors}</Td>
-                    <Td className="text-right font-mono tabular-nums">{ms(r.p50Ms)}</Td>
-                    <Td className="text-right font-mono tabular-nums">{ms(r.p95Ms)}</Td>
+                    <Td className="text-end font-mono tabular-nums">{r.requests}</Td>
+                    <Td className="text-end font-mono tabular-nums">{r.clientErrors}</Td>
+                    <Td className={r.serverErrors ? 'text-end font-mono tabular-nums text-negative' : 'text-end font-mono tabular-nums'}>{r.serverErrors}</Td>
+                    <Td className="text-end font-mono tabular-nums">{ms(r.p50Ms)}</Td>
+                    <Td className="text-end font-mono tabular-nums">{ms(r.p95Ms)}</Td>
                   </Tr>
                 ))}
               </tbody>
@@ -264,7 +264,7 @@ function ApiServers({ servers }: { servers: ApiServer[] }) {
               <Td>
                 <span className="font-mono text-xs">{`${s.host} · ${s.pid}`}</span>
                 {s.current ? (
-                  <Badge tone="accent" className="ml-2">
+                  <Badge tone="accent" className="ms-2">
                     This server
                   </Badge>
                 ) : null}
@@ -315,7 +315,7 @@ function DatabasePartitioning() {
           {p.advice.reasons.length ? (
             <div className="px-5 pb-4">
               <Alert tone="warning" title="Partitioning is worth reviewing">
-                <ul className="list-disc pl-5">{p.advice.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
+                <ul className="list-disc ps-5">{p.advice.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
               </Alert>
             </div>
           ) : null}

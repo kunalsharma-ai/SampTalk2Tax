@@ -93,7 +93,7 @@ export function DecisionRecords({ orgId }: { orgId: string }) {
                   <span className="block text-fg-faint">prompt {r.promptVersion}</span>
                   <span className="block text-fg-faint">tools {r.toolsVersion} ({r.toolNames.length})</span>
                 </Td>
-                <Td className="min-w-[14rem] text-xs">{r.dataSources.length ? <ul className="list-disc pl-4">{r.dataSources.map((s) => <li key={s}>{s}</li>)}</ul> : '—'}</Td>
+                <Td className="min-w-[14rem] text-xs">{r.dataSources.length ? <ul className="list-disc ps-4">{r.dataSources.map((s) => <li key={s}>{s}</li>)}</ul> : '—'}</Td>
                 <Td className="min-w-[16rem] text-sm">
                   {r.explanation ?? '—'}
                   {r.reasoningWithheld ? <span className="block text-xs text-fg-faint">The model's hidden reasoning was not kept.</span> : null}

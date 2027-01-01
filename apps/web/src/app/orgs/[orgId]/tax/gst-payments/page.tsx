@@ -197,14 +197,14 @@ function Payments({ orgId, rows, c, canVoid }: { orgId: string; rows: Payment[];
           <tbody>
             {rows.map((r) => (
               <tr key={r.id} className={r.status === 'VOID' ? 'opacity-60' : ''}>
-                <Td className="whitespace-nowrap"><Link className="num text-accent hover:underline" href={`/orgs/${orgId}/journals/${r.journalEntryId}`}>{r.number}</Link>{r.status === 'VOID' ? <Badge className="ml-1">Void</Badge> : null}</Td>
+                <Td className="whitespace-nowrap"><Link className="num text-accent hover:underline" href={`/orgs/${orgId}/journals/${r.journalEntryId}`}>{r.number}</Link>{r.status === 'VOID' ? <Badge className="ms-1">Void</Badge> : null}</Td>
                 <Td className="whitespace-nowrap">{monthLabel(r.period)}</Td>
                 <Td className="whitespace-nowrap">{date(r.paymentDate)}</Td>
                 <Td className="num text-sm">{r.cin ? `${r.cin}${r.cpin ? ` · ${r.cpin}` : ''}` : 'By credit only'}</Td>
                 <Td numeric><Money value={r.totalCash} currency={c} /></Td>
                 <Td numeric><Money value={addAmounts([r.interest, r.lateFee]).toFixed(2)} currency={c} /></Td>
                 <Td className="text-xs text-fg-muted">{r.uses.length ? r.uses.map((u) => `${u.label} ${new Intl.NumberFormat('en-IN').format(Number(u.amount))}`).join('; ') : 'None'}{r.voidReason ? <p>Void: {r.voidReason}</p> : null}</Td>
-                <Td className="text-right">{canVoid && r.canVoid ? <Button size="sm" variant="ghost" onClick={() => { v.reset(); setReason(''); setVoiding(r); }}>Void</Button> : null}</Td>
+                <Td className="text-end">{canVoid && r.canVoid ? <Button size="sm" variant="ghost" onClick={() => { v.reset(); setReason(''); setVoiding(r); }}>Void</Button> : null}</Td>
               </tr>
             ))}
             {rows.length === 0 ? <tr><Td colSpan={8} className="py-6 text-center text-fg-muted">No GST payments recorded yet.</Td></tr> : null}

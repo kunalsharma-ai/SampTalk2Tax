@@ -57,14 +57,14 @@ export function ExportButtons({ orgId, report, path, params, disabled }: { orgId
   return (
     <div className="flex flex-col items-end gap-1">
       <div role="group" aria-label="Export" className="flex items-center gap-1">
-        <span className="mr-1 text-xs font-medium text-fg-muted">Export</span>
+        <span className="me-1 text-xs font-medium text-fg-muted">Export</span>
         {FORMATS.map((f) => (
           <Button key={f.id} size="sm" variant="secondary" aria-label={`Export as ${f.name}`} disabled={disabled || busy !== null} loading={busy === f.id} onClick={() => void download(f.id)}>
             {f.label}
           </Button>
         ))}
       </div>
-      {error ? <p role="alert" className="max-w-sm text-right text-xs text-negative">{error}</p> : null}
+      {error ? <p role="alert" className="max-w-sm text-end text-xs text-negative">{error}</p> : null}
       {saved ? <p role="status" className="text-xs text-fg-muted">Downloaded {saved}</p> : null}
     </div>
   );

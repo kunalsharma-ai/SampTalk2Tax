@@ -106,10 +106,10 @@ export default function DocumentsPage() {
                 {files.data.items.map((f) => (
                   <Tr key={f.id}>
                     <Td>
-                      <button type="button" className="break-all text-left text-accent hover:underline" onClick={() => setViewing(f)}>
+                      <button type="button" className="break-all text-start text-accent hover:underline" onClick={() => setViewing(f)}>
                         {f.fileName}
                       </button>
-                      {f.version > 1 ? <span className="ml-2 text-xs text-fg-muted">version {f.version}</span> : null}
+                      {f.version > 1 ? <span className="ms-2 text-xs text-fg-muted">version {f.version}</span> : null}
                     </Td>
                     <Td>
                       {f.path ? (

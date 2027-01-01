@@ -136,7 +136,7 @@ export default function OrderPage() {
                   <Td>#{l.lineNo} {l.description ?? l.account?.name}</Td>
                   <Td numeric className="num">{l.remaining}</Td>
                   <Td numeric>
-                    <Input aria-label={`Bill now for line ${l.lineNo}`} className="num text-right" inputMode="decimal" disabled={Number(l.remaining) === 0} value={qty[l.id] ?? ''} onChange={(e) => QTY.test(e.target.value) && setQty((q) => ({ ...q, [l.id]: e.target.value }))} />
+                    <Input aria-label={`Bill now for line ${l.lineNo}`} className="num text-end" inputMode="decimal" disabled={Number(l.remaining) === 0} value={qty[l.id] ?? ''} onChange={(e) => QTY.test(e.target.value) && setQty((q) => ({ ...q, [l.id]: e.target.value }))} />
                   </Td>
                 </Tr>
               ))}

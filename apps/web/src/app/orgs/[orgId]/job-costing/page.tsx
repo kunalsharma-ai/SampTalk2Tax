@@ -89,7 +89,7 @@ export default function JobCostingPage() {
                       {s.project.code} {s.project.name}
                     </Link>
                     {s.status === "CLOSED" ? (
-                      <Badge tone="neutral" className="ml-2">
+                      <Badge tone="neutral" className="ms-2">
                         Closed
                       </Badge>
                     ) : null}
@@ -379,7 +379,7 @@ function NewSheet({
             Start cost sheet
           </Button>
           {!projects.length ? (
-            <span className="ml-3 text-sm text-fg-muted">
+            <span className="ms-3 text-sm text-fg-muted">
               Every active project already has a cost sheet.
             </span>
           ) : null}

@@ -109,7 +109,7 @@ function TransferSuggestions() {
         title="Transfers between your accounts"
         description={items.length ? 'Money out of one of your accounts and the same amount into another within three days. Recording one posts a single transfer entry and matches both statement lines, so neither is booked as income or an expense.' : 'No likely transfers among the unmatched statement lines.'}
       />
-      {record.error ? <div className="px-5 pb-3"><Alert title="Transfer not recorded">{record.error.message}{record.error instanceof ApiError && record.error.issues.length ? <ul className="mt-1 list-disc pl-5">{record.error.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null}</Alert></div> : null}
+      {record.error ? <div className="px-5 pb-3"><Alert title="Transfer not recorded">{record.error.message}{record.error instanceof ApiError && record.error.issues.length ? <ul className="mt-1 list-disc ps-5">{record.error.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null}</Alert></div> : null}
       {items.length ? (
         <Table>
           <thead><tr><Th>From</Th><Th>To</Th><Th numeric>Amount</Th><Th>Why</Th><Th><span className="sr-only">Actions</span></Th></tr></thead>
@@ -120,7 +120,7 @@ function TransferSuggestions() {
                 <Td><span className="font-medium">{s.in.account}</span><p className="text-xs text-fg-muted">{date(s.in.date)} · {s.in.description}</p></Td>
                 <Td numeric><Money value={s.amount} currency={s.currency ?? org.functionalCurrency} /></Td>
                 <Td className="text-xs text-fg-muted">{s.reasons.join(' · ')}{s.unique ? null : <p className="text-warning">Other lines could also pair; check before recording.</p>}</Td>
-                <Td className="whitespace-nowrap text-right">{manage ? <Button size="sm" loading={record.isPending && record.variables === s} aria-label={`Record transfer of ${s.amount} from ${s.out.account} to ${s.in.account}`} onClick={() => record.mutate(s)}>Record transfer</Button> : null}</Td>
+                <Td className="whitespace-nowrap text-end">{manage ? <Button size="sm" loading={record.isPending && record.variables === s} aria-label={`Record transfer of ${s.amount} from ${s.out.account} to ${s.in.account}`} onClick={() => record.mutate(s)}>Record transfer</Button> : null}</Td>
               </Tr>
             ))}
           </tbody>
