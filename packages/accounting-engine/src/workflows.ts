@@ -565,7 +565,19 @@ export const MAX_DOCUMENT_BODY = 8000;
 
 /** A safe file name for a generated document: letters, digits, spaces, dots, dashes and underscores, ending in .pdf. */
 export function documentFileName(rendered: string): string {
-  const base = rendered.replace(/\.pdf$/i, '').replace(/[^A-Za-z0-9 ._-]+/g, '-').replace(/ *-[- ]*/g, '-').replace(/^[-. ]+|[-. ]+$/g, '').slice(0, 100);
+  // Each run of spaces and dashes becomes one dash if it holds a dash, else one space. Trimmed by
+  // hand: no pattern here backtracks on long runs.
+  const cleaned = rendered
+    .slice(0, 400)
+    .replace(/\.pdf$/i, '')
+    .replace(/[^A-Za-z0-9 ._-]+/g, '-')
+    .replace(/[ -]+/g, (run) => (run.includes('-') ? '-' : ' '));
+  const edge = (c: string) => c === '-' || c === '.' || c === ' ';
+  let start = 0;
+  let end = cleaned.length;
+  while (start < end && edge(cleaned[start])) start++;
+  while (end > start && edge(cleaned[end - 1])) end--;
+  const base = cleaned.slice(start, end).slice(0, 100);
   return `${base || 'document'}.pdf`;
 }
 export const MAX_PARALLEL_TASKS = 5;
