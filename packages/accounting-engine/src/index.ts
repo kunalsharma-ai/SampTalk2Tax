@@ -12,6 +12,7 @@ export * from './tax-rate-versions';
 export * from './tax-notice-analysis';
 export * from './allowances';
 export * from './budgets';
+export * from './budget-simulation';
 export * from './cashflow';
 export * from './kpis';
 export * from './alerts';

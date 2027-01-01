@@ -15586,6 +15586,43 @@
       ],
       "notes": "Umbrella: treasury is covered by TRS-002..028, all tested: cash positioning, liquidity and forecasting, working capital, cash pooling and intercompany funding, debt, covenants and refinancing, investments, currency risk, bank relationships and treasury risk, with nothing executed by the system (TRS-028)."
     },
+    "WFLOW-007": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workflows.ts",
+        "packages/accounting-engine/test/workflow-parallel.test.ts",
+        "apps/api/src/tasks/tasks.service.ts",
+        "apps/api/src/workflows/workflow-runner.service.ts",
+        "apps/api/test/workflow-task-flows.e2e.test.ts",
+        "apps/web/e2e/automations-task-flows.test.mjs"
+      ],
+      "notes": "Tasks side by side: an automation action creates two to five tasks at once, each with its own assignee and due date, and optionally a task once every one is done. A cancelled task stops the set. Kept in task_groups. Not covered: parallel emails or webhooks, or waiting on anything but tasks."
+    },
+    "WFLOW-008": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workflows.ts",
+        "packages/accounting-engine/test/workflow-parallel.test.ts",
+        "apps/api/src/tasks/tasks.service.ts",
+        "apps/api/src/workflows/workflow-runner.service.ts",
+        "apps/api/test/workflow-task-flows.e2e.test.ts",
+        "apps/web/e2e/automations-task-flows.test.mjs"
+      ],
+      "notes": "Escalation on automation tasks: a task still open 1 to 90 days after its due date (or creation) gives a role an 'Escalated:' task, once; closing in time stops the watch. Kept in task_escalations, audited task.escalated. Not covered: escalation chains, emailing on escalation, tasks created by hand."
+    },
+    "WAR-007": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/budget-simulation.ts",
+        "apps/api/src/twin/budget-simulation.service.ts",
+        "apps/web/src/components/twin/budget-simulation.tsx",
+        "packages/accounting-engine/test/budget-simulation.test.ts",
+        "apps/api/test/budget-simulation.e2e.test.ts",
+        "apps/web/e2e/budget-simulation-flow.test.mjs",
+        "docs/WAR_ROOM.md"
+      ],
+      "notes": "The war room sets a scenario's projected months against a budget: revenue, expenses and net income per month with variances, the no-change figure, and the shortfall. Organisation totals only, not by account or department."
+    },
     "ADMIN-016": {
       "status": "Tested",
       "evidence": [
@@ -15695,30 +15732,6 @@
         "apps/web/e2e/bill-pipeline-flow.test.mjs"
       ],
       "notes": "Bill pipeline: each bill from the last 120 days shown step by step (read from a document, supplier checked, duplicate check, PO match, tax check, approval, posting, payment scheduled), standing at the first step that needs someone, with links to the page that does each step. Read only; the steps are the existing features. Not covered: an automatic run of the steps without a person, and bill-level GST findings before the bill is posted."
-    },
-    "WFLOW-007": {
-      "status": "Tested",
-      "evidence": [
-        "packages/accounting-engine/src/workflows.ts",
-        "packages/accounting-engine/test/workflow-parallel.test.ts",
-        "apps/api/src/tasks/tasks.service.ts",
-        "apps/api/src/workflows/workflow-runner.service.ts",
-        "apps/api/test/workflow-task-flows.e2e.test.ts",
-        "apps/web/e2e/automations-task-flows.test.mjs"
-      ],
-      "notes": "Tasks side by side: an automation action creates two to five tasks at once, each with its own assignee and due date, and optionally a task once every one is done. A cancelled task stops the set. Kept in task_groups. Not covered: parallel emails or webhooks, or waiting on anything but tasks."
-    },
-    "WFLOW-008": {
-      "status": "Tested",
-      "evidence": [
-        "packages/accounting-engine/src/workflows.ts",
-        "packages/accounting-engine/test/workflow-parallel.test.ts",
-        "apps/api/src/tasks/tasks.service.ts",
-        "apps/api/src/workflows/workflow-runner.service.ts",
-        "apps/api/test/workflow-task-flows.e2e.test.ts",
-        "apps/web/e2e/automations-task-flows.test.mjs"
-      ],
-      "notes": "Escalation on automation tasks: a task still open 1 to 90 days after its due date (or creation) gives a role an 'Escalated:' task, once; closing in time stops the watch. Kept in task_escalations, audited task.escalated. Not covered: escalation chains, emailing on escalation, tasks created by hand."
     },
     "WFLOW-010": {
       "status": "Tested",
