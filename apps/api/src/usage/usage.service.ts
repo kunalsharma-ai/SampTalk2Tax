@@ -9,6 +9,7 @@ import { DocumentStoreService } from '../common/document-store.service';
 import { runInOrg } from '../common/tenant-context';
 import { aiDecisionRecords } from '../db/collections/ai-decision-records';
 import { planLimits } from '../billing/limits';
+import { ApiUsageService } from '../crm-api/api-usage.service';
 import { lockName } from '../db/locks';
 import { AiCreditsService } from '../billing/ai-credits.service';
 import { contractLimits, type BillingCurrency } from '@talk2tax/accounting-engine';
@@ -32,6 +33,7 @@ export class UsageService {
     private readonly credits: AiCreditsService,
     private readonly store: DocumentStoreService,
     private readonly pool: AiWorkPoolService,
+    private readonly apiUsage: ApiUsageService,
   ) {}
 
   /**
@@ -200,6 +202,8 @@ export class UsageService {
         talk2taxKey: sum((r) => ai(month)(r) && r.source === 'SERVER', 'n'),
       },
       uploads: { ...usageLevel(sum(up(month), 'n'), p?.limits.documentUploadsPerMonth ?? null), bytes: sum(up(month), 'bytes') },
+      // Calls to the public API with an API key (SUBS-022), against the plan's monthly API requests.
+      api: await this.apiUsage.forOrg(orgId, now),
       credits,
       days: days.map((d) => ({ day: d, ai: sum((r) => r.kind === 'AI_CALL' && r.day === d, 'n'), uploads: sum((r) => r.kind === 'UPLOAD' && r.day === d, 'n') })),
       history: months.map((m) => ({ month: m, ai: sum(ai(m), 'n'), uploads: sum(up(m), 'n'), tokens: sum(ai(m), 'input') + sum(ai(m), 'output') })),
@@ -209,6 +213,7 @@ export class UsageService {
   /** Every organisation's use in a month against its plan, the fullest first (platform administration). */
   async platform(month = usageMonth(new Date())) {
     const { start, end } = usageMonthRange(month);
+    const api = await this.apiUsage.month(month);
     return this.prisma.$transaction(async (tx) =>
       withSystemAccess(tx, async () => {
         const [rows, orgs, contracts] = await Promise.all([
@@ -230,9 +235,10 @@ export class UsageService {
               plan: o.subscription ? { name: o.subscription.plan.name, status: o.subscription.status } : null,
               ai: { ...usageLevel(a?._count._all ?? 0, limits?.aiCreditsPerMonth ?? null), tokens: (a?._sum.inputTokens ?? 0) + (a?._sum.outputTokens ?? 0) },
               uploads: { ...usageLevel(u?._count._all ?? 0, limits?.documentUploadsPerMonth ?? null), bytes: u?._sum.bytes ?? 0 },
+              api: { ...usageLevel(api.get(o.id)?.count ?? 0, limits?.apiRequestsPerMonth ?? null), refused: api.get(o.id)?.refused ?? 0 },
             };
           })
-          .filter((r) => r.ai.used > 0 || r.uploads.used > 0)
+          .filter((r) => r.ai.used > 0 || r.uploads.used > 0 || r.api.used > 0)
           .sort((x, y) => Math.max(y.ai.percent ?? 0, y.uploads.percent ?? 0) - Math.max(x.ai.percent ?? 0, x.uploads.percent ?? 0) || y.ai.used - x.ai.used);
         const total = (kind: string) => rows.filter((r) => r.kind === kind);
         return {
@@ -243,8 +249,9 @@ export class UsageService {
             tokens: total('AI_CALL').reduce((s, r) => s + (r._sum.inputTokens ?? 0) + (r._sum.outputTokens ?? 0), 0),
             uploads: total('UPLOAD').reduce((s, r) => s + r._count._all, 0),
             bytes: total('UPLOAD').reduce((s, r) => s + (r._sum.bytes ?? 0), 0),
-            atLimit: list.filter((r) => r.ai.state === 'REACHED' || r.uploads.state === 'REACHED').length,
-            nearLimit: list.filter((r) => r.ai.state === 'NEAR' || r.uploads.state === 'NEAR').length,
+            apiCalls: [...api.values()].reduce((s, r) => s + r.count, 0),
+            atLimit: list.filter((r) => r.ai.state === 'REACHED' || r.uploads.state === 'REACHED' || r.api.state === 'REACHED').length,
+            nearLimit: list.filter((r) => r.ai.state === 'NEAR' || r.uploads.state === 'NEAR' || r.api.state === 'NEAR').length,
           },
           organisations: list,
         };

@@ -1,6 +1,6 @@
 import { CanActivate, ExecutionContext, HttpException, HttpStatus, Injectable, SetMetadata } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import type { ApiScope } from '@talk2tax/accounting-engine';
+import { apiQuotaHeaders, type ApiScope } from '@talk2tax/accounting-engine';
 import { enterApiKey, enterOrg, enterUser } from '../common/tenant-context';
 import { MaintenanceService } from '../operations/maintenance.service';
 import { ApiKeysService } from './api-keys.service';
@@ -37,6 +37,9 @@ export class ApiKeyGuard implements CanActivate {
     req.user = caller.user;
     req.org = caller.org;
     req.apiKey = caller;
+    // So an integration can slow down before its month's API requests run out (SUBS-022).
+    const res = ctx.switchToHttp().getResponse();
+    for (const [h, v] of Object.entries(apiQuotaHeaders(caller.quota))) res.setHeader(h, v);
     return true;
   }
 }

@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 97 |
+| Not started | 96 |
 | Designed | 0 |
 | Implementing | 35 |
 | Implemented | 24 |
-| Tested | 1145 |
+| Tested | 1146 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -57,7 +57,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Security and enterprise governance | M1 | 38 | 0 | 38 |
 | User experience and onboarding | M1 | 22 | 0 | 22 |
 | Accounting data migration | M6 | 20 | 0 | 20 |
-| Subscription and monetization engine | M9 | 32 | 2 | 30 |
+| Subscription and monetization engine | M9 | 32 | 1 | 31 |
 | Platform super admin | M9 | 22 | 5 | 17 |
 | Mobile experience | M8 | 16 | 14 | 2 |
 | Performance and scalability | M9 | 21 | 0 | 21 |
@@ -14131,6 +14131,21 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/settings/subscription/page.tsx
   - apps/web/e2e/subscription-flow.test.mjs
   - docs/PLANS_AND_SUBSCRIPTIONS.md
+
+### SUBS-022 — API usage plans
+
+- Module: Subscription and monetization engine
+- Status: **Tested**
+- Notes: Every plan has a monthly API request limit (Starter 1,000, Growth 10,000, Professional 50,000, Enterprise 250,000; edited in Platform admin → Plans; enterprise contracts can set their own). Each accepted API-key call counts per organisation and month (India time) in one transaction, so concurrent servers cannot pass the limit; past it, 429 API_QUOTA_REACHED until the month turns, refusals counted apart; X-Api-Quota-Limit/Remaining/Reset headers (passed through /api/crm). Usage page meter, platform usage column and total, subscription plan limits.
+- Evidence:
+  - packages/accounting-engine/src/api-usage.ts
+  - packages/accounting-engine/test/api-usage.test.ts
+  - apps/api/src/crm-api/api-usage.service.ts
+  - apps/api/src/crm-api/api-keys.service.ts
+  - apps/api/test/api-usage-plans.e2e.test.ts
+  - apps/web/e2e/api-usage-plans-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/usage/page.tsx
+  - docs/USAGE_METERING.md
 
 ### SUBS-023 — Enterprise contracts
 

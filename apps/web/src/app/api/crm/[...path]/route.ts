@@ -7,7 +7,8 @@ import { clientHeaders } from '@/lib/session-cookies';
  * API's /v1/crm-api/<path> with the caller's API key. No session cookie is read or set, so a
  * browser's sign-in can never be used through this route; only an API key works.
  */
-const PASS_THROUGH = ['retry-after', 'x-request-id', 'cache-control'];
+// The month's API requests left (SUBS-022) go back to the caller too.
+const PASS_THROUGH = ['retry-after', 'x-request-id', 'cache-control', 'x-api-quota-limit', 'x-api-quota-remaining', 'x-api-quota-reset'];
 
 async function forward(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
   const { path } = await ctx.params;
