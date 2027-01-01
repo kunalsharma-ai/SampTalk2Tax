@@ -82,6 +82,17 @@ Pay runs can be worked out, adjusted and approved at any time, but **posting is 
 
 Talk2Tax never records this sign-off on an organisation's behalf. Switching to a warning instead of a block is a one-line change in `PayrollService.postRun`.
 
+## Expense claims paid with salaries (PAY-009)
+
+An approved expense claim of an employee can be repaid with their salary instead of on its own. The claimant is matched to an employee by email.
+
+- On a draft run, the card **Expense claims paid with salaries** lists the approved claims of employees in the run, and why other approved claims cannot be added (not an employee, no payslip in the run, another currency, already in a run). `GET /v1/orgs/:orgId/payroll/runs/:runId/reimbursements` (payroll.read); `POST .../reimbursements {claimIds}` and `DELETE .../reimbursements/:claimId` (payroll.manage and expenses.reimburse; drafts only).
+- The claim is added to the employee's net pay: the run's net pay due, the salary bank file and the payslip ("paid to bank") include it. The payslip itself is unchanged; the claim is not pay and is not taxed.
+- **Posting** checks each claim is still approved with the same total and its employee is in the run, then posts one journal per claim: Dr employee reimbursements payable, Cr net salaries payable, dated the run's month end (or the approval, if later).
+- **Paying net salaries** marks each claim reimbursed with that payment's date, bank and number. A net pay payment that reimbursed claims cannot be voided, because a reimbursed claim is settled for good.
+- While a claim is in a run it cannot be reimbursed or voided on its own (409 `CLAIM_IN_PAY_RUN`). Taking it out of the draft, deleting the draft or voiding the posted run (which reverses the claim's journal) gives it back.
+- Records are in `payroll_reimbursements` (INCLUDED → POSTED → PAID, or RELEASED). The expense reconciliation treats a claim as settled from the run's posting, and leaves bank matching of payroll-paid claims to the salary payment.
+
 ## Not supported yet (do not rely on these)
 
 * The old tax regime, and declarations or proofs (HRA exemption, 80C, and so on). Every employee is taxed under the new regime.

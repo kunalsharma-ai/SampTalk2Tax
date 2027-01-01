@@ -252,6 +252,8 @@ import { TransactionHistoryService } from './transaction-history/transaction-his
 import { RiskChecksController } from './risk-checks/risk-checks.controller';
 import { PayrollValidationController } from './payroll/payroll-validation.controller';
 import { PayrollValidationService } from './payroll/payroll-validation.service';
+import { PayrollReimbursementsController } from './payroll/payroll-reimbursements.controller';
+import { PayrollReimbursementsService } from './payroll/payroll-reimbursements.service';
 import { CashPositionController } from './treasury-cash/cash-position.controller';
 import { CashPositionService } from './treasury-cash/cash-position.service';
 import { RevenueIntelligenceController } from './revenue-intelligence/revenue-intelligence.controller';
@@ -555,7 +557,7 @@ export class AppModule {
         PaymentPredictionsController,
         CollectionPrioritiesController,
         PaymentFraudController,
-        RiskChecksController, RevenueIntelligenceController, CashPositionController, PayrollValidationController,
+        RiskChecksController, RevenueIntelligenceController, CashPositionController, PayrollValidationController, PayrollReimbursementsController,
         PaymentPrioritiesController,
         PredictivePaymentsController,
         PaymentPlansController,
@@ -828,7 +830,7 @@ export class AppModule {
         PaymentPredictionsService,
         CollectionPrioritiesService,
         PaymentFraudService,
-        RiskChecksService, RevenueIntelligenceService, CashPositionService, PayrollValidationService,
+        RiskChecksService, RevenueIntelligenceService, CashPositionService, PayrollValidationService, PayrollReimbursementsService,
         PaymentPrioritiesService,
         PredictivePaymentsService,
         PaymentPlansService,

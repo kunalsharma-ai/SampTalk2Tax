@@ -7,6 +7,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Money } from '@/components/money';
 import { RunControlsCard } from '@/components/payroll/run-controls';
+import { RunReimbursementsCard } from '@/components/payroll/run-reimbursements';
 import { useRulesValidation } from '@/components/payroll/rules-validation';
 import { PageHeader } from '@/components/shell';
 import { api, ApiError } from '@/lib/api';
@@ -91,7 +92,7 @@ export default function PayRunPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Stat label="Gross pay" value={<Money value={t.gross} currency="INR" />} sub={`${r.payslips.length} employee${r.payslips.length === 1 ? '' : 's'}`} />
           <Stat label="Deductions" value={<Money value={t.deductions} currency="INR" />} sub="PF, ESI, professional tax and TDS" />
-          <Stat label="Net pay" value={<Money value={t.net} currency="INR" />} tone="positive" sub={!new D(r.loanRecoveries ?? 0).isZero() ? `${money(r.loanRecoveries!, 'INR')} of it recovers loans and advances` : 'Paid to employees'} />
+          <Stat label="Net pay" value={<Money value={t.net} currency="INR" />} tone="positive" sub={[!new D(r.loanRecoveries ?? 0).isZero() ? `${money(r.loanRecoveries!, 'INR')} of it recovers loans and advances` : null, !new D(r.reimbursements ?? 0).isZero() ? `plus ${money(r.reimbursements!, 'INR')} of expense claims` : null].filter(Boolean).join('; ') || 'Paid to employees'} />
           <Stat label="Cost to employer" value={<Money value={t.employerCost} currency="INR" />} sub="Gross plus employer PF and ESI" />
         </div>
 
@@ -130,6 +131,8 @@ export default function PayRunPage() {
             </Table>
           </div>
         </Card>
+
+        {r.status !== 'VOID' ? <RunReimbursementsCard orgId={orgId} run={r} canManage={draft && canManage && can(org.role, 'expenses.reimburse')} onChange={() => refresh()} /> : null}
 
         <Card>
           <CardHeader title="To pay" description={r.status === 'POSTED' ? 'What this pay run owes, when it is due, and what has been paid. Recording a payment posts Dr the liability, Cr the bank.' : 'What this pay run will owe once posted.'} />
