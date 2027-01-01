@@ -14,6 +14,7 @@ import { AppliedCoupon, couponSummary, CouponsService } from './coupons.service'
 import { AddOnsService } from '../add-ons.service';
 import { AiCreditsService } from '../ai-credits.service';
 import { accessOf, planLimits } from '../limits';
+import { EntitiesService } from '../entities.service';
 import { contractCovers } from '@talk2tax/accounting-engine';
 import { EnterpriseContractsService } from '../enterprise-contracts.service';
 import { contractInForce } from '../contract-terms';
@@ -94,6 +95,7 @@ export class SubscriptionPaymentsService {
     private readonly addOns: AddOnsService,
     private readonly credits: AiCreditsService,
     private readonly contracts: EnterpriseContractsService,
+    private readonly entities: EntitiesService,
   ) {}
 
   private system<T>(fn: (tx: Tx) => Promise<T>): Promise<T> {
@@ -135,6 +137,7 @@ export class SubscriptionPaymentsService {
     const s = await tx.subscription.findUnique({ where: { orgId }, include: { plan: true } });
     if (!s) throw new DomainError('NO_SUBSCRIPTION', 'This organisation has no subscription', HttpStatus.NOT_FOUND);
     await BillingService.refuseUnderContract(tx, s);
+    await this.entities.refuseIfCovered(orgId);
     const target = await tx.plan.findUnique({ where: { code: planCode } });
     if (!target || !target.isActive) throw new DomainError('PLAN_NOT_FOUND', 'That plan is not offered', HttpStatus.UNPROCESSABLE_ENTITY);
     const currency = s.currency as BillingCurrency;
@@ -496,6 +499,8 @@ export class SubscriptionPaymentsService {
       const end = lapsed ? periodEnd(now, inv.billingInterval as BillingInterval) : inv.periodEnd;
       await tx.subscription.update({ where: { orgId: inv.orgId }, data: { ...common, currentPeriodStart: start, currentPeriodEnd: end } });
     }
+    // The organisations this subscription covers (SUBS-021) follow its plan and period.
+    await this.entities.syncChildrenInTx(tx, inv.orgId);
   }
 
   /**
@@ -600,6 +605,8 @@ export class SubscriptionPaymentsService {
     await tx.subscription.update({ where: { orgId }, data: { updatedAt: new Date() } });
     const s = await tx.subscription.findUniqueOrThrow({ where: { orgId }, include: { plan: true, requestedPlan: true } });
     if (s.status !== 'ACTIVE' || !s.currentPeriodEnd || !s.billingInterval) return null;
+    // An organisation on another's subscription (SUBS-021) is renewed with it, not on its own.
+    if (await this.entities.isCovered(orgId)) return null;
     const exists = await tx.subscriptionInvoice.findFirst({ where: { orgId, kind: { in: PLAN_KINDS }, status: { in: ['OPEN', 'PAID'] }, periodStart: { gte: s.currentPeriodEnd } } });
     if (exists) return exists.status === 'OPEN' ? exists : null;
     if (await tx.subscriptionInvoice.findFirst({ where: { orgId, status: 'OPEN', kind: { in: PLAN_KINDS } } })) return null;
@@ -633,7 +640,8 @@ export class SubscriptionPaymentsService {
     // Add-ons renew at their price, even one no longer offered to others; one the plan now includes is dropped.
     const offers = await this.addOns.offers(tx);
     const keep = wanted.filter((f) => isAddOnFeature(f) && !plan.features.includes(f) && offers.some((o) => o.feature === f)) as ReturnType<typeof chooseAddOns>;
-    const lines = addOnLines(keep, offers, currency, interval);
+    // Each organisation the subscription covers (SUBS-021) is one more line at the extra-entity price.
+    const lines = [...addOnLines(keep, offers, currency, interval), ...(await this.entities.renewalLines(orgId, currency, interval))];
     const price = priceWithAddOns(priceFor(serializePlan(plan), currency, interval), lines);
     // The coupon on the subscription goes on taking money off while it has payments left and fits the plan.
     const c = await this.coupons.resolve(tx, s, null, { planCode: plan.code, interval, currency, now });

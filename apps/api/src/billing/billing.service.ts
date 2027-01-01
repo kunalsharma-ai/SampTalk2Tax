@@ -8,6 +8,7 @@ import { AuditService } from '../audit/audit.service';
 import { DomainError } from '../common/errors';
 import { PrismaService, Tx } from '../common/prisma.service';
 import { accessOf } from './limits';
+import { coverOf } from './entity-cover';
 import { couponSummary, CouponsService } from './payments/coupons.service';
 import { AddOnsService } from './add-ons.service';
 import { contractInForce, serializeContract } from './contract-terms';
@@ -92,6 +93,9 @@ export class BillingService {
     await this.prisma.$transaction(async (tx) => {
       const s = await tx.subscription.findUniqueOrThrow({ where: { orgId }, include: { plan: true } });
       await BillingService.refuseUnderContract(tx, s);
+      // An organisation on another's subscription (SUBS-021) takes its plan from there.
+      const cover = await coverOf(this.store, orgId);
+      if (cover) throw new DomainError('COVERED_BY_ANOTHER', 'This organisation is on another organisation’s subscription. An owner takes it off there (or leaves here) before choosing a plan of its own.', HttpStatus.CONFLICT, { by: cover.parentOrgId });
       const plan = await tx.plan.findUnique({ where: { code: planCode } });
       if (!plan || !plan.isActive) throw new DomainError('PLAN_NOT_FOUND', 'That plan is not offered', HttpStatus.UNPROCESSABLE_ENTITY);
       const offers = await this.addOns.offers(tx);

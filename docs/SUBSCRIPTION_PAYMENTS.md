@@ -137,6 +137,31 @@ A module a plan does not include can be bought on top of it for its own price. T
   - Refusal: 422 `ADD_ON_INVALID`.
 - **Tests.** Engine: `packages/accounting-engine/test/add-ons.test.ts`. API: `apps/api/test/subscription-add-ons.e2e.test.ts`. Browser: `apps/web/e2e/subscription-add-ons-flow.test.mjs`.
 
+## Extra entities (SUBS-021)
+
+An owner of several organisations, such as a group's companies or branches registered separately, can put the others on one paid subscription instead of paying a plan for each.
+
+- **Price.** Platform administrators set the price of an extra entity under Platform admin → Plans → Extra entities. It has a monthly and an annual price in INR and USD, and the most entities one subscription may cover (1 to 200, default 10). Until a price is saved and marked offered, extra entities are not offered. Switching the offer off stops new entities being added; those already covered stay. Changes are audited (`platform.entity_add_on_saved`).
+- **Adding.** On Settings → Subscription, the **Other entities** card lists the other organisations the person owns, each with whether it can be added.
+  - Only someone who owns both organisations can add one.
+  - The paying organisation must be on a paid or complimentary plan, with no enterprise contract, and must not itself be covered.
+  - The organisation added must not already be covered, must not pay for others, and must not have its own contract, complimentary plan or paid period still running. A trial, or a plan that has run out, is fine.
+- **What the entity gets.** Its own subscription then mirrors the paying one: the plan, the add-on modules, the status and the period, at a price of 0.00 with the reference "Covered by …". Every check of modules (`FEATURE_NOT_IN_PLAN`), limits and read-only access treats it as on that plan. While covered, it cannot choose a plan of its own (409 `COVERED_BY_ANOTHER`).
+- **Charging.** Each covered entity is one line, "Extra entity: name", on the paying organisation's renewal invoices, at the price for the subscription's currency and interval. The line sits among the add-on lines, so the list price, coupon and tax include it. An entity added during a period is first charged on the next renewal. The covered organisation gets no renewals of its own.
+- **Following the paying subscription.** When the paying subscription is paid for (a new period, a renewal or an upgrade), activated, cancelled or made complimentary by Talk2Tax, the covered subscriptions change with it. If the paying one lapses, they lapse on the same day.
+- **Taking off.** An owner or admin of the paying organisation can take an entity off, or the covered organisation can leave. Either way it runs to the end of the period already paid for, as a cancelled plan, and then needs a plan of its own. It can request one straight away.
+- **Enterprise contracts.** A contract cannot start for an organisation that is covered (409 `COVERED_BY_ANOTHER`) or that pays for entities (409 `COVERS_ENTITIES`).
+- **Records.**
+  - `entity_pricing` holds one row with the price.
+  - `entity_coverage` holds one row per covered organisation (unique), with the paying organisation, who added it and when.
+  - Subscription history shows `ENTITY_ADDED` and `ENTITY_REMOVED` on the paying side, and `COVERED` and `COVER_ENDED` on the covered side.
+  - The audit trail records `subscription.entity_added`, `.covered`, `.entity_removed` and `.cover_ended`.
+- **API.**
+  - `GET /v1/orgs/:orgId/subscription/entities` (org.read) returns the offer, the entities with their price, `renewalTotal`, `coveredBy` and `candidates` with the reason each cannot be added.
+  - `POST …/entities { orgId }` and `DELETE …/entities/:entityOrgId` (org.manage), and `DELETE /v1/orgs/:orgId/subscription/covered-by` (org.manage). These work while the books are read-only.
+  - `GET|PUT /v1/admin/entity-add-on { prices, isActive, maxEntities }` (platform.read / platform.manage).
+- **Tests.** Engine: `packages/accounting-engine/test/multi-entity.test.ts`. API: `apps/api/test/multi-entity.e2e.test.ts`. Browser: `apps/web/e2e/multi-entity-flow.test.mjs`.
+
 ## Extra AI requests (SUBS-018)
 
 Once this month's AI requests in its plan run out, an organisation can buy a pack of extra requests instead of moving to a larger plan.

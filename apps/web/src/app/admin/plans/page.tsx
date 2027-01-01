@@ -1,6 +1,7 @@
 'use client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Badge, Button, Card, CardHeader, Field, Input, Table, Td, Th, Tr } from '@talk2tax/ui';
+import { EntityPricingCard } from '@/components/billing/entity-pricing-card';
 import { useState } from 'react';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { PageHeader } from '@/components/shell';
@@ -94,6 +95,7 @@ export default function AdminPlansPage() {
         </Table>
       </Card>
       <AddOns manage={manage} />
+      <EntityPricingCard manage={manage} />
       <CreditPacks manage={manage} />
     </>
   );

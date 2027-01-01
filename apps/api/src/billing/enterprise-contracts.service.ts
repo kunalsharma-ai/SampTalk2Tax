@@ -6,6 +6,7 @@ import type { AuthUser } from '../auth/decorators';
 import { DomainError } from '../common/errors';
 import { PrismaService, Tx, withSystemAccess } from '../common/prisma.service';
 import { BillingService } from './billing.service';
+import { EntitiesService } from './entities.service';
 import { contractInForce, serializeContract } from './contract-terms';
 
 
@@ -21,6 +22,7 @@ export class EnterpriseContractsService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly billing: BillingService,
+    private readonly entities: EntitiesService,
   ) {}
 
   private system<T>(fn: (tx: Tx) => Promise<T>): Promise<T> {
@@ -47,6 +49,7 @@ export class EnterpriseContractsService {
       const s = await tx.subscription.findUnique({ where: { orgId } });
       if (!s) throw new DomainError('NOT_FOUND', 'Organisation not found', HttpStatus.NOT_FOUND);
       if (await contractInForce(tx, s)) throw new DomainError('CONTRACT_IN_FORCE', 'The organisation already has a contract in force; end it first', HttpStatus.CONFLICT);
+      await this.entities.refuseForContract(orgId);
       if (await tx.enterpriseContract.findUnique({ where: { reference: input.reference } })) throw new DomainError('CONTRACT_INVALID', 'Another contract has this reference', HttpStatus.UNPROCESSABLE_ENTITY);
       const plan = await tx.plan.findUnique({ where: { code: input.plan } });
       if (!plan) throw new DomainError('PLAN_NOT_FOUND', 'That plan does not exist', HttpStatus.UNPROCESSABLE_ENTITY);

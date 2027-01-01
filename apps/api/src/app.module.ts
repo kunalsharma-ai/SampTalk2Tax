@@ -199,6 +199,8 @@ import { CouponsService } from './billing/payments/coupons.service';
 import { AddOnsService } from './billing/add-ons.service';
 import { AiCreditsService } from './billing/ai-credits.service';
 import { EnterpriseContractsService } from './billing/enterprise-contracts.service';
+import { EntitiesService } from './billing/entities.service';
+import { EntitiesController, EntityPricingController } from './billing/entities.controller';
 import { RenewalsRunnerService } from './billing/payments/renewals-runner.service';
 import { PaymentWebhooksController, PlatformPaymentsController, SubscriptionPaymentsController } from './billing/payments/subscription-payments.controller';
 import { SubscriptionPaymentsService } from './billing/payments/subscription-payments.service';
@@ -519,6 +521,8 @@ export class AppModule {
         PlatformUsageController,
         AnnouncementsController,
         BillingController,
+        EntitiesController,
+        EntityPricingController,
         PlatformBillingController,
         SubscriptionPaymentsController,
         PlatformPaymentsController,
@@ -776,6 +780,7 @@ export class AppModule {
         CouponsService,
         AddOnsService,
         AiCreditsService,
+        EntitiesService,
         EnterpriseContractsService,
         SubscriptionPaymentsService,
         RenewalsRunnerService,

@@ -35118,9 +35118,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/multi-entity.ts",
+        "packages/accounting-engine/test/multi-entity.test.ts",
+        "apps/api/src/billing/entities.service.ts",
+        "apps/api/src/billing/payments/subscription-payments.service.ts",
+        "apps/api/test/multi-entity.e2e.test.ts",
+        "apps/web/e2e/multi-entity-flow.test.mjs",
+        "apps/web/src/components/billing/entities-card.tsx",
+        "docs/SUBSCRIPTION_PAYMENTS.md"
+      ],
+      "notes": "Extra entities priced in Platform admin (INR/USD, monthly/annual, most per subscription). An owner of both organisations puts another organisation on a paid subscription from Settings → Subscription; the covered organisation's subscription mirrors the paying one (plan, add-ons, status, period) so module, limit and access checks follow it; each entity is a line on the paying organisation's renewal invoice (first charged at the next renewal); covered ones follow payments, activation, cancellation and complimentary changes; taking off (either side) runs to the end of the paid period. Refusals: not owner of both, trial, contract, already covered, own paid period, limit."
     },
     {
       "id": "SUBS-022",
