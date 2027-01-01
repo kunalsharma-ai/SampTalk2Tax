@@ -402,7 +402,7 @@ export class WorkflowsService {
             nextAttemptAt: a.status === 'PENDING' ? (a.nextAttemptAt?.toISOString() ?? null) : null,
             error: a.error,
             finishedAt: a.finishedAt?.toISOString() ?? null,
-            canRetry: r.status !== 'TEST' && (a.type === 'WEBHOOK' || a.type === 'SEND_EMAIL') && a.status === 'FAILED' && a.attempts < MAX_TOTAL_ATTEMPTS,
+            canRetry: r.status !== 'TEST' && (a.type === 'WEBHOOK' || a.type === 'SEND_EMAIL' || a.type === 'CALL_API') && a.status === 'FAILED' && a.attempts < MAX_TOTAL_ATTEMPTS,
           };
         }),
         testedBy: r.testedById ? (users.get(r.testedById) ?? null) : null,
@@ -545,7 +545,7 @@ export class WorkflowsService {
     return { matched: result.matched, branch: result.branch, run: await this.run(org.id, runId) };
   }
 
-  /** Sends a failed webhook or email once more, now. */
+  /** Sends a failed webhook, email or API call once more, now. */
   async retry(org: OrgContext, actor: Actor, runId: string, position: number) {
     await this.prisma.$transaction(async (tx) => {
       await lockRow(tx, 'workflow_runs', runId, org.id);
@@ -553,7 +553,7 @@ export class WorkflowsService {
       const a = run?.actions[0];
       if (!run || !a) throw new NotFoundException('Run or action not found');
       if (run.status === 'TEST') throw new DomainError('TEST_RUN', 'A test run cannot be retried; test the workflow again instead', HttpStatus.CONFLICT);
-      if ((a.type !== 'WEBHOOK' && a.type !== 'SEND_EMAIL') || a.status !== 'FAILED') throw new DomainError('NOT_FAILED', 'Only a failed webhook or email can be sent again', HttpStatus.CONFLICT);
+      if ((a.type !== 'WEBHOOK' && a.type !== 'SEND_EMAIL' && a.type !== 'CALL_API') || a.status !== 'FAILED') throw new DomainError('NOT_FAILED', 'Only a failed webhook, email or API call can be sent again', HttpStatus.CONFLICT);
       if (a.attempts >= MAX_TOTAL_ATTEMPTS) throw new DomainError('TOO_MANY_ATTEMPTS', `This has been tried ${a.attempts} times. Check the receiving end, then test the workflow.`, HttpStatus.CONFLICT);
       if (a.type === 'SEND_EMAIL') {
         const e = a.input as unknown as EmailPreview;

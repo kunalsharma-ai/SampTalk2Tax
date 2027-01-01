@@ -1303,4 +1303,13 @@ export const hi: Record<string, string> = {
   'File name': 'फ़ाइल का नाम',
   'Document title': 'दस्तावेज़ का शीर्षक',
   'Document text': 'दस्तावेज़ का पाठ',
+  'Call an API': 'एपीआई कॉल करें',
+  'API call': 'एपीआई कॉल',
+  'API address': 'एपीआई पता',
+  'Add a header': 'हेडर जोड़ें',
+  'JSON body': 'JSON सामग्री',
+  'API secret': 'एपीआई गुप्त कुंजी',
+  'New API secret': 'नई एपीआई गुप्त कुंजी',
+  'Save secret': 'गुप्त कुंजी सहेजें',
+  'Remove secret': 'गुप्त कुंजी हटाएँ',
 };

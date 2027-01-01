@@ -59,8 +59,11 @@ export type Action =
   | { type: 'PARALLEL_TASKS'; tasks: TaskTemplate[]; then?: TaskTemplate | null }
   | { type: 'GENERATE_DOCUMENT'; fileName: string; title: string; body: string }
   | { type: 'WEBHOOK'; url: string }
+  | { type: 'CALL_API'; method: ApiMethod; url: string; headers: { name: string; value: string }[]; body: string | null }
   | { type: 'SEND_EMAIL'; to: EmailTo; subject: string; body: string };
 export type ActionType = Action['type'];
+export const API_METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] as const;
+export type ApiMethod = (typeof API_METHODS)[number];
 
 export type RunStatus = 'SKIPPED' | 'RUNNING' | 'SUCCEEDED' | 'FAILED' | 'TEST';
 export type ActionStatus = 'PENDING' | 'SUCCEEDED' | 'FAILED' | 'SKIPPED';
@@ -128,6 +131,9 @@ export interface Run {
       /** A generated document: its file name, the record it goes on, and why it could not be made. */
       fileName?: string;
       attachTo?: string | null;
+      /** An API call: the request as sent, with {{secret}} left as written. */
+      method?: string;
+      headers?: { name: string; value: string }[];
     };
     taskId: string | null;
     attempts: number;
@@ -159,6 +165,8 @@ export interface Workflow {
   actions: Action[];
   otherwise?: Action[];
   signingSecret: string;
+  /** The API secret used by API calls, shown by its last four characters only. */
+  apiSecret: { hint: string; updatedAt: string } | null;
   createdBy: string | null;
   createdAt: string;
   updatedAt: string;
@@ -213,7 +221,7 @@ export function dueWords(d: number | null): string {
   return d === null ? '' : `, due ${d === 0 ? 'the same day' : `in ${d} day${d === 1 ? '' : 's'}`}`;
 }
 
-export const ACTION_LABEL: Record<ActionType, string> = { CREATE_TASK: 'Task', PARALLEL_TASKS: 'Tasks side by side', GENERATE_DOCUMENT: 'Document', WEBHOOK: 'Webhook', SEND_EMAIL: 'Email' };
+export const ACTION_LABEL: Record<ActionType, string> = { CREATE_TASK: 'Task', PARALLEL_TASKS: 'Tasks side by side', GENERATE_DOCUMENT: 'Document', WEBHOOK: 'Webhook', CALL_API: 'API call', SEND_EMAIL: 'Email' };
 
 export type PathState = 'done' | 'failed' | 'skipped' | 'waiting';
 export interface PathStep {

@@ -717,15 +717,19 @@ export function validateWorkflow(def: WorkflowDefinition, opts: { allowHttp?: bo
       if (!(API_METHODS as readonly string[]).includes(method)) issues.push(`${n}: choose GET, POST, PUT, PATCH or DELETE`);
       const url = (a.url ?? '').trim();
       // Placeholders may sit in the path or query, never in the host.
-      const probe = url.replace(PLACEHOLDER, 'x');
-      const m = /^([a-z][a-z0-9+.-]*):\/\/(?:([^/?#@\s]*)@)?([^/?#@\s:]+)(?::(\d{1,5}))?(?:[/?#]\S*)?$/i.exec(probe);
-      if (!m) issues.push(`${n}: enter a web address`);
+      const schemeEnd = url.indexOf('://');
+      const authority = schemeEnd > 0 ? url.slice(schemeEnd + 3).split(/[/?#]/, 1)[0] : '';
+      let parsed: URL | null = null;
+      try {
+        parsed = new URL(url.replace(PLACEHOLDER, 'x'));
+      } catch {
+        parsed = null;
+      }
+      if (!parsed || !parsed.hostname) issues.push(`${n}: enter a web address`);
       else {
-        if (m[1].toLowerCase() !== 'https' && !(opts.allowHttp && m[1].toLowerCase() === 'http')) issues.push(`${n}: the address must start with https://`);
-        if (m[2] !== undefined) issues.push(`${n}: put no user name or password in the address`);
-        const host = /^[a-z][a-z0-9+.-]*:\/\/([^/?#]*)/i.exec(url)?.[1] ?? '';
-        if (PLACEHOLDER.test(host)) issues.push(`${n}: placeholders can go in the path or query, not the host`);
-        PLACEHOLDER.lastIndex = 0;
+        if (parsed.protocol !== 'https:' && !(opts.allowHttp && parsed.protocol === 'http:')) issues.push(`${n}: the address must start with https://`);
+        if (authority.includes('@')) issues.push(`${n}: put no user name or password in the address`);
+        if (authority.includes('{{')) issues.push(`${n}: placeholders can go in the path or query, not the host`);
       }
       if (url.length > 500) issues.push(`${n}: keep the address under 500 characters`);
       placeholders(url, n);

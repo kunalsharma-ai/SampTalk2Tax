@@ -903,6 +903,7 @@ export const SECTION_HELP: Record<string, Help> = {
   '4. Otherwise (optional)': { what: 'Actions done instead when the conditions do not hold, so one workflow can handle both cases.', how: 'Add a task, email or webhook for the other case, or leave it empty to do nothing then. Each run shows which branch it took.' },
   'What it does': { what: 'The workflow\'s trigger, conditions and actions in words.', how: 'Read it to check the workflow does what you mean.' },
   'Webhook signing': { what: 'The secret used to sign webhook calls this workflow makes.', how: 'Give it to the receiving system so it can check calls come from you.' },
+  'API secret': { what: 'The key this automation puts into API-call headers written as {{secret}}. Kept encrypted and shown only by its last four characters.', how: 'Paste the key the other system gave you and save. Replace it when that system issues a new one; remove it to stop calls that need it.' },
   'The policy in words': { what: 'The policy as people read it.', how: 'Write it clearly; it is what people follow.' },
   'The policy': { what: 'The published policy and its version.', how: 'Publish a new version to change it.' },
   Rules: { what: 'The checks the policy applies to transactions.', how: 'Each rule says what it checks and what happens.' },

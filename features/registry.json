@@ -17085,9 +17085,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workflows.ts",
+        "packages/accounting-engine/test/workflow-parallel.test.ts",
+        "apps/api/src/workflows/webhook.ts",
+        "apps/api/src/workflows/workflow-runner.service.ts",
+        "apps/api/src/db/collections/workflow-api-secrets.ts",
+        "apps/api/test/workflow-api-calls.e2e.test.ts",
+        "apps/web/e2e/automations-api-calls.test.mjs"
+      ],
+      "notes": "Automation action 'Call an API': GET/POST/PUT/PATCH/DELETE to a public https address with {{fact}} placeholders URL-encoded in path and query, up to 5 headers, a JSON body with JSON-escaped values, and a per-automation API secret (sealed, last 4 shown, put in only at send time, resealed by key rotation). Same queue, address checks and retries as webhooks, with a stable t2t-delivery id; never sent from test runs. Not covered: OAuth, signing, reading the answer into later actions, per-call secrets."
     },
     {
       "id": "WFLOW-012",
