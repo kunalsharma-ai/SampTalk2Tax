@@ -423,6 +423,8 @@ import { TwinController } from './twin/twin.controller';
 import { BudgetSimulationController } from './twin/budget-simulation.controller';
 import { BudgetSimulationService } from './twin/budget-simulation.service';
 import { TwinService } from './twin/twin.service';
+import { WarRoomLiveController } from './twin/war-room-live.controller';
+import { WarRoomLiveService } from './twin/war-room-live.service';
 import { ReportExportService } from './report-exports/report-exports.service';
 import { ReportSchedulesController } from './report-schedules/report-schedules.controller';
 import { ReportSchedulesRunnerService } from './report-schedules/report-schedules-runner.service';
@@ -756,6 +758,7 @@ export class AppModule {
         GroupTreasuryController,
         TwinController,
         BudgetSimulationController,
+        WarRoomLiveController,
         RecoveryController,
         CfoController,
         BenchmarkingController,
@@ -1034,6 +1037,7 @@ export class AppModule {
         GroupTreasuryService,
         TwinService,
         BudgetSimulationService,
+        WarRoomLiveService,
         RecoveryService,
         CfoService,
         BenchmarkingService,

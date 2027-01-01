@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 84 |
+| Not started | 83 |
 | Designed | 0 |
-| Implementing | 33 |
+| Implementing | 31 |
 | Implemented | 24 |
-| Tested | 1159 |
+| Tested | 1162 |
 | Integration pending | 43 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -34,7 +34,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Expense management | M2 | 27 | 0 | 27 |
 | Treasury management | M6 | 28 | 0 | 28 |
 | Financial planning and analysis | M4 | 35 | 0 | 35 |
-| Financial digital twin | M7 | 28 | 1 | 27 |
+| Financial digital twin | M7 | 28 | 0 | 28 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
 | Autonomous financial workflows | M5 | 22 | 2 | 20 |
@@ -5237,6 +5237,27 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/cash-flow.e2e.test.ts
   - apps/web/e2e/cash-flow-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/planning/cash-flow
+
+### TWIN-001 — This must be a signature differentiator
+
+- Module: Financial digital twin
+- Status: **Tested**
+- Notes: Umbrella: the financial digital twin is covered by TWIN-002..028, all tested: a driver model built from the organisation's own posted figures, revenue, cost, hiring, expansion, pricing, tax, debt, investment, supplier, churn, currency, downturn, inflation and working-capital scenarios, missing inputs, surfaces and comparisons, and the war room (WAR-*) where a team works a scenario live to an approved decision with AI-written briefs.
+- Evidence:
+  - docs/DIGITAL_TWIN.md
+  - docs/WAR_ROOM.md
+  - packages/accounting-engine/src/twin.ts
+  - packages/accounting-engine/src/twin-insights.ts
+  - packages/accounting-engine/src/budget-simulation.ts
+  - packages/accounting-engine/src/war-room-live.ts
+  - apps/web/src/app/orgs/[orgId]/planning/twin
+  - packages/accounting-engine/test/twin.test.ts
+  - apps/api/test/twin.e2e.test.ts
+  - apps/web/e2e/twin-flow.test.mjs
+  - apps/api/test/war-room.e2e.test.ts
+  - apps/web/e2e/war-room-flow.test.mjs
+  - apps/api/test/war-room-live.e2e.test.ts
+  - apps/web/e2e/war-room-live-flow.test.mjs
 
 ### TWIN-002 — Create a simulation environment representing an organization's financial structure and operating drivers
 
@@ -10808,8 +10829,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### WAR-001 — Create an immersive collaborative financial planning environment
 
 - Module: AI financial war room
-- Status: **Implementing**
-- Notes: One page per scenario where the team works together: model, impacts, suggestions, notes, versions and approval. Not live: others see changes on reload, with no presence or live cursors.
+- Status: **Tested**
+- Notes: One page per scenario where the team works together: model, impacts, suggestions, notes, versions and approval, live. Here now lists who has it open and who holds unsaved edits; each page says in words what others changed, loads notes, status and new versions by itself, and asks before replacing unsaved edits. Pages check every 5 seconds; no live cursors.
 - Evidence:
   - packages/accounting-engine/src/twin-insights.ts
   - apps/api/src/db/guards
@@ -10820,6 +10841,14 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/war-room.e2e.test.ts
   - apps/web/e2e/war-room-flow.test.mjs
   - docs/WAR_ROOM.md
+  - packages/accounting-engine/src/war-room-live.ts
+  - apps/api/src/twin/war-room-live.service.ts
+  - apps/api/src/twin/war-room-live.controller.ts
+  - apps/api/src/db/collections/war-room.ts
+  - apps/web/src/components/twin/war-room-live.tsx
+  - packages/accounting-engine/test/war-room-live.test.ts
+  - apps/api/test/war-room-live.e2e.test.ts
+  - apps/web/e2e/war-room-live-flow.test.mjs
 
 ### WAR-002 — Scenario comparison
 
@@ -11034,8 +11063,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### WAR-016 — Right: AI recommendations, risks and explanations
 
 - Module: AI financial war room
-- Status: **Implementing**
-- Notes: Suggested next moves (fund the gap, collect sooner, price rise, delay the largest cost, set the tax rate) measured by re-running the model, plus risks and assumptions in words. Rule-based, not written by AI yet.
+- Status: **Tested**
+- Notes: Suggested next moves (fund the gap, collect sooner, price rise, delay the largest cost, set the tax rate) measured by re-running the model, plus risks and assumptions in words, and a written brief by AI from the scenario's own figures: summary, recommendations (tested suggestions named) and risks, with parts quoting other numbers left out and listed.
 - Evidence:
   - packages/accounting-engine/src/twin-insights.ts
   - apps/api/src/db/guards
@@ -11046,6 +11075,14 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/war-room.e2e.test.ts
   - apps/web/e2e/war-room-flow.test.mjs
   - docs/WAR_ROOM.md
+  - packages/accounting-engine/src/war-room-live.ts
+  - apps/api/src/twin/war-room-live.service.ts
+  - apps/api/src/twin/war-room-live.controller.ts
+  - apps/api/src/db/collections/war-room.ts
+  - apps/web/src/components/twin/war-room-live.tsx
+  - packages/accounting-engine/test/war-room-live.test.ts
+  - apps/api/test/war-room-live.e2e.test.ts
+  - apps/web/e2e/war-room-live-flow.test.mjs
 
 ### WAR-017 — Executives should be able to compare multiple scenarios simultaneously
 
