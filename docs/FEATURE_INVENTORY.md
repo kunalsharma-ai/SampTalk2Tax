@@ -643,8 +643,8 @@ Part 18 · M5 · priority P2 · depends on: SEC
 | WFLOW-004 |  | capability | Event-based automation | Tested |
 | WFLOW-005 |  | capability | Conditional branching | Tested |
 | WFLOW-006 |  | capability | Approval workflows | Tested |
-| WFLOW-007 |  | capability | Parallel tasks | Not started |
-| WFLOW-008 |  | capability | Escalations | Not started |
+| WFLOW-007 |  | capability | Parallel tasks | Tested |
+| WFLOW-008 |  | capability | Escalations | Tested |
 | WFLOW-009 |  | capability | Notifications | Integration pending |
 | WFLOW-010 |  | capability | Document generation | Not started |
 | WFLOW-011 |  | capability | API calls | Not started |

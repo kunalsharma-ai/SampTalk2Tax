@@ -1291,4 +1291,12 @@ export const hi: Record<string, string> = {
   'Position by currency': 'मुद्रा अनुसार स्थिति',
   'No bank or cash accounts': 'कोई बैंक या नकद खाता नहीं',
   'Could not load the cash position': 'नकद स्थिति लोड नहीं हो सकी',
+  'Tasks side by side': 'साथ-साथ कार्य',
+  'Escalate if it is still open': 'अभी भी खुला हो तो आगे बढ़ाएँ',
+  'Days after it is due': 'देय तिथि के बाद दिन',
+  'Escalate to': 'आगे बढ़ाएँ',
+  'Add another task': 'एक और कार्य जोड़ें',
+  'Add a task for when all are done': 'सब पूरे होने पर एक कार्य जोड़ें',
+  'When all are done': 'जब सब पूरे हों',
+  'Remove the task after': 'बाद वाला कार्य हटाएँ',
 };

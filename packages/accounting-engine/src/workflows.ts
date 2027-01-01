@@ -481,6 +481,31 @@ export interface CreateTaskAction {
   assignTo: { role: AssignableRole } | { userId: string };
   /** Due this many days after the event (India time); null for no due date. */
   dueInDays: number | null;
+  /**
+   * Escalation (WFLOW-008): if the task is still open this many days after it is due (or after
+   * it was created, without a due date), a task goes to this role to chase it.
+   */
+  escalate?: TaskEscalation | null;
+}
+export interface TaskEscalation {
+  afterDays: number;
+  to: { role: AssignableRole };
+}
+/** One task of a parallel group, or the task that follows when all are done. */
+export interface TaskTemplate {
+  title: string;
+  description?: string;
+  assignTo: { role: AssignableRole } | { userId: string };
+  dueInDays: number | null;
+}
+/**
+ * Parallel tasks (WFLOW-007): two to five tasks created at once for different people; when every
+ * one is done, the `then` task is created. A cancelled one stops the group.
+ */
+export interface ParallelTasksAction {
+  type: 'PARALLEL_TASKS';
+  tasks: TaskTemplate[];
+  then?: TaskTemplate | null;
 }
 export interface WebhookAction {
   type: 'WEBHOOK';
@@ -495,8 +520,25 @@ export interface SendEmailAction {
   subject: string;
   body: string;
 }
-export type WorkflowAction = CreateTaskAction | WebhookAction | SendEmailAction;
-export const WORKFLOW_ACTION_TYPES = ['CREATE_TASK', 'WEBHOOK', 'SEND_EMAIL'] as const;
+export type WorkflowAction = CreateTaskAction | WebhookAction | SendEmailAction | ParallelTasksAction;
+export const WORKFLOW_ACTION_TYPES = ['CREATE_TASK', 'WEBHOOK', 'SEND_EMAIL', 'PARALLEL_TASKS'] as const;
+export const MAX_PARALLEL_TASKS = 5;
+export const MAX_ESCALATION_DAYS = 90;
+
+/** The day a task escalates: this many days after its due date, or after the day it was created without one. */
+export function escalationDate(dueDate: string | null, createdOn: string, afterDays: number): string {
+  const base = dueDate ?? createdOn;
+  const d = new Date(`${base}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + afterDays);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Where a parallel group stands: still open, every task done (start the next one), or stopped by a cancelled task. */
+export function parallelGroupState(statuses: readonly string[]): 'OPEN' | 'ALL_DONE' | 'STOPPED' {
+  if (statuses.some((s) => s === 'CANCELLED')) return 'STOPPED';
+  if (statuses.length && statuses.every((s) => s === 'DONE')) return 'ALL_DONE';
+  return 'OPEN';
+}
 
 export interface WorkflowDefinition {
   trigger: WorkflowTrigger;
@@ -575,8 +617,32 @@ export function validateWorkflow(def: WorkflowDefinition, opts: { allowHttp?: bo
   const placeholders = (s: string, where: string) => {
     for (const m of s.matchAll(PLACEHOLDER)) if (!known.has(m[1])) issues.push(`${where}: {{${m[1]}}} is not available for ${t.label.toLowerCase()}`);
   };
+  const checkTemplate = (a: TaskTemplate, n: string): TaskTemplate => {
+    const title = (a.title ?? '').trim();
+    const description = (a.description ?? '').trim();
+    if (!title) issues.push(`${n}: give the task a title`);
+    if (title.length > 200) issues.push(`${n}: keep the title under 200 characters`);
+    if (description.length > 2000) issues.push(`${n}: keep the description under 2,000 characters`);
+    placeholders(title, n);
+    placeholders(description, n);
+    if (!a.assignTo || ('role' in a.assignTo ? !(ASSIGNABLE_ROLES as readonly string[]).includes(a.assignTo.role) : !/^[0-9a-f-]{36}$/i.test(a.assignTo.userId ?? ''))) issues.push(`${n}: choose who the task is for`);
+    if (a.dueInDays !== null && (!Number.isInteger(a.dueInDays) || a.dueInDays < 0 || a.dueInDays > 365)) issues.push(`${n}: due in 0 to 365 days, or no due date`);
+    return { title, ...(description ? { description } : {}), assignTo: a.assignTo, dueInDays: a.dueInDays };
+  };
   const checkAction = (a: WorkflowAction, n: string): WorkflowAction => {
+    if (a.type === 'PARALLEL_TASKS') {
+      const list = Array.isArray(a.tasks) ? a.tasks : [];
+      if (list.length < 2 || list.length > MAX_PARALLEL_TASKS) issues.push(`${n}: parallel tasks are 2 to ${MAX_PARALLEL_TASKS} tasks`);
+      const tasks = list.map((t, i) => checkTemplate(t, `${n}, task ${i + 1}`));
+      const then = a.then ? checkTemplate(a.then, `${n}, the task after`) : null;
+      return { type: 'PARALLEL_TASKS', tasks, then };
+    }
     if (a.type === 'CREATE_TASK') {
+      if (a.escalate) {
+        const e = a.escalate as Partial<TaskEscalation>;
+        if (!Number.isInteger(e.afterDays) || (e.afterDays as number) < 1 || (e.afterDays as number) > MAX_ESCALATION_DAYS) issues.push(`${n}: escalate after 1 to ${MAX_ESCALATION_DAYS} days`);
+        if (!e.to || !(ASSIGNABLE_ROLES as readonly string[]).includes(e.to.role ?? '')) issues.push(`${n}: choose who the escalation goes to`);
+      }
       const title = (a.title ?? '').trim();
       const description = (a.description ?? '').trim();
       if (!title) issues.push(`${n}: give the task a title`);
@@ -586,7 +652,7 @@ export function validateWorkflow(def: WorkflowDefinition, opts: { allowHttp?: bo
       placeholders(description, n);
       if (!a.assignTo || ('role' in a.assignTo ? !(ASSIGNABLE_ROLES as readonly string[]).includes(a.assignTo.role) : !/^[0-9a-f-]{36}$/i.test(a.assignTo.userId ?? ''))) issues.push(`${n}: choose who the task is for`);
       if (a.dueInDays !== null && (!Number.isInteger(a.dueInDays) || a.dueInDays < 0 || a.dueInDays > 365)) issues.push(`${n}: due in 0 to 365 days, or no due date`);
-      return { type: 'CREATE_TASK', title, ...(description ? { description } : {}), assignTo: a.assignTo, dueInDays: a.dueInDays };
+      return { type: 'CREATE_TASK', title, ...(description ? { description } : {}), assignTo: a.assignTo, dueInDays: a.dueInDays, ...(a.escalate ? { escalate: { afterDays: a.escalate.afterDays, to: { role: a.escalate.to.role } } } : {}) };
     }
     if (a.type === 'WEBHOOK') {
       const url = (a.url ?? '').trim();

@@ -13,6 +13,7 @@ import {
   latestOccurrence,
   nextDeliveryAttempt,
   nextWebhookAttempt,
+  ParallelTasksAction,
   renderTemplate,
   SendEmailAction,
   TriggerParams,
@@ -27,7 +28,7 @@ import { PrismaService, Tx } from '../common/prisma.service';
 import { tenantStorage } from '../common/tenant-context';
 import { AppConfig, CONFIG } from '../config';
 import { HeartbeatsService } from '../operations/heartbeats.service';
-import { addDays, ROLE_LABELS, TasksService, todayIst } from '../tasks/tasks.service';
+import { addDays, type Assignee, ROLE_LABELS, TasksService, todayIst } from '../tasks/tasks.service';
 import { EMAIL_NOT_SET_UP, MailerService } from './email';
 import { CommunicationPolicyService } from '../communication-policy/communication-policy.service';
 import { sendWebhook, signPayload, WebhookResult } from './webhook';
@@ -38,6 +39,8 @@ export function versionDef(v: { trigger: string; conditions: unknown; match?: st
   return { trigger: v.trigger as WorkflowTrigger, conditions: v.conditions as Condition[], match: (v.match ?? 'ALL') as ConditionMatch, actions: v.actions as WorkflowAction[], otherwise: (v.otherwise ?? []) as WorkflowAction[] };
 }
 import { lockRow } from '../db/locks';
+import { DocumentStoreService } from '../common/document-store.service';
+import { taskEscalations } from '../db/collections/task-flows';
 import { withLease } from '../db/counters';
 import { claimRecords } from '../db/mirror-writes';
 
@@ -111,6 +114,7 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
     @Inject(CONFIG) private readonly config: AppConfig,
     private readonly heartbeats: HeartbeatsService,
     private readonly communication: CommunicationPolicyService,
+    private readonly store: DocumentStoreService,
   ) {}
 
   onApplicationBootstrap() {
@@ -136,11 +140,29 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
     if (!this.inFlight) {
       this.inFlight = (async () => {
         const runs = (await this.processEvents()) + (await this.processSchedules(opts.now ?? new Date()));
+        await this.processEscalations(opts.now ?? new Date());
         const deliveries = await this.deliverDue();
         return { runs, deliveries };
       })().finally(() => (this.inFlight = null));
     }
     return this.inFlight;
+  }
+
+  // ------------------------------------------------------------------ escalations (WFLOW-008)
+
+  /** Escalate workflow tasks still open on their escalation day (India time). */
+  async processEscalations(now: Date): Promise<number> {
+    const today = todayIst(now);
+    const rows = await tenantStorage.run({ bypass: true }, async () => this.store.collection(taskEscalations).find({ status: 'WATCHING', escalateOn: { $lte: today } }, { projection: { orgId: 1 } }));
+    let n = 0;
+    for (const orgId of [...new Set(rows.map((r) => r.orgId))]) {
+      try {
+        n += await tenantStorage.run({ orgId }, () => this.tasks.escalateDueInOrg(orgId, today));
+      } catch (e) {
+        this.logger.error(`Escalations for organisation ${orgId} failed: ${(e as Error).message}`);
+      }
+    }
+    return n;
   }
 
   // ------------------------------------------------------------------ events
@@ -303,6 +325,15 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
     return { title, description, assignTo: a.assignTo, assigneeLabel, dueDate: a.dueInDays === null ? null : addDays(todayIst(eventDate), a.dueInDays) };
   }
 
+  /** The tasks a parallel action would create, and the one after. */
+  async previewParallel(tx: Tx, orgId: string, a: ParallelTasksAction, facts: Facts, eventDate: Date): Promise<{ tasks: TaskPreview[]; then: TaskPreview | null }> {
+    const tasks: TaskPreview[] = [];
+    for (const t of a.tasks) tasks.push(await this.previewTask(tx, orgId, { type: 'CREATE_TASK', ...t }, facts, eventDate));
+    const then = a.then ? await this.previewTask(tx, orgId, { type: 'CREATE_TASK', ...a.then }, facts, eventDate) : null;
+    // The next task's due date counts from when it is created, not from the event.
+    return { tasks, then: then ? { ...then, dueDate: null } : null };
+  }
+
   /**
    * What an email action would send for these facts: the addresses, and the subject and body
    * with amounts and dates written for people. Emails to members end with a link to the
@@ -380,10 +411,29 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
         const preview = await this.previewTask(tx, orgId, a, ev.facts, eventDate);
         try {
           const task = await this.tasks.createInTx(tx, orgId, { title: preview.title, description: preview.description, assignTo: a.assignTo, dueDate: preview.dueDate, link: ev.link, workflowRunId: run.id, createdById: null });
-          await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'SUCCEEDED', input: preview as unknown as Prisma.InputJsonValue, result: { taskId: task.id }, attempts: 1, finishedAt: now } });
+          // Escalation (WFLOW-008): watched until closed; the runner escalates it on the day.
+          if (a.escalate) await this.tasks.watchForEscalationInTx(tx, task.id, run.id, preview.dueDate, todayIst(eventDate), a.escalate);
+          await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'SUCCEEDED', input: { ...preview, ...(a.escalate ? { escalate: a.escalate } : {}) } as unknown as Prisma.InputJsonValue, result: { taskId: task.id }, attempts: 1, finishedAt: now } });
         } catch (e) {
           if (!(e instanceof DomainError)) throw e;
           await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'FAILED', input: preview as unknown as Prisma.InputJsonValue, attempts: 1, error: e.message, finishedAt: now } });
+        }
+      } else if (a.type === 'PARALLEL_TASKS') {
+        // Parallel tasks (WFLOW-007): all at once; the next one is created when every one is done.
+        const previews = await this.previewParallel(tx, orgId, a, ev.facts, eventDate);
+        try {
+          const g = await this.tasks.createGroupInTx(
+            tx,
+            orgId,
+            run.id,
+            previews.tasks.map((p) => ({ title: p.title, description: p.description, assignTo: p.assignTo as Assignee, dueDate: p.dueDate, createdById: null })),
+            previews.then ? { title: previews.then.title, description: previews.then.description, assignTo: previews.then.assignTo, dueInDays: a.then!.dueInDays } : null,
+            ev.link,
+          );
+          await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'SUCCEEDED', input: previews as unknown as Prisma.InputJsonValue, result: g, attempts: 1, finishedAt: now } });
+        } catch (e) {
+          if (!(e instanceof DomainError)) throw e;
+          await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'FAILED', input: previews as unknown as Prisma.InputJsonValue, attempts: 1, error: e.message, finishedAt: now } });
         }
       } else if (a.type === 'SEND_EMAIL') {
         const preview = await this.previewEmail(tx, orgId, w.name, a, ev);
@@ -393,7 +443,7 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
             ? { orgId, runId: run.id, position, type: a.type, status: 'FAILED', input: preview as unknown as Prisma.InputJsonValue, attempts: 0, error: problem, finishedAt: now }
             : { orgId, runId: run.id, position, type: a.type, status: 'PENDING', input: preview as unknown as Prisma.InputJsonValue, nextAttemptAt: now },
         });
-      } else {
+      } else if (a.type === 'WEBHOOK') {
         await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'PENDING', input: { url: a.url }, nextAttemptAt: now } });
       }
     }

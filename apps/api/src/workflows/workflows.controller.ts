@@ -11,6 +11,14 @@ const runId = z.string().uuid('Not a run id');
 const position = z.coerce.number().int().min(0).max(20);
 
 export const ConditionBody = z.object({ fact: z.string().max(40), op: z.string().max(20), value: z.union([z.string().max(200), z.array(z.string().max(40)).max(20)]).optional() }).strict();
+const TaskTemplateBody = z
+  .object({
+    title: z.string().max(200),
+    description: z.string().max(2000).optional(),
+    assignTo: z.union([z.object({ role: z.enum(ASSIGNABLE_ROLES) }).strict(), z.object({ userId: z.string().uuid('Choose a member') }).strict()]),
+    dueInDays: z.number().int().nullable(),
+  })
+  .strict();
 export const ActionBody = z.discriminatedUnion('type', [
   z
     .object({
@@ -19,6 +27,14 @@ export const ActionBody = z.discriminatedUnion('type', [
       description: z.string().max(2000).optional(),
       assignTo: z.union([z.object({ role: z.enum(ASSIGNABLE_ROLES) }).strict(), z.object({ userId: z.string().uuid('Choose a member') }).strict()]),
       dueInDays: z.number().int().nullable(),
+      escalate: z.object({ afterDays: z.number().int(), to: z.object({ role: z.enum(ASSIGNABLE_ROLES) }).strict() }).strict().nullable().optional(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('PARALLEL_TASKS'),
+      tasks: z.array(TaskTemplateBody).max(10),
+      then: TaskTemplateBody.nullable().optional(),
     })
     .strict(),
   z.object({ type: z.literal('WEBHOOK'), url: z.string().max(500) }).strict(),

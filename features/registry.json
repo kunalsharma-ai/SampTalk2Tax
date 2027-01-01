@@ -16962,9 +16962,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workflows.ts",
+        "packages/accounting-engine/test/workflow-parallel.test.ts",
+        "apps/api/src/tasks/tasks.service.ts",
+        "apps/api/src/workflows/workflow-runner.service.ts",
+        "apps/api/test/workflow-task-flows.e2e.test.ts",
+        "apps/web/e2e/automations-task-flows.test.mjs"
+      ],
+      "notes": "Tasks side by side: an automation action creates two to five tasks at once, each with its own assignee and due date, and optionally a task once every one is done. A cancelled task stops the set. Kept in task_groups. Not covered: parallel emails or webhooks, or waiting on anything but tasks."
     },
     {
       "id": "WFLOW-008",
@@ -16986,9 +16993,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workflows.ts",
+        "packages/accounting-engine/test/workflow-parallel.test.ts",
+        "apps/api/src/tasks/tasks.service.ts",
+        "apps/api/src/workflows/workflow-runner.service.ts",
+        "apps/api/test/workflow-task-flows.e2e.test.ts",
+        "apps/web/e2e/automations-task-flows.test.mjs"
+      ],
+      "notes": "Escalation on automation tasks: a task still open 1 to 90 days after its due date (or creation) gives a role an 'Escalated:' task, once; closing in time stops the watch. Kept in task_escalations, audited task.escalated. Not covered: escalation chains, emailing on escalation, tasks created by hand."
     },
     {
       "id": "WFLOW-009",
