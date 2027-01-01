@@ -87,3 +87,23 @@ and GST included). Voiding a posted bill frees what it billed.
 * Stock: goods receipts record quantities against orders but do not move inventory; inventory is a
   separate module.
 * Printing or emailing a purchase order to the vendor.
+
+## Bill pipeline (WFLOW-020)
+
+**Purchases → Bill pipeline** (`GET /v1/orgs/:orgId/purchases/bill-pipeline[?step=]`, `GET .../:documentId`, `purchases.read`) shows each draft or posted bill dated in the last 120 days on its way from arriving to being paid. It is read only: every step is an existing feature, and the pipeline gathers what each one already knows.
+
+| Step | Done when | Needs someone when |
+|---|---|---|
+| Invoice received | Always (the bill exists) | — |
+| Document read | The bill was saved from a bill reading | Not needed when entered by hand |
+| Supplier checked | No medium or high supplier finding (GSTIN, PAN, portal check, duplicates) | A medium or high finding |
+| Duplicate check | No earlier bill with the same vendor invoice number, or a person reviewed the finding | "Vendor invoice number used before", unreviewed |
+| Purchase order match | The bill matches its order, or the differences were accepted | Differences not accepted. Not needed without an order |
+| Tax check | No medium or high GST finding naming this bill (posted bills only) | A medium or high finding |
+| Approval | Approved for the current total | Not asked for, pending or rejected. Not needed below the approval policy amount |
+| Posted to the ledger | Posted | A draft with nothing else holding it up (otherwise waiting) |
+| Payment scheduled | Paid in full, or on the payment schedule | Posted, unpaid and not scheduled |
+
+A bill stands at the first step that needs someone; later steps that depend on it show as waiting. A posted bill that is scheduled but not yet paid stands at payment "on its way". The engine is `billPipeline` in `packages/accounting-engine/src/bill-pipeline.ts`.
+
+Not covered: the pipeline does not run steps by itself (nothing is posted, approved or paid automatically), and GST findings about a particular bill appear only once it is posted, because the supplier checks read posted bills.

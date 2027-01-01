@@ -85,6 +85,8 @@ export default function MigrationPage() {
         body: body as never,
       }),
     onSuccess: set,
+    // Quick changes in a row can answer out of order; read the saved mapping once more after each.
+    onSettled: () => qc.invalidateQueries({ queryKey: key }),
   });
   const commit = useMutation({
     mutationFn: (planHash: string) =>
