@@ -128,5 +128,7 @@ describe('document generation action', () => {
     expect(documentFileName('Note INV/0001: Acme')).toBe('Note INV-0001-Acme.pdf');
     expect(documentFileName('...')).toBe('document.pdf');
     expect(documentFileName('report.PDF')).toBe('report.pdf');
+    expect(documentFileName('a' + ' '.repeat(50000) + '!')).toBe('a.pdf');
+    expect(documentFileName('Q3  -  report')).toBe('Q3-report.pdf');
   });
 });
