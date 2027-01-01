@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 83 |
+| Not started | 82 |
 | Designed | 0 |
 | Implementing | 34 |
 | Implemented | 24 |
-| Tested | 1159 |
+| Tested | 1160 |
 | Integration pending | 43 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -57,7 +57,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Security and enterprise governance | M1 | 38 | 0 | 38 |
 | User experience and onboarding | M1 | 22 | 0 | 22 |
 | Accounting data migration | M6 | 20 | 0 | 20 |
-| Subscription and monetization engine | M9 | 32 | 2 | 30 |
+| Subscription and monetization engine | M9 | 32 | 1 | 31 |
 | Platform super admin | M9 | 22 | 0 | 22 |
 | Mobile experience | M8 | 16 | 14 | 2 |
 | Performance and scalability | M9 | 21 | 0 | 21 |
@@ -14243,6 +14243,21 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/settings/subscription/page.tsx
   - apps/web/e2e/subscription-flow.test.mjs
   - docs/PLANS_AND_SUBSCRIPTIONS.md
+
+### SUBS-021 — Multi-entity add-ons
+
+- Module: Subscription and monetization engine
+- Status: **Tested**
+- Notes: Extra entities priced in Platform admin (INR/USD, monthly/annual, most per subscription). An owner of both organisations puts another organisation on a paid subscription from Settings → Subscription; the covered organisation's subscription mirrors the paying one (plan, add-ons, status, period) so module, limit and access checks follow it; each entity is a line on the paying organisation's renewal invoice (first charged at the next renewal); covered ones follow payments, activation, cancellation and complimentary changes; taking off (either side) runs to the end of the paid period. Refusals: not owner of both, trial, contract, already covered, own paid period, limit.
+- Evidence:
+  - packages/accounting-engine/src/multi-entity.ts
+  - packages/accounting-engine/test/multi-entity.test.ts
+  - apps/api/src/billing/entities.service.ts
+  - apps/api/src/billing/payments/subscription-payments.service.ts
+  - apps/api/test/multi-entity.e2e.test.ts
+  - apps/web/e2e/multi-entity-flow.test.mjs
+  - apps/web/src/components/billing/entities-card.tsx
+  - docs/SUBSCRIPTION_PAYMENTS.md
 
 ### SUBS-023 — Enterprise contracts
 
