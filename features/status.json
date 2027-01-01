@@ -15608,6 +15608,19 @@
         "apps/web/e2e/automations-task-flows.test.mjs"
       ],
       "notes": "Escalation on automation tasks: a task still open 1 to 90 days after its due date (or creation) gives a role an 'Escalated:' task, once; closing in time stops the watch. Kept in task_escalations, audited task.escalated. Not covered: escalation chains, emailing on escalation, tasks created by hand."
+    },
+    "INTG-015": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/tally-xml.ts",
+        "apps/api/src/data-migration/data-migration.service.ts",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "packages/accounting-engine/test/tally-xml.test.ts",
+        "apps/api/test/tally-xml-import.e2e.test.ts",
+        "apps/web/e2e/tally-xml-import-flow.test.mjs",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Tally's own XML exports (UTF-16 or UTF-8) go straight into a data migration: ledger masters as opening or closing trial balances, vouchers as journals. Cancelled, deleted and optional vouchers are left out and listed. Stock items, cost centres and bill-wise details are not brought in."
     }
   }
 }

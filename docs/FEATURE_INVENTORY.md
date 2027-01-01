@@ -1184,7 +1184,7 @@ Part 34 · M6 · priority P2 · depends on: SEC
 | INTG-012 | Accounting | capability | QuickBooks | Integration pending |
 | INTG-013 | Accounting | capability | Xero | Integration pending |
 | INTG-014 | Accounting | capability | Zoho Books | Integration pending |
-| INTG-015 | Accounting | capability | Tally-compatible imports | Not started |
+| INTG-015 | Accounting | capability | Tally-compatible imports | Tested |
 | INTG-016 | Accounting | capability | NetSuite | Integration pending |
 | INTG-017 | Accounting | capability | Dynamics 365 | Integration pending |
 | INTG-018 | Accounting | capability | Other supported financial systems | Integration pending |

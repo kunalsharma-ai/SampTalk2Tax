@@ -21,7 +21,9 @@ export interface MigrationFileDoc {
   id: string;
   kind: "OPENING" | "TRANSACTIONS" | "CLOSING";
   fileName: string;
-  format: "CSV" | "XLSX";
+  format: "CSV" | "XLSX" | "TALLY_XML";
+  /** Vouchers or ledgers a Tally XML file held that were left out, in words. */
+  skipped?: string[];
   sha256: string;
   bytes: number;
   columns: { field: string; heading: string }[];
@@ -120,7 +122,7 @@ export const dataMigrations = defineCollection<DataMigrationDoc>({
           ],
           properties: {
             kind: { enum: ["OPENING", "TRANSACTIONS", "CLOSING"] },
-            format: { enum: ["CSV", "XLSX"] },
+            format: { enum: ["CSV", "XLSX", "TALLY_XML"] },
             sha256: { bsonType: "string", pattern: "^[0-9a-f]{64}$" },
             lines: { bsonType: "array", maxItems: 5000 },
           },

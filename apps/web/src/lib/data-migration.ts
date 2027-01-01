@@ -124,11 +124,13 @@ export interface MigrationDetail extends Omit<MigrationSummary, "files"> {
     kind: MigrationFileKind;
     kindLabel: string;
     fileName: string;
-    format: "CSV" | "XLSX";
+    format: "CSV" | "XLSX" | "TALLY_XML";
     sha256: string;
     lines: number;
     columns: { field: string; heading: string }[];
     ignored: string[];
+    /** Vouchers or ledgers a Tally XML file held that were left out, in words. */
+    skipped: string[];
     issues: { row: number; message: string }[];
     uploadedAt: string;
   }[];

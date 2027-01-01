@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 97 |
+| Not started | 96 |
 | Designed | 0 |
 | Implementing | 35 |
 | Implemented | 24 |
-| Tested | 1145 |
+| Tested | 1146 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -53,7 +53,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Financial recovery planner | M7 | 11 | 0 | 11 |
 | Privacy-preserving financial benchmarking | M7 | 21 | 0 | 21 |
 | Internationalization | M8 | 16 | 0 | 16 |
-| Integration marketplace | M6 | 50 | 2 | 48 |
+| Integration marketplace | M6 | 50 | 1 | 49 |
 | Security and enterprise governance | M1 | 38 | 0 | 38 |
 | User experience and onboarding | M1 | 22 | 0 | 22 |
 | Accounting data migration | M6 | 20 | 0 | 20 |
@@ -12141,6 +12141,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/connected-apps-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
   - docs/INTEGRATION_PLATFORM.md
+
+### INTG-015 — Tally-compatible imports
+
+- Module: Integration marketplace
+- Status: **Tested**
+- Notes: Tally's own XML exports (UTF-16 or UTF-8) go straight into a data migration: ledger masters as opening or closing trial balances, vouchers as journals. Cancelled, deleted and optional vouchers are left out and listed. Stock items, cost centres and bill-wise details are not brought in.
+- Evidence:
+  - packages/accounting-engine/src/tally-xml.ts
+  - apps/api/src/data-migration/data-migration.service.ts
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - packages/accounting-engine/test/tally-xml.test.ts
+  - apps/api/test/tally-xml-import.e2e.test.ts
+  - apps/web/e2e/tally-xml-import-flow.test.mjs
+  - docs/DATA_MIGRATION.md
 
 ### INTG-016 — NetSuite
 
