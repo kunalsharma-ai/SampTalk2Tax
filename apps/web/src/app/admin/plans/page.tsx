@@ -13,15 +13,15 @@ interface Plan {
   name: string;
   description: string;
   prices: { INR: { monthly: string; annual: string }; USD: { monthly: string; annual: string } };
-  limits: { members: number | null; aiCreditsPerMonth: number | null; documentUploadsPerMonth: number | null };
+  limits: { members: number | null; aiCreditsPerMonth: number | null; documentUploadsPerMonth: number | null; apiRequestsPerMonth: number | null };
   features: string[];
   isActive: boolean;
   sortOrder: number;
   subscriptions?: number;
 }
 const FEATURES: [string, string][] = [['AI', 'AI assistant and agents'], ['PAYROLL', 'Payroll'], ['MULTI_CURRENCY', 'Foreign currencies'], ['CONSOLIDATION', 'Group consolidation']];
-const LIMITS: [keyof Plan['limits'], string][] = [['members', 'Members'], ['aiCreditsPerMonth', 'AI requests a month'], ['documentUploadsPerMonth', 'Uploads a month']];
-const blank: Plan = { code: '', name: '', description: '', prices: { INR: { monthly: '', annual: '' }, USD: { monthly: '', annual: '' } }, limits: { members: null, aiCreditsPerMonth: null, documentUploadsPerMonth: null }, features: [], isActive: true, sortOrder: 10 };
+const LIMITS: [keyof Plan['limits'], string][] = [['members', 'Members'], ['aiCreditsPerMonth', 'AI requests a month'], ['documentUploadsPerMonth', 'Uploads a month'], ['apiRequestsPerMonth', 'API requests a month']];
+const blank: Plan = { code: '', name: '', description: '', prices: { INR: { monthly: '', annual: '' }, USD: { monthly: '', annual: '' } }, limits: { members: null, aiCreditsPerMonth: null, documentUploadsPerMonth: null, apiRequestsPerMonth: null }, features: [], isActive: true, sortOrder: 10 };
 
 export default function AdminPlansPage() {
   const qc = useQueryClient();

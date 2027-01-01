@@ -19,12 +19,14 @@ describe('plans', () => {
 
   it('finds the problems in a plan', () => {
     const bad = { ...DEFAULT_PLANS[0]!, code: 'starter', prices: { INR: { monthly: '0', annual: '4990.123' }, USD: { monthly: '9', annual: '90' } }, limits: { members: 0, aiCreditsPerMonth: null, documentUploadsPerMonth: 2.5 }, features: ['AI', 'AI', 'TELEPORT'] as never };
-    expect(planProblems(bad)).toEqual([
+    // The API limit is left out on purpose: a plan saved before API usage plans had none.
+    expect(planProblems(bad as never)).toEqual([
       'The code is 2-24 capital letters, digits or underscores, starting with a letter',
       'INR monthly price must be more than zero, with at most 2 decimals',
       'INR annual price must be more than zero, with at most 2 decimals',
       'Limit members must be a whole number from 1, or no limit',
       'Limit documentUploadsPerMonth must be a whole number from 1, or no limit',
+      'Limit apiRequestsPerMonth is missing',
       'Unknown modules: TELEPORT',
       'A module is listed twice',
     ]);

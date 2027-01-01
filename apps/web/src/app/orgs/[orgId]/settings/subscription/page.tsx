@@ -18,7 +18,7 @@ interface Plan {
   name: string;
   description: string;
   price: { currency: string; monthly: string; annual: string };
-  limits: { members: number | null; aiCreditsPerMonth: number | null; documentUploadsPerMonth: number | null };
+  limits: { members: number | null; aiCreditsPerMonth: number | null; documentUploadsPerMonth: number | null; apiRequestsPerMonth: number | null };
   features: string[];
 }
 interface Sub {
@@ -300,6 +300,7 @@ function Subscription() {
                       <li>{limit(p.limits.members, 'members')}</li>
                       <li>{p.limits.aiCreditsPerMonth === null ? (p.features.includes('AI') ? 'Unlimited AI requests' : 'No AI requests') : `${p.limits.aiCreditsPerMonth.toLocaleString('en-IN')} AI requests a month`}</li>
                       <li>{limit(p.limits.documentUploadsPerMonth, 'uploads a month')}</li>
+                      <li>{limit(p.limits.apiRequestsPerMonth, 'API requests a month')}</li>
                       {Object.entries(s.featureLabels).map(([k, label]) => (
                         <li key={k} className={p.features.includes(k) ? '' : 'text-fg-faint line-through'}>{label}</li>
                       ))}

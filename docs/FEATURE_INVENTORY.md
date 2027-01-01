@@ -1349,7 +1349,7 @@ Part 38 · M9 · priority P2 · depends on: SEC
 | SUBS-019 | Billing Capabilities | capability | Document processing quotas | Tested |
 | SUBS-020 | Billing Capabilities | capability | User-based licensing | Tested |
 | SUBS-021 | Billing Capabilities | capability | Multi-entity add-ons | Tested |
-| SUBS-022 | Billing Capabilities | capability | API usage plans | Not started |
+| SUBS-022 | Billing Capabilities | capability | API usage plans | Tested |
 | SUBS-023 | Billing Capabilities | capability | Enterprise contracts | Tested |
 | SUBS-024 | Billing Capabilities | capability | Coupons | Tested |
 | SUBS-025 | Billing Capabilities | capability | Promotional pricing | Tested |

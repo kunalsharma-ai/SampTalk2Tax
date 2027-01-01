@@ -358,6 +358,7 @@ import { RevenueForecastController } from './crm/revenue-forecast.controller';
 import { RevenueForecastService } from './crm/revenue-forecast.service';
 import { ApiKeyGuard } from './crm-api/api-key.guard';
 import { ApiKeysService } from './crm-api/api-keys.service';
+import { ApiUsageService } from './crm-api/api-usage.service';
 import { CrmApiController } from './crm-api/crm-api.controller';
 import { CrmConnectionController } from './crm-api/crm-connection.controller';
 import { CrmWebhooksRunnerService } from './crm-api/crm-webhooks-runner.service';
@@ -990,6 +991,7 @@ export class AppModule {
         CustomerInsightsService,
         RevenueForecastService,
         ApiKeysService,
+        ApiUsageService,
         ApiKeyGuard,
         CrmWebhooksService,
         CrmWebhooksRunnerService,

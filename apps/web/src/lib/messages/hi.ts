@@ -1368,6 +1368,8 @@ export const hi: Record<string, string> = {
   'New API secret': 'नई एपीआई गुप्त कुंजी',
   'Save secret': 'गुप्त कुंजी सहेजें',
   'Remove secret': 'गुप्त कुंजी हटाएँ',
+  'API requests': 'API अनुरोध',
+  'API requests a month': 'प्रति माह API अनुरोध',
   'Bank account verification': 'बैंक खाता सत्यापन',
   'Checks with the bank': 'बैंक से जाँच',
   'Check with the bank': 'बैंक से जाँचें',
