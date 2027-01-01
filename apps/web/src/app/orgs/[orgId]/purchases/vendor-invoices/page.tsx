@@ -107,7 +107,7 @@ export default function VendorInvoicesPage() {
                       {s.rejectReason ? <span className="block max-w-xs text-xs text-fg-muted">{s.rejectReason}</span> : null}
                       {s.decidedBy ? <span className="block text-xs text-fg-muted">by {s.decidedBy}</span> : null}
                     </Td>
-                    <Td className="align-top whitespace-nowrap text-right">
+                    <Td className="align-top whitespace-nowrap text-end">
                       {canManage && s.status === 'RECEIVED' ? (
                         <>
                           <Button size="sm" variant="secondary" onClick={() => setRecording(s)}>Record</Button>{' '}

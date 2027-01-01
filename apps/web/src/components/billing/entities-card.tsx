@@ -153,7 +153,7 @@ export function EntitiesCard({
                           "—"
                         )}
                       </Td>
-                      <Td className="text-right">
+                      <Td className="text-end">
                         {manage ? (
                           <Button
                             size="sm"

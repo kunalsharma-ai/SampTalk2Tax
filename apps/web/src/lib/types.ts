@@ -1048,7 +1048,9 @@ export interface PayRun {
   liabilities: { liability: PayrollLiability; label: string; amount: string; dueDate: string; payment: PayrollRemittance | null }[];
   /** Loan and advance instalments taken out of net pay (planned on a draft). */
   loanRecoveries?: string;
-  payslips: (PayslipData & { employee: EmployeeSummary; loanRecovery?: string })[];
+  /** Expense claims paid with salaries (PAY-009), added to net pay. */
+  reimbursements?: string;
+  payslips: (PayslipData & { employee: EmployeeSummary; loanRecovery?: string; reimbursement?: string })[];
   missing: { employeeId: string; name: string; code: string; reason: string }[];
   remittances: PayrollRemittance[];
 }
@@ -1058,6 +1060,7 @@ export interface Payslip extends PayslipData {
   payRun: { id: string; number: string; period: string; status: PayRun['status']; payDate: string };
   employee: EmployeeSummary;
   loanRecovery?: string;
+  reimbursements?: string;
   paidToBank?: string;
   yearToDate: { taxYear: string; postedOnly: boolean; gross: string; tds: string; pfEmployee: string; pt: string };
 }

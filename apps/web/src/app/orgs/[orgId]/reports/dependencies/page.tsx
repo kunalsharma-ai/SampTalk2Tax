@@ -79,7 +79,7 @@ export default function FinancialDependenciesPage() {
                       <h2 className="text-base font-semibold">{picked.name}</h2>
                       <p className="num text-lg"><Money value={picked.amount} currency={c} /></p>
                       <p className="text-fg-muted">{picked.share}% of {GROUP[picked.group].label.toLowerCase()}</p>
-                      {dep ? <p><Badge tone={SEVERITY[dep.severity].tone}>{SEVERITY[dep.severity].label}</Badge> <span className="ml-1">{dep.reason}</span></p> : picked.others ? <p className="text-fg-muted">The smaller parties together.</p> : <p className="text-fg-muted">Not a dependency to watch.</p>}
+                      {dep ? <p><Badge tone={SEVERITY[dep.severity].tone}>{SEVERITY[dep.severity].label}</Badge> <span className="ms-1">{dep.reason}</span></p> : picked.others ? <p className="text-fg-muted">The smaller parties together.</p> : <p className="text-fg-muted">Not a dependency to watch.</p>}
                       {record(picked) ? <Link className="text-accent hover:underline" href={record(picked)!}>{isContact(picked.group) ? `Open ${picked.group === 'CUSTOMERS' ? 'customer' : 'vendor'}` : 'Open the ledger'}</Link> : null}
                       {!picked.others ? <Link className="text-accent hover:underline" href={graphHref(orgId, { type: isContact(picked.group) ? 'CONTACT' : 'ACCOUNT', id: picked.id })}>Explore connections</Link> : null}
                       <Button variant="ghost" size="sm" onClick={() => setPicked(null)}>Clear the choice</Button>
@@ -97,7 +97,7 @@ export default function FinancialDependenciesPage() {
                 {d.dependencies.map((x) => (
                   <li key={`${x.group}:${x.id}`} className="flex flex-wrap items-center gap-2">
                     <Badge tone={SEVERITY[x.severity].tone}>{SEVERITY[x.severity].label}</Badge>
-                    {x.id === 'ALL' ? <span>{x.reason}</span> : <button type="button" className="text-left hover:text-accent" onClick={() => { const g = d.groups[x.group].parties.find((p) => p.id === x.id); if (g) { setShown((s) => (s.includes(x.group) ? s : [...s, x.group])); setPicked({ group: x.group, ...g }); } }}>{x.reason}</button>}
+                    {x.id === 'ALL' ? <span>{x.reason}</span> : <button type="button" className="text-start hover:text-accent" onClick={() => { const g = d.groups[x.group].parties.find((p) => p.id === x.id); if (g) { setShown((s) => (s.includes(x.group) ? s : [...s, x.group])); setPicked({ group: x.group, ...g }); } }}>{x.reason}</button>}
                     <span className="num text-fg-muted"><Money value={x.amount} currency={c} /></span>
                   </li>
                 ))}
@@ -122,7 +122,7 @@ export default function FinancialDependenciesPage() {
                       <tbody>
                         {v.parties.map((p) => (
                           <Tr key={p.id}>
-                            <Td><button type="button" className="text-left hover:text-accent" onClick={() => { setShown((s) => (s.includes(g) ? s : [...s, g])); setPicked({ group: g, ...p }); }}>{p.name}</button></Td>
+                            <Td><button type="button" className="text-start hover:text-accent" onClick={() => { setShown((s) => (s.includes(g) ? s : [...s, g])); setPicked({ group: g, ...p }); }}>{p.name}</button></Td>
                             <Td numeric><Money value={p.amount} currency={c} /></Td>
                             <Td numeric>{p.share}%</Td>
                           </Tr>

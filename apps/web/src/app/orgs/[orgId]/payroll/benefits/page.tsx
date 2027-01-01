@@ -261,7 +261,7 @@ export default function EmployeeBenefitsPage() {
                             : `Ended ${p.endMonth ? monthLabel(p.endMonth) : ""}`}
                         </Badge>
                       </Td>
-                      <Td className="text-right">
+                      <Td className="text-end">
                         {manage && p.status === "ACTIVE" ? (
                           <Button
                             size="sm"

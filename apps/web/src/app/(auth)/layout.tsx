@@ -11,7 +11,7 @@ const POINTS = [
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <main id="main" className="grid min-h-screen lg:grid-cols-[1.1fr_1fr]">
-      <section className="relative hidden overflow-hidden border-r border-line lg:flex lg:flex-col lg:justify-between lg:p-12">
+      <section className="relative hidden overflow-hidden border-e border-line lg:flex lg:flex-col lg:justify-between lg:p-12">
         <div aria-hidden className="t2t-aurora pointer-events-none absolute inset-0" />
         <div className="relative">
           <Logo size="xl" animated />

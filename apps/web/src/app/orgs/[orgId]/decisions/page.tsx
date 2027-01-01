@@ -93,7 +93,7 @@ export default function DecisionsPage() {
               {(d?.items ?? []).map((x) => (
                 <Tr key={x.id}>
                   <Td>
-                    <span className="num mr-2 text-xs text-fg-muted">{x.number}</span>
+                    <span className="num me-2 text-xs text-fg-muted">{x.number}</span>
                     <Link className="font-medium text-accent hover:underline" href={`/orgs/${orgId}/decisions/${x.id}`}>{x.title}</Link>
                     {x.lessons ? <p className="mt-1 max-w-[520px] truncate text-xs text-fg-muted">Lesson: {x.lessons}</p> : null}
                   </Td>

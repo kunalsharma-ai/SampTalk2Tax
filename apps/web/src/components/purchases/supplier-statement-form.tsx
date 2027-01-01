@@ -51,7 +51,7 @@ export function SupplierStatementForm({ initial, vendors, submitLabel, pending, 
         <p className="mt-2 text-sm text-fg-muted">{parsed.lines.length} line{parsed.lines.length === 1 ? '' : 's'} read.</p>
         {parsed.errors.length ? (
           <Alert tone="warning" title="Some rows could not be read">
-            <ul className="list-disc pl-5">{parsed.errors.slice(0, 10).map((e) => <li key={e}>{e}</li>)}</ul>
+            <ul className="list-disc ps-5">{parsed.errors.slice(0, 10).map((e) => <li key={e}>{e}</li>)}</ul>
           </Alert>
         ) : null}
         <div className="mt-4"><Button type="submit" disabled={pending || parsed.errors.length > 0 || !f.from || !f.to || !f.theirClosing || (vendors ? !f.contactId : false)}>{submitLabel}</Button></div>

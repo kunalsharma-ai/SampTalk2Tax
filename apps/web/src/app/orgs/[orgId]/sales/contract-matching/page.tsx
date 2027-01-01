@@ -89,7 +89,7 @@ export default function ContractMatchingPage() {
                     </Td>
                     <Td className="align-top">
                       <p className="max-w-xl text-sm">{m.advice}</p>
-                      <ul className="mt-1 list-disc pl-5 text-xs text-fg-muted">{m.reasons.map((x) => <li key={x}>{x}</li>)}</ul>
+                      <ul className="mt-1 list-disc ps-5 text-xs text-fg-muted">{m.reasons.map((x) => <li key={x}>{x}</li>)}</ul>
                       {m.differences.length ? (
                         <ul className="mt-1 text-xs" aria-label={`Price differences on ${m.invoice.number}`}>
                           {m.differences.map((d) => (

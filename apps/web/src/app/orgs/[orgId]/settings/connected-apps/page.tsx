@@ -29,6 +29,7 @@ import {
   type ConnectorCategory,
 } from "@/lib/integration-platform";
 import { useOrg } from "@/lib/org";
+import { BankVerificationCard } from "@/components/banking/bank-verification-card";
 import { can } from "@/lib/types";
 
 type NewConnection = {
@@ -340,6 +341,7 @@ export default function ConnectedAppsPage() {
           </tbody>
         </Table>
       </Card>
+      {manage ? <BankVerificationCard orgId={orgId} /> : null}
     </>
   );
 }

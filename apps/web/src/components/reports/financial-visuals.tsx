@@ -92,15 +92,15 @@ export function SpendHeatmap({ heatmap, currency, ledger }: { heatmap: Visuals['
       <table className="w-full border-separate border-spacing-0.5 text-xs" aria-label="Spending by account and month">
         <thead>
           <tr>
-            <th className="sticky left-0 bg-surface px-2 py-1 text-left font-medium text-fg-muted">Account</th>
+            <th className="sticky inset-s-0 bg-surface px-2 py-1 text-start font-medium text-fg-muted">Account</th>
             {heatmap.months.map((m) => <th key={m} className="px-1 py-1 text-center font-medium text-fg-muted">{monthLabel(m)}</th>)}
-            <th className="px-2 py-1 text-right font-medium text-fg-muted">Total</th>
+            <th className="px-2 py-1 text-end font-medium text-fg-muted">Total</th>
           </tr>
         </thead>
         <tbody>
           {heatmap.rows.map((r) => (
             <tr key={r.accountId}>
-              <th scope="row" className="sticky left-0 whitespace-nowrap bg-surface px-2 py-1 text-left font-normal"><span className="num text-fg-muted">{r.code}</span> {r.name}</th>
+              <th scope="row" className="sticky inset-s-0 whitespace-nowrap bg-surface px-2 py-1 text-start font-normal"><span className="num text-fg-muted">{r.code}</span> {r.name}</th>
               {r.cells.map((c) => (
                 <td key={c.month} className="p-0">
                   <a
@@ -112,7 +112,7 @@ export function SpendHeatmap({ heatmap, currency, ledger }: { heatmap: Visuals['
                   />
                 </td>
               ))}
-              <td className="num whitespace-nowrap px-2 py-1 text-right">{money(r.total, currency)}</td>
+              <td className="num whitespace-nowrap px-2 py-1 text-end">{money(r.total, currency)}</td>
             </tr>
           ))}
         </tbody>

@@ -103,7 +103,7 @@ export default function PayrollCompliancePage() {
                           {STATE[r.state].label}
                         </Badge>
                         {r.daysLate ? (
-                          <span className="ml-1 text-xs text-fg-muted">
+                          <span className="ms-1 text-xs text-fg-muted">
                             {r.daysLate} days late
                           </span>
                         ) : null}

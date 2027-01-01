@@ -8,12 +8,13 @@ import { CfoService } from './cfo.service';
 
 const QuestionKey = z.enum(CFO_QUESTIONS.map((q) => q.key) as [CfoQuestionKey, ...CfoQuestionKey[]], { message: 'Unknown question' });
 const CreateBody = z.object({ kind: z.enum(['BOARD', 'INVESTOR']) }).strict();
+const ThresholdsBody = z.object({ thresholds: z.record(z.string(), z.number()) }).strict();
 const CommentaryBody = z.object({ commentary: z.string().max(10000, 'Keep the commentary under 10,000 characters').nullable() }).strict();
 
 /**
  * The virtual CFO. Reading the assessment and the answers needs reports.read (answers that list
  * customer or vendor records also need sales.read or purchases.read). Board packs and investor
- * updates, and their AI summary, need cfo.reports. Nothing here changes the books.
+ * updates, and their AI summary, need cfo.reports. Setting the thresholds needs budgets.manage. Nothing here changes the books.
  */
 @ApiTags('cfo')
 @ApiBearerAuth()
@@ -25,6 +26,21 @@ export class CfoController {
   @RequirePermission('reports.read')
   assessment(@CurrentOrg() org: OrgContext) {
     return this.svc.assessment(org);
+  }
+
+  /** The limits the analyses judge against (VCFO-001): defaults, or the organisation's own. */
+  @Get('thresholds')
+  @RequirePermission('reports.read')
+  thresholds(@CurrentOrg() org: OrgContext) {
+    return this.svc.thresholds(org.id);
+  }
+
+  /** Set the organisation's own limits. Keys left out use the default. */
+  @Put('thresholds')
+  @RequirePermission('budgets.manage')
+  @ApiBody({ schema: openApi(ThresholdsBody) })
+  saveThresholds(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Body(new ZodPipe(ThresholdsBody)) b: z.infer<typeof ThresholdsBody>) {
+    return this.svc.saveThresholds(org.id, user.id, b.thresholds);
   }
 
   @Get('questions/:key')

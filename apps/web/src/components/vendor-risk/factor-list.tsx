@@ -12,7 +12,7 @@ export function FactorList({ factors, fresh = [], detail = true }: { factors: Ve
           <Badge tone={LEVEL_TONE[f.level]} className="h-fit shrink-0">{VENDOR_RISK_LEVEL_LABEL[f.level]}</Badge>
           <span>
             <span className="font-medium">{f.title}</span>
-            {fresh.includes(f.code) ? <span className="ml-2 text-xs font-medium text-warning">new since the last review</span> : null}
+            {fresh.includes(f.code) ? <span className="ms-2 text-xs font-medium text-warning">new since the last review</span> : null}
             {detail ? <span className="block text-fg-muted">{f.detail}</span> : null}
           </span>
         </li>

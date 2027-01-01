@@ -119,17 +119,17 @@ export default function OpeningBalancesPage() {
               return (
                 <tbody key={t.type}>
                   <tr>
-                    <Th colSpan={4} scope="colgroup" className="pt-4 text-left">{t.label}</Th>
+                    <Th colSpan={4} scope="colgroup" className="pt-4 text-start">{t.label}</Th>
                   </tr>
                   {rows.map((a) => (
                     <Tr key={a.id}>
                       <Td className="num text-fg-muted">{a.code}</Td>
                       <Td>{a.name}</Td>
                       <Td numeric>
-                        <Input aria-label={`${a.code} ${a.name} debit`} className="num w-36 text-right" inputMode="decimal" placeholder="0.00" disabled={!canPost} value={amounts[a.id]?.debit ?? ''} onChange={(e) => set(a.id, 'debit', e.target.value)} />
+                        <Input aria-label={`${a.code} ${a.name} debit`} className="num w-36 text-end" inputMode="decimal" placeholder="0.00" disabled={!canPost} value={amounts[a.id]?.debit ?? ''} onChange={(e) => set(a.id, 'debit', e.target.value)} />
                       </Td>
                       <Td numeric>
-                        <Input aria-label={`${a.code} ${a.name} credit`} className="num w-36 text-right" inputMode="decimal" placeholder="0.00" disabled={!canPost} value={amounts[a.id]?.credit ?? ''} onChange={(e) => set(a.id, 'credit', e.target.value)} />
+                        <Input aria-label={`${a.code} ${a.name} credit`} className="num w-36 text-end" inputMode="decimal" placeholder="0.00" disabled={!canPost} value={amounts[a.id]?.credit ?? ''} onChange={(e) => set(a.id, 'credit', e.target.value)} />
                       </Td>
                     </Tr>
                   ))}
@@ -152,14 +152,14 @@ export default function OpeningBalancesPage() {
           {blocking.length ? (
             <div className="mx-5 mt-4">
               <Alert title="Fix these before saving">
-                <ul className="list-disc pl-5">{blocking.map((i) => <li key={i}>{i}</li>)}</ul>
+                <ul className="list-disc ps-5">{blocking.map((i) => <li key={i}>{i}</li>)}</ul>
               </Alert>
             </div>
           ) : null}
           {plan?.warnings.length ? (
             <div className="mx-5 mt-4">
               <Alert tone="accent" title="Check these">
-                <ul className="list-disc pl-5">{plan.warnings.map((w) => <li key={w}>{w}</li>)}</ul>
+                <ul className="list-disc ps-5">{plan.warnings.map((w) => <li key={w}>{w}</li>)}</ul>
               </Alert>
             </div>
           ) : null}

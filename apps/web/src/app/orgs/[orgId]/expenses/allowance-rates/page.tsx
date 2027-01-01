@@ -13,7 +13,7 @@ const KIND = { MILEAGE: 'Mileage (per km)', PER_DIEM: 'Per diem (per day)' } as 
 const RATE = /^\d{0,9}(\.\d{0,4})?$/;
 
 function issues(e: unknown) {
-  return e instanceof ApiError && e.issues.length ? <ul className="mt-1 list-disc pl-5">{e.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null;
+  return e instanceof ApiError && e.issues.length ? <ul className="mt-1 list-disc ps-5">{e.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null;
 }
 
 /** Mileage and per diem rates (EXP-006, EXP-008): what employees can claim instead of a receipt. */
@@ -55,7 +55,7 @@ export default function AllowanceRatesPage() {
           <form className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-5" onSubmit={(e) => { e.preventDefault(); create.mutate(); }}>
             <Field label="Kind">{(p) => <Select {...p} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value as AllowanceKind })}>{Object.entries(KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select>}</Field>
             <Field label="Name">{(p) => <Input {...p} maxLength={80} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />}</Field>
-            <Field label={`Rate in ${c}`}>{(p) => <Input {...p} className="num text-right" inputMode="decimal" value={form.rate} onChange={(e) => RATE.test(e.target.value) && setForm({ ...form, rate: e.target.value })} />}</Field>
+            <Field label={`Rate in ${c}`}>{(p) => <Input {...p} className="num text-end" inputMode="decimal" value={form.rate} onChange={(e) => RATE.test(e.target.value) && setForm({ ...form, rate: e.target.value })} />}</Field>
             <Field label="Expense account">
               {(p) => (
                 <Select {...p} value={form.accountId} onChange={(e) => setForm({ ...form, accountId: e.target.value })}>
@@ -80,7 +80,7 @@ export default function AllowanceRatesPage() {
                 <Tr key={r.id}>
                   <Td>{KIND[r.kind]}</Td>
                   <Td><Input aria-label="Name" maxLength={80} value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} /></Td>
-                  <Td numeric><Input aria-label="Rate" className="num text-right" inputMode="decimal" value={editing.rate} onChange={(e) => RATE.test(e.target.value) && setEditing({ ...editing, rate: e.target.value })} /></Td>
+                  <Td numeric><Input aria-label="Rate" className="num text-end" inputMode="decimal" value={editing.rate} onChange={(e) => RATE.test(e.target.value) && setEditing({ ...editing, rate: e.target.value })} /></Td>
                   <Td>
                     <Select aria-label="Expense account" value={editing.accountId} onChange={(e) => setEditing({ ...editing, accountId: e.target.value })}>
                       {accounts.map((a) => <option key={a.id} value={a.id}>{a.code} · {a.name}</option>)}
@@ -89,7 +89,7 @@ export default function AllowanceRatesPage() {
                   <Td>
                     <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={editing.isActive} onChange={(e) => setEditing({ ...editing, isActive: e.target.checked })} /> Active</label>
                   </Td>
-                  <Td className="whitespace-nowrap text-right">
+                  <Td className="whitespace-nowrap text-end">
                     <Button size="sm" loading={save.isPending} onClick={() => save.mutate(editing)}>Save</Button>
                     <Button size="sm" variant="ghost" onClick={() => setEditing(null)}>Cancel</Button>
                   </Td>
@@ -101,7 +101,7 @@ export default function AllowanceRatesPage() {
                   <Td numeric className="num">{money(r.rate, c)} / {r.unit === 'KM' ? 'km' : 'day'}</Td>
                   <Td className="text-fg-muted">{r.account ?? '—'}</Td>
                   <Td>{r.isActive ? <Badge tone="positive">Active</Badge> : <Badge>Inactive</Badge>}</Td>
-                  <Td className="text-right">{manage ? <Button size="sm" variant="ghost" aria-label={`Change ${r.name}`} onClick={() => { save.reset(); setEditing(r); }}>Change</Button> : null}</Td>
+                  <Td className="text-end">{manage ? <Button size="sm" variant="ghost" aria-label={`Change ${r.name}`} onClick={() => { save.reset(); setEditing(r); }}>Change</Button> : null}</Td>
                 </Tr>
               ),
             )}

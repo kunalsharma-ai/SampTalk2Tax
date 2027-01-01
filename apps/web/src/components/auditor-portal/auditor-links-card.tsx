@@ -53,7 +53,7 @@ export function AuditorLinksCard({ orgId, engagementId, canManage }: { orgId: st
                   <Td className="text-sm">{date(l.expiresAt.slice(0, 10))}</Td>
                   <Td className="text-sm">{l.viewCount ? <>{l.viewCount} {l.viewCount === 1 ? 'time' : 'times'}, {l.filesOpened} {l.filesOpened === 1 ? 'file' : 'files'}<span className="block text-xs text-fg-muted">last {dateTime(l.lastSeenAt!)}</span></> : 'Not yet'}</Td>
                   <Td><Badge tone={TONE[l.state]}>{LABEL[l.state]}</Badge>{l.revokedBy ? <span className="block text-xs text-fg-muted">by {l.revokedBy}</span> : null}</Td>
-                  <Td className="text-right">{canManage && l.state === 'ACTIVE' ? <Button size="sm" variant="ghost" loading={revoke.isPending && revoke.variables === l.id} onClick={() => revoke.mutate(l.id)}>Withdraw</Button> : null}</Td>
+                  <Td className="text-end">{canManage && l.state === 'ACTIVE' ? <Button size="sm" variant="ghost" loading={revoke.isPending && revoke.variables === l.id} onClick={() => revoke.mutate(l.id)}>Withdraw</Button> : null}</Td>
                 </Tr>
               ))}
             </tbody>

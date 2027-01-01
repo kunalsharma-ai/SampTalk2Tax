@@ -37,6 +37,8 @@ import { ReceiptFilesService } from './expenses/receipt-files.service';
 import { BankFeedsService } from './bank-feeds/bank-feeds.service';
 import { BankProvidersController } from './bank-providers/bank-providers.controller';
 import { BankProvidersService } from './bank-providers/bank-providers.service';
+import { BankVerificationChecksController, BankVerificationSettingsController } from './bank-verification/bank-verification.controller';
+import { BankVerificationService } from './bank-verification/bank-verification.service';
 import { NotificationsController } from './notifications/notifications.controller';
 import { NotificationsService } from './notifications/notifications.service';
 import { SupplierStatementsController } from './supplier-statements/supplier-statements.controller';
@@ -255,6 +257,8 @@ import { TransactionHistoryService } from './transaction-history/transaction-his
 import { RiskChecksController } from './risk-checks/risk-checks.controller';
 import { PayrollValidationController } from './payroll/payroll-validation.controller';
 import { PayrollValidationService } from './payroll/payroll-validation.service';
+import { PayrollReimbursementsController } from './payroll/payroll-reimbursements.controller';
+import { PayrollReimbursementsService } from './payroll/payroll-reimbursements.service';
 import { CashPositionController } from './treasury-cash/cash-position.controller';
 import { CashPositionService } from './treasury-cash/cash-position.service';
 import { RevenueIntelligenceController } from './revenue-intelligence/revenue-intelligence.controller';
@@ -354,6 +358,7 @@ import { RevenueForecastController } from './crm/revenue-forecast.controller';
 import { RevenueForecastService } from './crm/revenue-forecast.service';
 import { ApiKeyGuard } from './crm-api/api-key.guard';
 import { ApiKeysService } from './crm-api/api-keys.service';
+import { ApiUsageService } from './crm-api/api-usage.service';
 import { CrmApiController } from './crm-api/crm-api.controller';
 import { CrmConnectionController } from './crm-api/crm-connection.controller';
 import { CrmWebhooksRunnerService } from './crm-api/crm-webhooks-runner.service';
@@ -563,7 +568,7 @@ export class AppModule {
         PaymentPredictionsController,
         CollectionPrioritiesController,
         PaymentFraudController,
-        RiskChecksController, RevenueIntelligenceController, CashPositionController, PayrollValidationController,
+        RiskChecksController, RevenueIntelligenceController, CashPositionController, PayrollValidationController, PayrollReimbursementsController,
         PaymentPrioritiesController,
         PredictivePaymentsController,
         PaymentPlansController,
@@ -637,6 +642,8 @@ export class AppModule {
         RiskMonitorController,
         BankFeedsController,
         BankProvidersController,
+        BankVerificationSettingsController,
+        BankVerificationChecksController,
         NotificationsController,
         BankFeedDeliveryController,
         FinancialTagsController,
@@ -838,7 +845,7 @@ export class AppModule {
         PaymentPredictionsService,
         CollectionPrioritiesService,
         PaymentFraudService,
-        RiskChecksService, RevenueIntelligenceService, CashPositionService, PayrollValidationService,
+        RiskChecksService, RevenueIntelligenceService, CashPositionService, PayrollValidationService, PayrollReimbursementsService,
         PaymentPrioritiesService,
         PredictivePaymentsService,
         PaymentPlansService,
@@ -911,6 +918,7 @@ export class AppModule {
         SupplierStatementsService,
         BankFeedsService,
         BankProvidersService,
+        BankVerificationService,
         NotificationsService,
         FinancialTagsService,
         AccountReconciliationsService,
@@ -983,6 +991,7 @@ export class AppModule {
         CustomerInsightsService,
         RevenueForecastService,
         ApiKeysService,
+        ApiUsageService,
         ApiKeyGuard,
         CrmWebhooksService,
         CrmWebhooksRunnerService,

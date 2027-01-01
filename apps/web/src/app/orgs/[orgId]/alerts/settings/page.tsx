@@ -87,7 +87,7 @@ function RuleCard({ rule, canManage, currency }: { rule: AlertRule; canManage: b
       <ErrorAlert title="Not saved" error={save.error} />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs text-fg-faint">
-          {!rule.enabled ? <Badge className="mr-2">Off</Badge> : null}
+          {!rule.enabled ? <Badge className="me-2">Off</Badge> : null}
           {rule.updatedAt ? `Changed ${dateTime(rule.updatedAt)}${rule.updatedBy ? ` by ${rule.updatedBy}` : ''}` : 'Default settings'}
         </span>
         {canManage ? (
@@ -163,7 +163,7 @@ function NotificationsForm({ s, canManage }: { s: NotificationSetting; canManage
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs text-fg-faint">
           {s.isDefault ? 'Default setting' : `Changed ${s.updatedAt ? dateTime(s.updatedAt) : ''}${s.updatedBy ? ` by ${s.updatedBy}` : ''}`}
-          {saved ? <span role="status" className="ml-2 text-positive">Saved</span> : null}
+          {saved ? <span role="status" className="ms-2 text-positive">Saved</span> : null}
         </span>
         {canManage ? (
           <Button size="sm" variant="secondary" disabled={!changed || !!dueIssue} loading={save.isPending} onClick={() => save.mutate()}>

@@ -70,7 +70,7 @@ export function AgeingReport({ l }: { l: LedgerConfig }) {
                     <Fragment key={r.contactId}>
                       <Tr className="cursor-pointer" onClick={() => setExpanded(expanded === r.contactId ? null : r.contactId)}>
                         <Td>
-                          <button className="mr-2 text-fg-muted" aria-expanded={expanded === r.contactId} aria-label={`Show items for ${r.contactName}`}>{expanded === r.contactId ? '▾' : '▸'}</button>
+                          <button className="me-2 text-fg-muted" aria-expanded={expanded === r.contactId} aria-label={`Show items for ${r.contactName}`}>{expanded === r.contactId ? '▾' : '▸'}</button>
                           <Link className="text-accent hover:underline" href={`/orgs/${orgId}/${l.contactsPath}/${r.contactId}`} onClick={(e) => e.stopPropagation()}>{r.contactName}</Link>
                         </Td>
                         {BUCKETS.map((b) => <Td key={b} numeric>{r[b] !== '0.00' ? <Money value={r[b]} currency={c} /> : <span className="text-fg-faint">—</span>}</Td>)}
@@ -80,7 +80,7 @@ export function AgeingReport({ l }: { l: LedgerConfig }) {
                       {expanded === r.contactId
                         ? r.items.map((i) => (
                             <tr key={i.id} className="bg-surface-hover/40 text-xs">
-                              <Td className="pl-10">
+                              <Td className="ps-10">
                                 <Link className="text-accent hover:underline" href={`/orgs/${orgId}/${i.type === 'payment' ? l.paymentsPath : l.docsPath}/${i.id}`}>{i.number}</Link>
                                 <span className="text-fg-muted"> · {date(i.date)}{i.dueDate ? ` · due ${date(i.dueDate)}` : ''}{i.daysOverdue ? ` · ${i.daysOverdue} days overdue` : ''}</span>
                                 {i.foreignOpen ? <span className="block text-fg-muted">{money(i.foreignOpen, i.currency)} open, carried at {i.rate}</span> : null}

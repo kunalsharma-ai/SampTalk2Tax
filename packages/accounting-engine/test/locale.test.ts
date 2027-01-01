@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calendarDate, checkPreferences, displayDate, displayDateTime, displayMoney, displayNumber, isTimeZone, numberLocale, timeZoneLabel, zonedParts } from '../src';
+import { calendarDate, checkPreferences, LANGUAGES, displayDate, displayDateTime, displayMoney, displayNumber, isTimeZone, numberLocale, timeZoneLabel, zonedParts } from '../src';
 
 describe('regional formats', () => {
   it('groups money by the chosen format, with AUTO following the currency, and never rounds', () => {
@@ -22,6 +22,7 @@ describe('regional formats', () => {
     expect(displayDate('2026-11-06', 'MDY')).toBe('11/06/2026');
     expect(displayDate('2026-11-06', 'YMD')).toBe('2026-11-06');
     expect(displayDate('2026-03-31', 'D_MON_Y', 'hi')).toBe('31 मार्च 2026');
+    expect(displayDate('2026-03-31', 'D_MON_Y', 'ar')).toBe('31 مارس 2026');
     expect(() => displayDate('6/11/2026', 'DMY')).toThrow(/Not a date/);
   });
 
@@ -60,5 +61,10 @@ describe('business dates', () => {
     expect(calendarDate(new Date('2026-11-18T10:00:00Z'), 'Pacific/Kiritimati')).toBe('2026-11-19');
     // An unknown zone falls back to India time.
     expect(calendarDate(at, 'Mars/Olympus')).toBe('2026-11-19');
+  });
+
+  it('offers Arabic as a right-to-left language (I18N-012)', () => {
+    expect(LANGUAGES.map((l) => [l.code, l.dir])).toEqual([['en', 'ltr'], ['hi', 'ltr'], ['ar', 'rtl']]);
+    expect(checkPreferences({ language: 'ar' })).toEqual([]);
   });
 });

@@ -82,7 +82,7 @@ function CashFlow() {
           </span>
         ) : null}
         {canManage && f ? (
-          <span className="ml-auto flex items-center gap-2">
+          <span className="ms-auto flex items-center gap-2">
             <Input aria-label="Note for the saved forecast" placeholder="Note (optional)" className="w-56" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
             <Button loading={save.isPending} onClick={() => save.mutate()}>{f.isBacktest ? 'Save backtest' : 'Save forecast'}</Button>
           </span>
@@ -180,7 +180,7 @@ function CashFlow() {
                 <Tr key={s.id}>
                   <Td>
                     <Link className="text-accent hover:underline" href={`/orgs/${orgId}/planning/cash-flow/forecasts/${s.id}`}>{date(s.asOf)}</Link>
-                    {s.isBacktest ? <Badge tone="accent" className="ml-2">Backtest</Badge> : null}
+                    {s.isBacktest ? <Badge tone="accent" className="ms-2">Backtest</Badge> : null}
                     {s.note ? <span className="block text-xs text-fg-muted">{s.note}</span> : null}
                   </Td>
                   <Td>{s.horizonDays} days</Td>
@@ -291,7 +291,7 @@ function PlannedItems({ canManage, currency }: { canManage: boolean; currency: s
               <Tr key={i.id} aria-label={i.name} className={i.isActive ? undefined : 'opacity-60'}>
                 <Td>
                   {i.name}
-                  {!i.isActive ? <Badge className="ml-2">Paused</Badge> : null}
+                  {!i.isActive ? <Badge className="ms-2">Paused</Badge> : null}
                   {i.note ? <span className="block text-xs text-fg-muted">{i.note}</span> : null}
                 </Td>
                 <Td>{FREQUENCY[i.frequency]}</Td>
@@ -302,7 +302,7 @@ function PlannedItems({ canManage, currency }: { canManage: boolean; currency: s
                   {money(i.amount, currency)}
                 </Td>
                 {canManage ? (
-                  <Td className="whitespace-nowrap text-right">
+                  <Td className="whitespace-nowrap text-end">
                     <Button size="sm" variant="ghost" onClick={() => setEditing(i)}>Edit</Button>
                     <Button size="sm" variant="ghost" aria-label={`Remove ${i.name}`} loading={remove.isPending && remove.variables === i.id} onClick={() => remove.mutate(i.id)}>Remove</Button>
                   </Td>

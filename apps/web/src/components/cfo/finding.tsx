@@ -80,7 +80,7 @@ export function FindingCard({ f, currency, orgId, open = false, heading }: { f: 
           <div><dt className="font-medium text-fg">Period</dt><dd className="text-fg-muted">{f.period.label}</dd></div>
           <div><dt className="font-medium text-fg">Method</dt><dd className="text-fg-muted">{f.method}</dd></div>
           {f.assumptions.length ? (
-            <div><dt className="font-medium text-fg">Assumptions</dt><dd><ul className="list-disc pl-5 text-fg-muted">{f.assumptions.map((a) => <li key={a}>{a}</li>)}</ul></dd></div>
+            <div><dt className="font-medium text-fg">Assumptions</dt><dd><ul className="list-disc ps-5 text-fg-muted">{f.assumptions.map((a) => <li key={a}>{a}</li>)}</ul></dd></div>
           ) : null}
           <div><dt className="font-medium text-fg">Confidence</dt><dd className="text-fg-muted">{CONFIDENCE[f.confidence]}. {f.confidenceReason}</dd></div>
           <div>

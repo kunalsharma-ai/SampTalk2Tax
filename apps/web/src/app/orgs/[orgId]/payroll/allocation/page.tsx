@@ -95,7 +95,7 @@ export default function PayrollAllocationPage() {
                       </span>
                     )}
                   </Td>
-                  <Td className="text-right">
+                  <Td className="text-end">
                     {manage ? (
                       <Button
                         size="sm"

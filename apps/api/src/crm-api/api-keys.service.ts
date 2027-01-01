@@ -1,5 +1,5 @@
 import { ForbiddenException, HttpException, HttpStatus, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
-import { API_SCOPES, formatApiKey, parseApiKey, type ApiScope } from '@talk2tax/accounting-engine';
+import { API_SCOPES, formatApiKey, parseApiKey, type ApiQuota, type ApiScope } from '@talk2tax/accounting-engine';
 import { hasPermission, type Permission, type RoleName } from '@talk2tax/security';
 import { createHash, randomBytes } from 'node:crypto';
 import { AuditService } from '../audit/audit.service';
@@ -7,6 +7,7 @@ import { DomainError } from '../common/errors';
 import { PrismaService, withSystemAccess } from '../common/prisma.service';
 import { RegionsService } from '../regions/regions.service';
 import { accessOf } from '../billing/limits';
+import { ApiUsageService } from './api-usage.service';
 
 const hash = (key: string) => createHash('sha256').update(key).digest('hex');
 const ALPHANUM = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -28,6 +29,8 @@ export interface ApiKeyCaller {
   scopes: ApiScope[];
   org: { id: string; role: RoleName; functionalCurrency: string; fiscalYearStartMonth: number };
   user: { id: string; email: string; name: string; platformRole: null };
+  /** This month's API requests against the plan (SUBS-022), after this call. */
+  quota: ApiQuota;
 }
 
 type Actor = { id: string };
@@ -38,6 +41,7 @@ export class ApiKeysService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly regions: RegionsService,
+    private readonly usage: ApiUsageService,
   ) {}
 
   private view(k: { id: string; name: string; prefix: string; scopes: string[]; createdAt: Date; expiresAt: Date | null; lastUsedAt: Date | null; revokedAt: Date | null }, users: Map<string, string>, createdById: string, revokedById: string | null) {
@@ -130,6 +134,8 @@ export class ApiKeysService {
     if (!hasPermission(role, SCOPE_PERMISSION[need])) throw new ForbiddenException({ error: 'FORBIDDEN', message: `The key's owner (${role}) no longer has ${SCOPE_PERMISSION[need]}` });
     if (write && member.org.suspendedAt) throw new HttpException({ error: 'ORG_SUSPENDED', message: `This organisation is suspended: ${member.org.suspendedReason}` }, HttpStatus.LOCKED);
     if (write && member.org.subscription && accessOf(member.org.subscription).level === 'READ_ONLY') throw new HttpException({ error: 'PLAN_REQUIRED', message: 'The organisation has no active plan, so records cannot be changed' }, HttpStatus.PAYMENT_REQUIRED);
+    // API usage plans (SUBS-022): every call counts against the month's API requests in the plan.
+    const quota = await this.usage.take(k.orgId);
     // Recorded at most once a minute, so a busy integration does not write on every call.
     if (!k.lastUsedAt || Date.now() - k.lastUsedAt.getTime() > 60_000) {
       await this.prisma.$transaction(async (tx) => withSystemAccess(tx, () => tx.apiKey.update({ where: { id: k.id }, data: { lastUsedAt: new Date() } })));
@@ -140,6 +146,7 @@ export class ApiKeysService {
       scopes: k.scopes as ApiScope[],
       org: { id: k.orgId, role, functionalCurrency: member.org.functionalCurrency, fiscalYearStartMonth: member.org.fiscalYearStartMonth },
       user: { ...member.user, platformRole: null },
+      quota,
     };
   }
 }

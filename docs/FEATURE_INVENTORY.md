@@ -312,7 +312,7 @@ Part 10 · M3 · priority P2 · depends on: GL, TAX, WFLOW
 | PAY-006 |  | capability | Deductions | Tested |
 | PAY-007 |  | capability | Bonuses | Tested |
 | PAY-008 |  | capability | Commissions | Tested |
-| PAY-009 |  | capability | Reimbursements | Implementing |
+| PAY-009 |  | capability | Reimbursements | Tested |
 | PAY-010 |  | capability | Overtime | Tested |
 | PAY-011 |  | capability | Leave-related adjustments | Tested |
 | PAY-012 |  | capability | Attendance integration | Tested |
@@ -528,7 +528,7 @@ Part 16 · M7 · priority P3 · depends on: RPT, AIGW
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| VCFO-001 |  | rule | Build a sophisticated AI Virtual CFO | Implementing |
+| VCFO-001 |  | rule | Build a sophisticated AI Virtual CFO | Tested |
 | VCFO-002 |  | capability | Financial health assessment | Tested |
 | VCFO-003 |  | capability | Executive financial summaries | Integration pending |
 | VCFO-004 |  | capability | Strategic financial recommendations | Tested |
@@ -1158,7 +1158,7 @@ Part 33 · M8 · priority P2 · depends on: none
 | I18N-009 |  | capability | Regional document templates | Tested |
 | I18N-010 |  | capability | Configurable fiscal years | Implemented |
 | I18N-011 |  | capability | Localization framework | Tested |
-| I18N-012 |  | capability | Right-to-left layout support where needed | Implementing |
+| I18N-012 |  | capability | Right-to-left layout support where needed | Tested |
 | I18N-013 |  | capability | English | Tested |
 | I18N-014 |  | capability | Hindi | Implementing |
 | I18N-015 |  | rule | Architect for later support of additional languages | Tested |
@@ -1174,7 +1174,7 @@ Part 34 · M6 · priority P2 · depends on: SEC
 | INTG-002 | Banking | capability | Open banking providers | Integration pending |
 | INTG-003 | Banking | capability | Bank statement feeds | Tested |
 | INTG-004 | Banking | capability | Payment initiation providers | Integration pending |
-| INTG-005 | Banking | capability | Bank account verification | Not started |
+| INTG-005 | Banking | capability | Bank account verification | Integration pending |
 | INTG-006 | Banking | capability | Banking reconciliation | Tested |
 | INTG-007 | Payments | capability | Stripe | Integration pending |
 | INTG-008 | Payments | capability | PayPal | Integration pending |
@@ -1349,7 +1349,7 @@ Part 38 · M9 · priority P2 · depends on: SEC
 | SUBS-019 | Billing Capabilities | capability | Document processing quotas | Tested |
 | SUBS-020 | Billing Capabilities | capability | User-based licensing | Tested |
 | SUBS-021 | Billing Capabilities | capability | Multi-entity add-ons | Tested |
-| SUBS-022 | Billing Capabilities | capability | API usage plans | Not started |
+| SUBS-022 | Billing Capabilities | capability | API usage plans | Tested |
 | SUBS-023 | Billing Capabilities | capability | Enterprise contracts | Tested |
 | SUBS-024 | Billing Capabilities | capability | Coupons | Tested |
 | SUBS-025 | Billing Capabilities | capability | Promotional pricing | Tested |

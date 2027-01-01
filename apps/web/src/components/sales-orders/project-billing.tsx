@@ -120,7 +120,7 @@ export function ProjectBilling({ orgId, o, onChanged }: { orgId: string; o: Orde
                     <Td>{m.dueDate ? date(m.dueDate) : '—'}</Td>
                     <Td>{m.reached ? <span title={m.completedAt ? dateTime(m.completedAt) : undefined}>Yes</span> : <span className="text-fg-muted">Not yet</span>}</Td>
                     <Td>{m.invoice ? <InvoiceLink orgId={orgId} inv={m.invoice} /> : m.voidInvoice ? <span className="text-fg-muted">Voided, free to invoice again</span> : <span className="text-fg-muted">Not invoiced</span>}</Td>
-                    <Td className="whitespace-nowrap text-right">
+                    <Td className="whitespace-nowrap text-end">
                       {canEdit && !m.invoice ? (
                         m.reached ? (
                           <span className="inline-flex gap-2">
@@ -177,9 +177,9 @@ export function ProjectBilling({ orgId, o, onChanged }: { orgId: string; o: Orde
               {plan.map((m, i) => (
                 <Tr key={m.id ?? `new-${i}`}>
                   <Td><Input aria-label={`Milestone ${i + 1} name`} value={m.name} maxLength={200} disabled={m.locked} onChange={(e) => setPlan((p) => p.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} placeholder="Design signed off" /></Td>
-                  <Td numeric><Input aria-label={`Milestone ${i + 1} share`} className="num text-right" inputMode="decimal" value={m.percent} disabled={m.locked} onChange={(e) => PCT.test(e.target.value) && setPlan((p) => p.map((x, j) => (j === i ? { ...x, percent: e.target.value } : x)))} /></Td>
+                  <Td numeric><Input aria-label={`Milestone ${i + 1} share`} className="num text-end" inputMode="decimal" value={m.percent} disabled={m.locked} onChange={(e) => PCT.test(e.target.value) && setPlan((p) => p.map((x, j) => (j === i ? { ...x, percent: e.target.value } : x)))} /></Td>
                   <Td><Input aria-label={`Milestone ${i + 1} due date`} type="date" value={m.dueDate} onChange={(e) => setPlan((p) => p.map((x, j) => (j === i ? { ...x, dueDate: e.target.value } : x)))} /></Td>
-                  <Td className="text-right">
+                  <Td className="text-end">
                     {m.locked ? <span className="text-xs text-fg-muted">Invoiced</span> : <Button size="sm" variant="ghost" type="button" aria-label={`Remove milestone ${i + 1}`} onClick={() => setPlan((p) => p.filter((_, j) => j !== i))}>Remove</Button>}
                   </Td>
                 </Tr>

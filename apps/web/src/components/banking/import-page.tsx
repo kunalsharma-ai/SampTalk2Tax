@@ -222,7 +222,7 @@ export function ImportStatementPage() {
       {preview.error ?? save.error ? (
         <div className="mb-6">
           <Alert title={(preview.error ?? save.error)!.message}>
-            {issues?.length ? <ul className="mt-1 list-disc pl-5">{issues.map((i) => <li key={i}>{i}</li>)}</ul> : null}
+            {issues?.length ? <ul className="mt-1 list-disc ps-5">{issues.map((i) => <li key={i}>{i}</li>)}</ul> : null}
           </Alert>
         </div>
       ) : null}
@@ -253,7 +253,7 @@ export function ImportStatementPage() {
             <div className="px-5 pb-4">
               {preview.data.balanceCheck.breaks.length ? (
                 <Alert tone="warning" title={`The running balance breaks in ${preview.data.balanceCheck.breaks.length} place${preview.data.balanceCheck.breaks.length === 1 ? '' : 's'}: lines may be missing from this file`}>
-                  <ul className="mt-1 list-disc pl-5" aria-label="Balance breaks">
+                  <ul className="mt-1 list-disc ps-5" aria-label="Balance breaks">
                     {preview.data.balanceCheck.breaks.map((b) => (
                       <li key={b.row}>
                         Between row {b.previousRow} ({date(b.previousDate)}) and row {b.row} ({date(b.date)}): the balance should be <Money value={b.expected} currency={c} /> but the statement shows <Money value={b.shown} currency={c} />, so <Money value={b.gap.replace(/^-/, '')} currency={c} /> {b.gap.startsWith('-') ? 'went out' : 'came in'} without a line. Download the statement for those dates again, or add the line by hand after importing.
@@ -278,7 +278,7 @@ export function ImportStatementPage() {
                   <Td>{x.description}</Td>
                   <Td className="text-fg-muted">{x.reference ?? ''}</Td>
                   <Td numeric><Money value={x.amount} currency={c} signed /></Td>
-                  {preview.data!.balanceCheck ? <Td numeric>{x.balance ? <Money value={x.balance} currency={c} /> : ''}{preview.data!.balanceCheck.breaks.some((b) => b.row === x.row) ? <Badge tone="warning" className="ml-2">Gap before</Badge> : null}</Td> : null}
+                  {preview.data!.balanceCheck ? <Td numeric>{x.balance ? <Money value={x.balance} currency={c} /> : ''}{preview.data!.balanceCheck.breaks.some((b) => b.row === x.row) ? <Badge tone="warning" className="ms-2">Gap before</Badge> : null}</Td> : null}
                   <Td>{x.duplicate ? <Badge>Already imported</Badge> : preview.data!.blockedRows.includes(x.row) ? <Badge tone="negative">Reconciled period</Badge> : <Badge tone="accent">New</Badge>}</Td>
                 </Tr>
               ))}

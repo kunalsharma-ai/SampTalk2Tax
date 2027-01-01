@@ -57,7 +57,7 @@ export default function DepositsPage() {
               {accrue.data ? (
                 <div className="mt-3">
                   <Alert tone={accrue.data.accrued.length ? 'positive' : 'neutral'} title={accrue.data.accrued.length ? `Interest accrued on ${accrue.data.accrued.length} ${accrue.data.accrued.length === 1 ? 'deposit' : 'deposits'}` : 'Nothing to accrue'}>
-                    {accrue.data.accrued.length ? accrue.data.accrued.map((a) => <span key={a.number} className="mr-3">{a.number}: <Money value={a.amount} currency={cur} /></span>) : 'Every open deposit is already accrued to that date.'}
+                    {accrue.data.accrued.length ? accrue.data.accrued.map((a) => <span key={a.number} className="me-3">{a.number}: <Money value={a.amount} currency={cur} /></span>) : 'Every open deposit is already accrued to that date.'}
                   </Alert>
                 </div>
               ) : null}

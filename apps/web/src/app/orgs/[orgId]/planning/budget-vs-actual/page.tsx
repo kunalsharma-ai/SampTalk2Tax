@@ -92,7 +92,7 @@ function BudgetVsActual() {
             <div className="flex gap-1" role="group" aria-label="Group by">
               {GRAN.map((g) => <Button key={g.value} size="sm" variant={g.value === granularity ? 'secondary' : 'ghost'} aria-pressed={g.value === granularity} onClick={() => set({ by: g.value })}>{g.label}</Button>)}
             </div>
-            <span className="ml-auto flex items-center gap-2 text-sm text-fg-muted">
+            <span className="ms-auto flex items-center gap-2 text-sm text-fg-muted">
               <Badge tone={BUDGET_STATUS[d.budget.status].tone}>{BUDGET_STATUS[d.budget.status].label}</Badge>
               <Link className="text-accent hover:underline" href={`/orgs/${orgId}/planning/budgets/${d.budget.id}`}>Open version</Link>
             </span>
@@ -118,7 +118,7 @@ function BudgetVsActual() {
             <Table className={granularity === 'MONTH' ? 'min-w-[1900px]' : undefined}>
               <thead>
                 <tr>
-                  <Th className="sticky left-0 z-10 bg-surface">Account</Th>
+                  <Th className="sticky inset-s-0 z-10 bg-surface">Account</Th>
                   {d.buckets.map((b) => (
                     <Th key={b.key} numeric>
                       {b.label}
@@ -133,13 +133,13 @@ function BudgetVsActual() {
                 {(['REVENUE', 'EXPENSE'] as const).map((type) => (
                   <Fragment key={type}>
                     <tr>
-                      <Td colSpan={d.buckets.length + 3} className="sticky left-0 bg-surface-raised/60 text-xs font-semibold uppercase tracking-wide text-fg-muted">{type === 'REVENUE' ? 'Revenue' : 'Expenses'}</Td>
+                      <Td colSpan={d.buckets.length + 3} className="sticky inset-s-0 bg-surface-raised/60 text-xs font-semibold uppercase tracking-wide text-fg-muted">{type === 'REVENUE' ? 'Revenue' : 'Expenses'}</Td>
                     </tr>
                     {d.rows.filter((r) => r.type === type).map((r) => (
                       <tr key={r.accountId} aria-label={`${r.code} ${r.name}`}>
-                        <Td className="sticky left-0 z-10 min-w-56 bg-surface">
+                        <Td className="sticky inset-s-0 z-10 min-w-56 bg-surface">
                           <span className="num text-fg-muted">{r.code}</span> {r.name}
-                          {!r.budgeted ? <Badge tone="warning" className="ml-1">Not budgeted</Badge> : null}
+                          {!r.budgeted ? <Badge tone="warning" className="ms-1">Not budgeted</Badge> : null}
                         </Td>
                         {r.buckets.map((x, i) => <Cell key={i} v={x} currency={c} />)}
                         {granularity !== 'YEAR' ? <Cell v={r.yearToDate} currency={c} strong /> : null}
@@ -192,7 +192,7 @@ function Cell({ v, currency, strong }: { v: Variance; currency: string; strong?:
 function TotalRow({ label, f, currency, showYtd, big }: { label: string; f: VarianceFigures; currency: string; showYtd: boolean; big?: boolean }) {
   return (
     <tr className="bg-surface-raised/40">
-      <Td className={`sticky left-0 z-10 bg-surface font-semibold ${big ? 'text-base' : ''}`}>{label}</Td>
+      <Td className={`sticky inset-s-0 z-10 bg-surface font-semibold ${big ? 'text-base' : ''}`}>{label}</Td>
       {f.buckets.map((x, i) => <Cell key={i} v={x} currency={currency} strong />)}
       {showYtd ? <Cell v={f.yearToDate} currency={currency} strong /> : null}
       <Td numeric className="whitespace-nowrap font-semibold"><Money value={f.fullYearBudget} currency={currency} signed /></Td>

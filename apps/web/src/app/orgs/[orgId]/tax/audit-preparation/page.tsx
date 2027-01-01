@@ -150,7 +150,7 @@ export default function AuditPreparationPage() {
                     <Td><Badge className="whitespace-nowrap" tone={TONE[c.status]}>{LABEL[c.status]}</Badge></Td>
                     <Td>
                       <div>{c.detail}</div>
-                      {c.items.length ? <ul className="mt-1 list-disc pl-5 text-xs text-fg-muted">{c.items.map((i) => <li key={i}>{i}</li>)}</ul> : null}
+                      {c.items.length ? <ul className="mt-1 list-disc ps-5 text-xs text-fg-muted">{c.items.map((i) => <li key={i}>{i}</li>)}</ul> : null}
                       {c.status === 'MISSING' || c.status === 'ATTENTION' ? <Link className="text-xs underline" href={`/orgs/${orgId}${FIX[c.key]!.href}`}>Open {FIX[c.key]!.label}</Link> : null}
                     </Td>
                     <Td className="min-w-64">

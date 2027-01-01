@@ -186,7 +186,7 @@ export default function WorkforcePlanningPage() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-medium">
-                      <Badge tone={TONE[s.severity]} className="mr-2">
+                      <Badge tone={TONE[s.severity]} className="me-2">
                         {s.severity === "HIGH"
                           ? "High"
                           : s.severity === "MEDIUM"
@@ -384,7 +384,7 @@ function ScenarioResult({
           }
         />
       </div>
-      <ul className="mb-3 list-disc pl-5 text-sm" aria-label="Planned changes">
+      <ul className="mb-3 list-disc ps-5 text-sm" aria-label="Planned changes">
         {run.changes.map((x, i) => (
           <li key={i}>{x.describe}</li>
         ))}

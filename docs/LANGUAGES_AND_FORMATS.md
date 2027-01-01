@@ -25,7 +25,7 @@ Tax terms and the names of returns and documents (GST, TDS, GSTR-3B, e-way bill)
 
 | Choice | Options | Default |
 |---|---|---|
-| Language | English, हिन्दी (Hindi) | English |
+| Language | English, हिन्दी (Hindi), العربية (Arabic, right to left) | English |
 | Number format | Follow the currency (Indian grouping for INR, international otherwise); Indian 12,34,567.89; international 1,234,567.89; European 1.234.567,89; spaces 1 234 567,89 | Follow the currency |
 | Date format | 06 Nov 2026; 06/11/2026; 11/06/2026; 2026-11-06. Month names follow the language. | 06 Nov 2026 |
 | My time zone | The organisation's, or any IANA zone (common ones are listed) | The organisation's |
@@ -42,13 +42,16 @@ Tax terms and the names of returns and documents (GST, TDS, GSTR-3B, e-way bill)
 * **English text is the key.** A catalogue maps English text to another language.
 * **Missing text falls back to English.** Any text a catalogue lacks is shown in English, so a page is never blank or broken by a missing translation.
 * **Placeholders** such as `{zone}` are filled in after translating.
-* **Language and direction.** The page's `lang` and `dir` attributes follow the language. Direction comes from the language's metadata, so a right-to-left language can be added later.
+* **Language and direction.** The page's `lang` and `dir` attributes follow the language, and direction comes from the language's metadata (`LANGUAGES` in the accounting engine). Arabic is right to left.
+* **Mirrored layout (I18N-012).** Screens use logical sides, never left or right: `ms-`/`me-` margins, `ps-`/`pe-` padding, `inset-s-`/`inset-e-` positions, `border-s`/`border-e`, `rounded-s`/`rounded-e` and `text-start`/`text-end`. In Arabic the navigation moves to the right, content reads from the right, and amount columns line up at the end of the line, which is the left. In English and Hindi nothing moves. The design check (`scripts/check-design-quality.mjs`, rule `physical-side`) refuses a left or right class in new code. Charts keep time running left to right, and figures keep Latin digits, as accounts in the Gulf usually do.
 * **Adding a language** takes three changes:
   1. a catalogue in `apps/web/src/lib/messages/`;
   2. its code in the engine's `LANGUAGES`;
   3. its code in the `users_language_check` constraint.
 
 ## What is translated
+
+The Hindi catalogue covers the list below. The Arabic catalogue (`messages/ar.ts`) covers the navigation, header, roles, the **Account and preferences** page, the feature guide and about 130 common headings, labels and buttons; other text stays in English until translated. Month names in dates follow the language (مارس).
 
 The Hindi catalogue covers:
 
@@ -58,7 +61,7 @@ The Hindi catalogue covers:
 * the **Account and preferences** page;
 * on every page, the shared components' plain text: page titles and descriptions, table headings, field labels and hints, buttons, dialog titles, card titles, alerts and empty states. The app hands its catalogue to `@talk2tax/ui` through `UiTextContext`; text the catalogue does not have stays in English.
 
-Text put together with numbers or names ("New invoice", "Match 3 suggested"), status badges and tabs are still in English. The Hindi has **not yet been reviewed by a professional translator**.
+Text put together with numbers or names ("New invoice", "Match 3 suggested"), status badges and tabs are still in English. Neither the Hindi nor the Arabic has **been reviewed by a professional translator** yet.
 
 ## Database
 
@@ -69,7 +72,8 @@ Text put together with numbers or names ("New invoice", "Match 3 suggested"), st
 ## Not supported yet (do not rely on these)
 
 * **Hindi coverage:** page titles, headings, labels and buttons follow the catalogue (about 180 common words); longer page text, badges, tabs and messages built with values are in English.
-* **No other languages.** No language other than English and Hindi, and no right-to-left layout.
+* **Arabic coverage** is narrower than Hindi's: page titles, descriptions and most card titles are still English.
+* **No other languages.** No language other than English, Hindi and Arabic.
 * **Not every format follows the choices.** A few pages format some values themselves:
   * the alert dialog's times;
   * some chart axes;
@@ -80,7 +84,8 @@ Text put together with numbers or names ("New invoice", "Match 3 suggested"), st
 
 * `packages/accounting-engine/test/locale.test.ts` (4 tests):
   * every number format, with 17 significant digits kept;
-  * every date format, in English and Hindi;
+  * every date format, in English, Hindi and Arabic;
+  * Arabic offered right to left;
   * moments across midnight in different zones;
   * refused time zones and preferences;
   * business dates in several zones, and an unknown zone falling back to India time.

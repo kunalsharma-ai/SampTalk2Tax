@@ -112,7 +112,7 @@ export default function PurchaseReturnsPage() {
                       <Td className="font-medium">
                         {r.reference}
                         {r.status === "CANCELLED" ? (
-                          <Badge tone="negative" className="ml-2">
+                          <Badge tone="negative" className="ms-2">
                             Cancelled
                           </Badge>
                         ) : null}
@@ -154,7 +154,7 @@ export default function PurchaseReturnsPage() {
                           </span>
                         )}
                         {r.vendorCredit?.status === "DRAFT" ? (
-                          <Badge tone="warning" className="ml-2">
+                          <Badge tone="warning" className="ms-2">
                             To post
                           </Badge>
                         ) : null}

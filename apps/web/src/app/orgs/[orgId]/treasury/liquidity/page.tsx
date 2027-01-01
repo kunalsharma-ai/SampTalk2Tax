@@ -509,7 +509,7 @@ export default function TreasuryLiquidityPage() {
                             From {a.current} to {a.target} days
                           </p>
                         ) : null}
-                        <ul className="mt-1 list-disc pl-5 text-sm text-fg-muted">
+                        <ul className="mt-1 list-disc ps-5 text-sm text-fg-muted">
                           {a.steps.map((st) => (
                             <li key={st}>{st}</li>
                           ))}

@@ -166,7 +166,7 @@ export default function SsoPage() {
                         <span className="mt-1 block text-fg-muted">Value</span>
                         <code className="break-all">{d.record.value}</code>
                       </Td>
-                      <Td className="whitespace-nowrap text-right">
+                      <Td className="whitespace-nowrap text-end">
                         {manage ? (
                           <span className="inline-flex gap-2">
                             {!d.verifiedAt ? <Button size="sm" loading={verify.isPending && verify.variables === d.id} onClick={() => verify.mutate(d.id)}>Verify</Button> : null}

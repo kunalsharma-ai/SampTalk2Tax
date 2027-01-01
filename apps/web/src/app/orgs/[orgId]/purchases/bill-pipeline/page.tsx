@@ -165,7 +165,7 @@ export default function BillPipelinePage() {
                 type="button"
                 aria-pressed={column === c}
                 onClick={() => setColumn(column === c ? null : c)}
-                className={`rounded-[var(--t2t-radius-md)] border px-3 py-2 text-left text-sm ${column === c ? "border-accent bg-surface-hover" : "border-line"}`}
+                className={`rounded-[var(--t2t-radius-md)] border px-3 py-2 text-start text-sm ${column === c ? "border-accent bg-surface-hover" : "border-line"}`}
               >
                 <span className="block text-xs text-fg-muted">
                   {c === "THROUGH" ? "Paid" : BILL_PIPELINE_LABEL[c]}

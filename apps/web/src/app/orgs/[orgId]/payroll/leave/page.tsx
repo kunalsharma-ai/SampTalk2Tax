@@ -121,7 +121,7 @@ export default function LeavePage() {
                   <Td className="whitespace-nowrap">{e.from === e.to ? date(e.from) : `${date(e.from)} to ${date(e.to)}`}</Td>
                   <Td numeric>{e.days}</Td>
                   <Td className="text-sm text-fg-muted">{e.status === 'CANCELLED' ? `Cancelled: ${e.cancelReason}` : e.reason ?? ''}</Td>
-                  <Td className="text-right">{manage && e.status === 'RECORDED' ? <Button size="sm" variant="ghost" onClick={() => setCancelling(e)}>Cancel…</Button> : null}</Td>
+                  <Td className="text-end">{manage && e.status === 'RECORDED' ? <Button size="sm" variant="ghost" onClick={() => setCancelling(e)}>Cancel…</Button> : null}</Td>
                 </Tr>
               ))}
               {entries.data && !entries.data.length ? <tr><Td colSpan={6} className="py-6 text-center text-fg-muted">No leave recorded in {year}.</Td></tr> : null}

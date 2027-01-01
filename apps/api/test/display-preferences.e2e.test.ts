@@ -42,6 +42,14 @@ describe('my preferences', () => {
     expect((await ctx.http().put('/v1/auth/me/preferences').set(owner.auth).send({ language: 'en', numberFormat: 'AUTO', dateFormat: 'D_MON_Y', timeZone: null }).expect(200)).body.timeZone).toBeNull();
   });
 
+  it('accept Arabic, the first right-to-left language (I18N-012), and the database does too', async () => {
+    const saved = (await ctx.http().put('/v1/auth/me/preferences').set(owner.auth).send({ language: 'ar', numberFormat: 'INTL', dateFormat: 'D_MON_Y', timeZone: null }).expect(200)).body;
+    expect(saved.language).toBe('ar');
+    expect((await ctx.http().get('/v1/auth/me').set(owner.auth).expect(200)).body.preferences.language).toBe('ar');
+    await expect(ctx.db.collection('users').updateOne({ _id: owner.id as never }, { $set: { language: 'ur' } })).rejects.toThrow(/validation/i);
+    await ctx.http().put('/v1/auth/me/preferences').set(owner.auth).send({ language: 'en', numberFormat: 'AUTO', dateFormat: 'D_MON_Y', timeZone: null }).expect(200);
+  });
+
   it('need a signed-in person', async () => {
     await ctx.http().put('/v1/auth/me/preferences').send({ language: 'en', numberFormat: 'AUTO', dateFormat: 'D_MON_Y', timeZone: null }).expect(401);
   });

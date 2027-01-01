@@ -14,7 +14,7 @@ export interface UserDoc {
   isActive: boolean;
   /** Platform administration: SUPER_ADMIN or SUPPORT; null for everyone else. */
   platformRole: 'SUPER_ADMIN' | 'SUPPORT' | null;
-  language: 'en' | 'hi';
+  language: 'en' | 'hi' | 'ar';
   numberFormat: 'AUTO' | 'IN' | 'INTL' | 'EU' | 'SPACE';
   dateFormat: 'D_MON_Y' | 'DMY' | 'MDY' | 'YMD';
   /** IANA time zone; null = the organisation's. */
@@ -38,7 +38,7 @@ export const users = defineCollection<UserDoc>({
       passwordHash: { bsonType: 'string', minLength: 1 },
       isActive: { bsonType: 'bool' },
       platformRole: { enum: [null, 'SUPER_ADMIN', 'SUPPORT'] },
-      language: { enum: ['en', 'hi'] },
+      language: { enum: ['en', 'hi', 'ar'] },
       numberFormat: { enum: ['AUTO', 'IN', 'INTL', 'EU', 'SPACE'] },
       dateFormat: { enum: ['D_MON_Y', 'DMY', 'MDY', 'YMD'] },
       timeZone: { anyOf: [{ bsonType: 'null' }, { bsonType: 'string', pattern: '^[A-Za-z][A-Za-z0-9_+/-]{1,63}$' }] },

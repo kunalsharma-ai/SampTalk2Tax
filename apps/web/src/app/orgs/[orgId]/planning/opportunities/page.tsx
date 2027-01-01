@@ -131,7 +131,7 @@ function OpportunityCard({ o, rank, currency, horizon, canTake, taking, onTake }
           </Table>
           <div className="text-sm text-fg-muted">
             <p className="font-medium text-fg">Assumptions</p>
-            <ul className="mt-1 list-disc space-y-1 pl-5">{o.assumptions.map((a) => <li key={a}>{a}</li>)}</ul>
+            <ul className="mt-1 list-disc space-y-1 ps-5">{o.assumptions.map((a) => <li key={a}>{a}</li>)}</ul>
             <p className="mt-2">{c.label}: {o.confidenceReason}</p>
           </div>
         </div>

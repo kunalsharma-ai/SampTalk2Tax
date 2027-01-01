@@ -76,8 +76,8 @@ export function BackupWithholdingCard({ orgId, year, canWithhold }: { orgId: str
                     <Th>Bill</Th>
                     <Th>Vendor</Th>
                     <Th>Date</Th>
-                    <Th className="text-right">Still owed</Th>
-                    <Th className="text-right">To withhold</Th>
+                    <Th className="text-end">Still owed</Th>
+                    <Th className="text-end">To withhold</Th>
                     {canWithhold ? <Th /> : null}
                   </tr>
                 </thead>
@@ -87,10 +87,10 @@ export function BackupWithholdingCard({ orgId, year, canWithhold }: { orgId: str
                       <Td>{b.number ?? 'Bill'}</Td>
                       <Td>{b.vendor}</Td>
                       <Td>{date(b.issueDate)}</Td>
-                      <Td className="text-right tabular-nums">{m(b.open)}</Td>
-                      <Td className="text-right tabular-nums">{m(b.withholding)}</Td>
+                      <Td className="text-end tabular-nums">{m(b.open)}</Td>
+                      <Td className="text-end tabular-nums">{m(b.withholding)}</Td>
                       {canWithhold ? (
-                        <Td className="text-right">
+                        <Td className="text-end">
                           <Button size="sm" variant="secondary" loading={take.isPending && take.variables === b.billId} onClick={() => take.mutate(b.billId)}>
                             Withhold {m(b.withholding)} from {b.number ?? 'this bill'}
                           </Button>
@@ -108,14 +108,14 @@ export function BackupWithholdingCard({ orgId, year, canWithhold }: { orgId: str
                 <thead>
                   <tr>
                     <Th>Payee</Th>
-                    <Th className="text-right">1099 box 4</Th>
+                    <Th className="text-end">1099 box 4</Th>
                   </tr>
                 </thead>
                 <tbody>
                   {d.form945.box4.map((x) => (
                     <Tr key={x.contactId}>
                       <Td>{x.vendor}</Td>
-                      <Td className="text-right tabular-nums">{m(x.amount)}</Td>
+                      <Td className="text-end tabular-nums">{m(x.amount)}</Td>
                     </Tr>
                   ))}
                 </tbody>

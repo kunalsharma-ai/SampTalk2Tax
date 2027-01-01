@@ -152,7 +152,7 @@ function Schedule() {
                 </Select>
               </label>
               {s.can.prepareBatch ? (
-                <div className="ml-auto flex items-end gap-2">
+                <div className="ms-auto flex items-end gap-2">
                   <label className={label}>
                     Bills planned up to
                     <Input type="date" value={batchUpTo} min={s.today} onChange={(e) => setBatchUpTo(e.target.value)} />
@@ -180,7 +180,7 @@ function Schedule() {
                         {b.inBatch ? <span className="block text-xs text-fg-muted">In {b.inBatch}</span> : null}
                       </Td>
                       <Td>{b.vendor.name}{b.bank && !b.bank.verified ? <span className="block text-xs text-warning">Bank details not verified</span> : !b.bank ? <span className="block text-xs text-fg-muted">No bank details</span> : null}</Td>
-                      <Td>{date(b.dueDate)}{b.overdue ? <Badge tone="negative" className="ml-2">Overdue</Badge> : null}</Td>
+                      <Td>{date(b.dueDate)}{b.overdue ? <Badge tone="negative" className="ms-2">Overdue</Badge> : null}</Td>
                       <Td numeric><Money value={b.due} currency={c} /></Td>
                       <Td>
                         {b.plan ? (

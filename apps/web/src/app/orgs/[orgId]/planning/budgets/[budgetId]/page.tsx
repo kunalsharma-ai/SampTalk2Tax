@@ -98,7 +98,7 @@ export default function BudgetPage() {
     return (
       <Fragment key={type}>
         <tr>
-          <Td colSpan={14 + (editable ? 1 : 0)} className="sticky left-0 bg-surface-raised/60 text-xs font-semibold uppercase tracking-wide text-fg-muted">
+          <Td colSpan={14 + (editable ? 1 : 0)} className="sticky inset-s-0 bg-surface-raised/60 text-xs font-semibold uppercase tracking-wide text-fg-muted">
             {title}
           </Td>
         </tr>
@@ -107,9 +107,9 @@ export default function BudgetPage() {
           const err = issues[r.accountId];
           return (
             <tr key={r.accountId} className={err ? 'bg-negative/5' : r.accountId in edits ? 'bg-accent/5' : undefined}>
-              <Td className="sticky left-0 z-10 min-w-56 bg-surface">
+              <Td className="sticky inset-s-0 z-10 min-w-56 bg-surface">
                 <span className="num text-fg-muted">{r.code}</span> {r.name}
-                {!r.isActive ? <Badge tone="neutral" className="ml-1">Inactive</Badge> : null}
+                {!r.isActive ? <Badge tone="neutral" className="ms-1">Inactive</Badge> : null}
                 {err ? <div className="text-xs text-negative">{err}</div> : null}
               </Td>
               {d.periods.map((p, i) => (
@@ -118,7 +118,7 @@ export default function BudgetPage() {
                     <Input
                       aria-label={`${r.code} ${p.label}`}
                       inputMode="decimal"
-                      className="num h-8 w-28 px-2 text-right"
+                      className="num h-8 w-28 px-2 text-end"
                       value={(cell(r) ?? blank())[i]}
                       onChange={(e) => setCell(r, i, e.target.value)}
                     />
@@ -140,7 +140,7 @@ export default function BudgetPage() {
           );
         })}
         <tr>
-          <Td className="sticky left-0 z-10 bg-surface font-semibold">Total {title.toLowerCase()}</Td>
+          <Td className="sticky inset-s-0 z-10 bg-surface font-semibold">Total {title.toLowerCase()}</Td>
           {totals.map((t, i) => <Td key={i} numeric className="font-semibold"><Money value={t.toFixed(2)} currency={c} /></Td>)}
           <Td numeric className="font-semibold"><Money value={sum(totals).toFixed(2)} currency={c} /></Td>
           {editable ? <Td /> : null}
@@ -211,7 +211,7 @@ export default function BudgetPage() {
         <Table className="min-w-[1500px]">
           <thead>
             <tr>
-              <Th className="sticky left-0 z-10 bg-surface">Account</Th>
+              <Th className="sticky inset-s-0 z-10 bg-surface">Account</Th>
               {d.periods.map((p) => <Th key={p.periodNo} numeric>{p.label}</Th>)}
               <Th numeric>Year</Th>
               {editable ? <Th /> : null}
@@ -223,7 +223,7 @@ export default function BudgetPage() {
           </tbody>
           <tfoot>
             <tr>
-              <Td className="sticky left-0 z-10 bg-surface text-base font-semibold">Net income</Td>
+              <Td className="sticky inset-s-0 z-10 bg-surface text-base font-semibold">Net income</Td>
               {net.map((t, i) => <Td key={i} numeric className="whitespace-nowrap font-semibold"><Money value={t.toFixed(2)} currency={c} signed /></Td>)}
               <Td numeric className="whitespace-nowrap text-base font-semibold"><Money value={sum(net).toFixed(2)} currency={c} signed /></Td>
               {editable ? <Td /> : null}

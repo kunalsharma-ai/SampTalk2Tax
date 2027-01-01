@@ -194,7 +194,7 @@ export function TwoStepSignInCard() {
 
         {mode === 'scan' && setup ? (
           <form className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); confirm.mutate(); }}>
-            <ol className="list-decimal space-y-1 pl-5 text-sm">
+            <ol className="list-decimal space-y-1 ps-5 text-sm">
               <li>In your authenticator app, add an account and scan this QR code.</li>
               <li>Or type the key by hand: account {setup.account}, time-based.</li>
               <li>Type the 6-digit code the app now shows for Talk2Tax.</li>

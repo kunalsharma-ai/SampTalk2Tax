@@ -66,7 +66,7 @@ export default function AccountSecurityPage() {
                 <Td className="text-fg-muted">{when(s.createdAt)}</Td>
                 <Td className="text-fg-muted">{when(s.lastUsedAt)}</Td>
                 <Td className="text-fg-muted">{when(s.expiresAt)}</Td>
-                <Td className="text-right">
+                <Td className="text-end">
                   {s.current ? null : (
                     <Button size="sm" variant="ghost" aria-label={`Sign out ${describeDevice(s.userAgent)}, signed in ${when(s.createdAt)}`} loading={revoke.isPending && revoke.variables === s.id} onClick={() => revoke.mutate(s.id)}>
                       Sign out

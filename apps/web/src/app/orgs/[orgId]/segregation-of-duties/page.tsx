@@ -166,7 +166,7 @@ export default function SegregationOfDutiesPage() {
                     <Tr key={m.id}>
                       <Td>{m.name}</Td>
                       <Td className="text-fg-muted">{m.role.charAt(0) + m.role.slice(1).toLowerCase()}</Td>
-                      <Td>{m.conflicts.length ? m.conflicts.map((c) => <Badge key={c.id} tone="warning" className="mb-1 mr-1">{c.title}</Badge>) : <span className="text-fg-muted">None</span>}</Td>
+                      <Td>{m.conflicts.length ? m.conflicts.map((c) => <Badge key={c.id} tone="warning" className="mb-1 me-1">{c.title}</Badge>) : <span className="text-fg-muted">None</span>}</Td>
                     </Tr>
                   ))}
                 </tbody>

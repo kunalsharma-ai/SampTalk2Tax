@@ -26,7 +26,7 @@ describe('enterprise contracts', () => {
   });
 
   it('puts its limits in place of the plan’s', () => {
-    expect(contractLimits({ members: 50, aiCreditsPerMonth: 5000, documentUploadsPerMonth: null }, { members: 200, aiCreditsPerMonth: 20000 })).toEqual({ members: 200, aiCreditsPerMonth: 20000, documentUploadsPerMonth: null });
-    expect(contractLimits({ members: 50, aiCreditsPerMonth: 5000, documentUploadsPerMonth: null }, null)).toEqual({ members: 50, aiCreditsPerMonth: 5000, documentUploadsPerMonth: null });
+    expect(contractLimits({ members: 50, aiCreditsPerMonth: 5000, documentUploadsPerMonth: null, apiRequestsPerMonth: 1000 }, { members: 200, aiCreditsPerMonth: 20000 })).toEqual({ members: 200, aiCreditsPerMonth: 20000, documentUploadsPerMonth: null, apiRequestsPerMonth: 1000 });
+    expect(contractLimits({ members: 50, aiCreditsPerMonth: 5000, documentUploadsPerMonth: null, apiRequestsPerMonth: 1000 }, null)).toEqual({ members: 50, aiCreditsPerMonth: 5000, documentUploadsPerMonth: null, apiRequestsPerMonth: 1000 });
   });
 });

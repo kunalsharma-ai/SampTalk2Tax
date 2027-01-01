@@ -136,7 +136,7 @@ export default function PayrollCalendarPage() {
                         </Badge>
                         {m.run ? (
                           <Link
-                            className="ml-2 whitespace-nowrap text-sm text-accent hover:underline"
+                            className="ms-2 whitespace-nowrap text-sm text-accent hover:underline"
                             href={`/orgs/${orgId}/payroll/runs/${m.run.id}`}
                           >
                             {m.run.number}

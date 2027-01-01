@@ -59,7 +59,7 @@ export default function SubscriptionInvoicePage() {
     <>
       <div className="mb-4 flex flex-wrap items-center gap-2 print:hidden">
         <Link className="text-sm text-fg-muted underline" href={`/orgs/${orgId}/settings/subscription`}>Subscription</Link>
-        <div className="ml-auto flex gap-2">
+        <div className="ms-auto flex gap-2">
           {i?.status === 'OPEN' && can(org.role, 'org.manage') ? <Button loading={pay.isPending} onClick={() => pay.mutate()}>Pay now</Button> : null}
           <Button variant="ghost" onClick={() => window.print()}>Print or save as PDF</Button>
         </div>
@@ -100,7 +100,7 @@ export default function SubscriptionInvoicePage() {
 
           <table className="mt-8 w-full text-sm" aria-label="Lines">
             <thead>
-              <tr className="border-b border-line text-left text-xs uppercase tracking-wide text-fg-faint"><th className="py-2 font-medium">Description</th><th className="py-2 font-medium">SAC</th><th className="py-2 text-right font-medium">Amount</th></tr>
+              <tr className="border-b border-line text-start text-xs uppercase tracking-wide text-fg-faint"><th className="py-2 font-medium">Description</th><th className="py-2 font-medium">SAC</th><th className="py-2 text-end font-medium">Amount</th></tr>
             </thead>
             <tbody>
               <tr className="border-b border-line">
@@ -119,18 +119,18 @@ export default function SubscriptionInvoicePage() {
                   {i.addOnLines?.length ? <span className="block text-xs text-fg-muted">With add-on modules: {i.addOnLines.map((l) => `${l.label} (${l.price} ${i.currency} a ${i.billingInterval === 'ANNUAL' ? 'year' : 'month'})`).join(', ')}</span> : null}
                 </td>
                 <td className="py-3 num">{i.seller.sacCode}</td>
-                <td className="py-3 text-right num"><Money value={i.amount} currency={i.currency} /></td>
+                <td className="py-3 text-end num"><Money value={i.amount} currency={i.currency} /></td>
               </tr>
               {discounted ? (
                 <>
-                  <tr><td className="py-1.5" colSpan={2}>Less: coupon {i.couponCode}</td><td className="py-1.5 text-right num">−<Money value={i.discount} currency={i.currency} /></td></tr>
-                  <tr className="border-b border-line"><td className="py-1.5 font-medium" colSpan={2}>Taxable value</td><td className="py-1.5 text-right num font-medium"><Money value={i.subtotal} currency={i.currency} /></td></tr>
+                  <tr><td className="py-1.5" colSpan={2}>Less: coupon {i.couponCode}</td><td className="py-1.5 text-end num">−<Money value={i.discount} currency={i.currency} /></td></tr>
+                  <tr className="border-b border-line"><td className="py-1.5 font-medium" colSpan={2}>Taxable value</td><td className="py-1.5 text-end num font-medium"><Money value={i.subtotal} currency={i.currency} /></td></tr>
                 </>
               ) : null}
               {i.taxLines.map((l) => (
-                <tr key={l.code}><td className="py-1.5" colSpan={2}>{l.code} at {l.rate}%</td><td className="py-1.5 text-right num"><Money value={l.amount} currency={i.currency} /></td></tr>
+                <tr key={l.code}><td className="py-1.5" colSpan={2}>{l.code} at {l.rate}%</td><td className="py-1.5 text-end num"><Money value={l.amount} currency={i.currency} /></td></tr>
               ))}
-              <tr className="border-t border-line font-semibold"><td className="py-3" colSpan={2}>Total</td><td className="py-3 text-right num"><Money value={i.total} currency={i.currency} /></td></tr>
+              <tr className="border-t border-line font-semibold"><td className="py-3" colSpan={2}>Total</td><td className="py-3 text-end num"><Money value={i.total} currency={i.currency} /></td></tr>
             </tbody>
           </table>
           {i.taxNote ? <p className="mt-3 text-xs text-fg-muted">{i.taxNote}</p> : null}

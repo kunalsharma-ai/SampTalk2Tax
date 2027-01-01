@@ -69,7 +69,7 @@ export default function VendorSpendPage() {
                         <Td><Link className="hover:text-accent" href={`/orgs/${orgId}/purchases/vendors/${v.id}`}>{v.name}</Link></Td>
                         <Td numeric>{v.bills}</Td>
                         <Td numeric><Money value={v.amount} currency={c} signed /></Td>
-                        <Td className="w-1/5"><div className="flex items-center gap-2"><div className="h-2 flex-1 rounded bg-surface-raised"><div className="h-2 rounded bg-[var(--t2t-accent)]" style={bar(v.share)} /></div><span className="num w-14 text-right text-xs text-fg-muted">{pct(v.share)}</span></div></Td>
+                        <Td className="w-1/5"><div className="flex items-center gap-2"><div className="h-2 flex-1 rounded bg-surface-raised"><div className="h-2 rounded bg-[var(--t2t-accent)]" style={bar(v.share)} /></div><span className="num w-14 text-end text-xs text-fg-muted">{pct(v.share)}</span></div></Td>
                         <Td numeric className="text-fg-muted"><Money value={v.previous} currency={c} /></Td>
                         <Td numeric><Money value={v.change} currency={c} signed /></Td>
                       </Tr>

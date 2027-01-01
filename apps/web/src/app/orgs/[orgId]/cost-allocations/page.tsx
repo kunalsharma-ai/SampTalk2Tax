@@ -207,7 +207,7 @@ function RuleEditor({ orgId, data, rule, onDone }: { orgId: string; data: Data; 
                   <option value="">Choose a department</option>
                   {data.options.departments.map((x) => <option key={x.id} value={x.id}>{x.code} {x.name}</option>)}
                 </Select>
-                <Input aria-label={`Share ${i + 1} (percent)`} className="num text-right" inputMode="decimal" value={t.percent} onChange={(e) => set(i, { percent: e.target.value })} placeholder="%" />
+                <Input aria-label={`Share ${i + 1} (percent)`} className="num text-end" inputMode="decimal" value={t.percent} onChange={(e) => set(i, { percent: e.target.value })} placeholder="%" />
                 <Button type="button" size="sm" variant="ghost" onClick={() => setTargets((ts) => ts.filter((_, j) => j !== i))} aria-label={`Remove department ${i + 1}`}>Remove</Button>
               </div>
             ))}

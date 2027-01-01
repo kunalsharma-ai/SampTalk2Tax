@@ -267,7 +267,7 @@ export function WarehouseStockCard({
                 <Td>
                   {t.number}
                   {t.cancelled ? (
-                    <Badge tone="warning" className="ml-2">
+                    <Badge tone="warning" className="ms-2">
                       Cancelled
                     </Badge>
                   ) : null}

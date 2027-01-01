@@ -47,7 +47,7 @@ export function TaxExplanationCard({ orgId, ledger, documentId }: { orgId: strin
           <p className="font-medium">{e.summary}</p>
           {e.checks.length ? (
             <Alert tone="warning" title="Worth checking">
-              <ul className="list-disc pl-5">{e.checks.map((c) => <li key={c}>{c}</li>)}</ul>
+              <ul className="list-disc ps-5">{e.checks.map((c) => <li key={c}>{c}</li>)}</ul>
             </Alert>
           ) : null}
           {open ? (

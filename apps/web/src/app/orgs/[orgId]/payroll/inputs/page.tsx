@@ -156,7 +156,7 @@ export default function PayInputsPage() {
                       <Td>
                         {x.description}
                         {x.source === "ATTENDANCE" ? (
-                          <Badge tone="neutral" className="ml-1">
+                          <Badge tone="neutral" className="ms-1">
                             Attendance
                           </Badge>
                         ) : null}
@@ -176,7 +176,7 @@ export default function PayInputsPage() {
                       <Td numeric>
                         <Money value={x.amount} currency="INR" />
                       </Td>
-                      <Td className="text-right">
+                      <Td className="text-end">
                         {manage && x.source === "MANUAL" ? (
                           <Button
                             size="sm"

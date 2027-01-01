@@ -30,6 +30,8 @@ export interface PlanLimits {
   aiCreditsPerMonth: number | null;
   /** Attachments uploaded a month; null for no limit. */
   documentUploadsPerMonth: number | null;
+  /** Calls to the public API with an API key a month (SUBS-022); null for no limit. */
+  apiRequestsPerMonth: number | null;
 }
 
 export interface PlanDefinition {
@@ -53,7 +55,7 @@ export const DEFAULT_PLANS: PlanDefinition[] = [
     name: 'Starter',
     description: 'Bookkeeping, invoicing, banking, GST and reports for a small business.',
     prices: { INR: { monthly: '499', annual: '4990' }, USD: { monthly: '9', annual: '90' } },
-    limits: { members: 2, aiCreditsPerMonth: null, documentUploadsPerMonth: 100 },
+    limits: { members: 2, aiCreditsPerMonth: null, documentUploadsPerMonth: 100, apiRequestsPerMonth: 1000 },
     features: [],
   },
   {
@@ -61,7 +63,7 @@ export const DEFAULT_PLANS: PlanDefinition[] = [
     name: 'Growth',
     description: 'Adds the AI assistant and agents, and more people.',
     prices: { INR: { monthly: '1499', annual: '14990' }, USD: { monthly: '25', annual: '250' } },
-    limits: { members: 5, aiCreditsPerMonth: 300, documentUploadsPerMonth: 500 },
+    limits: { members: 5, aiCreditsPerMonth: 300, documentUploadsPerMonth: 500, apiRequestsPerMonth: 10000 },
     features: ['AI'],
   },
   {
@@ -69,7 +71,7 @@ export const DEFAULT_PLANS: PlanDefinition[] = [
     name: 'Professional',
     description: 'Adds payroll and foreign currencies for a growing finance team.',
     prices: { INR: { monthly: '3499', annual: '34990' }, USD: { monthly: '59', annual: '590' } },
-    limits: { members: 15, aiCreditsPerMonth: 1500, documentUploadsPerMonth: 2000 },
+    limits: { members: 15, aiCreditsPerMonth: 1500, documentUploadsPerMonth: 2000, apiRequestsPerMonth: 50000 },
     features: ['AI', 'PAYROLL', 'MULTI_CURRENCY'],
   },
   {
@@ -77,7 +79,7 @@ export const DEFAULT_PLANS: PlanDefinition[] = [
     name: 'Enterprise',
     description: 'Every module, including group consolidation, without member limits.',
     prices: { INR: { monthly: '8999', annual: '89990' }, USD: { monthly: '149', annual: '1490' } },
-    limits: { members: null, aiCreditsPerMonth: 5000, documentUploadsPerMonth: null },
+    limits: { members: null, aiCreditsPerMonth: 5000, documentUploadsPerMonth: null, apiRequestsPerMonth: 250000 },
     features: ['AI', 'PAYROLL', 'MULTI_CURRENCY', 'CONSOLIDATION'],
   },
 ];
@@ -120,7 +122,7 @@ export function planProblems(p: PlanDefinition): string[] {
   for (const [k, v] of Object.entries(p.limits ?? {})) {
     if (v !== null && (!Number.isInteger(v) || v < 1 || v > 1_000_000)) out.push(`Limit ${k} must be a whole number from 1, or no limit`);
   }
-  for (const k of ['members', 'aiCreditsPerMonth', 'documentUploadsPerMonth'] as const) if (!(k in (p.limits ?? {}))) out.push(`Limit ${k} is missing`);
+  for (const k of ['members', 'aiCreditsPerMonth', 'documentUploadsPerMonth', 'apiRequestsPerMonth'] as const) if (!(k in (p.limits ?? {}))) out.push(`Limit ${k} is missing`);
   const unknown = p.features.filter((f) => !(PLAN_FEATURES as readonly string[]).includes(f));
   if (unknown.length) out.push(`Unknown modules: ${unknown.join(', ')}`);
   if (new Set(p.features).size !== p.features.length) out.push('A module is listed twice');

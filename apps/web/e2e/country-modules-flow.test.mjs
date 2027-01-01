@@ -65,6 +65,8 @@ test('a UK organisation sees its country module and adds the starter VAT rates',
   await page.getByRole('heading', { name: 'Tax rates', exact: true }).waitFor();
   const row = page.getByRole('row', { name: /VAT 5% \(reduced\)/ });
   await row.waitFor();
+  // The account names arrive with the chart of accounts, after the rates.
+  await row.getByText(/2300 · Output Tax Payable/).first().waitFor();
   assert.match(await row.innerText(), /2300 · Output Tax Payable/);
   assert.match(await row.innerText(), /1450 · Input Tax Receivable/);
 

@@ -106,7 +106,7 @@ export function ImpactResults({ r, actual, currency }: { r: ImpactResult; actual
                 <h3 className="font-medium">{c.index}. {c.title} <Badge tone="neutral">{AREA_LABEL[c.area]}</Badge></h3>
                 <PaybackText p={c.payback} currency={currency} />
               </div>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-fg-muted">{c.explanation.map((e) => <li key={e}>{e}</li>)}</ul>
+              <ul className="mt-2 list-disc space-y-1 ps-5 text-sm text-fg-muted">{c.explanation.map((e) => <li key={e}>{e}</li>)}</ul>
               {c.lines.length ? (
                 <Table aria-label={`Lines moved by change ${c.index}`} className="mt-3">
                   <thead>
@@ -204,7 +204,7 @@ export function ImpactResults({ r, actual, currency }: { r: ImpactResult; actual
 
       <Card>
         <CardHeader title="Assumptions" />
-        <ul className="list-disc space-y-1 px-5 pb-5 pl-9 text-sm text-fg-muted">{r.assumptions.map((a) => <li key={a}>{a}</li>)}</ul>
+        <ul className="list-disc space-y-1 px-5 pb-5 ps-9 text-sm text-fg-muted">{r.assumptions.map((a) => <li key={a}>{a}</li>)}</ul>
       </Card>
     </div>
   );

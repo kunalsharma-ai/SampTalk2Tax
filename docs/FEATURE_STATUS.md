@@ -8,12 +8,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 81 |
+| Not started | 79 |
 | Designed | 0 |
-| Implementing | 24 |
+| Implementing | 21 |
 | Implemented | 24 |
-| Tested | 1171 |
-| Integration pending | 43 |
+| Tested | 1175 |
+| Integration pending | 44 |
 | External approval required | 0 |
 | Blocked | 0 |
 | Production ready | 0 |
@@ -53,11 +53,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Financial recovery planner | M7 | 11 | 0 | 11 |
 | Privacy-preserving financial benchmarking | M7 | 21 | 0 | 21 |
 | Internationalization | M8 | 16 | 0 | 16 |
-| Integration marketplace | M6 | 50 | 1 | 49 |
+| Integration marketplace | M6 | 50 | 0 | 50 |
 | Security and enterprise governance | M1 | 38 | 0 | 38 |
 | User experience and onboarding | M1 | 22 | 0 | 22 |
 | Accounting data migration | M6 | 20 | 0 | 20 |
-| Subscription and monetization engine | M9 | 32 | 1 | 31 |
+| Subscription and monetization engine | M9 | 32 | 0 | 32 |
 | Platform super admin | M9 | 22 | 0 | 22 |
 | Mobile experience | M8 | 16 | 14 | 2 |
 | Performance and scalability | M9 | 21 | 0 | 21 |
@@ -3276,10 +3276,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### PAY-009 — Reimbursements
 
 - Module: Payroll and workforce finance
-- Status: **Implementing**
-- Notes: Expense reimbursements only; no payroll.
+- Status: **Tested**
+- Notes: Approved expense claims of employees are repaid with salary: added to net pay in a draft run, moved from reimbursements payable to net salaries payable when the run posts (one journal per claim), and marked reimbursed when net salaries are paid. Claims in a run cannot be reimbursed or voided on their own; voiding the run gives them back.
 - Evidence:
-  - apps/api/test/expenses.e2e.test.ts
+  - packages/accounting-engine/src/payroll-reimbursements.ts
+  - packages/accounting-engine/test/payroll-reimbursements.test.ts
+  - apps/api/src/payroll/payroll-reimbursements.service.ts
+  - apps/api/src/payroll/payroll-reimbursements.controller.ts
+  - apps/api/test/payroll-reimbursements.e2e.test.ts
+  - apps/web/src/components/payroll/run-reimbursements.tsx
+  - apps/web/e2e/payroll-reimbursements-flow.test.mjs
+  - docs/PAYROLL_INDIA.md
 
 ### PAY-010 — Overtime
 
@@ -5701,8 +5708,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### VCFO-001 — Build a sophisticated AI Virtual CFO
 
 - Module: AI Virtual CFO
-- Status: **Implementing**
-- Notes: Virtual CFO built: health score, nine analyses, nine worked questions, board packs and investor updates with a checked AI summary. Peer benchmarking and configurable thresholds are not built.
+- Status: **Tested**
+- Notes: Virtual CFO built: health score, nine analyses, ten worked questions including peer comparison (VCFO-018), board packs and investor updates with a checked AI summary, and alert thresholds each organisation can set (cfo_settings; defaults are the previous fixed limits, watch limits must be less strict than act limits, changes audited).
 - Evidence:
   - packages/accounting-engine/src/cfo.ts
   - apps/api/src/db/guards
@@ -5712,6 +5719,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - packages/accounting-engine/test/cfo.test.ts
   - apps/api/test/cfo.e2e.test.ts
   - apps/web/e2e/cfo-flow.test.mjs
+  - apps/api/src/db/collections/cfo-settings.ts
+  - apps/web/src/components/cfo/thresholds.tsx
+  - apps/api/test/cfo-thresholds.e2e.test.ts
   - docs/VIRTUAL_CFO.md
 
 ### VCFO-002 — Financial health assessment
@@ -11848,7 +11858,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 - Module: Internationalization
 - Status: **Implementing**
-- Notes: Each person chooses the interface language (English or Hindi) on Account and preferences; the navigation, header, roles and the preferences page are translated; other pages are still in English and fall back to English text.
+- Notes: Each person chooses the interface language (English, Hindi or Arabic) on Account and preferences; the navigation, header, roles and the preferences page are translated; other pages are still in English and fall back to English text.
 - Evidence:
   - packages/accounting-engine/src/locale.ts
   - packages/accounting-engine/test/locale.test.ts
@@ -12034,8 +12044,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### I18N-012 — Right-to-left layout support where needed
 
 - Module: Internationalization
-- Status: **Implementing**
-- Notes: The page direction (dir) comes from the language's metadata, so a right-to-left language can be added; no right-to-left language is offered yet and layouts are not yet mirrored.
+- Status: **Tested**
+- Notes: Arabic is offered as the first right-to-left language: the page direction comes from the language, every screen uses logical sides (ms/me, ps/pe, inset-s/inset-e, border-s/e, rounded-s/e, text-start/end), so in Arabic the navigation moves to the right and amounts line up at the end of the line. A design check refuses new left/right classes. Charts keep time left to right and figures keep Latin digits. The Arabic text covers the navigation, header, roles, preferences, the guide and common words; not yet reviewed by a professional translator.
 - Evidence:
   - packages/accounting-engine/src/locale.ts
   - packages/accounting-engine/test/locale.test.ts
@@ -12047,6 +12057,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/test/i18n.test.ts
   - apps/web/e2e/display-preferences-flow.test.mjs
   - docs/LANGUAGES_AND_FORMATS.md
+  - apps/web/src/lib/messages/ar.ts
+  - scripts/check-design-quality.mjs
+  - scripts/check-design-quality.test.mjs
+  - apps/api/src/db/migrations/20270809100000_arabic_language.ts
+  - apps/web/e2e/rtl-arabic-flow.test.mjs
 
 ### I18N-013 — English
 
@@ -12168,6 +12183,21 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/connected-apps-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
   - docs/INTEGRATION_PLATFORM.md
+
+### INTG-005 — Bank account verification
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: Settings → Connected apps → Bank account verification: the organisation's own RazorpayX keys (sealed, never returned, rotatable) and the account that pays the verification credit. On a vendor's Bank details card, Check with the bank runs a fund account validation of the Indian account: active / not valid / could not check, the name the bank holds compared with the account holder entered (matches, partly, does not match; noise words and initials handled). Evidence only: never marks the details verified, so the second-person check stays. Only the last 4 digits are stored. Tested against a local stand-in; waiting for a live RazorpayX key.
+- Evidence:
+  - packages/accounting-engine/src/bank-account-verification.ts
+  - packages/accounting-engine/test/bank-account-verification.test.ts
+  - apps/api/src/bank-verification/bank-verification.service.ts
+  - apps/api/src/bank-verification/razorpayx-client.ts
+  - apps/api/test/bank-verification.e2e.test.ts
+  - apps/web/e2e/bank-verification-flow.test.mjs
+  - apps/web/src/components/purchases/bank-checks.tsx
+  - docs/BANK_ACCOUNT_VERIFICATION.md
 
 ### INTG-006 — Banking reconciliation
 
@@ -14326,6 +14356,21 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/multi-entity-flow.test.mjs
   - apps/web/src/components/billing/entities-card.tsx
   - docs/SUBSCRIPTION_PAYMENTS.md
+
+### SUBS-022 — API usage plans
+
+- Module: Subscription and monetization engine
+- Status: **Tested**
+- Notes: Every plan has a monthly API request limit (Starter 1,000, Growth 10,000, Professional 50,000, Enterprise 250,000; edited in Platform admin → Plans; enterprise contracts can set their own). Each accepted API-key call counts per organisation and month (India time) in one transaction, so concurrent servers cannot pass the limit; past it, 429 API_QUOTA_REACHED until the month turns, refusals counted apart; X-Api-Quota-Limit/Remaining/Reset headers (passed through /api/crm). Usage page meter, platform usage column and total, subscription plan limits.
+- Evidence:
+  - packages/accounting-engine/src/api-usage.ts
+  - packages/accounting-engine/test/api-usage.test.ts
+  - apps/api/src/crm-api/api-usage.service.ts
+  - apps/api/src/crm-api/api-keys.service.ts
+  - apps/api/test/api-usage-plans.e2e.test.ts
+  - apps/web/e2e/api-usage-plans-flow.test.mjs
+  - apps/web/src/app/orgs/[orgId]/settings/usage/page.tsx
+  - docs/USAGE_METERING.md
 
 ### SUBS-023 — Enterprise contracts
 

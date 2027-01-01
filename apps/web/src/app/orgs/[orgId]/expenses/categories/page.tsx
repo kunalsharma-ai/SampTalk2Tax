@@ -138,7 +138,7 @@ export default function ExpenseCategoriesPage() {
               <div className="sm:col-span-2">
                 <Alert tone="negative" title="Could not save the category">
                   {save.error.message}
-                  {save.error instanceof ApiError && save.error.issues.length ? <ul className="mt-1 list-disc pl-5">{save.error.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null}
+                  {save.error instanceof ApiError && save.error.issues.length ? <ul className="mt-1 list-disc ps-5">{save.error.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null}
                 </Alert>
               </div>
             ) : null}

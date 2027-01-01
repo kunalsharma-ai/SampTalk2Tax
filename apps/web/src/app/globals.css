@@ -130,3 +130,10 @@ html[data-motion='reduced'] *::after {
 }
 :focus-visible { outline: 2px solid var(--t2t-focus); outline-offset: 2px; }
 .num { font-family: var(--t2t-font-mono); font-variant-numeric: tabular-nums; }
+
+/* I18N-012: in a right-to-left language, text still shown in English keeps its own direction, so
+   its full stop and brackets stay at its end, while the layout around it is mirrored. Table cells
+   and labels are left out: their alignment must follow the page, not their words. */
+[dir='rtl'] :is(p, h1, h2, h3, h4, li, figcaption) {
+  unicode-bidi: plaintext;
+}

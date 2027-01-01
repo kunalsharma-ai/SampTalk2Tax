@@ -69,7 +69,7 @@ export default function CustomerInsightsPage() {
                 <tbody>
                   {rows.map((r) => (
                     <Tr key={r.contactId}>
-                      <Td><Link className="text-accent hover:underline" href={`/orgs/${orgId}/sales/customers/${r.contactId}`}>{r.name}</Link>{r.creditHold ? <span className="ml-2 text-xs text-negative">On hold</span> : null}</Td>
+                      <Td><Link className="text-accent hover:underline" href={`/orgs/${orgId}/sales/customers/${r.contactId}`}>{r.name}</Link>{r.creditHold ? <span className="ms-2 text-xs text-negative">On hold</span> : null}</Td>
                       <Td numeric><Money value={r.revenue} currency={c} /></Td>
                       <Td numeric><Money value={r.profit} currency={c} signed /></Td>
                       <Td numeric>{pctOf(r.margin)}</Td>

@@ -15,7 +15,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
 
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function Select({ className, children, ...props }, ref) {
   return (
-    <select ref={ref} className={cn(control, 'appearance-auto pr-8', className)} {...props}>
+    <select ref={ref} className={cn(control, 'appearance-auto pe-8', className)} {...props}>
       {children}
     </select>
   );

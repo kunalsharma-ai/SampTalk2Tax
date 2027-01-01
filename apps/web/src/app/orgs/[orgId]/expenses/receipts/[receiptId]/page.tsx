@@ -68,7 +68,7 @@ export default function ReceiptPage() {
           ) : r.suggestion ? (
             <>
               <p><Badge tone={CONFIDENCE_TONE[r.suggestion.confidence]}>{RECEIPT_MATCH_CONFIDENCE_LABEL[r.suggestion.confidence]}</Badge> <span className="font-medium">{r.suggestion.line.description}</span> on {r.suggestion.line.account.name}, {date(r.suggestion.line.date)}, <Money value={r.suggestion.line.amount} currency={r.suggestion.line.currency} /></p>
-              <ul className="list-disc pl-5 text-fg-muted">{r.suggestion.reasons.map((x) => <li key={x}>{x}</li>)}</ul>
+              <ul className="list-disc ps-5 text-fg-muted">{r.suggestion.reasons.map((x) => <li key={x}>{x}</li>)}</ul>
               {finance && open ? <Button size="sm" disabled={!r.files.length} loading={match.isPending} onClick={() => match.mutate(r.suggestion!.line.id)}>{r.files.length ? 'Match to this line' : 'Attach the file first'}</Button> : null}
             </>
           ) : (

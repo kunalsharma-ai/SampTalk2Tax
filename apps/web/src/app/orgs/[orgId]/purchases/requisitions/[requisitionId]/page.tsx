@@ -653,7 +653,7 @@ function Comparison({
                 : "No recommendation yet"
             }
           >
-            <ul className="list-disc pl-5">
+            <ul className="list-disc ps-5">
               {c.reasons.map((x) => (
                 <li key={x}>{x}</li>
               ))}
@@ -894,7 +894,7 @@ function BudgetCheck({
                   {BUDGET_STATE[l.state].label}
                 </Badge>
                 {l.overBy ? (
-                  <span className="ml-2 text-sm text-negative">
+                  <span className="ms-2 text-sm text-negative">
                     by <Money value={l.overBy} currency={cur} />
                   </span>
                 ) : null}
@@ -1029,7 +1029,7 @@ function Insights({ r, cur }: { r: RequisitionDetail; cur: string }) {
                 </span>
                 <span className="block">
                   {s.lastPrices.map((p) => (
-                    <span key={p.lineId} className="mr-3">
+                    <span key={p.lineId} className="me-3">
                       {p.line}: <Money value={p.unitPrice} currency={cur} />
                     </span>
                   ))}

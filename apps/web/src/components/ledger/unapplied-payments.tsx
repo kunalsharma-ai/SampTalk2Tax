@@ -46,7 +46,7 @@ export function UnappliedPaymentsCard({ l, orgId, documentId, contactId, currenc
                 <Td className="whitespace-nowrap">{date(p.date)}</Td>
                 <Td>{p.reference ?? <span className="text-fg-faint">—</span>}</Td>
                 <Td numeric><Money value={p.unallocated} currency={p.currency} /></Td>
-                <Td className="text-right">
+                <Td className="text-end">
                   <Button size="sm" variant="secondary" loading={apply.isPending && apply.variables?.id === p.id} disabled={apply.isPending} onClick={() => apply.mutate({ id: p.id, amount })}>
                     Apply <Money value={amount} currency={p.currency} />
                   </Button>

@@ -268,7 +268,7 @@ function ImportDialog({ base, onClose, onDone }: { base: string; onClose: () => 
         <Field label="CSV">{(p) => <Textarea {...p} rows={8} className="font-mono text-xs" value={text} onChange={(e) => setText(e.target.value)} placeholder={'meter,date,quantity,reference\napi_calls,2026-11-03,1200,batch-0311'} />}</Field>
         {parsed ? (
           parsed.errors.length ? (
-            <Alert tone="warning" title="Fix these rows first"><ul className="list-disc pl-5">{parsed.errors.slice(0, 10).map((e) => <li key={e}>{e}</li>)}</ul></Alert>
+            <Alert tone="warning" title="Fix these rows first"><ul className="list-disc ps-5">{parsed.errors.slice(0, 10).map((e) => <li key={e}>{e}</li>)}</ul></Alert>
           ) : <p className="text-sm text-fg-muted">{parsed.rows.length} {parsed.rows.length === 1 ? 'row' : 'rows'} ready.</p>
         ) : null}
         {m.data ? <p role="status" className="text-sm">Recorded {m.data.recorded}; {m.data.duplicates} already recorded and skipped.</p> : null}

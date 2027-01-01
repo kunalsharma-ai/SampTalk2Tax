@@ -104,7 +104,7 @@ export default function DemoSummaryPage() {
               <thead>
                 <Tr>
                   <Th>Records</Th>
-                  <Th className="text-right">Made</Th>
+                  <Th className="text-end">Made</Th>
                 </Tr>
               </thead>
               <tbody>
@@ -116,7 +116,7 @@ export default function DemoSummaryPage() {
                       </Link>
                       {k.key === 'employees' && staffNote ? <div className="text-xs text-fg-faint">{staffNote}</div> : null}
                     </Td>
-                    <Td className="text-right font-mono tabular-nums">{d.counts[k.key]}</Td>
+                    <Td className="text-end font-mono tabular-nums">{d.counts[k.key]}</Td>
                   </Tr>
                 ))}
               </tbody>
@@ -131,7 +131,7 @@ export default function DemoSummaryPage() {
                     <Tr>
                       <Th>Company</Th>
                       <Th>Currency</Th>
-                      <Th className="text-right">Owned</Th>
+                      <Th className="text-end">Owned</Th>
                     </Tr>
                   </thead>
                   <tbody>
@@ -139,7 +139,7 @@ export default function DemoSummaryPage() {
                       <Tr key={c.orgName}>
                         <Td>{c.orgName}</Td>
                         <Td>{c.currency}</Td>
-                        <Td className="text-right font-mono tabular-nums">{c.ownershipPercent}%</Td>
+                        <Td className="text-end font-mono tabular-nums">{c.ownershipPercent}%</Td>
                       </Tr>
                     ))}
                   </tbody>

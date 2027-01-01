@@ -36,7 +36,7 @@ export default function RiskMonitorPage() {
             <div className="flex flex-wrap items-center gap-6 px-5 pb-5">
               <RiskGauge score={r.score} level={r.level} />
               <div className="flex flex-col gap-2 text-sm">
-                <p><Badge tone={LEVEL[r.level].tone}>{LEVEL[r.level].label}</Badge>{r.change !== null ? <span className="ml-2 text-fg-muted">{change(r.change)}</span> : null}</p>
+                <p><Badge tone={LEVEL[r.level].tone}>{LEVEL[r.level].label}</Badge>{r.change !== null ? <span className="ms-2 text-fg-muted">{change(r.change)}</span> : null}</p>
                 {r.focus.length ? (
                   <p>Look first at: {r.focus.map((k, i) => { const a = r.areas.find((x) => x.area === k)!; return <span key={k}>{i ? ', ' : ''}<a className="text-accent hover:underline" href={`#area-${k}`}>{a.name}</a></span>; })}.</p>
                 ) : <p className="text-fg-muted">Nothing needs attention in the areas checked.</p>}

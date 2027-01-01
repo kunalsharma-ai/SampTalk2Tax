@@ -1344,11 +1344,18 @@
       "notes": "One claim at a time, recorded from a bank or cash account (Dr employee reimbursements payable / Cr bank). No batch payouts or bank file generation."
     },
     "PAY-009": {
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
-        "apps/api/test/expenses.e2e.test.ts"
+        "packages/accounting-engine/src/payroll-reimbursements.ts",
+        "packages/accounting-engine/test/payroll-reimbursements.test.ts",
+        "apps/api/src/payroll/payroll-reimbursements.service.ts",
+        "apps/api/src/payroll/payroll-reimbursements.controller.ts",
+        "apps/api/test/payroll-reimbursements.e2e.test.ts",
+        "apps/web/src/components/payroll/run-reimbursements.tsx",
+        "apps/web/e2e/payroll-reimbursements-flow.test.mjs",
+        "docs/PAYROLL_INDIA.md"
       ],
-      "notes": "Expense reimbursements only; no payroll."
+      "notes": "Approved expense claims of employees are repaid with salary: added to net pay in a draft run, moved from reimbursements payable to net salaries payable when the run posts (one journal per claim), and marked reimbursed when net salaries are paid. Claims in a run cannot be reimbursed or voided on their own; voiding the run gives them back."
     },
     "EXP-010": {
       "status": "Tested",
@@ -4060,7 +4067,7 @@
       "notes": "The planner only records decisions: tests check no journal, payment or loan is created; options needing a decision are marked."
     },
     "VCFO-001": {
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/cfo.ts",
         "apps/api/src/db/guards",
@@ -4070,9 +4077,12 @@
         "packages/accounting-engine/test/cfo.test.ts",
         "apps/api/test/cfo.e2e.test.ts",
         "apps/web/e2e/cfo-flow.test.mjs",
+        "apps/api/src/db/collections/cfo-settings.ts",
+        "apps/web/src/components/cfo/thresholds.tsx",
+        "apps/api/test/cfo-thresholds.e2e.test.ts",
         "docs/VIRTUAL_CFO.md"
       ],
-      "notes": "Virtual CFO built: health score, nine analyses, nine worked questions, board packs and investor updates with a checked AI summary. Peer benchmarking and configurable thresholds are not built."
+      "notes": "Virtual CFO built: health score, nine analyses, ten worked questions including peer comparison (VCFO-018), board packs and investor updates with a checked AI summary, and alert thresholds each organisation can set (cfo_settings; defaults are the previous fixed limits, watch limits must be less strict than act limits, changes audited)."
     },
     "VCFO-002": {
       "status": "Tested",
@@ -5165,7 +5175,7 @@
         "apps/web/e2e/display-preferences-flow.test.mjs",
         "docs/LANGUAGES_AND_FORMATS.md"
       ],
-      "notes": "Each person chooses the interface language (English or Hindi) on Account and preferences; the navigation, header, roles and the preferences page are translated; other pages are still in English and fall back to English text."
+      "notes": "Each person chooses the interface language (English, Hindi or Arabic) on Account and preferences; the navigation, header, roles and the preferences page are translated; other pages are still in English and fall back to English text."
     },
     "I18N-008": {
       "status": "Tested",
@@ -5203,7 +5213,7 @@
       "notes": "English text is the key; a catalogue per language maps it, and missing text falls back to English. Tests check that every navigation label is translated, that no two different labels share a translation and that placeholders are kept."
     },
     "I18N-012": {
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/locale.ts",
         "packages/accounting-engine/test/locale.test.ts",
@@ -5214,9 +5224,14 @@
         "apps/web/test/format.test.ts",
         "apps/web/test/i18n.test.ts",
         "apps/web/e2e/display-preferences-flow.test.mjs",
-        "docs/LANGUAGES_AND_FORMATS.md"
+        "docs/LANGUAGES_AND_FORMATS.md",
+        "apps/web/src/lib/messages/ar.ts",
+        "scripts/check-design-quality.mjs",
+        "scripts/check-design-quality.test.mjs",
+        "apps/api/src/db/migrations/20270809100000_arabic_language.ts",
+        "apps/web/e2e/rtl-arabic-flow.test.mjs"
       ],
-      "notes": "The page direction (dir) comes from the language's metadata, so a right-to-left language can be added; no right-to-left language is offered yet and layouts are not yet mirrored."
+      "notes": "Arabic is offered as the first right-to-left language: the page direction comes from the language, every screen uses logical sides (ms/me, ps/pe, inset-s/inset-e, border-s/e, rounded-s/e, text-start/end), so in Arabic the navigation moves to the right and amounts line up at the end of the line. A design check refuses new left/right classes. Charts keep time left to right and figures keep Latin digits. The Arabic text covers the navigation, header, roles, preferences, the guide and common words; not yet reviewed by a professional translator."
     },
     "I18N-013": {
       "status": "Tested",
@@ -15660,33 +15675,6 @@
       ],
       "notes": "Escalation on automation tasks: a task still open 1 to 90 days after its due date (or creation) gives a role an 'Escalated:' task, once; closing in time stops the watch. Kept in task_escalations, audited task.escalated. Not covered: escalation chains, emailing on escalation, tasks created by hand."
     },
-    "SUBS-021": {
-      "status": "Tested",
-      "evidence": [
-        "packages/accounting-engine/src/multi-entity.ts",
-        "packages/accounting-engine/test/multi-entity.test.ts",
-        "apps/api/src/billing/entities.service.ts",
-        "apps/api/src/billing/payments/subscription-payments.service.ts",
-        "apps/api/test/multi-entity.e2e.test.ts",
-        "apps/web/e2e/multi-entity-flow.test.mjs",
-        "apps/web/src/components/billing/entities-card.tsx",
-        "docs/SUBSCRIPTION_PAYMENTS.md"
-      ],
-      "notes": "Extra entities priced in Platform admin (INR/USD, monthly/annual, most per subscription). An owner of both organisations puts another organisation on a paid subscription from Settings → Subscription; the covered organisation's subscription mirrors the paying one (plan, add-ons, status, period) so module, limit and access checks follow it; each entity is a line on the paying organisation's renewal invoice (first charged at the next renewal); covered ones follow payments, activation, cancellation and complimentary changes; taking off (either side) runs to the end of the paid period. Refusals: not owner of both, trial, contract, already covered, own paid period, limit."
-    },
-    "INTG-015": {
-      "status": "Tested",
-      "evidence": [
-        "packages/accounting-engine/src/tally-xml.ts",
-        "apps/api/src/data-migration/data-migration.service.ts",
-        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
-        "packages/accounting-engine/test/tally-xml.test.ts",
-        "apps/api/test/tally-xml-import.e2e.test.ts",
-        "apps/web/e2e/tally-xml-import-flow.test.mjs",
-        "docs/DATA_MIGRATION.md"
-      ],
-      "notes": "Tally's own XML exports (UTF-16 or UTF-8) go straight into a data migration: ledger masters as opening or closing trial balances, vouchers as journals. Cancelled, deleted and optional vouchers are left out and listed. Stock items, cost centres and bill-wise details are not brought in."
-    },
     "WAR-007": {
       "status": "Tested",
       "evidence": [
@@ -15834,6 +15822,61 @@
         "apps/web/e2e/automations-api-calls.test.mjs"
       ],
       "notes": "Automation action 'Call an API': GET/POST/PUT/PATCH/DELETE to a public https address with {{fact}} placeholders URL-encoded in path and query, up to 5 headers, a JSON body with JSON-escaped values, and a per-automation API secret (sealed, last 4 shown, put in only at send time, resealed by key rotation). Same queue, address checks and retries as webhooks, with a stable t2t-delivery id; never sent from test runs. Not covered: OAuth, signing, reading the answer into later actions, per-call secrets."
+    },
+    "SUBS-022": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/api-usage.ts",
+        "packages/accounting-engine/test/api-usage.test.ts",
+        "apps/api/src/crm-api/api-usage.service.ts",
+        "apps/api/src/crm-api/api-keys.service.ts",
+        "apps/api/test/api-usage-plans.e2e.test.ts",
+        "apps/web/e2e/api-usage-plans-flow.test.mjs",
+        "apps/web/src/app/orgs/[orgId]/settings/usage/page.tsx",
+        "docs/USAGE_METERING.md"
+      ],
+      "notes": "Every plan has a monthly API request limit (Starter 1,000, Growth 10,000, Professional 50,000, Enterprise 250,000; edited in Platform admin → Plans; enterprise contracts can set their own). Each accepted API-key call counts per organisation and month (India time) in one transaction, so concurrent servers cannot pass the limit; past it, 429 API_QUOTA_REACHED until the month turns, refusals counted apart; X-Api-Quota-Limit/Remaining/Reset headers (passed through /api/crm). Usage page meter, platform usage column and total, subscription plan limits."
+    },
+    "INTG-005": {
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/bank-account-verification.ts",
+        "packages/accounting-engine/test/bank-account-verification.test.ts",
+        "apps/api/src/bank-verification/bank-verification.service.ts",
+        "apps/api/src/bank-verification/razorpayx-client.ts",
+        "apps/api/test/bank-verification.e2e.test.ts",
+        "apps/web/e2e/bank-verification-flow.test.mjs",
+        "apps/web/src/components/purchases/bank-checks.tsx",
+        "docs/BANK_ACCOUNT_VERIFICATION.md"
+      ],
+      "notes": "Settings → Connected apps → Bank account verification: the organisation's own RazorpayX keys (sealed, never returned, rotatable) and the account that pays the verification credit. On a vendor's Bank details card, Check with the bank runs a fund account validation of the Indian account: active / not valid / could not check, the name the bank holds compared with the account holder entered (matches, partly, does not match; noise words and initials handled). Evidence only: never marks the details verified, so the second-person check stays. Only the last 4 digits are stored. Tested against a local stand-in; waiting for a live RazorpayX key."
+    },
+    "SUBS-021": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/multi-entity.ts",
+        "packages/accounting-engine/test/multi-entity.test.ts",
+        "apps/api/src/billing/entities.service.ts",
+        "apps/api/src/billing/payments/subscription-payments.service.ts",
+        "apps/api/test/multi-entity.e2e.test.ts",
+        "apps/web/e2e/multi-entity-flow.test.mjs",
+        "apps/web/src/components/billing/entities-card.tsx",
+        "docs/SUBSCRIPTION_PAYMENTS.md"
+      ],
+      "notes": "Extra entities priced in Platform admin (INR/USD, monthly/annual, most per subscription). An owner of both organisations puts another organisation on a paid subscription from Settings → Subscription; the covered organisation's subscription mirrors the paying one (plan, add-ons, status, period) so module, limit and access checks follow it; each entity is a line on the paying organisation's renewal invoice (first charged at the next renewal); covered ones follow payments, activation, cancellation and complimentary changes; taking off (either side) runs to the end of the paid period. Refusals: not owner of both, trial, contract, already covered, own paid period, limit."
+    },
+    "INTG-015": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/tally-xml.ts",
+        "apps/api/src/data-migration/data-migration.service.ts",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "packages/accounting-engine/test/tally-xml.test.ts",
+        "apps/api/test/tally-xml-import.e2e.test.ts",
+        "apps/web/e2e/tally-xml-import-flow.test.mjs",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Tally's own XML exports (UTF-16 or UTF-8) go straight into a data migration: ledger masters as opening or closing trial balances, vouchers as journals. Cancelled, deleted and optional vouchers are left out and listed. Stock items, cost centres and bill-wise details are not brought in."
     },
     "TWIN-001": {
       "status": "Tested",

@@ -288,7 +288,7 @@ export function ScenarioBrief({
           {b.recommendations.length ? (
             <div>
               <h3 className="font-medium text-fg">Recommendations</h3>
-              <ul className="mt-1 list-disc space-y-1 pl-5">
+              <ul className="mt-1 list-disc space-y-1 ps-5">
                 {b.recommendations.map((r, i) => (
                   <li key={i}>
                     {r.text}{" "}
@@ -307,7 +307,7 @@ export function ScenarioBrief({
           {b.risks.length ? (
             <div>
               <h3 className="font-medium text-fg">Risks</h3>
-              <ul className="mt-1 list-disc space-y-1 pl-5">
+              <ul className="mt-1 list-disc space-y-1 ps-5">
                 {b.risks.map((r, i) => (
                   <li key={i}>{r}</li>
                 ))}
@@ -317,7 +317,7 @@ export function ScenarioBrief({
           {b.issues.length ? (
             <div className="text-fg-muted">
               <h3 className="font-medium">Left out</h3>
-              <ul className="mt-1 list-disc pl-5">
+              <ul className="mt-1 list-disc ps-5">
                 {b.issues.map((x, i) => (
                   <li key={i}>{x}</li>
                 ))}

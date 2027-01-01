@@ -19,6 +19,7 @@ interface Usage {
   plan: string | null;
   ai: Level & { inputTokens: number; outputTokens: number; ownKey: number; talk2taxKey: number; extra: number };
   uploads: Level & { bytes: number };
+  api: Level & { refused: number };
   days: { day: string; ai: number; uploads: number }[];
   history: { month: string; ai: number; uploads: number; tokens: number }[];
   credits: Credits | null;
@@ -57,6 +58,7 @@ function Usage() {
           <div className="mb-6 grid gap-4 md:grid-cols-2">
             <UsageMeter label="AI requests" level={u.ai} unit="requests" detail={`Each answered call to the AI model counts once, whichever agent made it. ${(u.ai.inputTokens + u.ai.outputTokens).toLocaleString('en-IN')} tokens this month.${u.ai.extra ? ` ${u.ai.extra.toLocaleString('en-IN')} more came from extra requests you bought.` : ''}`} />
             <UsageMeter label="Uploads" level={u.uploads} unit="files" detail={`Receipts and documents attached to records; ${bytes(u.uploads.bytes)} this month.`} />
+            <UsageMeter label="API requests" level={u.api} unit="requests" detail={`Calls to the Talk2Tax API with your API keys (Settings → CRM connection). Past the limit, calls are refused until the month starts again.${u.api.refused ? ` ${u.api.refused.toLocaleString('en-IN')} refused this month.` : ''}`} />
           </div>
           <Card className="mb-6" aria-label="This month by day">
             <CardHeader title="This month by day" description="AI requests and uploads each day, India time." />
@@ -68,7 +70,7 @@ function Usage() {
                 </div>
               ))}
             </div>
-            <div className="flex justify-between px-5 pb-4 text-xs text-fg-muted"><span>{u.days[0]?.day.slice(8)}</span><span className="flex gap-3"><span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-accent/80" />AI requests</span><span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-violet/70" />Uploads</span></span><span>{u.days.at(-1)?.day.slice(8)}</span></div>
+            <div className="flex justify-between px-5 pb-4 text-xs text-fg-muted"><span>{u.days[0]?.day.slice(8)}</span><span className="flex gap-3"><span><span className="me-1 inline-block h-2 w-2 rounded-sm bg-accent/80" />AI requests</span><span><span className="me-1 inline-block h-2 w-2 rounded-sm bg-violet/70" />Uploads</span></span><span>{u.days.at(-1)?.day.slice(8)}</span></div>
           </Card>
           {u.credits && u.ai.limit !== null ? <ExtraRequests credits={u.credits} /> : null}
           <Card aria-label="Earlier months">
@@ -159,9 +161,9 @@ function ExtraRequests({ credits }: { credits: Credits }) {
               <>
                 <table className="w-full text-sm">
                   <tbody>
-                    <tr><td>{quote.data.pack.name}</td><td className="text-right num"><Money value={quote.data.subtotal} currency={quote.data.currency} /></td></tr>
-                    {quote.data.lines.map((l) => <tr key={l.code}><td>{l.code} {l.rate}%</td><td className="text-right num"><Money value={l.amount} currency={quote.data!.currency} /></td></tr>)}
-                    <tr className="font-medium"><td>Total</td><td className="text-right num"><Money value={quote.data.total} currency={quote.data.currency} /></td></tr>
+                    <tr><td>{quote.data.pack.name}</td><td className="text-end num"><Money value={quote.data.subtotal} currency={quote.data.currency} /></td></tr>
+                    {quote.data.lines.map((l) => <tr key={l.code}><td>{l.code} {l.rate}%</td><td className="text-end num"><Money value={l.amount} currency={quote.data!.currency} /></td></tr>)}
+                    <tr className="font-medium"><td>Total</td><td className="text-end num"><Money value={quote.data.total} currency={quote.data.currency} /></td></tr>
                   </tbody>
                 </table>
                 <p className="mt-1 text-xs text-fg-muted">{quote.data.note}</p>

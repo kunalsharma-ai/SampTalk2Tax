@@ -130,7 +130,7 @@ export function DashboardBuilder({ orgId, catalogue, dashboard, ai, canDraft }: 
                   <Button type="button" size="sm" onClick={useDraft}>
                     Use this draft
                   </Button>
-                  <span className="ml-2 text-xs text-fg-muted">Replaces the widgets below.</span>
+                  <span className="ms-2 text-xs text-fg-muted">Replaces the widgets below.</span>
                 </div>
               </div>
             ) : null}

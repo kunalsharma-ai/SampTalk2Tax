@@ -169,7 +169,7 @@ export default function PurchaseOrderPage() {
               </tbody>
               <tfoot>
                 <tr>
-                  <Td colSpan={threeWay ? 8 : 7} className="text-right text-sm text-fg-muted"><p>Subtotal</p><p>Tax</p><p className="font-semibold text-fg">Total</p></Td>
+                  <Td colSpan={threeWay ? 8 : 7} className="text-end text-sm text-fg-muted"><p>Subtotal</p><p>Tax</p><p className="font-semibold text-fg">Total</p></Td>
                   <Td numeric className="text-sm"><p><Money value={o.subtotal} currency={cur} /></p><p><Money value={o.taxTotal} currency={cur} /></p><p className="font-semibold"><Money value={o.total} currency={cur} /></p></Td>
                 </tr>
               </tfoot>
@@ -186,7 +186,7 @@ export default function PurchaseOrderPage() {
                   <tbody>
                     {o.receipts.map((r) => (
                       <Tr key={r.id}>
-                        <Td className="font-medium">{r.reference}{r.status === 'CANCELLED' ? <Badge tone="negative" className="ml-2">Cancelled</Badge> : null}{r.cancelReason ? <span className="block text-xs text-fg-muted">{r.cancelReason}</span> : null}</Td>
+                        <Td className="font-medium">{r.reference}{r.status === 'CANCELLED' ? <Badge tone="negative" className="ms-2">Cancelled</Badge> : null}{r.cancelReason ? <span className="block text-xs text-fg-muted">{r.cancelReason}</span> : null}</Td>
                         <Td>{date(r.receiptDate)}</Td>
                         <Td>{r.deliveryNote ?? '—'}</Td>
                         <Td className="text-sm">{r.lines.map((x) => <p key={x.orderLineId} className={r.status === 'CANCELLED' ? 'line-through text-fg-muted' : ''}>Line {x.lineNo}: {x.quantity}{Number(x.rejected) ? ` (${x.rejected} rejected)` : ''}{x.note ? ` · ${x.note}` : ''}</p>)}</Td>
@@ -210,7 +210,7 @@ export default function PurchaseOrderPage() {
                 <tbody>
                   {o.bills.map((b) => (
                     <Tr key={b.id}>
-                      <Td><Link className="font-medium text-accent hover:underline" href={`/orgs/${orgId}/purchases/bills/${b.id}`}>{b.number ?? 'Draft bill'}</Link>{b.status === 'VOID' ? <Badge tone="negative" className="ml-2">Void</Badge> : null}</Td>
+                      <Td><Link className="font-medium text-accent hover:underline" href={`/orgs/${orgId}/purchases/bills/${b.id}`}>{b.number ?? 'Draft bill'}</Link>{b.status === 'VOID' ? <Badge tone="negative" className="ms-2">Void</Badge> : null}</Td>
                       <Td>{date(b.issueDate)}</Td>
                       <Td>{b.vendorInvoice ?? '—'}</Td>
                       <Td numeric><Money value={b.total} currency={cur} /></Td>
@@ -242,8 +242,8 @@ export default function PurchaseOrderPage() {
                 <tr key={l.id}>
                   <Td className="text-sm">{l.lineNo}. {l.description ?? l.account?.name}</Td>
                   <Td numeric className="num text-fg-muted">{l.toReceive}</Td>
-                  <Td numeric><Input aria-label={`Accepted on line ${l.lineNo}`} className="num w-24 text-right" inputMode="decimal" value={rQty[l.id]?.quantity ?? ''} onChange={(e) => QTY.test(e.target.value) && setRQty((r) => ({ ...r, [l.id]: { ...r[l.id]!, quantity: e.target.value } }))} /></Td>
-                  <Td numeric><Input aria-label={`Rejected on line ${l.lineNo}`} className="num w-20 text-right" inputMode="decimal" value={rQty[l.id]?.rejected ?? ''} onChange={(e) => QTY.test(e.target.value) && setRQty((r) => ({ ...r, [l.id]: { ...r[l.id]!, rejected: e.target.value } }))} /></Td>
+                  <Td numeric><Input aria-label={`Accepted on line ${l.lineNo}`} className="num w-24 text-end" inputMode="decimal" value={rQty[l.id]?.quantity ?? ''} onChange={(e) => QTY.test(e.target.value) && setRQty((r) => ({ ...r, [l.id]: { ...r[l.id]!, quantity: e.target.value } }))} /></Td>
+                  <Td numeric><Input aria-label={`Rejected on line ${l.lineNo}`} className="num w-20 text-end" inputMode="decimal" value={rQty[l.id]?.rejected ?? ''} onChange={(e) => QTY.test(e.target.value) && setRQty((r) => ({ ...r, [l.id]: { ...r[l.id]!, rejected: e.target.value } }))} /></Td>
                 </tr>
               ))}
             </tbody>
