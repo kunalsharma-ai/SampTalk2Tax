@@ -594,14 +594,14 @@ Part 17 · M5 · priority P3 · depends on: AIGW, WFLOW
 | AGENT-022 | Operations Agents | capability | Accounts Payable Agent | Tested |
 | AGENT-023 | Operations Agents | capability | Accounts Receivable Agent | Tested |
 | AGENT-024 | Operations Agents | capability | Collections Agent | Integration pending |
-| AGENT-025 | Operations Agents | capability | Vendor Management Agent | Not started |
-| AGENT-026 | Operations Agents | capability | Procurement Agent | Not started |
+| AGENT-025 | Operations Agents | capability | Vendor Management Agent | Tested |
+| AGENT-026 | Operations Agents | capability | Procurement Agent | Tested |
 | AGENT-027 | Operations Agents | capability | Expense Audit Agent | Tested |
-| AGENT-028 | Operations Agents | capability | Payroll Agent | Not started |
-| AGENT-029 | Operations Agents | capability | Contract Intelligence Agent | Not started |
+| AGENT-028 | Operations Agents | capability | Payroll Agent | Tested |
+| AGENT-029 | Operations Agents | capability | Contract Intelligence Agent | Tested |
 | AGENT-030 | Governance Agents | capability | Fraud Detection Agent | Tested |
-| AGENT-031 | Governance Agents | capability | Internal Audit Agent | Not started |
-| AGENT-032 | Governance Agents | capability | Financial Controls Agent | Not started |
+| AGENT-031 | Governance Agents | capability | Internal Audit Agent | Tested |
+| AGENT-032 | Governance Agents | capability | Financial Controls Agent | Tested |
 | AGENT-033 | Governance Agents | capability | Regulatory Intelligence Agent | Not started |
 | AGENT-034 | Governance Agents | capability | Security Monitoring Agent | Not started |
 | AGENT-035 | Governance Agents | capability | AI Quality Assurance Agent | Not started |

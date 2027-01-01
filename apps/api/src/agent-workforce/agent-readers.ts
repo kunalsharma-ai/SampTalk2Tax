@@ -13,7 +13,16 @@ import {
 import { BudgetsService } from "../budgets/budgets.service";
 import { CfoService } from "../cfo/cfo.service";
 import { TwinService } from "../twin/twin.service";
-import type { OrgContext } from "../auth/decorators";
+import type { AuthUser, OrgContext } from "../auth/decorators";
+import { AuditFindingsService } from "../audit-findings/audit-findings.service";
+import { InternalControlsService } from "../internal-controls/internal-controls.service";
+import { PayrollReportService } from "../payroll-report/payroll-report.service";
+import { ProcurementBudgetService } from "../procurement/procurement-budget.service";
+import { ProcurementInsightsService } from "../procurement/procurement-insights.service";
+import { SegregationOfDutiesService } from "../segregation-of-duties/segregation-of-duties.service";
+import { VendorContractsService } from "../vendor-contracts/vendor-contracts.service";
+import { VendorPerformanceService } from "../vendor-performance/vendor-performance.service";
+import { VendorRiskService } from "../vendor-risk/vendor-risk.service";
 import { AccountReconciliationsService } from "../account-reconciliations/account-reconciliations.service";
 import { DomainError } from "../common/errors";
 import { CompliancePredictionsService } from "../compliance/compliance-predictions.service";
@@ -32,7 +41,7 @@ import { PaymentFraudService } from "../payment-fraud/payment-fraud.service";
 import { BillExceptionsService } from "../purchase-orders/bill-exceptions.service";
 import { RevenueIntelligenceService } from "../revenue-intelligence/revenue-intelligence.service";
 
-export type AgentReader = (org: OrgContext) => Promise<AgentReport>;
+export type AgentReader = (org: OrgContext, user: AuthUser) => Promise<AgentReport>;
 
 const level = (l: string | null | undefined): AgentFindingSeverity =>
   l === "HIGH" ? "HIGH" : l === "MEDIUM" ? "MEDIUM" : "LOW";
@@ -118,6 +127,15 @@ export class AgentReadersService {
     private readonly cfo: CfoService,
     private readonly budgets: BudgetsService,
     private readonly twin: TwinService,
+    private readonly vendorRisk: VendorRiskService,
+    private readonly vendorPerf: VendorPerformanceService,
+    private readonly vendorContracts: VendorContractsService,
+    private readonly procurementInsights: ProcurementInsightsService,
+    private readonly procurementBudget: ProcurementBudgetService,
+    private readonly payroll: PayrollReportService,
+    private readonly auditFindings: AuditFindingsService,
+    private readonly controls: InternalControlsService,
+    private readonly sod: SegregationOfDutiesService,
   ) {}
 
   readonly readers: Record<WorkforceAgentId, AgentReader> = {
@@ -145,6 +163,12 @@ export class AgentReadersService {
     DIGITAL_TWIN: (org) => this.digitalTwin(org),
     CUSTOMER_PROFITABILITY: (org) => this.customerProfitability(org),
     PROJECT_PROFITABILITY: (org) => this.projectProfitability(org),
+    VENDOR_MANAGEMENT: (org) => this.vendorManagement(org),
+    PROCUREMENT: (org) => this.procurement(org),
+    PAYROLL: (org) => this.payrollAgent(org),
+    CONTRACT_INTELLIGENCE: (org) => this.contractIntelligence(org),
+    INTERNAL_AUDIT: (org, user) => this.internalAudit(org, user),
+    FINANCIAL_CONTROLS: (org, user) => this.financialControls(org, user),
   };
 
   private async revenueLeakage(org: OrgContext): Promise<AgentReport> {
@@ -849,6 +873,167 @@ export class AgentReadersService {
       findings: sortFindings(findings),
       figures: a.figures.map((f) => ({ label: f.label, value: cfoValue(f, cur) })),
       sources: [`Virtual CFO: ${a.question}`],
+      skipped: [],
+    };
+  }
+
+  private async vendorManagement(org: OrgContext): Promise<AgentReport> {
+    const [risk, perf] = await Promise.all([this.vendorRisk.list(org.id), this.vendorPerf.list(org, {})]);
+    const findings: AgentFinding[] = [];
+    for (const v of risk.vendors) {
+      const link = "/purchases/vendor-risk";
+      if (v.lastReview?.decision === "STOP" && new D(v.owed).gt(0)) findings.push({ key: `vendor-stopped:${v.id}`, severity: "HIGH", title: `${v.name} was stopped but is still owed ${risk.currency} ${v.owed}`, detail: `Stopped on ${v.lastReview.reviewedOn}: ${v.lastReview.note}`.slice(0, 600), amount: v.owed, link, proposals: [{ kind: "HUMAN_ACTION", title: `Decide whether to pay ${v.name}, which was stopped`, target: `vendor-stopped:${v.id}`, permission: "purchases.manage", link, amount: v.owed }] });
+      else if ((v.level === "HIGH" || v.level === "MEDIUM") && v.need) {
+        const why = v.need === "NEVER_REVIEWED" ? "has never been reviewed" : v.need === "NEW_RISK" ? `has new risk signs (${v.newFactors.join(", ")})` : "is due for its review";
+        findings.push({ key: `vendor-risk:${v.id}`, severity: level(v.level), title: `${v.name} is ${v.level.toLowerCase()} risk and ${why}`, detail: joined(v.factors.slice(0, 3).map((f) => `${f.title}: ${f.detail}`)), amount: v.owed, link, proposals: [{ kind: "FOLLOW_UP_TASK", title: `Review the risk of ${v.name}`, target: `vendor-review:${v.id}:${v.need}`, role: "ACCOUNTANT", link }] });
+      }
+    }
+    for (const v of perf.vendors) {
+      if (v.grade !== "D") continue;
+      const link = `/purchases/vendor-performance`;
+      findings.push({ key: `vendor-grade:${v.contact.id}`, severity: "MEDIUM", title: `${v.contact.name} scores ${v.score ?? "?"} (grade D)`, detail: joined([v.onTimePercent !== null ? `${v.onTimePercent}% on time, ${v.late} late.` : null, v.rejectedPercent !== null ? `${v.rejectedPercent}% rejected.` : null, new D(v.overcharge).gt(0) ? `Overcharged ${perf.currency} ${v.overcharge}.` : null]), amount: v.spend, link, proposals: [{ kind: "FOLLOW_UP_TASK", title: `Talk to ${v.contact.name} about their performance or find another supplier`, target: `vendor-grade:${v.contact.id}:${perf.to}`, role: "ACCOUNTANT", link }] });
+    }
+    return {
+      summary: `${plural(risk.totals.vendors, "vendor")}: ${risk.totals.high} high risk, ${risk.totals.needsReview} needing review, ${perf.counts.D} graded D for ${perf.from} to ${perf.to}.`,
+      findings: sortFindings(findings),
+      figures: [
+        { label: "Vendors", value: String(risk.totals.vendors) },
+        { label: "High risk", value: String(risk.totals.high) },
+        { label: "Need review", value: String(risk.totals.needsReview) },
+        { label: "Grade D", value: String(perf.counts.D) },
+      ],
+      sources: ["Vendor risk (AP-022) and vendor performance (AP-021)"],
+      skipped: [],
+    };
+  }
+
+  private async procurement(org: OrgContext): Promise<AgentReport> {
+    const [sv, bud] = await Promise.all([this.procurementInsights.savings(org), this.procurementBudget.overview(org)]);
+    const findings: AgentFinding[] = [];
+    for (const a of bud.accounts) {
+      if (a.state !== "OVER" && a.state !== "NEAR") continue;
+      findings.push({ key: `commit:${a.accountId}`, severity: a.state === "OVER" ? "HIGH" : "MEDIUM", title: `${a.account.code} ${a.account.name} is ${a.state === "OVER" ? "over" : "near"} its budget: ${a.usedPercent ?? "?"}% used`, detail: `Budget ${bud.currency} ${a.budget}; spent ${a.actual}, ordered ${a.ordered}, requisitioned ${a.requisitioned}.`, amount: a.committed, link: "/purchases/commitments", proposals: a.state === "OVER" ? [{ kind: "FOLLOW_UP_TASK", title: `Hold new orders on ${a.account.code} ${a.account.name} or agree more budget`, target: `commit:${a.accountId}:${bud.fiscalYear}`, role: "ADMIN", link: "/purchases/commitments" }] : [] });
+    }
+    for (const x of sv.savings.slice(0, 10)) {
+      findings.push({ key: `saving:${x.key}`, severity: new D(x.saving).gte(new D(x.spend).times("0.1")) ? "MEDIUM" : "LOW", title: `${x.description}: ${sv.currency} ${x.saving} cheaper from ${x.bestVendor}`, detail: `Bought ${plural(x.purchases, "time")} for ${x.spend}; best price ${x.bestUnitPrice} a unit.`, amount: x.saving, link: "/purchases/savings", proposals: [{ kind: "FOLLOW_UP_TASK", title: `Buy ${x.description} from ${x.bestVendor} next time or ask the others to match`, target: `saving:${x.key}`, role: "ACCOUNTANT", link: "/purchases/savings" }] });
+    }
+    for (const x of sv.repeats.filter((r) => r.repeat?.overdue).slice(0, 10)) {
+      findings.push({ key: `repeat:${x.key}`, severity: "LOW", title: `${x.description} is usually bought by now (expected ${x.repeat!.nextExpected})`, detail: `About every ${x.repeat!.everyDays} days, usually ${x.repeat!.typicalQuantity}.`, link: "/purchases/savings", proposals: [{ kind: "FOLLOW_UP_TASK", title: `Check whether ${x.description} needs ordering`, target: `repeat:${x.key}:${x.repeat!.nextExpected}`, role: "ACCOUNTANT", link: "/purchases/requisitions" }] });
+    }
+    return {
+      summary: `Possible saving ${sv.currency} ${sv.summary.saving} on ${plural(sv.summary.itemsWithSaving, "item")}; ${bud.totals.over} accounts over budget and ${bud.totals.near} near it with ${bud.totals.committed} committed.`,
+      findings: sortFindings(findings),
+      figures: [
+        { label: `Possible saving (${sv.currency})`, value: sv.summary.saving },
+        { label: `Committed (${bud.currency})`, value: bud.totals.committed },
+        { label: "Accounts over budget", value: String(bud.totals.over) },
+        { label: "Repeat purchases due", value: String(sv.summary.dueSoon) },
+      ],
+      sources: ["Procurement savings (PROC) and purchase commitments against budget"],
+      skipped: bud.budget ? [] : [`No approved budget for FY${bud.fiscalYear}, so commitments are not checked against one`],
+    };
+  }
+
+  private async payrollAgent(org: OrgContext): Promise<AgentReport> {
+    const r = await this.payroll.report(org, {});
+    const findings: AgentFinding[] = [];
+    for (const m of r.byMonth.filter((x) => x.flagged)) findings.push({ key: `payroll-month:${m.period}`, severity: "MEDIUM", title: `Gross pay for ${m.period} changed ${m.grossChange ?? "?"}% on the month before`, detail: `${plural(m.employees, "employee")}, gross ${r.currency} ${m.gross}, net ${m.net}.`, amount: m.gross, link: "/reports/payroll", proposals: [{ kind: "FOLLOW_UP_TASK", title: `Check why gross pay changed in ${m.period}`, target: `payroll-month:${m.period}`, role: "ACCOUNTANT", link: "/reports/payroll" }] });
+    for (const d of r.draftRuns) findings.push({ key: `payroll-draft:${d.id}`, severity: "LOW", title: `Pay run ${d.number} for ${d.period} is still a draft`, detail: "A draft run is not posted to the books and its payslips are not final.", link: `/payroll/runs/${d.id}`, proposals: [{ kind: "HUMAN_ACTION", title: `Finish or delete draft pay run ${d.number}`, target: `payroll-draft:${d.id}`, permission: "payroll.manage", link: `/payroll/runs/${d.id}` }] });
+    return {
+      summary: r.runs ? `${plural(r.runs, "pay run")} from ${r.from} to ${r.to}: ${plural(r.totals.employees, "employee")}, gross ${r.currency} ${r.totals.gross}, employer cost ${r.totals.employerCost}.` : `No posted pay runs from ${r.from} to ${r.to}.`,
+      findings: sortFindings(findings),
+      figures: [
+        { label: "Employees", value: String(r.totals.employees) },
+        { label: `Gross (${r.currency})`, value: r.totals.gross },
+        { label: `Net (${r.currency})`, value: r.totals.net },
+        { label: `Employer cost (${r.currency})`, value: r.totals.employerCost },
+      ],
+      sources: [`Payroll report ${r.from} to ${r.to} (RPT-010)`],
+      skipped: [],
+    };
+  }
+
+  private async contractIntelligence(org: OrgContext): Promise<AgentReport> {
+    const r = await this.vendorContracts.renewals(org);
+    const findings: AgentFinding[] = r.items
+      .filter((c) => c.renewal.state === "DUE" || c.renewal.state === "LAPSED")
+      .map((c) => {
+        const link = `/purchases/vendor-contracts/${c.id}`;
+        const lapsed = c.renewal.state === "LAPSED";
+        return {
+          key: `contract:${c.id}`,
+          severity: lapsed ? ("HIGH" as const) : c.renewal.daysLeft <= 14 ? ("MEDIUM" as const) : ("LOW" as const),
+          title: lapsed ? `${c.reference} ${c.title} with ${c.vendor.name} ended on ${c.endDate} and was not renewed` : `${c.reference} ${c.title} with ${c.vendor.name} ends on ${c.endDate} (${plural(c.renewal.daysLeft, "day")} left)`,
+          detail: joined([`${plural(c.prices, "agreed price")}.`, c.spendCap ? `Spend cap ${c.spendCap}.` : null, lapsed ? "Bills after the end date are no longer covered by the agreed prices." : null]),
+          link,
+          proposals: [{ kind: "FOLLOW_UP_TASK" as const, title: `Renew or end ${c.reference} with ${c.vendor.name}`, target: `contract-renewal:${c.id}:${c.endDate}`, role: "ACCOUNTANT" as const, link }],
+        };
+      });
+    return {
+      summary: `${plural(r.summary.due, "vendor contract")} due for renewal in the next ${r.windowDays} days and ${r.summary.lapsed} lapsed.`,
+      findings: sortFindings(findings),
+      figures: [
+        { label: "Due for renewal", value: String(r.summary.due) },
+        { label: "Lapsed", value: String(r.summary.lapsed) },
+        { label: "Decided", value: String(r.summary.decided) },
+      ],
+      sources: [`Vendor contract renewals on ${r.asOf}`],
+      skipped: [],
+    };
+  }
+
+  private async internalAudit(org: OrgContext, user: AuthUser): Promise<AgentReport> {
+    const r = await this.auditFindings.list(org, user, {});
+    const findings: AgentFinding[] = r.findings
+      .filter((f) => f.status !== "CLOSED" && (f.overdue || f.status === "READY_FOR_REVIEW" || f.severity === "HIGH"))
+      .map((f) => {
+        const link = `/audit-findings/${f.id}`;
+        const what = f.overdue ? `was due to be fixed on ${f.dueDate}` : f.status === "READY_FOR_REVIEW" ? "is ready for review" : "is open";
+        return {
+          key: `audit-finding:${f.id}`,
+          severity: f.overdue || f.severity === "HIGH" ? ("HIGH" as const) : level(f.severity),
+          title: `${f.reference} ${f.title} ${what}`,
+          detail: joined([`Owner ${f.owner.name}.`, f.plan ? `Plan: ${f.plan}` : null]),
+          link,
+          proposals: f.overdue ? [{ kind: "FOLLOW_UP_TASK" as const, title: `Chase ${f.owner.name} on audit finding ${f.reference}`, target: `audit-finding:${f.id}:${f.dueDate}`, role: "ADMIN" as const, link }] : [],
+        };
+      });
+    return {
+      summary: `${plural(r.summary.open, "audit finding")} open: ${r.summary.overdue} overdue, ${r.summary.high} high, ${r.summary.readyForReview} ready for review.`,
+      findings: sortFindings(findings),
+      figures: [
+        { label: "Open", value: String(r.summary.open) },
+        { label: "Overdue", value: String(r.summary.overdue) },
+        { label: "High", value: String(r.summary.high) },
+        { label: "Ready for review", value: String(r.summary.readyForReview) },
+      ],
+      sources: ["Audit findings (AUDIT-011/012)"],
+      skipped: [],
+    };
+  }
+
+  private async financialControls(org: OrgContext, user: AuthUser): Promise<AgentReport> {
+    const [c, s] = await Promise.all([this.controls.list(org, user), this.sod.overview(org, user, {})]);
+    const findings: AgentFinding[] = [];
+    for (const x of c.controls) {
+      if (x.status !== "FAILED" && x.status !== "OVERDUE") continue;
+      const link = `/controls/${x.id}`;
+      findings.push({ key: `control:${x.id}`, severity: x.status === "FAILED" ? "HIGH" : "MEDIUM", title: x.status === "FAILED" ? `Control failed: ${x.title}` : `Control test overdue: ${x.title}`, detail: joined([x.objective, x.lastTest?.evidence?.summary, x.lastTest?.evidence?.exceptions.slice(0, 3).join("; ")]), link, proposals: [{ kind: "FOLLOW_UP_TASK", title: x.status === "FAILED" ? `Fix the failed control: ${x.title}` : `Test the control: ${x.title}`, target: `control:${x.id}:${x.lastTest?.periodKey ?? "none"}:${x.status}`, role: "ADMIN", link }] });
+    }
+    for (const f of s.findings) {
+      if (f.review) continue;
+      findings.push({ key: `sod:${f.key}`, severity: f.rule === "BANK_DETAILS_CHANGED_THEN_PAID" ? "HIGH" : "MEDIUM", title: `${f.ruleTitle}: ${f.subject.label}`, detail: joined([f.detail, `People: ${f.people.map((p) => p.name).join(", ")}.`]), amount: f.amount, link: "/segregation-of-duties", proposals: [{ kind: "HUMAN_ACTION", title: `Review ${f.subject.label}: ${f.ruleTitle.toLowerCase()}`.slice(0, 280), target: `sod:${f.key}`, permission: "approvals.decide", link: "/segregation-of-duties" }] });
+    }
+    return {
+      summary: `${c.summary.failed} controls failed and ${c.summary.overdue} overdue for testing; ${plural(s.findings.filter((f) => !f.review).length, "separation of duties exception")} not reviewed from ${s.from} to ${s.to}.`,
+      findings: sortFindings(findings),
+      figures: [
+        { label: "Controls passed", value: String(c.summary.passed) },
+        { label: "Controls failed", value: String(c.summary.failed) },
+        { label: "Tests overdue", value: String(c.summary.overdue) },
+        { label: "Duties exceptions", value: String(s.findings.filter((f) => !f.review).length) },
+      ],
+      sources: ["Internal controls register (AUDIT-008/013)", "Segregation of duties (AUDIT-014)"],
       skipped: [],
     };
   }

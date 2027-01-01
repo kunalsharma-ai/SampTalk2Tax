@@ -193,6 +193,12 @@ describe("agents and their levels", () => {
       "DIGITAL_TWIN",
       "CUSTOMER_PROFITABILITY",
       "PROJECT_PROFITABILITY",
+      "VENDOR_MANAGEMENT",
+      "PROCUREMENT",
+      "PAYROLL",
+      "CONTRACT_INTELLIGENCE",
+      "INTERNAL_AUDIT",
+      "FINANCIAL_CONTROLS",
       "REVENUE_LEAKAGE",
       "EXPENSE_AUDIT",
       "FRAUD_DETECTION",
@@ -865,6 +871,39 @@ describe("planning and analysis agents (AGENT-014..020, AGENT-038, AGENT-039)", 
   it("the customer profitability agent needs sales access", async () => {
     const r = await create({ agent: "CUSTOMER_PROFITABILITY", request: "Best customers?" }, employee);
     expect(r.status).toBe(403);
+  });
+});
+
+describe("operations and controls agents (AGENT-025, 026, 028, 029, 031, 032)", () => {
+  const runAgent = async (agent: string, user = owner) => {
+    const r = await create({ agent, request: "Anything to follow up?" }, user).expect(201);
+    await run();
+    return get(r.body.id, user);
+  };
+
+  it("each one reads its module as the member who asked and finishes", async () => {
+    for (const agent of ["VENDOR_MANAGEMENT", "PROCUREMENT", "PAYROLL", "CONTRACT_INTELLIGENCE", "INTERNAL_AUDIT", "FINANCIAL_CONTROLS"]) {
+      const t = await runAgent(agent);
+      expect(t.status, `${agent}: ${JSON.stringify(t.lastError)}`).toBe("DONE");
+      expect(t.result!.summary.length, agent).toBeGreaterThan(10);
+    }
+  });
+
+  it("the internal audit agent chases an overdue high audit finding", async () => {
+    const raised = await ctx
+      .http()
+      .post(`${org.base}/audit-findings`)
+      .set(owner.auth)
+      .send({ title: "Petty cash not counted", description: "The March count was skipped.", severity: "HIGH", ownerId: owner.id, plan: "Count the petty cash every month" });
+    expect(raised.status, JSON.stringify(raised.body)).toBe(201);
+    const t = await runAgent("INTERNAL_AUDIT");
+    const f = t.result!.findings.find((x) => x.key === `audit-finding:${raised.body.id}`);
+    expect(f).toMatchObject({ severity: "HIGH" });
+  });
+
+  it("the payroll and controls agents need payroll and audit access", async () => {
+    expect((await create({ agent: "PAYROLL", request: "x" }, viewer)).status).toBe(403);
+    expect((await create({ agent: "FINANCIAL_CONTROLS", request: "x" }, viewer)).status).toBe(403);
   });
 });
 

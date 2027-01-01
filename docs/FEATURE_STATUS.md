@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 63 |
+| Not started | 57 |
 | Designed | 0 |
 | Implementing | 33 |
 | Implemented | 24 |
-| Tested | 1181 |
+| Tested | 1187 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -36,7 +36,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Financial planning and analysis | M4 | 35 | 0 | 35 |
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
-| Multi-agent AI finance workforce | M5 | 60 | 13 | 47 |
+| Multi-agent AI finance workforce | M5 | 60 | 7 | 53 |
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
 | Inventory, manufacturing and service finance | M6 | 21 | 0 | 21 |
@@ -6554,6 +6554,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/collections-flow.test.mjs
   - docs/AI_COLLECTIONS.md
 
+### AGENT-025 — Vendor Management Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Vendor management agent in the AI workforce (purchases.read): reads vendor risk and vendor performance, reports high or medium risk vendors due a review or with new risk signs, stopped vendors still owed money (high-risk pay decision for a person) and vendors graded D.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-026 — Procurement Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Procurement agent in the AI workforce (purchases.read): reads procurement savings and purchase commitments, reports accounts over or near budget once orders and requisitions count, cheaper vendors for items bought before and repeat purchases that are due.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
 ### AGENT-027 — Expense Audit Agent
 
 - Module: Multi-agent AI finance workforce
@@ -6571,6 +6597,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/src/db/migrations/20270501100000_agent_workforce.ts
   - docs/AI_WORKFORCE.md
 
+### AGENT-028 — Payroll Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Payroll agent in the AI workforce (payroll.read): reads the payroll report for the year and reports months where gross pay jumped and pay runs left in draft.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-029 — Contract Intelligence Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Contract intelligence agent in the AI workforce (purchases.read): reads vendor contract renewals and reports contracts due for renewal and lapsed ones, with a renew-or-end follow-up task.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
 ### AGENT-030 — Fraud Detection Agent
 
 - Module: Multi-agent AI finance workforce
@@ -6586,6 +6638,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx
   - apps/web/e2e/ai-workforce-flow.test.mjs
   - apps/api/src/db/migrations/20270501100000_agent_workforce.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-031 — Internal Audit Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Internal audit agent in the AI workforce (audit.read): reads audit findings as the member who asked and reports those overdue, high or ready for review, chasing the owner of overdue ones.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-032 — Financial Controls Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Financial controls agent in the AI workforce (audit.read): reads the internal controls register and segregation of duties, reporting failed and overdue controls and unreviewed duties exceptions (reviewed by a person with approvals.decide).
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
   - docs/AI_WORKFORCE.md
 
 ### AGENT-038 — Customer Profitability Agent

@@ -55,6 +55,7 @@ import {
   type AgentTaskEventDoc,
 } from "../db/collections/agent-workforce";
 import { users } from "../db/collections/identity";
+import type { AuthUser } from "../auth/decorators";
 import { MissingReceiptsService } from "../missing-receipts/missing-receipts.service";
 import { TasksService, todayIst } from "../tasks/tasks.service";
 import { AgentReadersService } from "./agent-readers";
@@ -1201,7 +1202,7 @@ export class AgentWorkforceService {
       enterUser(t.requestedById);
       let report: AgentReport;
       try {
-        report = await this.readers.readers[t.agent](org);
+        report = await this.readers.readers[t.agent](org, await this.asUser(t.requestedById));
       } catch (e) {
         if (e instanceof AgentError) throw e;
         const forbidden =
@@ -1568,6 +1569,12 @@ export class AgentWorkforceService {
       functionalCurrency: o.functionalCurrency,
       fiscalYearStartMonth: o.fiscalYearStartMonth,
     };
+  }
+
+  /** The member who asked, as the modules that need a signed-in person expect them. */
+  private async asUser(id: string): Promise<AuthUser> {
+    const u = await this.store.collection(users).findOne({ id });
+    return { id, email: u?.email ?? "", name: u?.name ?? u?.email ?? "A member", platformRole: null };
   }
 
   private async names(ids: string[]) {

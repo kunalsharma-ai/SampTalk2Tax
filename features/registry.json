@@ -15973,9 +15973,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Vendor management agent in the AI workforce (purchases.read): reads vendor risk and vendor performance, reports high or medium risk vendors due a review or with new risk signs, stopped vendors still owed money (high-risk pay decision for a person) and vendors graded D."
     },
     {
       "id": "AGENT-026",
@@ -15998,9 +16005,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Procurement agent in the AI workforce (purchases.read): reads procurement savings and purchase commitments, reports accounts over or near budget once orders and requisitions count, cheaper vendors for items bought before and repeat purchases that are due."
     },
     {
       "id": "AGENT-027",
@@ -16059,9 +16073,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Payroll agent in the AI workforce (payroll.read): reads the payroll report for the year and reports months where gross pay jumped and pay runs left in draft."
     },
     {
       "id": "AGENT-029",
@@ -16084,9 +16105,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Contract intelligence agent in the AI workforce (purchases.read): reads vendor contract renewals and reports contracts due for renewal and lapsed ones, with a renew-or-end follow-up task."
     },
     {
       "id": "AGENT-030",
@@ -16145,9 +16173,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Internal audit agent in the AI workforce (audit.read): reads audit findings as the member who asked and reports those overdue, high or ready for review, chasing the owner of overdue ones."
     },
     {
       "id": "AGENT-032",
@@ -16170,9 +16205,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Financial controls agent in the AI workforce (audit.read): reads the internal controls register and segregation of duties, reporting failed and overdue controls and unreviewed duties exceptions (reviewed by a person with approvals.decide)."
     },
     {
       "id": "AGENT-033",

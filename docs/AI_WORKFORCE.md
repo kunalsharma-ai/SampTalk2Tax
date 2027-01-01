@@ -28,6 +28,12 @@ number. Agents read as the member who asked, so they see only what that member m
 | Financial digital twin agent (AGENT-020) | Digital twin baseline, 6 months back to 12 ahead: risks and missing facts | `reports.read` |
 | Customer profitability agent (AGENT-038) | Client ranking: concentration, late payers, revenue drops | `sales.read` |
 | Project profitability agent (AGENT-039) | Projects that lost money over 12 months | `reports.read` |
+| Vendor management agent (AGENT-025) | Vendor risk (AP-022) and vendor performance (AP-021) | `purchases.read` |
+| Procurement agent (AGENT-026) | Procurement savings and purchase commitments against budget | `purchases.read` |
+| Payroll agent (AGENT-028) | Payroll report for the year: pay jumps, draft pay runs | `payroll.read` |
+| Contract intelligence agent (AGENT-029) | Vendor contract renewals | `purchases.read` |
+| Internal audit agent (AGENT-031) | Audit findings overdue, high or ready for review | `audit.read` |
+| Financial controls agent (AGENT-032) | Internal controls register and segregation of duties | `audit.read` |
 | Revenue leakage agent (AGENT-021) | Revenue leakage checks (LEAK-001..015): open findings, recoverable value, checks skipped for lack of permission | `reports.read` |
 | Expense audit agent (AGENT-027) | Unusual expenses and fraud risk (EXP-023/024) over the last 90 days | `expenses.read` |
 | Fraud detection agent (AGENT-030) | Payment fraud checks (AP-028) | `reports.read` |
