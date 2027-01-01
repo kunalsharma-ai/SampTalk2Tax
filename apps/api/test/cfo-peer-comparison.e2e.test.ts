@@ -29,7 +29,7 @@ const ask = async () =>
   ).body;
 
 beforeAll(async () => {
-  ctx = await bootApp();
+  ctx = await bootApp({ BENCHMARK_PRIVACY_EPSILON: "0" });
   await ctx.prisma.benchmarkContribution.deleteMany();
   owner = await registerUser(ctx, "Peer Owner");
   viewer = await registerUser(ctx, "Peer Viewer");
