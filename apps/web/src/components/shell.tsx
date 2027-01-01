@@ -61,7 +61,7 @@ export function Shell({ children }: { children: ReactNode }) {
                     )}
                   >
                     {t(i.label)}
-                    {i.locked ? <span className="ml-auto rounded-full border border-accent/40 px-1.5 text-micro font-medium text-accent">{t('Upgrade')}</span> : null}
+                    {i.locked ? <span className="ms-auto rounded-full border border-accent/40 px-1.5 text-micro font-medium text-accent">{t('Upgrade')}</span> : null}
                   </Link>
                 </li>
               );
@@ -74,7 +74,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[256px_1fr] print:block">
-      <aside className={cn('fixed inset-y-0 left-0 z-30 w-64 overflow-y-auto border-r border-line bg-surface/95 p-4 backdrop-blur lg:sticky lg:top-0 lg:block lg:h-screen print:hidden', open ? 'block' : 'hidden')}>
+      <aside className={cn('fixed inset-y-0 inset-s-0 z-30 w-64 overflow-y-auto border-e border-line bg-surface/95 p-4 backdrop-blur lg:sticky lg:top-0 lg:block lg:h-screen print:hidden', open ? 'block' : 'hidden')}>
         <div className="flex h-14 items-center px-1">
           <Link href="/" aria-label="Talk2Tax home">
             <Logo size="md" />
@@ -96,7 +96,7 @@ export function Shell({ children }: { children: ReactNode }) {
               </Link>
             ) : null}
           </span>
-          <div className="ml-auto flex shrink-0 items-center gap-1">
+          <div className="ms-auto flex shrink-0 items-center gap-1">
             {org && !elsewhere ? <CommandPalette orgId={orgId} groups={navGroups} searchRecords={can(org.role, 'reports.read')} allowed={paletteAllowed} /> : null}
             {org && !elsewhere ? <NotificationCenter orgId={orgId} /> : null}
             {me.data?.user.platformRole ? (

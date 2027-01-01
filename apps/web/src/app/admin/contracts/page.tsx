@@ -80,7 +80,7 @@ export default function AdminContractsPage() {
                   <Td>{date(c.startsOn)} to {date(c.lastDay)}</Td>
                   <Td className="text-sm">{LIMITS.filter(([k]) => c.limits[k] !== undefined).map(([k, l]) => `${l}: ${c.limits[k]!.toLocaleString('en-IN')}`).join(', ') || 'The plan’s'}</Td>
                   <Td>{c.status === 'ACTIVE' ? <Badge tone="positive">In force</Badge> : <Badge tone="neutral">Ended</Badge>}{c.endReason ? <span className="block text-xs text-fg-muted">{c.endReason}</span> : null}</Td>
-                  <Td className="text-right">{manage && c.status === 'ACTIVE' ? <Button variant="ghost" size="sm" loading={end.isPending && end.variables?.id === c.id} onClick={() => end.mutate(c)}>End early</Button> : null}</Td>
+                  <Td className="text-end">{manage && c.status === 'ACTIVE' ? <Button variant="ghost" size="sm" loading={end.isPending && end.variables?.id === c.id} onClick={() => end.mutate(c)}>End early</Button> : null}</Td>
                 </Tr>
               ))}
             </tbody>

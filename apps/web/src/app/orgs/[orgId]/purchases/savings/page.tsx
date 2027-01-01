@@ -130,7 +130,7 @@ export default function ProcurementSavingsPage() {
                             <Money value={x.averageUnitPrice} currency={cur} />{" "}
                             ({x.purchases}×)
                             {x.vendorName === i.bestVendor ? (
-                              <Badge tone="positive" className="ml-2">
+                              <Badge tone="positive" className="ms-2">
                                 Lowest
                               </Badge>
                             ) : null}

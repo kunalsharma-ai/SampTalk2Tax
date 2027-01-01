@@ -35,6 +35,14 @@ test("finds each kind of drift", () => {
       "'.dash { animation: flow 1s linear infinite; }'",
     ],
     "gradient-text": ['<h1 className="bg-clip-text text-transparent">'],
+    "physical-side": [
+      '<Td className="text-right">',
+      '<span className="ml-2">',
+      'className="absolute left-0 top-0"',
+      '<ul className="list-disc pl-5">',
+      '<div className="border-r border-line">',
+      'className="md:pr-4"',
+    ],
   };
   assert.deepEqual(Object.keys(cases).sort(), RULES.map((r) => r.id).sort());
   for (const [id, lines] of Object.entries(cases))
@@ -43,6 +51,10 @@ test("finds each kind of drift", () => {
 
 test("lets tokens, scale sizes, anchors and comments through", () => {
   for (const ok of [
+    '<Td className="text-end">',
+    '<span className="ms-2 ps-5 inset-s-0 border-e rounded-s-md text-start">',
+    "// keep the amounts right-aligned",
+    "margin={{ top: 8, right: 8, left: 0, bottom: 0 }}",
     "import { categorical } from '@talk2tax/design-system';",
     "<Bar fill={categorical.sky} />",
     'className="bg-[var(--t2t-accent)] text-[var(--t2t-on-accent)]"',

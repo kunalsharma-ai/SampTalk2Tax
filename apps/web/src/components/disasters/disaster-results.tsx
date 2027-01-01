@@ -43,7 +43,7 @@ export function DisasterResults({ r, actual, currency }: { r: DisasterResult; ac
             {r.shocks.map((s) => (
               <Tr key={s.index}>
                 <Td className="font-medium">{s.index}. {s.title}</Td>
-                <Td><ul className="max-w-[460px] list-disc space-y-1 pl-4 text-xs text-fg-muted">{s.explanation.map((e) => <li key={e}>{e}</li>)}</ul></Td>
+                <Td><ul className="max-w-[460px] list-disc space-y-1 ps-4 text-xs text-fg-muted">{s.explanation.map((e) => <li key={e}>{e}</li>)}</ul></Td>
                 <Td numeric><Money value={s.alone.lowestCash.amount} currency={currency} signed /></Td>
                 <Td numeric><Money value={s.alone.largestCashGap.amount} currency={currency} signed /><p className="text-xs text-fg-muted">{monthLabel(s.alone.largestCashGap.month)}</p></Td>
                 <Td numeric><Money value={s.alone.profitChange} currency={currency} signed /></Td>
@@ -85,7 +85,7 @@ export function DisasterResults({ r, actual, currency }: { r: DisasterResult; ac
       {r.stressed.assumptions.length ? (
         <Card>
           <CardHeader title="Assumptions" />
-          <ul className="list-disc space-y-1 px-5 pb-5 pl-9 text-sm text-fg-muted">{r.stressed.assumptions.map((a) => <li key={a}>{a}</li>)}</ul>
+          <ul className="list-disc space-y-1 px-5 pb-5 ps-9 text-sm text-fg-muted">{r.stressed.assumptions.map((a) => <li key={a}>{a}</li>)}</ul>
         </Card>
       ) : null}
     </div>

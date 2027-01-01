@@ -103,7 +103,7 @@ export default function BillExceptionsPage() {
                     Dated {date(b.issueDate)}, {b.daysHeld} {b.daysHeld === 1 ? 'day' : 'days'} ago · total <Money value={b.total} currency={b.currency} />
                   </div>
                 </div>
-                <div className="text-right">
+                <div className="text-end">
                   <Badge tone={TONE[b.nextAction]}>Next: {b.nextActionLabel}</Badge>
                   <div className="mt-1 text-sm">At stake <Money value={b.atStake} currency={b.currency} /></div>
                 </div>

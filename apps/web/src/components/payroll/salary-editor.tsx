@@ -29,7 +29,7 @@ export function SalaryEditor({ value, onChange }: { value: ComponentDraft[]; onC
   return (
     <div className="flex flex-col gap-2">
       <div className="hidden grid-cols-[6rem_1fr_11rem_8rem_2rem] gap-2 text-caption font-medium uppercase tracking-wide text-fg-muted sm:grid">
-        <span>Code</span><span>Component</span><span>PF/ESI</span><span className="text-right">Monthly (₹)</span><span />
+        <span>Code</span><span>Component</span><span>PF/ESI</span><span className="text-end">Monthly (₹)</span><span />
       </div>
       {value.map((c, i) => (
         <div key={i} className="grid grid-cols-2 gap-2 sm:grid-cols-[6rem_1fr_11rem_8rem_2rem]">
@@ -39,13 +39,13 @@ export function SalaryEditor({ value, onChange }: { value: ComponentDraft[]; onC
             <option value="WAGES">Counts as wages</option>
             <option value="EXCLUDED">Excluded allowance</option>
           </Select>
-          <Input aria-label={`Monthly amount for component ${i + 1}`} className="num text-right" inputMode="decimal" placeholder="0" value={c.monthlyAmount} onChange={(e) => AMT.test(e.target.value) && set(i, { monthlyAmount: e.target.value })} />
+          <Input aria-label={`Monthly amount for component ${i + 1}`} className="num text-end" inputMode="decimal" placeholder="0" value={c.monthlyAmount} onChange={(e) => AMT.test(e.target.value) && set(i, { monthlyAmount: e.target.value })} />
           <button type="button" aria-label={`Remove component ${i + 1}`} className="text-fg-faint hover:text-negative" onClick={() => onChange(value.filter((_, j) => j !== i))}>×</button>
         </div>
       ))}
       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
         <Button type="button" size="sm" variant="secondary" onClick={() => onChange([...value, { code: '', name: '', kind: 'EXCLUDED', monthlyAmount: '' }])}>+ Add component</Button>
-        <p className="text-right text-xs text-fg-muted">
+        <p className="text-end text-xs text-fg-muted">
           Gross <span className="num font-medium text-fg">{money(total.toFixed(2), 'INR')}</span> a month · wages for PF/ESI <span className="num font-medium text-fg">{money(wages.toFixed(2), 'INR')}</span>
           {addedBack.gt(0) ? <span className="block text-warning">Excluded allowances are over half the pay, so {money(addedBack.toFixed(2), 'INR')} counts as wages (Code on Social Security s.2(88)).</span> : null}
         </p>

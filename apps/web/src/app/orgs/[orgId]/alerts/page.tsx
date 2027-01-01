@@ -100,7 +100,7 @@ function Alerts() {
                   className={cn('rounded px-3 py-1.5 text-sm transition-colors', view === v.key ? 'bg-accent/15 text-fg' : 'text-fg-muted hover:bg-surface-hover hover:text-fg')}
                 >
                   {v.label}
-                  {v.key === 'ACTIVE' ? <span className="num ml-1.5 text-xs text-fg-muted">{d.summary.open + d.summary.acknowledged}</span> : null}
+                  {v.key === 'ACTIVE' ? <span className="num ms-1.5 text-xs text-fg-muted">{d.summary.open + d.summary.acknowledged}</span> : null}
                 </button>
               ))}
             </div>
@@ -157,9 +157,9 @@ function AlertRow({ a, currency, onOpen, isNew }: { a: Alert; currency: string; 
         type="button"
         onClick={onOpen}
         aria-label={`${s.label}: ${a.title}`}
-        className="relative flex w-full flex-col gap-1 overflow-hidden rounded-[var(--t2t-radius-md)] border border-line bg-surface py-3 pl-5 pr-4 text-left transition hover:border-line-strong hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent sm:flex-row sm:items-center sm:gap-4"
+        className="relative flex w-full flex-col gap-1 overflow-hidden rounded-[var(--t2t-radius-md)] border border-line bg-surface py-3 ps-5 pe-4 text-start transition hover:border-line-strong hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent sm:flex-row sm:items-center sm:gap-4"
       >
-        <span aria-hidden className={cn('absolute inset-y-0 left-0 w-1', s.bar)} />
+        <span aria-hidden className={cn('absolute inset-y-0 inset-s-0 w-1', s.bar)} />
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-2">
             <Badge tone={s.tone}>{s.label}</Badge>
@@ -171,7 +171,7 @@ function AlertRow({ a, currency, onOpen, isNew }: { a: Alert; currency: string; 
           <span className="mt-1 block text-sm font-medium text-fg">{a.title}</span>
           <span className="mt-0.5 block text-xs text-fg-muted">{a.summary}</span>
         </span>
-        <span className="flex shrink-0 items-center gap-3 text-right sm:flex-col sm:items-end sm:gap-1">
+        <span className="flex shrink-0 items-center gap-3 text-end sm:flex-col sm:items-end sm:gap-1">
           {a.amount ? <span className="num whitespace-nowrap text-sm font-semibold"><Money value={a.amount} currency={currency} /></span> : null}
           <span className="whitespace-nowrap text-xs text-fg-faint">First found {ago(a.firstSeenAt)}</span>
         </span>
@@ -268,7 +268,7 @@ function AlertDialog({ id, canManage, onClose }: { id: string; canManage: boolea
           </section>
           <section aria-label="History">
             <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-fg-muted">History</h3>
-            <ol className="flex flex-col gap-1 border-l border-line pl-3 text-sm">
+            <ol className="flex flex-col gap-1 border-s border-line ps-3 text-sm">
               {a.history.map((h) => (
                 <li key={h.id}>
                   <span className="font-medium">{ACTION_LABEL[h.action]}</span>

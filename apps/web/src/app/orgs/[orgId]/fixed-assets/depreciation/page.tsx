@@ -65,7 +65,7 @@ export default function DepreciationPage() {
                       {v.preview.map((l) => (
                         <Tr key={`${l.assetId}-${l.month}`}>
                           <Td><Link className="text-accent hover:underline" href={`/orgs/${orgId}/fixed-assets/${l.assetId}`}>{l.reference} {l.name}</Link></Td>
-                          <Td>{shortMonth(l.month)}{l.catchUp ? <Badge className="ml-2" tone="warning">Catch-up</Badge> : null}</Td>
+                          <Td>{shortMonth(l.month)}{l.catchUp ? <Badge className="ms-2" tone="warning">Catch-up</Badge> : null}</Td>
                           <Td numeric><Money value={l.amount} currency={cur} /></Td>
                         </Tr>
                       ))}

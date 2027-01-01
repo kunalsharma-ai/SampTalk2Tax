@@ -114,9 +114,9 @@ export default function TaxDocumentPage() {
                     <Tr>
                       <Th>Deductor</Th>
                       <Th>TAN</Th>
-                      <Th className="text-right">Paid or credited</Th>
-                      <Th className="text-right">Tax deducted</Th>
-                      <Th className="text-right">Tax deposited</Th>
+                      <Th className="text-end">Paid or credited</Th>
+                      <Th className="text-end">Tax deducted</Th>
+                      <Th className="text-end">Tax deposited</Th>
                     </Tr>
                   </thead>
                   <tbody>
@@ -124,9 +124,9 @@ export default function TaxDocumentPage() {
                       <Tr key={x.tan + x.line}>
                         <Td>{x.name}</Td>
                         <Td>{x.tan}</Td>
-                        <Td className="text-right">{m(x.amountPaid)}</Td>
-                        <Td className="text-right">{m(x.taxDeducted)}</Td>
-                        <Td className="text-right">{m(x.taxDeposited)}</Td>
+                        <Td className="text-end">{m(x.amountPaid)}</Td>
+                        <Td className="text-end">{m(x.taxDeducted)}</Td>
+                        <Td className="text-end">{m(x.taxDeposited)}</Td>
                       </Tr>
                     ))}
                   </tbody>

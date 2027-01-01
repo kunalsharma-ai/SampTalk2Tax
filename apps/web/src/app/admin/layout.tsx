@@ -43,7 +43,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   const role = me.data?.user.platformRole ?? null;
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[256px_1fr]">
-      <aside className="border-b border-line bg-surface/95 p-4 lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
+      <aside className="border-b border-line bg-surface/95 p-4 lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-e">
         <div className="flex h-14 items-center gap-2 px-1">
           <Link href="/" aria-label="Talk2Tax home"><Logo size="md" /></Link>
         </div>
@@ -67,7 +67,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-bg/80 px-4 backdrop-blur lg:px-8">
           {role ? <Badge tone="violet">{ROLE_LABEL[role]}</Badge> : null}
           <span className="hidden text-sm text-fg-muted sm:inline">{me.data?.user.email}</span>
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ms-auto flex items-center gap-1">
             <Link href="/" className="rounded px-3 py-1.5 text-sm text-fg-muted hover:bg-surface-hover hover:text-fg">My organisations</Link>
             <button className="rounded px-3 py-1.5 text-sm text-fg-muted hover:bg-surface-hover hover:text-fg" onClick={() => void signOut()}>Sign out</button>
           </div>

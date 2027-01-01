@@ -44,7 +44,7 @@ export default function CloseListPage() {
                   <Tr key={p.id}>
                     <Td>
                       <Link className="font-medium text-accent hover:underline" href={`/orgs/${orgId}/close/${p.id}`}>{p.name}</Link>
-                      {p.current ? <span className="ml-2 text-xs text-fg-faint">this month</span> : null}
+                      {p.current ? <span className="ms-2 text-xs text-fg-faint">this month</span> : null}
                     </Td>
                     <Td className="whitespace-nowrap text-sm text-fg-muted">{date(p.startDate)} to {date(p.endDate)}</Td>
                     <Td><Badge tone={CLOSE_STATUS[p.closeStatus].tone}>{CLOSE_STATUS[p.closeStatus].label}</Badge></Td>

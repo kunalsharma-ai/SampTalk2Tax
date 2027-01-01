@@ -90,7 +90,7 @@ export function NotificationCenter({ orgId }: { orgId: string }) {
           <span
             aria-hidden="true"
             data-testid="notification-count"
-            className={cn('absolute -right-0.5 -top-0.5 min-w-4 rounded-full px-1 text-center text-micro font-semibold leading-4 text-white', q.data?.critical ? 'bg-negative' : 'bg-accent')}
+            className={cn('absolute -inset-e-0.5 -top-0.5 min-w-4 rounded-full px-1 text-center text-micro font-semibold leading-4 text-white', q.data?.critical ? 'bg-negative' : 'bg-accent')}
           >
             {unread > 99 ? '99+' : unread}
           </span>
@@ -102,7 +102,7 @@ export function NotificationCenter({ orgId }: { orgId: string }) {
           role="dialog"
           aria-label={t('Notifications')}
           tabIndex={-1}
-          className="absolute right-0 top-11 z-40 w-[min(26rem,calc(100vw-2rem))] rounded-[var(--t2t-radius-lg)] border border-line bg-surface shadow-[var(--t2t-shadow)] focus:outline-none"
+          className="absolute inset-e-0 top-11 z-40 w-[min(26rem,calc(100vw-2rem))] rounded-[var(--t2t-radius-lg)] border border-line bg-surface shadow-[var(--t2t-shadow)] focus:outline-none"
         >
           <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
             <h2 className="text-sm font-semibold">{t('Notifications')}</h2>
@@ -125,7 +125,7 @@ export function NotificationCenter({ orgId }: { orgId: string }) {
                       {n.unread ? <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-label={t('Unread')} role="img" /> : null}
                       <Badge tone={TONE[n.level]}>{t(KIND[n.kind])}</Badge>
                       <span className="sr-only">{t(LEVEL[n.level])}</span>
-                      <span className="ml-auto text-xs text-fg-faint">{dateTime(n.at)}</span>
+                      <span className="ms-auto text-xs text-fg-faint">{dateTime(n.at)}</span>
                     </span>
                     <span className="mt-1 block text-sm text-fg">{n.title}</span>
                     {n.detail ? <span className="mt-0.5 block text-xs text-fg-muted">{n.detail}</span> : null}

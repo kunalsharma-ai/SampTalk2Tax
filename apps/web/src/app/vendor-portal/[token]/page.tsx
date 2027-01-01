@@ -82,7 +82,7 @@ export default function VendorPortalPage() {
           <h1 className="text-2xl font-semibold">{p.from.name}</h1>
           {p.from.gstin ? <p className="mt-1 text-sm text-fg-muted">GSTIN <span className="num">{p.from.gstin}</span></p> : null}
         </div>
-        <div className="sm:text-right">
+        <div className="sm:text-end">
           <p className="text-sm text-fg-muted">For</p>
           <p className="text-lg font-medium">{p.vendor.name}</p>
           {p.vendor.gstin ? <p className="text-sm text-fg-muted">GSTIN <span className="num">{p.vendor.gstin}</span></p> : null}
@@ -305,7 +305,7 @@ function StatementCard({ base, today }: { base: string; today: string }) {
               </Tr>
             ))}
           </tbody>
-          <tfoot><tr><Td colSpan={5} className="text-right font-semibold">Balance on {date(s.to)}</Td><Td numeric className="font-semibold"><Money value={s.closingBalance} currency={s.currency} /></Td></tr></tfoot>
+          <tfoot><tr><Td colSpan={5} className="text-end font-semibold">Balance on {date(s.to)}</Td><Td numeric className="font-semibold"><Money value={s.closingBalance} currency={s.currency} /></Td></tr></tfoot>
         </Table>
       ) : null}
     </Card>

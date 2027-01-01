@@ -6,6 +6,7 @@ import { createContext, useCallback, useContext, useEffect, type ReactNode } fro
 import { api } from './api';
 import { setDisplayPreferences } from './format';
 import { useMotionSync } from './motion';
+import { ar } from './messages/ar';
 import { hi } from './messages/hi';
 
 /**
@@ -13,7 +14,7 @@ import { hi } from './messages/hi';
  * text a catalogue does not have is shown in English. Adding a language means adding a catalogue
  * here and its code in the engine's LANGUAGES (and the database check).
  */
-const CATALOGUES: Record<Language, Record<string, string>> = { en: {}, hi };
+const CATALOGUES: Record<Language, Record<string, string>> = { en: {}, hi, ar };
 
 export interface Preferences {
   language: Language;
@@ -51,7 +52,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const language = preferences.language;
   useMotionSync(preferences.motion);
   useEffect(() => {
-    document.documentElement.lang = language === 'hi' ? 'hi' : 'en';
+    document.documentElement.lang = language;
     document.documentElement.dir = LANGUAGES.find((l) => l.code === language)?.dir ?? 'ltr';
   }, [language]);
   const uiText = useCallback((text: string) => translate(language, text), [language]);

@@ -174,7 +174,7 @@ export default function SetupPage() {
             </div>
             <div className="border-t border-line px-5 py-4">
               <p className="text-sm font-medium">Suggested for you</p>
-              <ul className="mt-1 list-disc pl-5 text-sm text-fg-muted">
+              <ul className="mt-1 list-disc ps-5 text-sm text-fg-muted">
                 {suggestion!.reasons.map((r) => <li key={r}>{r}</li>)}
               </ul>
               {o.canManage ? (

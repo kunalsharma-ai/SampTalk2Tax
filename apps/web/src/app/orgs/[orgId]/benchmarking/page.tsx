@@ -156,7 +156,7 @@ export default function BenchmarkingPage() {
                   </div>
                 </fieldset>
                 <div className="rounded-lg border border-line bg-surface-hover/40 p-4 text-sm">
-                  <ul className="mb-3 list-disc space-y-1 pl-5 text-fg-muted">
+                  <ul className="mb-3 list-disc space-y-1 ps-5 text-fg-muted">
                     {d.methodology.consentText.map((t) => <li key={t}>{t}</li>)}
                   </ul>
                   <label className="flex items-center gap-2 font-medium">
@@ -226,7 +226,7 @@ export default function BenchmarkingPage() {
             <div className="grid gap-6 px-6 pb-6 text-sm lg:grid-cols-2">
               <div className="space-y-2">
                 <h3 className="font-medium">Privacy</h3>
-                <ul className="list-disc space-y-1 pl-5 text-fg-muted">
+                <ul className="list-disc space-y-1 ps-5 text-fg-muted">
                   <li>Each metric is worked out from your posted books and rounded (percentages to one place, days and money to whole units). No amounts, names or records leave your organisation.</li>
                   <li>The pool has no organisation id: each participant is a random key, kept only on its own consent record and replaced if it joins again.</li>
                   <li>No organisation can read the pool. Only aggregates over other participants come back: the median once there are at least {d.methodology.minPeers}, the quartiles once there are at least {d.methodology.minPeersForQuartiles}. Smaller groups are suppressed, and the count is shown only as a band.</li>
@@ -234,7 +234,7 @@ export default function BenchmarkingPage() {
                   <li>Revenue per employee is compared only with participants in the same currency. Demo organisations are compared only with synthetic peers.</li>
                 </ul>
                 <h3 className="pt-2 font-medium">Peer groups, narrowest first</h3>
-                <ol className="list-decimal space-y-1 pl-5 text-fg-muted">
+                <ol className="list-decimal space-y-1 ps-5 text-fg-muted">
                   <li>Same industry, size band and country</li>
                   <li>Same industry and size band</li>
                   <li>Same industry</li>

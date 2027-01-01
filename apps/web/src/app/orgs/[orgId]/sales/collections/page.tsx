@@ -188,7 +188,7 @@ function ReminderRow({ r, href }: { r: Reminder; href: string }) {
             {r.status === 'DRAFTING' ? 'The AI model is writing this reminder…' : r.status === 'FAILED' ? r.errorMessage : r.subject}
           </span>
         </span>
-        <span className="flex shrink-0 items-center gap-3 text-right sm:flex-col sm:items-end sm:gap-1">
+        <span className="flex shrink-0 items-center gap-3 text-end sm:flex-col sm:items-end sm:gap-1">
           <span className="num whitespace-nowrap text-sm font-semibold"><Money value={r.facts.totalOverdue} currency={r.facts.currency} /></span>
           <span className="whitespace-nowrap text-xs text-fg-faint">
             {r.facts.overdue.length} overdue · oldest {r.facts.oldestDaysOverdue} days
@@ -245,9 +245,9 @@ function ReminderResults({ base }: { base: string }) {
                   <tr>
                     <Th>Customer</Th>
                     <Th>Sent</Th>
-                    <Th className="text-right">Overdue then</Th>
-                    <Th className="text-right">Collected after</Th>
-                    <Th className="text-right">First payment</Th>
+                    <Th className="text-end">Overdue then</Th>
+                    <Th className="text-end">Collected after</Th>
+                    <Th className="text-end">First payment</Th>
                     <Th>Result</Th>
                     <Th>Customer&apos;s reply</Th>
                   </tr>
@@ -257,19 +257,19 @@ function ReminderResults({ base }: { base: string }) {
                     <Tr key={r.id}>
                       <Td className="font-medium">{r.customer}</Td>
                       <Td className="whitespace-nowrap text-sm">{date(r.sentOn)}</Td>
-                      <Td className="text-right"><Money value={r.overdueThen} currency={r.currency} /></Td>
-                      <Td className="text-right"><Money value={r.collected} currency={r.currency} /></Td>
-                      <Td className="whitespace-nowrap text-right text-sm">{r.daysToFirstPayment === null ? '—' : r.daysToFirstPayment === 0 ? 'Same day' : `After ${r.daysToFirstPayment} day${r.daysToFirstPayment === 1 ? '' : 's'}`}</Td>
+                      <Td className="text-end"><Money value={r.overdueThen} currency={r.currency} /></Td>
+                      <Td className="text-end"><Money value={r.collected} currency={r.currency} /></Td>
+                      <Td className="whitespace-nowrap text-end text-sm">{r.daysToFirstPayment === null ? '—' : r.daysToFirstPayment === 0 ? 'Same day' : `After ${r.daysToFirstPayment} day${r.daysToFirstPayment === 1 ? '' : 's'}`}</Td>
                       <Td>
                         <Badge tone={OUTCOME[r.outcome].tone}>{OUTCOME[r.outcome].label}</Badge>
-                        {r.outcome === 'WAITING' ? <span className="ml-2 text-xs text-fg-faint">until {date(r.windowEnds)}</span> : null}
+                        {r.outcome === 'WAITING' ? <span className="ms-2 text-xs text-fg-faint">until {date(r.windowEnds)}</span> : null}
                       </Td>
                       <Td className="text-sm">
                         {r.reply ? (
                           <>
                             {REPLY_WORDS[r.reply.kind]}
                             {r.reply.promisedFor ? ` for ${date(r.reply.promisedFor)}` : ''}
-                            {r.reply.promise ? <Badge className="ml-2" tone={PROMISE[r.reply.promise].tone}>{PROMISE[r.reply.promise].label}</Badge> : null}
+                            {r.reply.promise ? <Badge className="ms-2" tone={PROMISE[r.reply.promise].tone}>{PROMISE[r.reply.promise].label}</Badge> : null}
                             <div className="text-xs text-fg-faint">Recorded {date(r.reply.recordedOn)}</div>
                           </>
                         ) : (

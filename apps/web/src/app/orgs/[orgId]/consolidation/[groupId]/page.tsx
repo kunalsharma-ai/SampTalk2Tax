@@ -70,7 +70,7 @@ export default function ConsolidationGroupPage() {
             {label}
           </Button>
         ))}
-        <Link href={`/orgs/${orgId}/consolidation/${groupId}/treasury`} className="ml-auto self-center text-sm text-accent hover:underline">Group treasury</Link>
+        <Link href={`/orgs/${orgId}/consolidation/${groupId}/treasury`} className="ms-auto self-center text-sm text-accent hover:underline">Group treasury</Link>
         <Link href={`/orgs/${orgId}/consolidation`} className="self-center text-sm text-accent hover:underline">All groups</Link>
       </div>
       <ErrorAlert title="Could not load the group" error={g.error} />
@@ -208,7 +208,7 @@ function StatementTable({ label, sections, footer, after = [], c }: { label: str
         </tbody>
         <tfoot>
           {footer.map(([k, v]) => <tr key={k}><Td className="text-base font-semibold">{k}</Td><Td numeric className="text-base font-semibold"><Money value={v} currency={c} signed /></Td></tr>)}
-          {after.map(([k, v]) => <tr key={k}><Td className="pl-6 text-fg-muted">{k}</Td><Td numeric className="text-fg-muted"><Money value={v} currency={c} signed /></Td></tr>)}
+          {after.map(([k, v]) => <tr key={k}><Td className="ps-6 text-fg-muted">{k}</Td><Td numeric className="text-fg-muted"><Money value={v} currency={c} signed /></Td></tr>)}
         </tfoot>
       </Table>
     </Card>
@@ -288,7 +288,7 @@ function Setup({ g, orgId, base, manage, periodEnd, currency }: { g: GroupDetail
                 <Td>{m.name ?? 'An organisation you are not a member of'} {m.isParent ? <Badge tone="accent">Parent</Badge> : null}</Td>
                 <Td>{m.currency ?? '—'}</Td>
                 <Td>{manage && !m.isParent ? <OwnershipEditor key={m.ownershipPercent} name={m.name ?? ''} value={m.ownershipPercent} pending={call.isPending} onSave={(v) => call.mutate({ path: `/members/${m.orgId}`, method: 'PUT', body: { ownershipPercent: v } })} /> : `${m.ownershipPercent}%`}</Td>
-                <Td>{m.yourRole ?? '—'}{m.canReadReports ? null : <span className="ml-1 text-xs text-negative">no report access</span>}</Td>
+                <Td>{m.yourRole ?? '—'}{m.canReadReports ? null : <span className="ms-1 text-xs text-negative">no report access</span>}</Td>
                 <Td>{date(m.addedAt.slice(0, 10))}</Td>
                 <Td>{manage && !m.isParent ? <Button size="sm" variant="ghost" aria-label={`Remove ${m.name}`} disabled={call.isPending} onClick={() => confirm(`Remove ${m.name} from the group?`) && call.mutate({ path: `/members/${m.orgId}`, method: 'DELETE' })}>Remove</Button> : null}</Td>
               </Tr>
@@ -386,7 +386,7 @@ function OwnershipEditor({ name, value, pending, onSave }: { name: string; value
   const [v, setV] = useState(value);
   return (
     <form className="flex items-center gap-1" onSubmit={(e) => { e.preventDefault(); onSave(v.trim()); }}>
-      <Input aria-label={`Group's share of ${name} (%)`} value={v} onChange={(e) => setV(e.target.value)} inputMode="decimal" className="w-24 text-right" />
+      <Input aria-label={`Group's share of ${name} (%)`} value={v} onChange={(e) => setV(e.target.value)} inputMode="decimal" className="w-24 text-end" />
       <span className="text-sm text-fg-muted">%</span>
       {v.trim() !== value ? <Button type="submit" size="sm" variant="secondary" loading={pending}>Save</Button> : null}
     </form>

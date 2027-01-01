@@ -207,10 +207,10 @@ export function JournalForm({ existing }: { existing?: Journal }) {
                   </Td>
                 ) : null}
                 <Td numeric>
-                  <Input aria-label={`Debit for line ${idx + 1}`} className="text-right num" inputMode="decimal" value={l.debit} placeholder="0.00" onChange={(e) => amountChange(l.key, 'debit', e.target.value)} />
+                  <Input aria-label={`Debit for line ${idx + 1}`} className="text-end num" inputMode="decimal" value={l.debit} placeholder="0.00" onChange={(e) => amountChange(l.key, 'debit', e.target.value)} />
                 </Td>
                 <Td numeric>
-                  <Input aria-label={`Credit for line ${idx + 1}`} className="text-right num" inputMode="decimal" value={l.credit} placeholder="0.00" onChange={(e) => amountChange(l.key, 'credit', e.target.value)} />
+                  <Input aria-label={`Credit for line ${idx + 1}`} className="text-end num" inputMode="decimal" value={l.credit} placeholder="0.00" onChange={(e) => amountChange(l.key, 'credit', e.target.value)} />
                 </Td>
                 <Td>
                   <Button type="button" variant="ghost" size="sm" aria-label={`Remove line ${idx + 1}`} disabled={lines.length <= 2} onClick={() => setLines((ls) => ls.filter((x) => x.key !== l.key))}>

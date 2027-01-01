@@ -158,7 +158,7 @@ export default function InvoiceRequirementsPage() {
                       {t.registeredBuyerOnly ? ', to a registered customer' : ''}
                     </p>
                     {t.items.length ? (
-                      <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm">
+                      <ul className="mt-2 list-disc space-y-0.5 ps-5 text-sm">
                         {t.items.map((it) => (
                           <li key={it.key + (it.when ?? '')}>
                             {it.label}
@@ -177,7 +177,7 @@ export default function InvoiceRequirementsPage() {
             {d.format.alsoRequired.length ? (
               <div className="border-t border-line p-4 text-sm">
                 <p className="font-medium">Also required, not checked from the books</p>
-                <ul className="mt-1 list-disc space-y-0.5 pl-5 text-fg-muted">
+                <ul className="mt-1 list-disc space-y-0.5 ps-5 text-fg-muted">
                   {d.format.alsoRequired.map((a) => (
                     <li key={a}>{a}</li>
                   ))}
@@ -201,7 +201,7 @@ export default function InvoiceRequirementsPage() {
             {c.data?.templateWarnings.length ? (
               <div className="px-4 pb-2">
                 <Alert tone="warning" title="Template warnings">
-                  <ul className="list-disc pl-5">
+                  <ul className="list-disc ps-5">
                     {c.data.templateWarnings.map((w) => (
                       <li key={w.template + w.message}>
                         {w.template}: {w.message}
@@ -218,7 +218,7 @@ export default function InvoiceRequirementsPage() {
                   <Tr>
                     <Th>Invoice</Th>
                     <Th>Customer</Th>
-                    <Th className="text-right">Total</Th>
+                    <Th className="text-end">Total</Th>
                     <Th>Format</Th>
                     <Th>Missing</Th>
                   </Tr>
@@ -236,7 +236,7 @@ export default function InvoiceRequirementsPage() {
                         </span>
                       </Td>
                       <Td className="align-top">{r.contactName}</Td>
-                      <Td className="align-top text-right whitespace-nowrap">
+                      <Td className="align-top text-end whitespace-nowrap">
                         {money(r.total, r.currency)}
                         {r.currency !== c.data!.currency ? <span className="block text-xs text-fg-muted">{money(r.totalLocal, c.data!.currency)}</span> : null}
                       </Td>

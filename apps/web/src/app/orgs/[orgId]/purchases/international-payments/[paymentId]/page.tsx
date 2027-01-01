@@ -178,7 +178,7 @@ export default function InternationalPaymentPage() {
       {blocked ? (
         <div className="mt-4">
           <Alert tone="warning" title="This payment cannot be approved yet">
-            <ul className="list-disc pl-5">{r.issues.map((i) => <li key={i}>{i}</li>)}</ul>
+            <ul className="list-disc ps-5">{r.issues.map((i) => <li key={i}>{i}</li>)}</ul>
           </Alert>
         </div>
       ) : null}

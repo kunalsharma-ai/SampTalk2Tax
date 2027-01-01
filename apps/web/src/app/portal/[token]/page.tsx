@@ -76,7 +76,7 @@ export default function CustomerPortalPage() {
           <h1 className="text-2xl font-semibold">{p.from.name}</h1>
           {p.from.gstin ? <p className="mt-1 text-sm text-fg-muted">GSTIN <span className="num">{p.from.gstin}</span></p> : null}
         </div>
-        <div className="sm:text-right">
+        <div className="sm:text-end">
           <p className="text-sm text-fg-muted">For</p>
           <p className="text-lg font-medium">{p.customer.name}</p>
           {p.customer.gstin ? <p className="text-sm text-fg-muted">GSTIN <span className="num">{p.customer.gstin}</span></p> : null}
@@ -119,7 +119,7 @@ export default function CustomerPortalPage() {
                   <Td numeric><Money value={i.total} currency={i.currency} /></Td>
                   <Td numeric>{i.kind === 'INVOICE' ? <Money value={i.open} currency={i.currency} /> : <span className="text-fg-muted">−<Money value={i.open} currency={i.currency} /></span>}</Td>
                   <Td><Badge tone={STATE[i.state].tone}>{STATE[i.state].label}</Badge></Td>
-                  <Td className="text-right">
+                  <Td className="text-end">
                     {i.payLink ? <a className="inline-flex rounded-[var(--t2t-radius-md)] bg-[var(--t2t-accent)] px-3 py-1.5 text-sm font-medium text-[var(--t2t-on-accent)]" href={i.payLink.url} target="_blank" rel="noopener noreferrer">Pay <Money value={i.open} currency={i.currency} /></a> : null}
                   </Td>
                 </Tr>
@@ -212,7 +212,7 @@ function StatementCard({ base, today }: { base: string; today: string }) {
               </Tr>
             ))}
           </tbody>
-          <tfoot><tr><Td colSpan={5} className="text-right font-semibold">Balance on {date(s.to)}</Td><Td numeric className="font-semibold"><Money value={s.closingBalance} currency={s.currency} /></Td></tr></tfoot>
+          <tfoot><tr><Td colSpan={5} className="text-end font-semibold">Balance on {date(s.to)}</Td><Td numeric className="font-semibold"><Money value={s.closingBalance} currency={s.currency} /></Td></tr></tfoot>
         </Table>
       ) : null}
     </Card>

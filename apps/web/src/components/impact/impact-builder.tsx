@@ -90,7 +90,7 @@ export function ImpactBuilder({ orgId, assessmentId, init, canManage, initialRes
         return (
           <Card key={i}>
             <fieldset aria-label={legend}>
-              <CardHeader title={<span>{legend} {info ? <span className="ml-1 text-xs font-normal text-fg-muted">{AREA_LABEL[info.area]}</span> : null}</span>} description={info?.description} actions={<Button variant="ghost" onClick={() => (setChanges((xs) => xs.filter((_, k) => k !== i)), dirty())}>Remove</Button>} />
+              <CardHeader title={<span>{legend} {info ? <span className="ms-1 text-xs font-normal text-fg-muted">{AREA_LABEL[info.area]}</span> : null}</span>} description={info?.description} actions={<Button variant="ghost" onClick={() => (setChanges((xs) => xs.filter((_, k) => k !== i)), dirty())}>Remove</Button>} />
               <div className="grid gap-3 px-5 pb-5 md:grid-cols-3">
                 <Field label="Starts in">
                   {(p) => (

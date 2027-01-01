@@ -90,7 +90,7 @@ export function RulesValidationCard({ orgId }: { orgId: string }) {
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <p className="font-medium">What the review covers</p>
-            <ul className="mt-1 list-disc pl-5 text-fg-muted">
+            <ul className="mt-1 list-disc ps-5 text-fg-muted">
               {v.covers.map((c) => (
                 <li key={c}>{c}</li>
               ))}
@@ -98,7 +98,7 @@ export function RulesValidationCard({ orgId }: { orgId: string }) {
           </div>
           <div>
             <p className="font-medium">Not built, so not covered</p>
-            <ul className="mt-1 list-disc pl-5 text-fg-muted">
+            <ul className="mt-1 list-disc ps-5 text-fg-muted">
               {v.notModelled.map((c) => (
                 <li key={c}>{c}</li>
               ))}

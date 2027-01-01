@@ -132,7 +132,7 @@ export default function FxPage() {
                     <Td>{date(r.date)}</Td>
                     <Td numeric className="num">{r.rate}</Td>
                     <Td className="text-fg-muted">{r.source ?? '—'}</Td>
-                    <Td className="text-right">{manage ? <Button variant="ghost" size="sm" aria-label={`Delete ${r.currency} rate from ${r.date}`} onClick={() => removeRate.mutate(r.id)}>Delete</Button> : null}</Td>
+                    <Td className="text-end">{manage ? <Button variant="ghost" size="sm" aria-label={`Delete ${r.currency} rate from ${r.date}`} onClick={() => removeRate.mutate(r.id)}>Delete</Button> : null}</Td>
                   </Tr>
                 ))}
               </tbody>

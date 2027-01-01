@@ -82,7 +82,7 @@ export function VendorPerformanceCard({ orgId, contactId, currency }: { orgId: s
         ) : null}
         <details className="text-xs text-fg-muted">
           <summary className="cursor-pointer">How the score is worked out</summary>
-          <ul className="mt-2 list-disc space-y-1 pl-5">{SCORE_RULES.map((r) => <li key={r}>{r}</li>)}</ul>
+          <ul className="mt-2 list-disc space-y-1 ps-5">{SCORE_RULES.map((r) => <li key={r}>{r}</li>)}</ul>
         </details>
         {s.delivery.detail.length ? (
           <Table>

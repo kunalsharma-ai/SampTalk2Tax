@@ -37,7 +37,7 @@ export default function AdminBackupsPage() {
       {r ? (
         <>
           {r.problems.length ? (
-            <div className="mb-4"><Alert tone="warning" title="Needs attention"><ul className="list-disc pl-5">{r.problems.map((p) => <li key={p}>{p}</li>)}</ul></Alert></div>
+            <div className="mb-4"><Alert tone="warning" title="Needs attention"><ul className="list-disc ps-5">{r.problems.map((p) => <li key={p}>{p}</li>)}</ul></Alert></div>
           ) : null}
           <div className="mb-6 grid grid-cols-1 gap-3 md:grid-cols-3">
             <Stat

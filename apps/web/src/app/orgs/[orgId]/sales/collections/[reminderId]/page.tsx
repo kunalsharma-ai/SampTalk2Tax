@@ -138,7 +138,7 @@ export default function ReminderPage() {
                   </form>
                 ) : (
                   <div className="flex flex-wrap items-center justify-end gap-2">
-                    <p className="mr-auto text-xs text-fg-muted">Sending emails {r.toEmail} now. The books are checked again first.</p>
+                    <p className="me-auto text-xs text-fg-muted">Sending emails {r.toEmail} now. The books are checked again first.</p>
                     {r.status === 'READY' ? <Button variant="ghost" onClick={() => setRejecting(true)}>Reject…</Button> : null}
                     <Button loading={send.isPending} disabled={r.status === 'READY' && (!passes || !subject.trim() || !body.trim())} onClick={() => send.mutate()}>
                       {r.status === 'SEND_FAILED' ? 'Send again' : changed ? 'Send with my edits' : 'Approve and send'}
@@ -157,7 +157,7 @@ export default function ReminderPage() {
                 </p>
                 {r.decisionNote ? <p className="mt-1 text-sm text-fg-muted">{r.decisionNote}</p> : null}
                 {r.sendLog.length ? (
-                  <ol className="mt-3 flex flex-col gap-1 border-l border-line pl-3 text-xs text-fg-muted" aria-label="Delivery attempts">
+                  <ol className="mt-3 flex flex-col gap-1 border-s border-line ps-3 text-xs text-fg-muted" aria-label="Delivery attempts">
                     {r.sendLog.map((l) => (
                       <li key={l.at}>
                         {dateTime(l.at)} · {l.ok ? 'Accepted' : 'Refused'}{l.status ? ` (${l.status})` : ''}

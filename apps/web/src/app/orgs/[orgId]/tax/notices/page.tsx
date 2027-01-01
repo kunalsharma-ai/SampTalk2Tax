@@ -58,11 +58,11 @@ export default function TaxNoticesPage() {
             <div className="sm:col-span-2 lg:col-span-4"><Field label="What it is about">{(p) => <Input {...p} required maxLength={300} value={form.subject} onChange={set('subject')} />}</Field></div>
             <Field label="Received on">{(p) => <Input {...p} type="date" required max={today()} value={form.receivedOn} onChange={set('receivedOn')} />}</Field>
             <Field label="Reply due (optional)">{(p) => <Input {...p} type="date" min={form.receivedOn} value={form.responseDue} onChange={set('responseDue')} />}</Field>
-            <Field label={`Amount demanded in ${org.functionalCurrency} (optional)`}>{(p) => <Input {...p} className="num text-right" inputMode="decimal" value={form.demand} onChange={(e) => /^\d{0,12}(\.\d{0,2})?$/.test(e.target.value) && setForm({ ...form, demand: e.target.value })} />}</Field>
+            <Field label={`Amount demanded in ${org.functionalCurrency} (optional)`}>{(p) => <Input {...p} className="num text-end" inputMode="decimal" value={form.demand} onChange={(e) => /^\d{0,12}(\.\d{0,2})?$/.test(e.target.value) && setForm({ ...form, demand: e.target.value })} />}</Field>
             {members.data ? (
               <Field label="Given to (optional)">{(p) => <Select {...p} value={form.assigneeId} onChange={set('assigneeId')}><option value="">Nobody yet</option>{members.data.map((m) => <option key={m.userId} value={m.userId}>{m.name}</option>)}</Select>}</Field>
             ) : <div />}
-            {create.error ? <div className="sm:col-span-2 lg:col-span-4"><Alert title="Notice not recorded">{create.error.message}{create.error instanceof ApiError && create.error.issues.length ? <ul className="mt-1 list-disc pl-5">{create.error.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null}</Alert></div> : null}
+            {create.error ? <div className="sm:col-span-2 lg:col-span-4"><Alert title="Notice not recorded">{create.error.message}{create.error instanceof ApiError && create.error.issues.length ? <ul className="mt-1 list-disc ps-5">{create.error.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null}</Alert></div> : null}
             <div className="flex justify-end sm:col-span-2 lg:col-span-4"><Button type="submit" loading={create.isPending}>Record notice</Button></div>
           </form>
         </Card>

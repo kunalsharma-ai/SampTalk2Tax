@@ -117,7 +117,7 @@ function Reconciliation() {
                       <Select aria-label={`Kind of item ${i + 1}`} value={it.kind} onChange={(e) => set(i, { kind: e.target.value as ReconItemKind })}>
                         {(Object.keys(KIND_LABEL) as ReconItemKind[]).map((k) => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
                       </Select>
-                      <Input aria-label={`Amount of item ${i + 1}`} className="num text-right" inputMode="decimal" value={it.amount} onChange={(e) => set(i, { amount: e.target.value })} placeholder="0.00" />
+                      <Input aria-label={`Amount of item ${i + 1}`} className="num text-end" inputMode="decimal" value={it.amount} onChange={(e) => set(i, { amount: e.target.value })} placeholder="0.00" />
                       <Button type="button" size="sm" variant="ghost" onClick={() => { setDirty(true); setItems((rs) => rs.filter((_, j) => j !== i)); }} aria-label={`Remove item ${i + 1}`}>Remove</Button>
                     </div>
                   ))}

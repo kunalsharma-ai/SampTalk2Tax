@@ -1572,7 +1572,7 @@
     "name": "users_date_format_check"
    },
    {
-    "def": "CHECK (((language)::text = ANY ((ARRAY['en'::character varying, 'hi'::character varying])::text[])))",
+    "def": "CHECK (((language)::text = ANY ((ARRAY['en'::character varying, 'hi'::character varying, 'ar'::character varying])::text[])))",
     "name": "users_language_check"
    },
    {

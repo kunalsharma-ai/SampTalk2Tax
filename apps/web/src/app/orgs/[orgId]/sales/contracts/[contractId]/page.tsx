@@ -207,13 +207,13 @@ function UnusedCredit({ credit, loading, error, currency, on, setOn, orgId }: { 
         <input type="checkbox" className="accent-[var(--t2t-accent)]" checked={on} onChange={(e) => setOn(e.target.checked)} /> Credit the unused days: <Money value={credit.total} currency={currency} />
       </label>
       <Table aria-label="Unused days to credit">
-        <thead><Tr><Th>Invoice</Th><Th>Unused</Th><Th className="text-right">Credit</Th></Tr></thead>
+        <thead><Tr><Th>Invoice</Th><Th>Unused</Th><Th className="text-end">Credit</Th></Tr></thead>
         <tbody>
           {credit.periods.map((p) => (
             <Tr key={p.periodNo}>
               <Td className="whitespace-nowrap"><Link className="text-accent hover:underline" href={`/orgs/${orgId}/sales/invoices/${p.invoice.id}`}>{p.invoice.number ?? `Period ${p.periodNo}`}</Link></Td>
               <Td>{p.days} of {p.of} days, {date(p.from)} to {date(p.end)}</Td>
-              <Td className="text-right"><Money value={p.total} currency={currency} /></Td>
+              <Td className="text-end"><Money value={p.total} currency={currency} /></Td>
             </Tr>
           ))}
         </tbody>

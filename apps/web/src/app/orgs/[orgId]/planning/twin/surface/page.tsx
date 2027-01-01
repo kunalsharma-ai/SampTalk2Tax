@@ -146,7 +146,7 @@ export default function ScenarioSurfacePage() {
           {draw.error ? (
             <Alert tone="negative" title="Could not draw the surface">
               {issues.length ? (
-                <ul className="list-disc pl-5">
+                <ul className="list-disc ps-5">
                   {issues.map((i) => (
                     <li key={i}>{i}</li>
                   ))}
@@ -213,7 +213,7 @@ export default function ScenarioSurfacePage() {
                   aria-label="Projected month to show"
                   aria-valuetext={frame.month}
                 />
-                <span className="w-20 text-right font-medium" aria-live="polite" data-testid="surface-month">
+                <span className="w-20 text-end font-medium" aria-live="polite" data-testid="surface-month">
                   {frame.month}
                 </span>
               </label>

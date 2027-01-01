@@ -9,6 +9,7 @@
 export const LANGUAGES = [
   { code: 'en', name: 'English', nativeName: 'English', dir: 'ltr' },
   { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी', dir: 'ltr' },
+  { code: 'ar', name: 'Arabic', nativeName: 'العربية', dir: 'rtl' },
 ] as const;
 export type Language = (typeof LANGUAGES)[number]['code'];
 export const LANGUAGE_CODES = LANGUAGES.map((l) => l.code) as unknown as readonly [Language, ...Language[]];
@@ -134,11 +135,11 @@ export function displayNumber(amount: string, currency: string, format: NumberFo
 }
 
 const monthCache = new Map<Language, string[]>();
-/** Short month names from the runtime's CLDR data (English: Jan; Hindi: जन॰). */
+/** Short month names from the runtime's CLDR data (English: Jan; Hindi: जन॰; Arabic: يناير). */
 function months(language: Language): string[] {
   let m = monthCache.get(language);
   if (!m) {
-    const f = new Intl.DateTimeFormat(language === 'hi' ? 'hi-IN' : 'en-GB', { month: 'short', timeZone: 'UTC' });
+    const f = new Intl.DateTimeFormat(language === 'hi' ? 'hi-IN' : language === 'ar' ? 'ar-AE-u-nu-latn' : 'en-GB', { month: 'short', timeZone: 'UTC' });
     m = Array.from({ length: 12 }, (_, i) => f.format(new Date(Date.UTC(2026, i, 15))));
     monthCache.set(language, m);
   }

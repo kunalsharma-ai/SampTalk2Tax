@@ -48,14 +48,14 @@ export default function CashFlowStatementPage() {
   const rows = (lines: Line[]) => {
     let last: Group | null = null;
     return lines.flatMap((l) => {
-      const head = l.group !== last && GROUP_LABEL[l.group] ? [<tr key={`h-${l.group}`}><Td colSpan={2} className="pl-8 text-xs text-fg-muted">{GROUP_LABEL[l.group]}</Td></tr>] : [];
+      const head = l.group !== last && GROUP_LABEL[l.group] ? [<tr key={`h-${l.group}`}><Td colSpan={2} className="ps-8 text-xs text-fg-muted">{GROUP_LABEL[l.group]}</Td></tr>] : [];
       last = l.group;
-      return [...head, <Tr key={l.accountId}><Td className="pl-8"><span className="num text-fg-muted">{l.code}</span> {ledger(l)}</Td><Td numeric><Money value={l.amount} currency={c} signed /></Td></Tr>];
+      return [...head, <Tr key={l.accountId}><Td className="ps-8"><span className="num text-fg-muted">{l.code}</span> {ledger(l)}</Td><Td numeric><Money value={l.amount} currency={c} signed /></Td></Tr>];
     });
   };
   const heading = (title: string) => <tr><Td colSpan={2} className="bg-surface-raised/60 text-xs font-semibold uppercase tracking-wide text-fg-muted">{title}</Td></tr>;
   const total = (label: string, value: string) => <tr><Td className="font-semibold">{label}</Td><Td numeric className="font-semibold"><Money value={value} currency={c} signed /></Td></tr>;
-  const none = (s: Section) => (s.lines.length ? null : <tr><Td colSpan={2} className="pl-8 text-sm text-fg-muted">Nothing in this period.</Td></tr>);
+  const none = (s: Section) => (s.lines.length ? null : <tr><Td colSpan={2} className="ps-8 text-sm text-fg-muted">Nothing in this period.</Td></tr>);
   return (
     <>
       <PageHeader
@@ -78,7 +78,7 @@ export default function CashFlowStatementPage() {
           <Table>
             <tbody>
               {heading('Operating activities')}
-              <Tr><Td className="pl-8"><Link className="hover:text-accent" href={`/orgs/${orgId}/reports/income-statement`}>Profit for the period</Link></Td><Td numeric><Money value={q.data.profit} currency={c} signed /></Td></Tr>
+              <Tr><Td className="ps-8"><Link className="hover:text-accent" href={`/orgs/${orgId}/reports/income-statement`}>Profit for the period</Link></Td><Td numeric><Money value={q.data.profit} currency={c} signed /></Td></Tr>
               {rows(q.data.operating.lines)}
               {total('Net cash from operating activities', q.data.operating.total)}
               {heading('Investing activities')}

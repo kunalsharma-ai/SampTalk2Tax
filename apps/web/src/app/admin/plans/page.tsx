@@ -87,7 +87,7 @@ export default function AdminPlansPage() {
                 <Td className="text-sm">{LIMITS.map(([k, label]) => `${label}: ${p.limits[k] ?? 'no limit'}`).join(' · ')}</Td>
                 <Td className="text-sm">{p.features.length ? p.features.join(', ') : '—'}</Td>
                 <Td numeric>{p.subscriptions}</Td>
-                <Td className="text-right">{manage ? <Button variant="ghost" size="sm" aria-label={`Edit ${p.name}`} onClick={() => { setEdit(p); setIsNew(false); save.reset(); }}>Edit</Button> : null}</Td>
+                <Td className="text-end">{manage ? <Button variant="ghost" size="sm" aria-label={`Edit ${p.name}`} onClick={() => { setEdit(p); setIsNew(false); save.reset(); }}>Edit</Button> : null}</Td>
               </Tr>
             ))}
           </tbody>
@@ -170,7 +170,7 @@ function CreditPacks({ manage }: { manage: boolean }) {
                 <Td numeric>{p.prices.USD}</Td>
                 <Td numeric>{p.sold}</Td>
                 <Td><Badge tone={p.isActive ? 'positive' : 'neutral'}>{p.isActive ? 'Offered' : 'Not offered'}</Badge></Td>
-                <Td className="text-right">{manage ? <Button variant="ghost" size="sm" loading={toggle.isPending && toggle.variables?.id === p.id} onClick={() => toggle.mutate(p)}>{p.isActive ? 'Stop offering' : 'Offer again'}</Button> : null}</Td>
+                <Td className="text-end">{manage ? <Button variant="ghost" size="sm" loading={toggle.isPending && toggle.variables?.id === p.id} onClick={() => toggle.mutate(p)}>{p.isActive ? 'Stop offering' : 'Offer again'}</Button> : null}</Td>
               </Tr>
             ))}
           </tbody>

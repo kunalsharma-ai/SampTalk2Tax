@@ -51,7 +51,7 @@ export default function ApprovalRulesPage() {
                 <Td numeric>{p.isActive && p.minAmount ? <Money value={p.minAmount} currency={org.functionalCurrency} /> : <span className="text-fg-muted">—</span>}</Td>
                 <Td className="text-fg-muted">{p.isActive ? (p.requireDifferentApprover ? 'Someone other than the preparer' : 'Anyone who can approve') : '—'}</Td>
                 <Td className="text-fg-muted">{p.isActive && p.secondApprovalFrom ? <>From <Money value={p.secondApprovalFrom} currency={org.functionalCurrency} />{p.secondApproverSenior ? ', by an owner or admin' : ', by another approver'}</> : '—'}</Td>
-                <Td className="text-right">
+                <Td className="text-end">
                   {canManage ? (
                     <Button size="sm" variant="ghost" aria-label={`Edit the rule for ${LABEL[p.documentKind].toLowerCase()}`} onClick={() => { save.reset(); setDraft({ kind: p.documentKind, minAmount: p.minAmount ?? '0.00', requireDifferentApprover: p.requireDifferentApprover, isActive: p.configured ? p.isActive : true, secondApprovalFrom: p.secondApprovalFrom ?? '', secondApproverSenior: p.secondApproverSenior }); }}>Edit</Button>
                   ) : null}

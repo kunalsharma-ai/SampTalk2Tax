@@ -27,7 +27,7 @@ export function OptionCard({ o, currency, action }: { o: RecoveryOption; currenc
         <div><dt className="text-fg-muted">Then cash</dt><dd>{e.cashNegativeFrom ? `runs out ${monthLabel(e.cashNegativeFrom)}` : 'stays positive'}</dd></div>
       </dl>
       <Targets targets={o.targets} currency={currency} />
-      {o.risks.length ? <ul className="mt-2 list-disc pl-5 text-xs text-fg-muted" aria-label="Risks">{o.risks.map((r) => <li key={r}>{r}</li>)}</ul> : null}
+      {o.risks.length ? <ul className="mt-2 list-disc ps-5 text-xs text-fg-muted" aria-label="Risks">{o.risks.map((r) => <li key={r}>{r}</li>)}</ul> : null}
     </li>
   );
 }

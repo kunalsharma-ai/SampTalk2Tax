@@ -258,7 +258,7 @@ export function ScenarioBuilder({
               </Card>
               <Card className="p-4">
                 <CardHeader title="Assumptions" description={`Baseline from ${monthLabel(r.baseline.fromMonth)} to ${monthLabel(r.baseline.toMonth)} (${r.baseline.monthsUsed} actual months).`} />
-                <ol className="list-decimal space-y-1 pl-5 text-sm text-fg-muted" aria-label="Assumptions">
+                <ol className="list-decimal space-y-1 ps-5 text-sm text-fg-muted" aria-label="Assumptions">
                   {r.assumptions.map((a) => <li key={a}>{a}</li>)}
                 </ol>
               </Card>

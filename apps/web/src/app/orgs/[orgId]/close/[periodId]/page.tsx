@@ -75,7 +75,7 @@ export default function ClosePage() {
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium">
                       {c.label}
-                      {!c.ok ? <Badge className="ml-2" tone={c.severity === 'BLOCKING' ? 'negative' : 'warning'}>{c.severity === 'BLOCKING' ? 'Blocking' : 'Warning'}</Badge> : null}
+                      {!c.ok ? <Badge className="ms-2" tone={c.severity === 'BLOCKING' ? 'negative' : 'warning'}>{c.severity === 'BLOCKING' ? 'Blocking' : 'Warning'}</Badge> : null}
                     </p>
                     <p className="text-sm text-fg-muted">{c.detail}</p>
                   </div>
@@ -382,7 +382,7 @@ function PackButton({ orgId, periodId }: { orgId: string; periodId: string }) {
   return (
     <div className="flex flex-col items-end gap-1">
       <Button size="sm" loading={busy} onClick={() => void download()}>Download report pack</Button>
-      {error ? <p role="alert" className="max-w-sm text-right text-xs text-negative">{error}</p> : null}
+      {error ? <p role="alert" className="max-w-sm text-end text-xs text-negative">{error}</p> : null}
       {saved ? <p role="status" className="text-xs text-fg-muted">Downloaded {saved}</p> : null}
     </div>
   );

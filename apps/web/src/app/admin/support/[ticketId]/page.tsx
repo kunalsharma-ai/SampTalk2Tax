@@ -46,7 +46,7 @@ export default function AdminTicketPage() {
               <div className="flex flex-wrap items-center gap-4 text-sm">
                 <label className="flex items-center gap-2"><input type="checkbox" checked={draft.internal} onChange={(e) => setDraft({ ...draft, internal: e.target.checked, resolve: false })} /> Internal note</label>
                 <label className="flex items-center gap-2"><input type="checkbox" disabled={draft.internal} checked={draft.resolve} onChange={(e) => setDraft({ ...draft, resolve: e.target.checked })} /> Mark resolved</label>
-                <Button type="submit" className="ml-auto" disabled={!draft.body.trim()} loading={reply.isPending}>{draft.internal ? 'Add note' : 'Send reply'}</Button>
+                <Button type="submit" className="ms-auto" disabled={!draft.body.trim()} loading={reply.isPending}>{draft.internal ? 'Add note' : 'Send reply'}</Button>
               </div>
             </form>
           )}

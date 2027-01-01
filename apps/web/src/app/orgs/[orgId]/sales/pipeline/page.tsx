@@ -62,7 +62,7 @@ export default function PipelinePage() {
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <Button size="sm" variant={view === 'open' ? 'primary' : 'secondary'} aria-pressed={view === 'open'} onClick={() => setView('open')}>Open deals</Button>
             <Button size="sm" variant={view === 'closed' ? 'primary' : 'secondary'} aria-pressed={view === 'closed'} onClick={() => setView('closed')}>Won and lost</Button>
-            <Select aria-label="Owner" className="ml-auto w-56" value={ownerId} onChange={(e) => setOwnerId(e.target.value)}>
+            <Select aria-label="Owner" className="ms-auto w-56" value={ownerId} onChange={(e) => setOwnerId(e.target.value)}>
               <option value="">Everyone&apos;s deals</option>
               {owners.data?.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
             </Select>

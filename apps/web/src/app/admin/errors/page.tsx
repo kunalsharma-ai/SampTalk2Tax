@@ -54,18 +54,18 @@ export default function AdminErrorsPage() {
       <Card aria-label="Error groups">
         {q.data?.groups.length ? (
           <Table>
-            <thead><tr><Th>Error</Th><Th>Route</Th><Th className="text-right">Times</Th><Th className="text-right">24 h</Th><Th>Last seen</Th><Th>First seen</Th></tr></thead>
+            <thead><tr><Th>Error</Th><Th>Route</Th><Th className="text-end">Times</Th><Th className="text-end">24 h</Th><Th>Last seen</Th><Th>First seen</Th></tr></thead>
             <tbody>
               {q.data.groups.map((g) => (
                 <Tr key={g.id}>
                   <Td className="max-w-md">
                     <Link className="font-medium text-accent hover:underline" href={`/admin/errors/${g.id}`}>{g.name}</Link>
-                    {g.resolvedAt ? <Badge tone="positive" className="ml-2">Resolved</Badge> : null}
+                    {g.resolvedAt ? <Badge tone="positive" className="ms-2">Resolved</Badge> : null}
                     <span className="block truncate text-xs text-fg-muted" title={g.message}>{g.message}</span>
                   </Td>
                   <Td className="font-mono text-xs">{g.method} {g.route}</Td>
-                  <Td className="text-right font-mono tabular-nums">{g.occurrences}</Td>
-                  <Td className="text-right font-mono tabular-nums">{g.last24h}</Td>
+                  <Td className="text-end font-mono tabular-nums">{g.occurrences}</Td>
+                  <Td className="text-end font-mono tabular-nums">{g.last24h}</Td>
                   <Td className="whitespace-nowrap text-sm">{dateTime(g.lastSeenAt)}</Td>
                   <Td className="whitespace-nowrap text-sm text-fg-muted">{dateTime(g.firstSeenAt)}</Td>
                 </Tr>

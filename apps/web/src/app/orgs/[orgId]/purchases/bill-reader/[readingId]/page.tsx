@@ -81,7 +81,7 @@ export default function BillReadingPage() {
         <>
           {r.checks.length ? (
             <Alert tone="warning" title="Check before saving">
-              <ul className="list-disc pl-5" aria-label="Checks">
+              <ul className="list-disc ps-5" aria-label="Checks">
                 {r.checks.map((c) => (
                   <li key={c}>{c}</li>
                 ))}

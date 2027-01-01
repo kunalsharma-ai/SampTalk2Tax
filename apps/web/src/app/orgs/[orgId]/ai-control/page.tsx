@@ -175,7 +175,7 @@ function AgentCard({ a, v, base, orgId, onDone }: { a: AiAgentView; v: AiControl
         <dl className="grid grid-cols-2 gap-3 text-sm md:grid-cols-5">
           <div>
             <dt className="text-xs text-fg-muted">Calls this month</dt>
-            <dd className="font-semibold tabular-nums">{a.usage.calls}{a.usage.failed ? <span className="ml-1 text-xs font-normal text-warning">({a.usage.failed} failed)</span> : null}</dd>
+            <dd className="font-semibold tabular-nums">{a.usage.calls}{a.usage.failed ? <span className="ms-1 text-xs font-normal text-warning">({a.usage.failed} failed)</span> : null}</dd>
           </div>
           <div>
             <dt className="text-xs text-fg-muted">Tokens this month</dt>
@@ -218,7 +218,7 @@ function AgentCard({ a, v, base, orgId, onDone }: { a: AiAgentView; v: AiControl
         <p className="text-xs text-fg-muted" aria-label={`${a.name} tasks per hour`}>
           Tasks started in the last hour: <span className="font-semibold tabular-nums">{t.started}</span>
           {t.limit ? ` of ${t.limit.toLocaleString('en-IN')} allowed${t.own ? '' : " (this server's default)"}` : ' (no hourly limit)'}
-          {t.reached ? <span className="ml-1 text-warning">New work waits until older tasks are more than an hour old.</span> : null}
+          {t.reached ? <span className="ms-1 text-warning">New work waits until older tasks are more than an hour old.</span> : null}
         </p>
         {a.changedBy ? <p className="text-xs text-fg-faint">Changed by {a.changedBy} on {dateTime(a.changedAt!)}</p> : null}
         <ErrorAlert title="Not saved" error={save.error} />
@@ -292,10 +292,10 @@ function ModelPrices({ v, base, onDone }: { v: AiControlView; base: string; onDo
             <thead>
               <tr>
                 <Th>Model</Th>
-                <Th className="text-right">Input, per million</Th>
-                <Th className="text-right">Output, per million</Th>
-                <Th className="text-right">Tokens this month</Th>
-                <Th className="text-right">Cost this month</Th>
+                <Th className="text-end">Input, per million</Th>
+                <Th className="text-end">Output, per million</Th>
+                <Th className="text-end">Tokens this month</Th>
+                <Th className="text-end">Cost this month</Th>
                 <Th>Price set by</Th>
                 {v.canManage ? <Th><span className="sr-only">Actions</span></Th> : null}
               </tr>
@@ -307,13 +307,13 @@ function ModelPrices({ v, base, onDone }: { v: AiControlView; base: string; onDo
                 return (
                   <Tr key={m}>
                     <Td className="whitespace-nowrap font-mono text-xs">{m}</Td>
-                    <Td className="text-right tabular-nums">{p ? usd(p.inputPerMillion) : '—'}</Td>
-                    <Td className="text-right tabular-nums">{p ? usd(p.outputPerMillion) : '—'}</Td>
-                    <Td className="text-right tabular-nums">{tokens(u?.tokens ?? 0)}</Td>
-                    <Td className="text-right tabular-nums">{p ? usd(u?.cost ?? '0.0000') : <span className="text-warning">No price set</span>}</Td>
+                    <Td className="text-end tabular-nums">{p ? usd(p.inputPerMillion) : '—'}</Td>
+                    <Td className="text-end tabular-nums">{p ? usd(p.outputPerMillion) : '—'}</Td>
+                    <Td className="text-end tabular-nums">{tokens(u?.tokens ?? 0)}</Td>
+                    <Td className="text-end tabular-nums">{p ? usd(u?.cost ?? '0.0000') : <span className="text-warning">No price set</span>}</Td>
                     <Td className="text-xs text-fg-muted">{p ? `${p.changedBy}, ${dateTime(p.changedAt)}` : '—'}</Td>
                     {v.canManage ? (
-                      <Td className="whitespace-nowrap text-right">
+                      <Td className="whitespace-nowrap text-end">
                         <Button size="sm" variant="ghost" onClick={() => edit(m)} aria-label={`${p ? 'Change' : 'Set'} the price of ${m}`}>{p ? 'Change' : 'Set price'}</Button>
                         {p ? <Button size="sm" variant="ghost" loading={unset.isPending && unset.variables === m} onClick={() => unset.mutate(m)} aria-label={`Remove the price of ${m}`}>Remove</Button> : null}
                       </Td>

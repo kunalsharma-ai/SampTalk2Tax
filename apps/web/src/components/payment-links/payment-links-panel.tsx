@@ -101,7 +101,7 @@ export function PaymentLinksPanel({ orgId, documentId, onChange }: { orgId: stri
                     </>
                   ) : l.cancelledAt ? `Cancelled ${when(l.cancelledAt)}` : '—'}
                 </Td>
-                <Td className="text-right">
+                <Td className="text-end">
                   {l.status === 'OPEN' ? (
                     <div className="flex flex-wrap justify-end gap-2">
                       <Button size="sm" variant="secondary" onClick={() => copy(l)}>{copied === l.id ? 'Copied' : 'Copy link'}</Button>

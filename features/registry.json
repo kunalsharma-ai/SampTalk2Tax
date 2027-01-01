@@ -29833,7 +29833,7 @@
         "apps/web/e2e/display-preferences-flow.test.mjs",
         "docs/LANGUAGES_AND_FORMATS.md"
       ],
-      "notes": "Each person chooses the interface language (English or Hindi) on Account and preferences; the navigation, header, roles and the preferences page are translated; other pages are still in English and fall back to English text."
+      "notes": "Each person chooses the interface language (English, Hindi or Arabic) on Account and preferences; the navigation, header, roles and the preferences page are translated; other pages are still in English and fall back to English text."
     },
     {
       "id": "I18N-002",
@@ -30184,7 +30184,7 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/locale.ts",
         "packages/accounting-engine/test/locale.test.ts",
@@ -30195,9 +30195,14 @@
         "apps/web/test/format.test.ts",
         "apps/web/test/i18n.test.ts",
         "apps/web/e2e/display-preferences-flow.test.mjs",
-        "docs/LANGUAGES_AND_FORMATS.md"
+        "docs/LANGUAGES_AND_FORMATS.md",
+        "apps/web/src/lib/messages/ar.ts",
+        "scripts/check-design-quality.mjs",
+        "scripts/check-design-quality.test.mjs",
+        "apps/api/src/db/migrations/20270809100000_arabic_language.ts",
+        "apps/web/e2e/rtl-arabic-flow.test.mjs"
       ],
-      "notes": "The page direction (dir) comes from the language's metadata, so a right-to-left language can be added; no right-to-left language is offered yet and layouts are not yet mirrored."
+      "notes": "Arabic is offered as the first right-to-left language: the page direction comes from the language, every screen uses logical sides (ms/me, ps/pe, inset-s/inset-e, border-s/e, rounded-s/e, text-start/end), so in Arabic the navigation moves to the right and amounts line up at the end of the line. A design check refuses new left/right classes. Charts keep time left to right and figures keep Latin digits. The Arabic text covers the navigation, header, roles, preferences, the guide and common words; not yet reviewed by a professional translator."
     },
     {
       "id": "I18N-013",

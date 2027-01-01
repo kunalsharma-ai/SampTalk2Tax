@@ -140,7 +140,7 @@ export function BankAccountPage() {
                         <span className="text-sm text-fg-faint">Not in the books yet</span>
                       )}
                     </Td>
-                    <Td className="whitespace-nowrap text-right align-top">
+                    <Td className="whitespace-nowrap text-end align-top">
                       <div className="flex justify-end gap-2">
                       <Button size="sm" variant="ghost" onClick={() => setFilesFor(l)}>
                         {l.attachments ? `Files (${l.attachments})` : 'Files'}
@@ -405,7 +405,7 @@ function PaymentForm({ line, currency, onDone }: { line: StatementLine; currency
       {docs.map((d) => (
         <div key={d.id} className="flex items-center gap-3 text-sm">
           <span className="flex-1"><span className="num">{d.number}</span> · due {date(d.dueDate)} · <Money value={d.amountDue} currency={currency} /> due</span>
-          <Input aria-label={`Apply to ${d.number}`} className="w-32 text-right" inputMode="decimal" value={alloc[d.id] ?? ''} onChange={(e) => /^\d{0,18}(\.\d{0,2})?$/.test(e.target.value) && setAlloc({ ...alloc, [d.id]: e.target.value })} />
+          <Input aria-label={`Apply to ${d.number}`} className="w-32 text-end" inputMode="decimal" value={alloc[d.id] ?? ''} onChange={(e) => /^\d{0,18}(\.\d{0,2})?$/.test(e.target.value) && setAlloc({ ...alloc, [d.id]: e.target.value })} />
         </div>
       ))}
       <p className="text-xs text-fg-muted">

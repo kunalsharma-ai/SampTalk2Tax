@@ -20,7 +20,7 @@ const WITH_CATEGORY: ExpensePolicyKind[] = ['LINE_MAX', 'DAILY_MAX', 'MONTHLY_MA
 const AMOUNT = /^\d{0,12}(\.\d{0,2})?$/;
 
 function issues(e: unknown) {
-  return e instanceof ApiError && e.issues.length ? <ul className="mt-1 list-disc pl-5">{e.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null;
+  return e instanceof ApiError && e.issues.length ? <ul className="mt-1 list-disc ps-5">{e.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null;
 }
 
 interface Draft {
@@ -80,7 +80,7 @@ export default function ExpensePolicyPage() {
           <form className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-5" onSubmit={(e) => { e.preventDefault(); create.mutate(); }}>
             <Field label="Rule">{(p) => <Select {...p} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value as ExpensePolicyKind, value: '' })}>{Object.entries(KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select>}</Field>
             <Field label={days ? 'Days' : `Amount in ${c}`}>
-              {(p) => <Input {...p} className="num text-right" inputMode={days ? 'numeric' : 'decimal'} value={form.value} onChange={(e) => (days ? /^\d{0,4}$/ : AMOUNT).test(e.target.value) && setForm({ ...form, value: e.target.value })} />}
+              {(p) => <Input {...p} className="num text-end" inputMode={days ? 'numeric' : 'decimal'} value={form.value} onChange={(e) => (days ? /^\d{0,4}$/ : AMOUNT).test(e.target.value) && setForm({ ...form, value: e.target.value })} />}
             </Field>
             <Field label="Category">
               {(p) => (
@@ -115,7 +115,7 @@ export default function ExpensePolicyPage() {
                   <Td>
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-sm text-fg-muted">{KIND[r.kind]}</span>
-                      <Input aria-label={r.kind === 'MAX_AGE_DAYS' ? 'Days' : 'Amount'} className="num w-32 text-right" value={editing.value} onChange={(e) => (r.kind === 'MAX_AGE_DAYS' ? /^\d{0,4}$/ : AMOUNT).test(e.target.value) && setEditing({ ...editing, value: e.target.value })} />
+                      <Input aria-label={r.kind === 'MAX_AGE_DAYS' ? 'Days' : 'Amount'} className="num w-32 text-end" value={editing.value} onChange={(e) => (r.kind === 'MAX_AGE_DAYS' ? /^\d{0,4}$/ : AMOUNT).test(e.target.value) && setEditing({ ...editing, value: e.target.value })} />
                       {WITH_CATEGORY.includes(r.kind) ? (
                         <Select aria-label="Category" value={editing.accountId} onChange={(e) => setEditing({ ...editing, accountId: e.target.value })}>
                           <option value="">Every category</option>
@@ -131,7 +131,7 @@ export default function ExpensePolicyPage() {
                     </Select>
                   </Td>
                   <Td><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={editing.isActive} onChange={(e) => setEditing({ ...editing, isActive: e.target.checked })} /> Active</label></Td>
-                  <Td className="whitespace-nowrap text-right">
+                  <Td className="whitespace-nowrap text-end">
                     <Button size="sm" loading={save.isPending} onClick={() => save.mutate(editing)}>Save</Button>
                     <Button size="sm" variant="ghost" onClick={() => setEditing(null)}>Cancel</Button>
                   </Td>
@@ -141,7 +141,7 @@ export default function ExpensePolicyPage() {
                   <Td className="font-medium">{r.summary}</Td>
                   <Td>{r.severity === 'BLOCK' ? <Badge tone="negative">Blocks submission</Badge> : <Badge tone="warning">Warns the approver</Badge>}</Td>
                   <Td>{r.isActive ? <Badge tone="positive">Active</Badge> : <Badge>Inactive</Badge>}</Td>
-                  <Td className="text-right">
+                  <Td className="text-end">
                     {manage ? (
                       <Button size="sm" variant="ghost" aria-label={`Change ${r.summary}`} onClick={() => { save.reset(); setEditing({ id: r.id, kind: r.kind, severity: r.severity, accountId: r.accountId ?? '', value: r.kind === 'MAX_AGE_DAYS' ? String(r.days) : r.amount!, isActive: r.isActive }); }}>
                         Change

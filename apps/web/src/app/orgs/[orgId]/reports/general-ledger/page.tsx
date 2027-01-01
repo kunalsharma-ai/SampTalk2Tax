@@ -88,7 +88,7 @@ function LedgerView() {
                       ) : (
                         <span className="text-xs text-fg-muted">Manual journal</span>
                       )}
-                      <Link className="ml-2 text-xs text-fg-muted hover:text-accent" href={graphHref(orgId, ['DOCUMENT', 'PAYMENT', 'LOAN', 'ASSET'].includes(r.source?.type ?? '') ? { type: r.source!.type, id: r.source!.id } : { type: 'JOURNAL', id: r.journalId })} aria-label={`Connections of JE-${String(r.entryNumber).padStart(6, '0')}`}>Connections</Link>
+                      <Link className="ms-2 text-xs text-fg-muted hover:text-accent" href={graphHref(orgId, ['DOCUMENT', 'PAYMENT', 'LOAN', 'ASSET'].includes(r.source?.type ?? '') ? { type: r.source!.type, id: r.source!.id } : { type: 'JOURNAL', id: r.journalId })} aria-label={`Connections of JE-${String(r.entryNumber).padStart(6, '0')}`}>Connections</Link>
                     </Td>
                     <Td className="max-w-[240px] truncate text-fg-muted">{r.description || r.memo}</Td>
                     <Td numeric>{r.debit !== '0.00' ? <Money value={r.debit} currency={c} /> : ''}</Td>

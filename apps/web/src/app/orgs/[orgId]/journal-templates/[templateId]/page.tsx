@@ -158,7 +158,7 @@ export default function JournalTemplatePage() {
                 {t.upcoming.map((r) => (
                   <Tr key={r.no}>
                     <Td>{r.no}</Td>
-                    <Td>{date(r.date)}{r.date <= today() && s.status === 'ACTIVE' ? <Badge tone="warning" className="ml-2">Due</Badge> : null}</Td>
+                    <Td>{date(r.date)}{r.date <= today() && s.status === 'ACTIVE' ? <Badge tone="warning" className="ms-2">Due</Badge> : null}</Td>
                     <Td>{r.memo ?? '—'}</Td>
                   </Tr>
                 ))}

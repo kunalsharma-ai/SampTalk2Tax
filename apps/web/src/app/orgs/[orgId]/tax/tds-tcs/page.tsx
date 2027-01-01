@@ -146,7 +146,7 @@ function Withholding() {
                   {r.rows.map((x) => (
                     <tr key={x.documentId} className={x.status === 'VOID' ? 'opacity-60' : ''}>
                       <Td className="whitespace-nowrap">{date(x.date)}</Td>
-                      <Td className="whitespace-nowrap"><DocLink orgId={orgId} row={x} />{x.status === 'VOID' ? <Badge className="ml-1">Void</Badge> : null}</Td>
+                      <Td className="whitespace-nowrap"><DocLink orgId={orgId} row={x} />{x.status === 'VOID' ? <Badge className="ms-1">Void</Badge> : null}</Td>
                       <Td className="whitespace-nowrap">{x.contact.name}</Td>
                       <Td className="num">{x.pan ?? <Badge tone="warning">No PAN</Badge>}</Td>
                       <Td className="num whitespace-nowrap">{x.section.code}</Td>
@@ -242,14 +242,14 @@ function Deposits({ orgId, kind, rows, c, canVoid }: { orgId: string; kind: With
           <tbody>
             {rows.map((d) => (
               <tr key={d.id} className={d.status === 'VOID' ? 'opacity-60' : ''}>
-                <Td className="whitespace-nowrap"><Link className="num text-accent hover:underline" href={`/orgs/${orgId}/journals/${d.journalEntryId}`}>{d.number}</Link>{d.status === 'VOID' ? <Badge className="ml-1">Void</Badge> : null}</Td>
+                <Td className="whitespace-nowrap"><Link className="num text-accent hover:underline" href={`/orgs/${orgId}/journals/${d.journalEntryId}`}>{d.number}</Link>{d.status === 'VOID' ? <Badge className="ms-1">Void</Badge> : null}</Td>
                 <Td className="whitespace-nowrap">{date(d.depositDate)}</Td>
                 <Td className="num text-sm">{d.challanReference}</Td>
                 <Td className="text-sm">{d.bankAccount.code} · {d.bankAccount.name}</Td>
                 <Td numeric><Money value={d.taxAmount} currency={c} /></Td>
                 <Td numeric><Money value={d.interestAmount} currency={c} /></Td>
                 <Td className="text-sm">{d.items.map((i) => i.number).join(', ')}</Td>
-                <Td className="text-right">{canVoid && d.status === 'POSTED' ? <Button size="sm" variant="ghost" onClick={() => { v.reset(); setReason(''); setVoiding(d); }}>Void</Button> : null}</Td>
+                <Td className="text-end">{canVoid && d.status === 'POSTED' ? <Button size="sm" variant="ghost" onClick={() => { v.reset(); setReason(''); setVoiding(d); }}>Void</Button> : null}</Td>
               </tr>
             ))}
             {rows.length === 0 ? <tr><Td colSpan={8} className="py-6 text-center text-fg-muted">No {kind} challans recorded yet.</Td></tr> : null}

@@ -240,7 +240,7 @@ export function ClaimDetail() {
           </tbody>
           <tfoot>
             <tr>
-              <Td colSpan={5} className="text-right font-semibold">Total</Td>
+              <Td colSpan={5} className="text-end font-semibold">Total</Td>
               <Td numeric><Money value={c.taxTotal} currency={cur} /></Td>
               <Td numeric className="font-semibold"><Money value={c.total} currency={cur} /></Td>
             </tr>
@@ -286,7 +286,7 @@ export function ClaimDetail() {
           {run.error ? (
             <Alert title="Could not complete this">
               {run.error instanceof ApiError ? run.error.message : 'Try again.'}
-              {run.error instanceof ApiError && run.error.issues.length ? <ul className="mt-1 list-disc pl-5">{run.error.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null}
+              {run.error instanceof ApiError && run.error.issues.length ? <ul className="mt-1 list-disc ps-5">{run.error.issues.map((i) => <li key={i}>{i}</li>)}</ul> : null}
             </Alert>
           ) : null}
           {dialog === 'submit' && blocking.length ? <Alert tone="negative" title="Outside the expense policy">{blocking.map((v) => v.message).join(' ')}</Alert> : null}

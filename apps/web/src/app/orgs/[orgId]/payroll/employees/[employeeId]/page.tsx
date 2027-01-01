@@ -75,7 +75,7 @@ export default function EmployeePage() {
           {[...x.salaries].reverse().map((s) => (
             <div key={s.id} className="border-t border-line px-5 py-4">
               <div className="mb-2 flex items-center justify-between">
-                <p className="text-sm font-medium">From {date(s.effectiveFrom)} {x.currentSalary?.id === s.id ? <Badge tone="positive" className="ml-1">Current</Badge> : null}</p>
+                <p className="text-sm font-medium">From {date(s.effectiveFrom)} {x.currentSalary?.id === s.id ? <Badge tone="positive" className="ms-1">Current</Badge> : null}</p>
                 <p className="text-sm"><Money value={s.monthlyGross} currency="INR" className="font-semibold" /> a month</p>
               </div>
               <div className="overflow-x-auto">

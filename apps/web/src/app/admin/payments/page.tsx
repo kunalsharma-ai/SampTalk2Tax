@@ -56,7 +56,7 @@ function GatewayCard({ g, manage, onSaved }: { g: Gateway; manage: boolean; onSa
         <fieldset className="text-sm">
           <legend className="mb-1 text-xs font-medium uppercase tracking-wide text-fg-muted">Takes payments in</legend>
           {['INR', 'USD'].map((c) => (
-            <label key={c} className="mr-4 inline-flex items-center gap-2"><input type="checkbox" checked={form.currencies.includes(c)} disabled={!manage} onChange={() => toggle(c)} /> {c}</label>
+            <label key={c} className="me-4 inline-flex items-center gap-2"><input type="checkbox" checked={form.currencies.includes(c)} disabled={!manage} onChange={() => toggle(c)} /> {c}</label>
           ))}
         </fieldset>
         {g.provider === 'RAZORPAY' ? <Field label="Key id (rzp_…)">{(p) => <Input {...p} value={form.keyId} disabled={!manage} autoComplete="off" onChange={(e) => setForm({ ...form, keyId: e.target.value })} />}</Field> : null}
@@ -99,7 +99,7 @@ function ProfileCard({ profile, manage, onSaved }: { profile: Settings['profile'
         <Field label="SAC code">{(p) => <Input {...p} value={f.sacCode} disabled={!manage} onChange={(e) => setF({ ...f, sacCode: e.target.value })} />}</Field>
         <Field label="Invoice number prefix" hint="Numbers look like T2T/26-27/00001 (at most 16 characters)">{(p) => <Input {...p} maxLength={4} className="uppercase" value={f.invoicePrefix} disabled={!manage} onChange={(e) => setF({ ...f, invoicePrefix: e.target.value.toUpperCase() })} />}</Field>
         <div className="sm:col-span-2"><ErrorAlert title="Not saved" error={save.error} /></div>
-        {manage ? <div className="sm:col-span-2"><Button type="submit" loading={save.isPending}>Save seller details</Button>{save.isSuccess ? <span role="status" className="ml-3 text-sm text-positive">Saved</span> : null}</div> : null}
+        {manage ? <div className="sm:col-span-2"><Button type="submit" loading={save.isPending}>Save seller details</Button>{save.isSuccess ? <span role="status" className="ms-3 text-sm text-positive">Saved</span> : null}</div> : null}
       </form>
     </Card>
   );

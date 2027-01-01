@@ -67,7 +67,7 @@ export function AiRecommendationCard({
   const failed = (checks ?? []).filter((c) => !c.ok).length;
   return (
     <Card role="article" aria-label={ariaLabel ?? `${t('AI suggestion')}: ${t(title)}`} className={cn('relative overflow-hidden p-4', className)}>
-      <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-violet to-accent" />
+      <span aria-hidden className="absolute inset-y-0 inset-s-0 w-1 bg-gradient-to-b from-violet to-accent" />
       <div className="flex flex-wrap items-center gap-2">
         <AiMark />
         {confidence ? <ConfidenceBadge level={confidence} /> : null}

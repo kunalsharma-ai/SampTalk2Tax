@@ -53,12 +53,12 @@ export default function PeriodsPage() {
                   return (
                     <Tr key={p.id}>
                       <Td>
-                        {p.name} {current ? <Badge tone="accent" className="ml-2">Current</Badge> : null}
+                        {p.name} {current ? <Badge tone="accent" className="ms-2">Current</Badge> : null}
                       </Td>
                       <Td>{date(p.startDate)}</Td>
                       <Td>{date(p.endDate)}</Td>
                       <Td>{p.status === 'OPEN' ? <Badge tone="positive">Open</Badge> : p.status === 'LOCKED' ? <Badge tone="warning">Locked</Badge> : <Badge>Closed</Badge>}</Td>
-                      <Td className="text-right">
+                      <Td className="text-end">
                         {can(org.role, 'periods.lock') && p.status !== 'CLOSED' ? (
                           <Button variant={p.status === 'OPEN' ? 'secondary' : 'ghost'} size="sm" loading={toggle.isPending && toggle.variables?.id === p.id} onClick={() => toggle.mutate(p)}>
                             {p.status === 'OPEN' ? 'Lock' : 'Unlock'}

@@ -155,7 +155,7 @@ export default function WithholdingSettingsPage() {
                 <tbody>
                   {(sections.data ?? []).map((x) => (
                     <tr key={x.id} className={x.isActive ? '' : 'opacity-60'}>
-                      <Td><Badge tone={x.kind === 'TDS' ? 'accent' : 'violet'}>{x.kind}</Badge> <span className="num ml-1 font-medium">{x.code}</span></Td>
+                      <Td><Badge tone={x.kind === 'TDS' ? 'accent' : 'violet'}>{x.kind}</Badge> <span className="num ms-1 font-medium">{x.code}</span></Td>
                       <Td>{x.name}{x.source ? <span className="block text-xs text-fg-faint">{x.source}</span> : null}</Td>
                       <Td numeric className="whitespace-nowrap">
                         {x.rate}%{x.rateIndividualHuf ? <span className="block text-xs text-fg-muted">{x.rateIndividualHuf}% individual/HUF</span> : null}
@@ -163,7 +163,7 @@ export default function WithholdingSettingsPage() {
                       </Td>
                       <Td className="text-sm">{thresholdText(x, fmt)}</Td>
                       <Td className="whitespace-nowrap">{date(x.validFrom)}</Td>
-                      <Td className="text-right">{canManage ? <Button size="sm" variant="ghost" onClick={() => toggle.mutate(x)}>{x.isActive ? 'Deactivate' : 'Activate'}</Button> : null}{!x.isActive ? <Badge>Inactive</Badge> : null}</Td>
+                      <Td className="text-end">{canManage ? <Button size="sm" variant="ghost" onClick={() => toggle.mutate(x)}>{x.isActive ? 'Deactivate' : 'Activate'}</Button> : null}{!x.isActive ? <Badge>Inactive</Badge> : null}</Td>
                     </tr>
                   ))}
                   {sections.data?.length === 0 ? <tr><Td colSpan={6} className="py-6 text-center text-fg-muted">No sections yet. Add them from the templates below.</Td></tr> : null}

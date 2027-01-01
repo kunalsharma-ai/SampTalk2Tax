@@ -116,7 +116,7 @@ export function ReceiptReader({ onRead, title = 'Read a receipt' }: { onRead: (r
           {g.warnings.length ? (
             <div className="mt-2">
               <Alert tone="warning" title="Check before saving">
-                <ul className="list-disc pl-5">
+                <ul className="list-disc ps-5">
                   {g.warnings.map((w) => (
                     <li key={w}>{w}</li>
                   ))}

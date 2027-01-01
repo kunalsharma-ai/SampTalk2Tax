@@ -123,7 +123,7 @@ export default function ContractRenewalsPage() {
                           {RENEWAL_LABEL[i.renewal.state]}
                         </Badge>
                         {i.renewal.renewedBy ? (
-                          <span className="ml-2 text-sm">
+                          <span className="ms-2 text-sm">
                             by {i.renewal.renewedBy.reference}
                           </span>
                         ) : null}

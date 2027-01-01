@@ -72,7 +72,7 @@ export default function LandedCostsPage() {
                     <span className="font-medium">{b.batch}</span>{" "}
                     {b.description}
                     {b.reversed ? (
-                      <Badge tone="warning" className="ml-2">
+                      <Badge tone="warning" className="ms-2">
                         Reversed
                       </Badge>
                     ) : null}

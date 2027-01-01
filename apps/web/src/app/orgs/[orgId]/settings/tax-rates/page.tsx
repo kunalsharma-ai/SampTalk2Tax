@@ -82,7 +82,7 @@ export default function TaxRatesPage() {
                     </>
                   )}
                   <Td>{t.isActive ? <Badge tone="positive">Active</Badge> : <Badge>Inactive</Badge>}</Td>
-                  <Td className="text-right whitespace-nowrap"><Link className="mr-2 text-sm underline" aria-label={`History of ${t.name}`} href={`/orgs/${orgId}/settings/tax-rates/${t.id}`}>History</Link>{canManage ? <Button size="sm" variant="ghost" onClick={() => { save.reset(); setDraft({ id: t.id, name: t.name, rate: t.rate, kind: t.kind, gstCategory: t.gstCategory ?? 'TAXABLE', salesAccountId: t.salesAccountId ?? '', purchaseAccountId: t.purchaseAccountId ?? '', isActive: t.isActive }); }}>Edit</Button> : null}</Td>
+                  <Td className="text-end whitespace-nowrap"><Link className="me-2 text-sm underline" aria-label={`History of ${t.name}`} href={`/orgs/${orgId}/settings/tax-rates/${t.id}`}>History</Link>{canManage ? <Button size="sm" variant="ghost" onClick={() => { save.reset(); setDraft({ id: t.id, name: t.name, rate: t.rate, kind: t.kind, gstCategory: t.gstCategory ?? 'TAXABLE', salesAccountId: t.salesAccountId ?? '', purchaseAccountId: t.purchaseAccountId ?? '', isActive: t.isActive }); }}>Edit</Button> : null}</Td>
                 </Tr>
               ))}
             </tbody>

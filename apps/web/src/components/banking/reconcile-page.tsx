@@ -98,7 +98,7 @@ export function ReconcilePage() {
               </Alert>
             ) : (
               <Alert tone="warning" title="Not reconciled yet">
-                <ul className="mt-1 list-disc pl-5">{p.issues.map((i) => <li key={i}>{i}</li>)}</ul>
+                <ul className="mt-1 list-disc ps-5">{p.issues.map((i) => <li key={i}>{i}</li>)}</ul>
               </Alert>
             )}
             {complete.error ? <div className="mt-3"><Alert title="Could not complete">{[complete.error.message, ...(complete.error instanceof ApiError ? complete.error.issues : [])].join(' · ')}</Alert></div> : null}
@@ -148,7 +148,7 @@ export function ReconcilePage() {
                   <Td numeric><Money value={r.uncleared} currency={c} signed /></Td>
                   <Td>{r.status === 'COMPLETED' ? r.lines : '—'}</Td>
                   <Td>{r.status === 'COMPLETED' ? <Badge tone="positive">Reconciled</Badge> : <span><Badge>Undone</Badge> <span className="text-xs text-fg-muted">{r.undoReason}</span></span>}</Td>
-                  <Td className="text-right">{r.id === last?.id && can(org.role, 'periods.lock') ? <Button size="sm" variant="ghost" onClick={() => setUndoing(r)}>Undo…</Button> : null}</Td>
+                  <Td className="text-end">{r.id === last?.id && can(org.role, 'periods.lock') ? <Button size="sm" variant="ghost" onClick={() => setUndoing(r)}>Undo…</Button> : null}</Td>
                 </Tr>
               ))}
             </tbody>
