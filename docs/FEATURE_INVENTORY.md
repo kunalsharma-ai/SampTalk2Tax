@@ -602,15 +602,15 @@ Part 17 · M5 · priority P3 · depends on: AIGW, WFLOW
 | AGENT-030 | Governance Agents | capability | Fraud Detection Agent | Tested |
 | AGENT-031 | Governance Agents | capability | Internal Audit Agent | Tested |
 | AGENT-032 | Governance Agents | capability | Financial Controls Agent | Tested |
-| AGENT-033 | Governance Agents | capability | Regulatory Intelligence Agent | Not started |
-| AGENT-034 | Governance Agents | capability | Security Monitoring Agent | Not started |
-| AGENT-035 | Governance Agents | capability | AI Quality Assurance Agent | Not started |
-| AGENT-036 | Business Intelligence Agents | capability | Executive Reporting Agent | Not started |
-| AGENT-037 | Business Intelligence Agents | capability | Financial Benchmarking Agent | Not started |
+| AGENT-033 | Governance Agents | capability | Regulatory Intelligence Agent | Tested |
+| AGENT-034 | Governance Agents | capability | Security Monitoring Agent | Tested |
+| AGENT-035 | Governance Agents | capability | AI Quality Assurance Agent | Tested |
+| AGENT-036 | Business Intelligence Agents | capability | Executive Reporting Agent | Tested |
+| AGENT-037 | Business Intelligence Agents | capability | Financial Benchmarking Agent | Tested |
 | AGENT-038 | Business Intelligence Agents | capability | Customer Profitability Agent | Tested |
 | AGENT-039 | Business Intelligence Agents | capability | Project Profitability Agent | Tested |
-| AGENT-040 | Business Intelligence Agents | capability | Strategic Planning Agent | Not started |
-| AGENT-041 | Business Intelligence Agents | capability | Business Opportunity Agent | Not started |
+| AGENT-040 | Business Intelligence Agents | capability | Strategic Planning Agent | Tested |
+| AGENT-041 | Business Intelligence Agents | capability | Business Opportunity Agent | Tested |
 | AGENT-042 | Agent Orchestration | capability | Assigns tasks to appropriate agents | Tested |
 | AGENT-043 | Agent Orchestration | capability | Coordinates dependencies | Tested |
 | AGENT-044 | Agent Orchestration | capability | Enforces permissions | Tested |

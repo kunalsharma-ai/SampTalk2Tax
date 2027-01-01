@@ -16237,9 +16237,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Regulatory intelligence agent in the AI workforce: reads regulatory changes (TAX-046) for the organisation's country and reports changes to review by how soon they take effect, rule sets not rechecked lately, with a review follow-up task."
     },
     {
       "id": "AGENT-034",
@@ -16262,9 +16269,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Security monitoring agent in the AI workforce (members.read): reports owners and admins without two-step sign-in and an organisation that does not require it (a high-risk change only a person with org.manage makes)."
     },
     {
       "id": "AGENT-035",
@@ -16287,9 +16301,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "AI quality assurance agent in the AI workforce (audit.read): reads 30 days of AI decision records (PERF-020) and reports assistants failing 10% or more of calls, with their errors, and answers cut short at the length limit."
     },
     {
       "id": "AGENT-036",
@@ -16312,9 +16333,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Executive reporting agent in the AI workforce: reports executive and investor reports missing or still in draft for periods that have ended (RPT-022/023), with a write or finalise follow-up task."
     },
     {
       "id": "AGENT-037",
@@ -16337,9 +16365,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Financial benchmarking agent in the AI workforce: reads benchmarking and reports metrics below the median or in the bottom quarter of the peer group; an organisation not in the pool is told so."
     },
     {
       "id": "AGENT-038",
@@ -16426,9 +16461,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Strategic planning agent in the AI workforce: reads the Virtual CFO growth, capital allocation and planning checks, including free cash for expansion."
     },
     {
       "id": "AGENT-041",
@@ -16451,9 +16493,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Business opportunity agent in the AI workforce: reads growth opportunities (win back, cross-sell, segment growth, margin recovery) with their 12-month effect and proposes assessing each."
     },
     {
       "id": "AGENT-042",

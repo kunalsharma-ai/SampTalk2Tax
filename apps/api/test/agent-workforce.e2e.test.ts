@@ -199,6 +199,13 @@ describe("agents and their levels", () => {
       "CONTRACT_INTELLIGENCE",
       "INTERNAL_AUDIT",
       "FINANCIAL_CONTROLS",
+      "REGULATORY_INTELLIGENCE",
+      "SECURITY_MONITORING",
+      "AI_QUALITY",
+      "EXECUTIVE_REPORTING",
+      "BENCHMARKING",
+      "STRATEGIC_PLANNING",
+      "BUSINESS_OPPORTUNITY",
       "REVENUE_LEAKAGE",
       "EXPENSE_AUDIT",
       "FRAUD_DETECTION",
@@ -904,6 +911,35 @@ describe("operations and controls agents (AGENT-025, 026, 028, 029, 031, 032)", 
   it("the payroll and controls agents need payroll and audit access", async () => {
     expect((await create({ agent: "PAYROLL", request: "x" }, viewer)).status).toBe(403);
     expect((await create({ agent: "FINANCIAL_CONTROLS", request: "x" }, viewer)).status).toBe(403);
+  });
+});
+
+describe("governance and strategy agents (AGENT-033..037, AGENT-040, AGENT-041)", () => {
+  const runAgent = async (agent: string) => {
+    const r = await create({ agent, request: "Anything to look at?" }).expect(201);
+    await run();
+    return get(r.body.id);
+  };
+
+  it("each one reads its module and finishes", async () => {
+    for (const agent of ["REGULATORY_INTELLIGENCE", "SECURITY_MONITORING", "AI_QUALITY", "EXECUTIVE_REPORTING", "BENCHMARKING", "STRATEGIC_PLANNING", "BUSINESS_OPPORTUNITY"]) {
+      const t = await runAgent(agent);
+      expect(t.status, `${agent}: ${JSON.stringify(t.lastError)}`).toBe("DONE");
+      expect(t.result!.summary.length, agent).toBeGreaterThan(10);
+    }
+  });
+
+  it("the security agent flags the owner signing in without two-step sign-in", async () => {
+    const t = await runAgent("SECURITY_MONITORING");
+    const f = t.result!.findings.find((x) => x.key === `two-step:${owner.id}`);
+    expect(f).toMatchObject({ severity: "HIGH" });
+    expect(t.result!.findings.some((x) => x.key === "two-step-rule")).toBe(true);
+    expect(t.proposals.find((p) => p.title === "Require two-step sign-in for every member")).toMatchObject({ kind: "HUMAN_ACTION", risk: "HIGH" });
+  });
+
+  it("the executive reporting agent asks for reports for periods that have ended", async () => {
+    const t = await runAgent("EXECUTIVE_REPORTING");
+    expect(t.result!.findings.some((x) => x.key.startsWith("stakeholder:EXECUTIVE:"))).toBe(true);
   });
 });
 

@@ -34,6 +34,13 @@ number. Agents read as the member who asked, so they see only what that member m
 | Contract intelligence agent (AGENT-029) | Vendor contract renewals | `purchases.read` |
 | Internal audit agent (AGENT-031) | Audit findings overdue, high or ready for review | `audit.read` |
 | Financial controls agent (AGENT-032) | Internal controls register and segregation of duties | `audit.read` |
+| Regulatory intelligence agent (AGENT-033) | Regulatory changes for the country (TAX-046) | `reports.read` |
+| Security monitoring agent (AGENT-034) | Members and two-step sign-in | `members.read` |
+| AI quality assurance agent (AGENT-035) | AI decision records over 30 days (PERF-020) | `audit.read` |
+| Executive reporting agent (AGENT-036) | Executive and investor reports for ended periods | `reports.read` |
+| Financial benchmarking agent (AGENT-037) | Benchmarking against the peer pool | `reports.read` |
+| Strategic planning agent (AGENT-040) | Growth, capital allocation and planning checks | `reports.read` |
+| Business opportunity agent (AGENT-041) | Growth opportunities, 12 months ahead | `reports.read` |
 | Revenue leakage agent (AGENT-021) | Revenue leakage checks (LEAK-001..015): open findings, recoverable value, checks skipped for lack of permission | `reports.read` |
 | Expense audit agent (AGENT-027) | Unusual expenses and fraud risk (EXP-023/024) over the last 90 days | `expenses.read` |
 | Fraud detection agent (AGENT-030) | Payment fraud checks (AP-028) | `reports.read` |

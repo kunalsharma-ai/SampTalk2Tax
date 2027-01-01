@@ -15,6 +15,13 @@ import { CfoService } from "../cfo/cfo.service";
 import { TwinService } from "../twin/twin.service";
 import type { AuthUser, OrgContext } from "../auth/decorators";
 import { AuditFindingsService } from "../audit-findings/audit-findings.service";
+import { AiDecisionsService } from "../ai-decisions/ai-decisions.service";
+import { BenchmarkingService } from "../benchmarking/benchmarking.service";
+import { OpportunitiesService } from "../opportunities/opportunities.service";
+import { OrganizationsService } from "../organizations/organizations.service";
+import { OrgSecurityService } from "../organizations/org-security.service";
+import { RegulatoryChangesService } from "../regulatory-changes/regulatory-changes.service";
+import { StakeholderReportsService } from "../stakeholder-reports/stakeholder-reports.service";
 import { InternalControlsService } from "../internal-controls/internal-controls.service";
 import { PayrollReportService } from "../payroll-report/payroll-report.service";
 import { ProcurementBudgetService } from "../procurement/procurement-budget.service";
@@ -136,6 +143,13 @@ export class AgentReadersService {
     private readonly auditFindings: AuditFindingsService,
     private readonly controls: InternalControlsService,
     private readonly sod: SegregationOfDutiesService,
+    private readonly regulatory: RegulatoryChangesService,
+    private readonly organizations: OrganizationsService,
+    private readonly orgSecurity: OrgSecurityService,
+    private readonly aiDecisions: AiDecisionsService,
+    private readonly stakeholder: StakeholderReportsService,
+    private readonly benchmarking: BenchmarkingService,
+    private readonly opportunities: OpportunitiesService,
   ) {}
 
   readonly readers: Record<WorkforceAgentId, AgentReader> = {
@@ -169,6 +183,13 @@ export class AgentReadersService {
     CONTRACT_INTELLIGENCE: (org) => this.contractIntelligence(org),
     INTERNAL_AUDIT: (org, user) => this.internalAudit(org, user),
     FINANCIAL_CONTROLS: (org, user) => this.financialControls(org, user),
+    REGULATORY_INTELLIGENCE: (org) => this.regulatoryIntelligence(org),
+    SECURITY_MONITORING: (org, user) => this.securityMonitoring(org, user),
+    AI_QUALITY: () => this.aiQuality(),
+    EXECUTIVE_REPORTING: (org) => this.executiveReporting(org),
+    BENCHMARKING: (org) => this.benchmarkingAgent(org),
+    STRATEGIC_PLANNING: (org) => this.cfoAgent(org, ["GROWTH", "CAPITAL", "PLANNING"], null),
+    BUSINESS_OPPORTUNITY: (org) => this.businessOpportunity(org),
   };
 
   private async revenueLeakage(org: OrgContext): Promise<AgentReport> {
@@ -1035,6 +1056,143 @@ export class AgentReadersService {
       ],
       sources: ["Internal controls register (AUDIT-008/013)", "Segregation of duties (AUDIT-014)"],
       skipped: [],
+    };
+  }
+
+  private async regulatoryIntelligence(org: OrgContext): Promise<AgentReport> {
+    const r = await this.regulatory.overview(org);
+    const findings: AgentFinding[] = [];
+    for (const c of r.changes.filter((x) => x.status === "TO_REVIEW")) {
+      findings.push({ key: `reg:${c.key}`, severity: c.inDays <= 30 ? "HIGH" : c.inDays <= 90 ? "MEDIUM" : "LOW", title: `${c.title} (${c.country}) takes effect ${c.effectiveOn}`, detail: joined([c.impact, `In Talk2Tax: ${c.inTalk2Tax}`, `Source: ${c.source}.`]), link: "/tax/regulatory-changes", proposals: [{ kind: "FOLLOW_UP_TASK", title: `Review the change: ${c.title}`.slice(0, 280), target: `reg:${c.key}`, role: "ACCOUNTANT", link: "/tax/regulatory-changes" }] });
+    }
+    for (const x of r.rules.filter((y) => y.stale)) {
+      findings.push({ key: `reg-stale:${x.key}`, severity: "LOW", title: `${x.title} was last checked ${x.daysSinceCheck} days ago`, detail: `Rules are rechecked against official sources every ${r.staleAfterDays} days.`, link: x.page ?? "/tax/regulatory-changes" });
+    }
+    return {
+      summary: `${plural(r.summary.toReview, "regulatory change")} to review, ${r.summary.upcoming} upcoming, ${r.summary.staleRules} rule sets not rechecked lately and ${plural(r.summary.scheduledRateChanges, "scheduled rate change")}.`,
+      findings: sortFindings(findings),
+      figures: [
+        { label: "To review", value: String(r.summary.toReview) },
+        { label: "Upcoming", value: String(r.summary.upcoming) },
+        { label: "Rule sets due a recheck", value: String(r.summary.staleRules) },
+        { label: "Scheduled rate changes", value: String(r.summary.scheduledRateChanges) },
+      ],
+      sources: [`Regulatory changes for ${r.country} (TAX-046)`],
+      skipped: [],
+    };
+  }
+
+  private async securityMonitoring(org: OrgContext, user: AuthUser): Promise<AgentReport> {
+    const [members, sec] = await Promise.all([this.organizations.listMembers(org.id), this.orgSecurity.get(org.id, user.id)]);
+    const findings: AgentFinding[] = [];
+    const powerful = members.filter((m) => (m.role === "OWNER" || m.role === "ADMIN") && !m.twoStepOn);
+    for (const m of powerful) findings.push({ key: `two-step:${m.userId}`, severity: "HIGH", title: `${m.name} (${m.role.toLowerCase()}) signs in without two-step sign-in`, detail: "An owner or admin can change members, bank details and settings; a stolen password alone would be enough.", link: "/members", proposals: [{ kind: "FOLLOW_UP_TASK", title: `${m.name}: turn on two-step sign-in`, target: `two-step:${m.userId}`, role: "ADMIN", link: "/members" }] });
+    if (!sec.requireTwoStep && members.length > 1) findings.push({ key: "two-step-rule", severity: "MEDIUM", title: "The organisation does not require two-step sign-in", detail: `${plural(sec.membersWithoutTwoStep, "member")} of ${members.length} sign in with a password only.`, link: "/members", proposals: [{ kind: "HUMAN_ACTION", title: "Require two-step sign-in for every member", target: "two-step-rule", permission: "org.manage", link: "/members" }] });
+    const others = members.filter((m) => m.role !== "OWNER" && m.role !== "ADMIN" && !m.twoStepOn).length;
+    if (others && sec.requireTwoStep) findings.push({ key: "two-step-others", severity: "LOW", title: `${plural(others, "member")} still need to set up two-step sign-in`, detail: "They will be asked to at their next sign-in.", link: "/members" });
+    return {
+      summary: `${plural(members.length, "member")}, ${sec.membersWithoutTwoStep} without two-step sign-in; two-step sign-in is ${sec.requireTwoStep ? "required" : "not required"}.`,
+      findings: sortFindings(findings),
+      figures: [
+        { label: "Members", value: String(members.length) },
+        { label: "Owners and admins", value: String(members.filter((m) => m.role === "OWNER" || m.role === "ADMIN").length) },
+        { label: "Without two-step sign-in", value: String(sec.membersWithoutTwoStep) },
+        { label: "Two-step required", value: sec.requireTwoStep ? "Yes" : "No" },
+      ],
+      sources: ["Members and two-step sign-in settings"],
+      skipped: [],
+    };
+  }
+
+  private async aiQuality(): Promise<AgentReport> {
+    const r = await this.aiDecisions.performance(30);
+    const findings: AgentFinding[] = [];
+    for (const a of r.agents) {
+      if (a.calls >= 5 && a.failureRate >= 10) findings.push({ key: `ai-fail:${a.agent}`, severity: a.failureRate >= 25 ? "HIGH" : "MEDIUM", title: `${a.name} failed ${a.failureRate}% of ${plural(a.calls, "call")}`, detail: (r.failures.filter((f) => f.agent === a.agent).slice(0, 2).map((f) => `${f.error} (${f.count} times, last ${f.lastAt.slice(0, 10)})`).join("; ") || "No error detail recorded.").slice(0, 600), link: "/ai-performance", proposals: [{ kind: "FOLLOW_UP_TASK", title: `Look into why ${a.name} keeps failing`, target: `ai-fail:${a.agent}:${r.to}`, role: "ADMIN", link: "/ai-performance" }] });
+      if (a.cutShort > 0) findings.push({ key: `ai-cut:${a.agent}`, severity: "LOW", title: `${a.name} stopped at the length limit ${plural(a.cutShort, "time")}`, detail: "Those answers may be incomplete.", link: "/ai-performance" });
+    }
+    return {
+      summary: r.totals.calls ? `${plural(r.totals.calls, "AI call")} from ${r.from} to ${r.to}: ${r.totals.failureRate}% failed, 95% answered within ${r.totals.p95Ms ?? "?"} ms.` : `No AI calls from ${r.from} to ${r.to}.`,
+      findings: sortFindings(findings),
+      figures: [
+        { label: "Calls", value: String(r.totals.calls) },
+        { label: "Failed", value: String(r.totals.failed) },
+        { label: "Failure rate", value: `${r.totals.failureRate}%` },
+        { label: "Cut short", value: String(r.totals.cutShort) },
+      ],
+      sources: [`AI performance ${r.from} to ${r.to} (PERF-020)`],
+      skipped: [],
+    };
+  }
+
+  private async executiveReporting(org: OrgContext): Promise<AgentReport> {
+    const r = await this.stakeholder.list(org);
+    const findings: AgentFinding[] = [];
+    for (const p of r.suggested.filter((x) => x.ended)) {
+      for (const audience of ["EXECUTIVE", "INVESTOR"] as const) {
+        const rep = r.reports.find((x) => x.audience === audience && x.period === p.key);
+        if (rep?.status === "FINAL") continue;
+        const page = audience === "EXECUTIVE" ? "/reports/executive" : "/reports/investor";
+        const who = audience === "EXECUTIVE" ? "executive" : "investor";
+        findings.push({ key: `stakeholder:${audience}:${p.key}`, severity: audience === "EXECUTIVE" ? "MEDIUM" : "LOW", title: rep ? `The ${who} report for ${p.label} is still a draft` : `There is no ${who} report for ${p.label}`, detail: rep ? `Last changed by ${rep.updatedBy} on ${rep.updatedAt.slice(0, 10)}.` : "The period has ended; the figures are ready to write up.", link: page, proposals: [{ kind: "FOLLOW_UP_TASK", title: `${rep ? "Finalise" : "Write"} the ${who} report for ${p.label}`, target: `stakeholder:${audience}:${p.key}`, role: "ADMIN", link: page }] });
+      }
+    }
+    const final = r.reports.filter((x) => x.status === "FINAL").length;
+    return {
+      summary: `${plural(r.reports.length, "stakeholder report")} on record, ${final} final; ${plural(findings.length, "report")} to write or finish for periods that have ended.`,
+      findings: sortFindings(findings),
+      figures: [
+        { label: "Reports", value: String(r.reports.length) },
+        { label: "Final", value: String(final) },
+        { label: "Drafts", value: String(r.reports.length - final) },
+      ],
+      sources: ["Executive and investor reports (RPT-022/023)"],
+      skipped: [],
+    };
+  }
+
+  private async benchmarkingAgent(org: OrgContext): Promise<AgentReport> {
+    const r = await this.benchmarking.overview(org);
+    const label = (k: string) => r.methodology.definitions.find((d) => d.key === k)?.label ?? k;
+    const findings: AgentFinding[] = (r.comparison ?? [])
+      .filter((c) => c.position === "BOTTOM_QUARTER" || c.position === "BELOW_MEDIAN")
+      .map((c) => ({
+        key: `bench:${c.key}`,
+        severity: c.position === "BOTTOM_QUARTER" ? ("MEDIUM" as const) : ("LOW" as const),
+        title: `${label(c.key)} is ${c.position === "BOTTOM_QUARTER" ? "in the bottom quarter" : "below the median"} of ${c.group?.label ?? "peers"}`,
+        detail: joined([`Yours: ${c.value ?? "not known"}.`, c.aggregate ? `Median ${c.aggregate.median}.` : null, c.note]),
+        link: "/benchmarking",
+      }));
+    const skipped = r.participation ? [] : ["The organisation has not joined the benchmarking pool, so there are no peers to compare with"];
+    return {
+      summary: r.comparison ? `Compared with ${r.pool === "SYNTHETIC" ? "a sample pool" : "similar businesses"} for ${r.period.label}: ${plural(findings.length, "metric")} below the median.` : `Metrics for ${r.period.label} are worked out; ${skipped[0]?.toLowerCase() ?? "there are not enough peers to compare with yet"}.`,
+      findings: sortFindings(findings),
+      figures: r.metrics.slice(0, 6).map((m) => ({ label: label(m.key), value: m.value ?? "Not known" })),
+      sources: [`Benchmarking for ${r.period.label}`],
+      skipped,
+    };
+  }
+
+  private async businessOpportunity(org: OrgContext): Promise<AgentReport> {
+    const r = await this.opportunities.find(org, { winBackRatePercent: "25", crossSellRatePercent: "10", segmentGrowthPercent: "10", horizonMonths: 12 });
+    const findings: AgentFinding[] = r.opportunities.map((o) => ({
+      key: `opp:${o.key}`,
+      severity: o.confidence === "HIGH" ? ("MEDIUM" as const) : ("LOW" as const),
+      title: o.title,
+      detail: joined([o.finding, `Over 12 months: revenue ${r.currency} ${o.effect.revenue}, net profit ${o.effect.netProfit}.`, `Confidence ${o.confidence.toLowerCase()}: ${o.confidenceReason}`]),
+      amount: o.effect.netProfit,
+      link: "/planning/opportunities",
+      proposals: [{ kind: "FOLLOW_UP_TASK" as const, title: `Assess the opportunity: ${o.title}`.slice(0, 280), target: `opp:${o.key}`, role: "ADMIN" as const, link: "/planning/opportunities" }],
+    }));
+    return {
+      summary: r.summary,
+      findings: sortFindings(findings),
+      figures: [
+        { label: "Opportunities", value: String(r.opportunities.length) },
+        { label: "Looked at", value: `${r.window.from} to ${r.window.to}` },
+      ],
+      sources: ["Growth opportunities, 12 months ahead"],
+      skipped: r.checks.filter((c) => c.found === 0).map((c) => `${c.label}: ${c.note}`).slice(0, 5),
     };
   }
 }
