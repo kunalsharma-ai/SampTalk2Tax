@@ -93,7 +93,8 @@ const isSpace = (c: string) =>
   c === " " || c === "\n" || c === "\r" || c === "\t";
 
 function parseAttrs(s: string): Record<string, string> {
-  const attrs: Record<string, string> = {};
+  // A Map, not an object: attribute names come from the file.
+  const attrs = new Map<string, string>();
   let i = 0;
   while (i < s.length) {
     while (i < s.length && isSpace(s[i]!)) i++;
@@ -106,10 +107,10 @@ function parseAttrs(s: string): Record<string, string> {
     if (q !== '"' && q !== "'") break;
     const end = s.indexOf(q, j + 1);
     if (end < 0) break;
-    if (key) attrs[key] = decode(s.slice(j + 1, end));
+    if (key) attrs.set(key, decode(s.slice(j + 1, end)));
     i = end + 1;
   }
-  return attrs;
+  return Object.fromEntries(attrs);
 }
 
 /** Parse XML into a tree. Element names are upper-cased, as Tally writes them. */
