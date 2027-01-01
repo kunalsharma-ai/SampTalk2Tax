@@ -10,9 +10,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 |---|---|
 | Not started | 81 |
 | Designed | 0 |
-| Implementing | 24 |
+| Implementing | 23 |
 | Implemented | 24 |
-| Tested | 1171 |
+| Tested | 1172 |
 | Integration pending | 43 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -5701,8 +5701,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### VCFO-001 — Build a sophisticated AI Virtual CFO
 
 - Module: AI Virtual CFO
-- Status: **Implementing**
-- Notes: Virtual CFO built: health score, nine analyses, nine worked questions, board packs and investor updates with a checked AI summary. Peer benchmarking and configurable thresholds are not built.
+- Status: **Tested**
+- Notes: Virtual CFO built: health score, nine analyses, ten worked questions including peer comparison (VCFO-018), board packs and investor updates with a checked AI summary, and alert thresholds each organisation can set (cfo_settings; defaults are the previous fixed limits, watch limits must be less strict than act limits, changes audited).
 - Evidence:
   - packages/accounting-engine/src/cfo.ts
   - apps/api/src/db/guards
@@ -5712,6 +5712,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - packages/accounting-engine/test/cfo.test.ts
   - apps/api/test/cfo.e2e.test.ts
   - apps/web/e2e/cfo-flow.test.mjs
+  - apps/api/src/db/collections/cfo-settings.ts
+  - apps/web/src/components/cfo/thresholds.tsx
+  - apps/api/test/cfo-thresholds.e2e.test.ts
   - docs/VIRTUAL_CFO.md
 
 ### VCFO-002 — Financial health assessment

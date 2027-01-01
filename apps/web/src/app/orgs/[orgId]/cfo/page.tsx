@@ -14,6 +14,7 @@ import { useOrg } from '@/lib/org';
 import { monthLabel } from '@/lib/twin';
 import { can } from '@/lib/types';
 import { AgentStatusChip } from '@/components/agent-status';
+import { CfoThresholdsCard } from '@/components/cfo/thresholds';
 
 export default function CfoPage() {
   return (
@@ -135,6 +136,7 @@ function Cfo() {
               <p className="text-sm text-fg-muted">No packs yet.</p>
             )}
           </Card>
+          <CfoThresholdsCard orgId={orgId} canManage={can(org.role, 'budgets.manage')} />
           <Alert tone="violet" title="Read-only advice">The virtual CFO reads the books and never posts, pays, borrows or changes anything. Confirm tax and legal positions with your chartered accountant.</Alert>
         </div>
       ) : a.isLoading ? (
