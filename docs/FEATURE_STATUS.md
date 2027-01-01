@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 96 |
+| Not started | 95 |
 | Designed | 0 |
 | Implementing | 35 |
 | Implemented | 24 |
-| Tested | 1145 |
+| Tested | 1146 |
 | Integration pending | 43 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -48,7 +48,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Advanced financial reporting | M6 | 41 | 0 | 41 |
 | Dashboard design | M1 | 68 | 0 | 68 |
 | Executive financial command center | M4 | 38 | 0 | 38 |
-| AI financial war room | M7 | 17 | 1 | 16 |
+| AI financial war room | M7 | 17 | 0 | 17 |
 | Revenue leakage and profit optimization | M4 | 15 | 0 | 15 |
 | Financial recovery planner | M7 | 11 | 0 | 11 |
 | Privacy-preserving financial benchmarking | M7 | 21 | 0 | 21 |
@@ -10803,6 +10803,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/war-room-flow.test.mjs
   - docs/WAR_ROOM.md
   - apps/web/src/app/orgs/[orgId]/planning/twin/compare/page.tsx
+
+### WAR-007 — Budget simulations
+
+- Module: AI financial war room
+- Status: **Tested**
+- Notes: The war room sets a scenario's projected months against a budget: revenue, expenses and net income per month with variances, the no-change figure, and the shortfall. Organisation totals only, not by account or department.
+- Evidence:
+  - packages/accounting-engine/src/budget-simulation.ts
+  - apps/api/src/twin/budget-simulation.service.ts
+  - apps/web/src/components/twin/budget-simulation.tsx
+  - packages/accounting-engine/test/budget-simulation.test.ts
+  - apps/api/test/budget-simulation.e2e.test.ts
+  - apps/web/e2e/budget-simulation-flow.test.mjs
+  - docs/WAR_ROOM.md
 
 ### WAR-008 — Departmental financial impact
 

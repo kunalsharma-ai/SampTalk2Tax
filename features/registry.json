@@ -27794,9 +27794,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/budget-simulation.ts",
+        "apps/api/src/twin/budget-simulation.service.ts",
+        "apps/web/src/components/twin/budget-simulation.tsx",
+        "packages/accounting-engine/test/budget-simulation.test.ts",
+        "apps/api/test/budget-simulation.e2e.test.ts",
+        "apps/web/e2e/budget-simulation-flow.test.mjs",
+        "docs/WAR_ROOM.md"
+      ],
+      "notes": "The war room sets a scenario's projected months against a budget: revenue, expenses and net income per month with variances, the no-change figure, and the shortfall. Organisation totals only, not by account or department."
     },
     {
       "id": "WAR-008",
