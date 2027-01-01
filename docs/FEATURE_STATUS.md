@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 99 |
+| Not started | 98 |
 | Designed | 0 |
 | Implementing | 35 |
 | Implemented | 24 |
-| Tested | 1143 |
+| Tested | 1144 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -58,7 +58,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | User experience and onboarding | M1 | 22 | 0 | 22 |
 | Accounting data migration | M6 | 20 | 0 | 20 |
 | Subscription and monetization engine | M9 | 32 | 2 | 30 |
-| Platform super admin | M9 | 22 | 5 | 17 |
+| Platform super admin | M9 | 22 | 4 | 18 |
 | Mobile experience | M8 | 16 | 14 | 2 |
 | Performance and scalability | M9 | 21 | 0 | 21 |
 | Testing and quality assurance | M1 | 31 | 0 | 31 |
@@ -14493,6 +14493,19 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/admin/support/[ticketId]/page.tsx
   - apps/web/e2e/support-flow.test.mjs
   - docs/SUPPORT.md
+
+### ADMIN-013 — Audit log search
+
+- Module: Platform super admin
+- Status: **Tested**
+- Notes: Platform admin > Audit log search: staff actions (platform.*), support access, security events and security alerts from the audit trail, filtered by kind, action, person, organisation and days, paged by event id. Never an organisation's bookkeeping events; member-caused events show only safe details (IP, reason, roles, counts). No export or saved searches.
+- Evidence:
+  - apps/api/src/platform-audit/platform-audit.service.ts
+  - apps/api/src/platform-audit/platform-audit.controller.ts
+  - apps/web/src/app/admin/audit/page.tsx
+  - apps/api/test/platform-audit.e2e.test.ts
+  - apps/web/e2e/admin-audit-flow.test.mjs
+  - docs/SECURITY.md
 
 ### ADMIN-015 — Billing management
 

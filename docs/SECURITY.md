@@ -390,3 +390,14 @@ Each organisation is tagged with the region its data lives in, and the auth guar
 ## Platform administration
 
 Platform roles (`SUPER_ADMIN`, `SUPPORT`) are separate from organisation roles and never grant access to an organisation's routes: those still need membership. Admin views read organisation metadata (name, country, region, members, status) as the system and select no financial columns. The first administrator is named with the `admin:grant` command on the API host; the platform keeps at least one active super admin; every platform action is audited, and suspensions are written to the organisation's own audit trail. Suspended organisations are read-only (`423 ORG_SUSPENDED` on any change). See [`PLATFORM_ADMINISTRATION.md`](PLATFORM_ADMINISTRATION.md).
+
+## Platform audit log search (ADMIN-013)
+
+Platform admin → **Audit log search** (`GET /v1/admin/audit`, `GET /v1/admin/audit/actions`, needs `platform.read`) searches only the platform's own part of the audit trail:
+
+* **Staff actions**: every `platform.*` event (suspensions, plans, flags, AI models, maintenance, gateways and so on).
+* **Support access**: `support.access_granted` and `support.access_revoked`.
+* **Security events**: the actions the security monitor treats as security events (SEC-023).
+* **Security alerts**: `security.*` events.
+
+Filters: kind, exact action, person (part of a name or email), organisation id, from and to days (UTC), 1 to 200 per page, older pages by event id. An organisation's bookkeeping events never appear; for events that members caused, only the IP address, reason, result, roles, device and counts are shown. Staff and system events show their details in full. The search is read-only.

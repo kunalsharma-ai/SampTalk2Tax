@@ -179,6 +179,8 @@ import { HealthController } from './health/health.controller';
 import { RegionsController } from './regions/regions.controller';
 import { AdminController, AnnouncementsController } from './admin/admin.controller';
 import { AdminService } from './admin/admin.service';
+import { PlatformAuditController } from './platform-audit/platform-audit.controller';
+import { PlatformAuditService } from './platform-audit/platform-audit.service';
 import { ReportStudioController } from './report-studio/report-studio.controller';
 import { ReportStudioService } from './report-studio/report-studio.service';
 import { PlatformDashboardService } from './admin/platform-dashboard.service';
@@ -509,6 +511,7 @@ export class AppModule {
         HealthController,
         RegionsController,
         AdminController,
+        PlatformAuditController,
         ReportStudioController,
         StatusController,
         OrgFlagsController,
@@ -762,6 +765,7 @@ export class AppModule {
       providers: [
         RegionsService,
         AdminService,
+        PlatformAuditService,
         ReportStudioService,
         PlatformDashboardService,
         SupportService,
