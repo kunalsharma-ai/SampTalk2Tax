@@ -6,6 +6,7 @@ import {
   CFO_QUESTIONS,
   checkSummaryFigures,
   clientProfitability,
+  projectOwners,
   D,
   type Dec,
   expensesToInvestigate,
@@ -180,10 +181,57 @@ export class CfoService {
     const open = await this.openInvoices(orgId, today);
     const overdue = new Map<string, Prisma.Decimal>();
     for (const i of open) if (fromDbDate(i.due_date) < today) overdue.set(i.contact_id, (overdue.get(i.contact_id) ?? new Prisma.Decimal(0)).plus(i.open));
+    const costs = await this.clientProjectCosts(orgId, today, sales.map((a) => a.id));
     return revenue.map((r) => {
       const h = history.get(r.id);
-      return { name: r.name, revenue12: new D(r.recent.toString()).toFixed(scale), revenuePrev12: new D(r.before.toString()).toFixed(scale), overdue: new D((overdue.get(r.id) ?? 0).toString()).toFixed(scale), averageDaysLate: h?.late ?? null, paidInvoices: h?.count ?? 0 };
+      const c = costs.get(r.id);
+      return {
+        name: r.name,
+        revenue12: new D(r.recent.toString()).toFixed(scale),
+        revenuePrev12: new D(r.before.toString()).toFixed(scale),
+        overdue: new D((overdue.get(r.id) ?? 0).toString()).toFixed(scale),
+        averageDaysLate: h?.late ?? null,
+        paidInvoices: h?.count ?? 0,
+        directCosts: c ? c.costs.toFixed(scale) : null,
+        projects: c?.projects ?? [],
+      };
     });
+  }
+
+  /**
+   * VCFO-020: the costs over the last 12 months of each client's own projects. A project is a
+   * client's when it is linked to that customer, or else when at least 80% of its revenue in that
+   * time came from them (projectOwners). Costs are expense lines tagged with the project.
+   */
+  private async clientProjectCosts(orgId: string, today: string, salesAccountIds: string[]) {
+    const out = new Map<string, { costs: InstanceType<typeof D>; projects: string[] }>();
+    const projects = await this.prisma.dimensionValue.findMany({ where: { orgId, type: 'PROJECT' }, select: { id: true, code: true, name: true, contactId: true } });
+    if (!projects.length) return out;
+    const entry = postedBetween(toDbDate(addDays(today, -364)), toDbDate(today), { excludeClosing: true });
+    const ids = projects.map((x) => x.id);
+    const tagged = salesAccountIds.length ? await lineSums(this.store, orgId, { entry, line: { accountId: { $in: salesAccountIds }, projectId: { $in: ids } }, by: { id: '_id', projectId: 'lines.projectId' } }) : [];
+    const docs = tagged.length
+      ? await this.prisma.document.findMany({ where: { orgId, kind: { in: ['INVOICE', 'CREDIT_NOTE'] }, OR: [{ journalEntryId: { in: tagged.map((x) => x.key.id as string) } }, { voidJournalEntryId: { in: tagged.map((x) => x.key.id as string) } }] }, select: { contactId: true, journalEntryId: true, voidJournalEntryId: true } })
+      : [];
+    const clientOf = new Map<string, string>();
+    for (const d of docs) {
+      if (d.journalEntryId) clientOf.set(d.journalEntryId, d.contactId);
+      if (d.voidJournalEntryId) clientOf.set(d.voidJournalEntryId, d.contactId);
+    }
+    const owners = projectOwners(tagged.filter((x) => clientOf.has(x.key.id as string)).map((x) => ({ projectId: x.key.projectId as string, clientId: clientOf.get(x.key.id as string)!, amount: x.credit.minus(x.debit).toFixed() })));
+    for (const x of projects) if (x.contactId) owners.set(x.id, x.contactId);
+    if (!owners.size) return out;
+    const expense = await this.prisma.account.findMany({ where: { orgId, type: 'EXPENSE' }, select: { id: true } });
+    const spent = expense.length ? await lineSums(this.store, orgId, { entry, line: { accountId: { $in: expense.map((a) => a.id) }, projectId: { $in: [...owners.keys()] } }, by: { projectId: 'lines.projectId' } }) : [];
+    const costOf = new Map(spent.map((x) => [x.key.projectId as string, x.debit.minus(x.credit)]));
+    const label = new Map(projects.map((x) => [x.id, x.code ? `${x.code} ${x.name}` : x.name]));
+    for (const [projectId, clientId] of owners) {
+      const t = out.get(clientId) ?? { costs: new D(0), projects: [] };
+      t.costs = t.costs.plus(costOf.get(projectId) ?? 0);
+      t.projects.push(label.get(projectId) ?? projectId);
+      out.set(clientId, t);
+    }
+    return out;
   }
 
   /** For each customer: invoices paid in full in the last 12 months and, on average, how many days after the due date. */

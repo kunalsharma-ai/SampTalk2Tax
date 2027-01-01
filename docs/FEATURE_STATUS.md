@@ -10,9 +10,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 |---|---|
 | Not started | 96 |
 | Designed | 0 |
-| Implementing | 35 |
+| Implementing | 34 |
 | Implemented | 24 |
-| Tested | 1146 |
+| Tested | 1147 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -5973,8 +5973,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### VCFO-020 — Which clients are most profitable?
 
 - Module: AI Virtual CFO
-- Status: **Implementing**
-- Notes: Clients ranked by revenue, share, change, overdue and days late. Costs are not recorded per client, so profit per client is not known; the answer says so with low confidence.
+- Status: **Tested**
+- Notes: Clients ranked by revenue, share, change, overdue and days late, with project costs, contribution and margin for clients whose projects are linked to them or mostly billed to them (80%); shared projects count for nobody; confidence follows how much revenue has costs.
 - Evidence:
   - packages/accounting-engine/src/cfo.ts
   - apps/api/src/db/guards
@@ -5985,6 +5985,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/cfo.e2e.test.ts
   - apps/web/e2e/cfo-flow.test.mjs
   - docs/VIRTUAL_CFO.md
+  - packages/accounting-engine/test/cfo-client-profit.test.ts
+  - apps/api/test/cfo-client-profit.e2e.test.ts
 
 ### VCFO-021 — Which projects are losing money?
 
