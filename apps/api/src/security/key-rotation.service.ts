@@ -8,6 +8,7 @@ import { AppConfig, CONFIG } from '../config';
 import { bankProviderSettings } from '../db/collections/bank-providers';
 import { bankVerificationSettings } from '../db/collections/bank-verification';
 import { userMfa } from '../db/collections/identity';
+import { workflowApiSecrets } from '../db/collections/workflow-api-secrets';
 import { SecretBox, secretBoxFor } from '../integrations/secret-box';
 import { attachments } from '../db/collections/sales';
 import { taxNoticeFiles } from '../db/collections/tax-notices';
@@ -191,6 +192,12 @@ export class KeyRotationService {
         name: 'Two-step sign-in authenticators',
         rows: async () => (await runAsSystem(() => this.store.collection(userMfa).find({}))).map((m) => ({ id: m.id, orgId: null, values: { secret: { cipher: m.secretCipher, keyId: m.keyId } } })),
         write: (r, _f, s) => runAsSystem(() => this.store.collection(userMfa).updateOne({ id: r.id }, { $set: { secretCipher: s.cipher, keyId: s.keyId, updatedAt: new Date() } }).then(() => undefined)),
+      },
+      {
+        key: 'workflow-api-secrets',
+        name: 'Automation API secrets',
+        rows: async () => (await runAsSystem(() => this.store.collection(workflowApiSecrets).find({}))).map((b) => ({ id: b.id, orgId: b.orgId, values: { secret: { cipher: b.secretCipher, keyId: b.secretKeyId } } })),
+        write: (r, _f, s) => runAsSystem(() => this.store.collection(workflowApiSecrets).updateOne({ id: r.id }, { $set: { secretCipher: s.cipher!, secretKeyId: s.keyId!, updatedAt: new Date() } }).then(() => undefined)),
       },
       {
         key: 'bank-providers',

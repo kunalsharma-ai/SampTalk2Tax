@@ -11,6 +11,7 @@ import {
   istDate,
   latestOccurrence,
   MAX_ACTIONS,
+  DOCUMENT_TRIGGERS,
   MAX_ESCALATION_DAYS,
   MAX_PARALLEL_TASKS,
   MAX_CONDITIONS,
@@ -40,6 +41,10 @@ import { AppConfig, CONFIG } from '../config';
 import { ROLE_LABELS, TasksService } from '../tasks/tasks.service';
 import { EMAIL_NOT_SET_UP, MailerService } from './email';
 import { checkWebhookUrl, WebhookAddressError } from './webhook';
+import { workflowApiSecrets } from '../db/collections/workflow-api-secrets';
+import { secretBoxFor, secretHint } from '../integrations/secret-box';
+import { runInOrg } from '../common/tenant-context';
+import { DocumentStoreService } from '../common/document-store.service';
 import { EventFacts, loadDueDocumentFacts, loadEventFacts, loadScheduleFacts, sampleDueDocument } from './workflow-facts';
 import { Attempt, EmailPreview, versionDef, WorkflowRunnerService } from './workflow-runner.service';
 import { lockName, lockRow } from '../db/locks';
@@ -92,6 +97,7 @@ export class WorkflowsService {
     private readonly runner: WorkflowRunnerService,
     private readonly mailer: MailerService,
     @Inject(CONFIG) private readonly config: AppConfig,
+    private readonly store: DocumentStoreService,
   ) {}
 
   // ------------------------------------------------------------------ catalogue
@@ -100,7 +106,7 @@ export class WorkflowsService {
   async catalogue(orgId: string) {
     const members = await this.prisma.membership.findMany({ where: { orgId }, select: { userId: true, role: true, user: { select: { name: true, email: true } } }, orderBy: { createdAt: 'asc' } });
     return {
-      triggers: WORKFLOW_TRIGGER_DEFS.map((t) => ({ key: t.key, label: t.label, description: t.description, kind: t.kind, emailsContact: t.emailsContact, facts: t.facts })),
+      triggers: WORKFLOW_TRIGGER_DEFS.map((t) => ({ key: t.key, label: t.label, description: t.description, kind: t.kind, emailsContact: t.emailsContact, attachesDocuments: DOCUMENT_TRIGGERS.includes(t.key), facts: t.facts })),
       schedule: { frequencies: SCHEDULE_FREQUENCIES, weekdays: WEEKDAYS.map((label, i) => ({ value: i + 1, label })), timeZone: 'Asia/Kolkata' },
       email: await this.mailer.status(orgId),
       matches: CONDITION_MATCHES.map((m) => ({ value: m, label: m === 'ALL' ? 'All of the conditions hold' : 'Any one of the conditions holds' })),
@@ -128,6 +134,14 @@ export class WorkflowsService {
       if (a.type === 'WEBHOOK') {
         try {
           checkWebhookUrl(a.url, this.config.WEBHOOK_ALLOW_PRIVATE_NETWORKS);
+        } catch (e) {
+          if (!(e instanceof WebhookAddressError)) throw e;
+          issues.push(`${n}: ${e.message}`);
+        }
+      }
+      if (a.type === 'CALL_API') {
+        try {
+          checkWebhookUrl(a.url.replace(/\{\{\s*[a-zA-Z]+\s*\}\}/g, 'x'), this.config.WEBHOOK_ALLOW_PRIVATE_NETWORKS);
         } catch (e) {
           if (!(e instanceof WebhookAddressError)) throw e;
           issues.push(`${n}: ${e.message}`);
@@ -205,6 +219,36 @@ export class WorkflowsService {
     return this.get(org.id, id);
   }
 
+  /**
+   * The API secret (WFLOW-011): sealed with the server's key and put into API-call headers that ask
+   * for `{{secret}}` only when sending. Only its last four characters are shown again.
+   */
+  async setApiSecret(org: OrgContext, actor: Actor, id: string, secret: string) {
+    const value = secret.trim();
+    if (value.length < 8 || value.length > 2000 || /[\r\n]/.test(value)) throw new DomainError('INVALID_SECRET', 'Give the secret on one line, 8 to 2,000 characters', HttpStatus.UNPROCESSABLE_ENTITY);
+    const sealed = secretBoxFor(this.config).seal(value);
+    const now = new Date();
+    await this.prisma.$transaction(async (tx) => {
+      await this.lock(tx, org.id, id);
+      await this.store.collection(workflowApiSecrets).updateOne(
+        { workflowId: id },
+        { $set: { secretCipher: sealed.cipher, secretKeyId: sealed.keyId, hint: secretHint(value), updatedById: actor.id, updatedAt: now }, $setOnInsert: { createdAt: now } },
+        { upsert: true },
+      );
+      await this.audit.append(tx, { orgId: org.id, actorId: actor.id, action: 'workflow.api_secret_set', entityType: 'workflow', entityId: id });
+    });
+    return this.get(org.id, id);
+  }
+
+  async removeApiSecret(org: OrgContext, actor: Actor, id: string) {
+    await this.prisma.$transaction(async (tx) => {
+      await this.lock(tx, org.id, id);
+      const gone = await this.store.collection(workflowApiSecrets).deleteOne({ workflowId: id });
+      if (gone) await this.audit.append(tx, { orgId: org.id, actorId: actor.id, action: 'workflow.api_secret_removed', entityType: 'workflow', entityId: id });
+    });
+    return this.get(org.id, id);
+  }
+
   async rotateSecret(org: OrgContext, actor: Actor, id: string) {
     await this.prisma.$transaction(async (tx) => {
       await this.lock(tx, org.id, id);
@@ -270,12 +314,18 @@ export class WorkflowsService {
       actions: v.actions as unknown as WorkflowAction[],
       otherwise: (v.otherwise ?? []) as unknown as WorkflowAction[],
       signingSecret: w.signingSecret,
+      apiSecret: await this.apiSecretStatus(orgId, id),
       createdBy: users.get(w.createdById) ?? null,
       createdAt: w.createdAt.toISOString(),
       updatedAt: w.updatedAt.toISOString(),
       versions: w.versions.map((x) => ({ version: x.version, trigger: x.trigger, triggerLabel: describeTrigger(x.trigger as WorkflowTrigger, x.triggerParams as TriggerParams, orgZone()), note: x.note, createdBy: users.get(x.createdById) ?? null, createdAt: x.createdAt.toISOString() })),
       recentRuns: await this.runs(orgId, id, { limit: 20 }),
     };
+  }
+
+  private async apiSecretStatus(orgId: string, workflowId: string) {
+    const row = await runInOrg(orgId, () => this.store.collection(workflowApiSecrets).findOne({ workflowId }, { projection: { hint: 1, updatedAt: 1 } }));
+    return row ? { hint: row.hint, updatedAt: row.updatedAt.toISOString() } : null;
   }
 
   /** When a schedule comes round next: found by stepping forward a minute past the latest one, then a day at a time. */
@@ -352,7 +402,7 @@ export class WorkflowsService {
             nextAttemptAt: a.status === 'PENDING' ? (a.nextAttemptAt?.toISOString() ?? null) : null,
             error: a.error,
             finishedAt: a.finishedAt?.toISOString() ?? null,
-            canRetry: r.status !== 'TEST' && (a.type === 'WEBHOOK' || a.type === 'SEND_EMAIL') && a.status === 'FAILED' && a.attempts < MAX_TOTAL_ATTEMPTS,
+            canRetry: r.status !== 'TEST' && (a.type === 'WEBHOOK' || a.type === 'SEND_EMAIL' || a.type === 'CALL_API') && a.status === 'FAILED' && a.attempts < MAX_TOTAL_ATTEMPTS,
           };
         }),
         testedBy: r.testedById ? (users.get(r.testedById) ?? null) : null,
@@ -410,7 +460,7 @@ export class WorkflowsService {
       const chosen = chooseBranch(versionDef(v), found.facts.facts);
       const actions = chosen.branch ? chosen.actions : (v.actions as unknown as WorkflowAction[]);
       const previews = await Promise.all(
-        actions.map((a) => (a.type === 'CREATE_TASK' ? this.runner.previewTask(tx, org.id, a, found.facts.facts, found.at) : a.type === 'PARALLEL_TASKS' ? this.runner.previewParallel(tx, org.id, a, found.facts.facts, found.at) : a.type === 'SEND_EMAIL' ? this.runner.previewEmail(tx, org.id, w.name, a, found.facts) : null)),
+        actions.map((a) => (a.type === 'CREATE_TASK' ? this.runner.previewTask(tx, org.id, a, found.facts.facts, found.at) : a.type === 'PARALLEL_TASKS' ? this.runner.previewParallel(tx, org.id, a, found.facts.facts, found.at) : a.type === 'SEND_EMAIL' ? this.runner.previewEmail(tx, org.id, w.name, a, found.facts) : a.type === 'GENERATE_DOCUMENT' ? this.runner.previewDocument(tx, org.id, w.name, a, found.facts, found.at) : a.type === 'CALL_API' ? this.runner.previewApiCall(org.id, w.id, a, found.facts) : null)),
       );
       return { ...found, previews, chosen, actions };
     });
@@ -431,7 +481,8 @@ export class WorkflowsService {
     const actionRows: Prisma.WorkflowActionRunCreateManyInput[] = [];
     const send = input.sendWebhooks && result.branch !== null;
     for (const [position, a] of actions.entries()) {
-      if (a.type === 'CREATE_TASK' || a.type === 'PARALLEL_TASKS') {
+      // API calls are never sent from a test: the other system might act on them.
+      if (a.type === 'CREATE_TASK' || a.type === 'PARALLEL_TASKS' || a.type === 'GENERATE_DOCUMENT' || a.type === 'CALL_API') {
         actionRows.push({ orgId: org.id, runId, position, type: a.type, status: 'SKIPPED', input: previews[position] as unknown as Prisma.InputJsonValue, finishedAt: now });
         continue;
       }
@@ -494,7 +545,7 @@ export class WorkflowsService {
     return { matched: result.matched, branch: result.branch, run: await this.run(org.id, runId) };
   }
 
-  /** Sends a failed webhook or email once more, now. */
+  /** Sends a failed webhook, email or API call once more, now. */
   async retry(org: OrgContext, actor: Actor, runId: string, position: number) {
     await this.prisma.$transaction(async (tx) => {
       await lockRow(tx, 'workflow_runs', runId, org.id);
@@ -502,7 +553,7 @@ export class WorkflowsService {
       const a = run?.actions[0];
       if (!run || !a) throw new NotFoundException('Run or action not found');
       if (run.status === 'TEST') throw new DomainError('TEST_RUN', 'A test run cannot be retried; test the workflow again instead', HttpStatus.CONFLICT);
-      if ((a.type !== 'WEBHOOK' && a.type !== 'SEND_EMAIL') || a.status !== 'FAILED') throw new DomainError('NOT_FAILED', 'Only a failed webhook or email can be sent again', HttpStatus.CONFLICT);
+      if ((a.type !== 'WEBHOOK' && a.type !== 'SEND_EMAIL' && a.type !== 'CALL_API') || a.status !== 'FAILED') throw new DomainError('NOT_FAILED', 'Only a failed webhook, email or API call can be sent again', HttpStatus.CONFLICT);
       if (a.attempts >= MAX_TOTAL_ATTEMPTS) throw new DomainError('TOO_MANY_ATTEMPTS', `This has been tried ${a.attempts} times. Check the receiving end, then test the workflow.`, HttpStatus.CONFLICT);
       if (a.type === 'SEND_EMAIL') {
         const e = a.input as unknown as EmailPreview;

@@ -319,9 +319,41 @@ export class DataMigrationService {
       add
         ? [...old.filter((o) => !add.some((a) => a[key] === o[key])), ...add]
         : old;
-    await this.prisma.$transaction(async (tx) => {
-      await this.col().updateOne(
-        { id, status: "DRAFT" },
+    // Each save changes only what it names, onto the latest mapping: two quick changes (a contact's
+    // action, then the opening date) must not overwrite each other. Compare and set on updatedAt.
+    let current = m;
+    for (let attempt = 0; ; attempt++) {
+      const saved = await this.saveMapping(org, user, id, current, input, merge);
+      if (saved) break;
+      if (attempt >= 4)
+        throw new DomainError(
+          "MIGRATION_BUSY",
+          "The mapping was changed at the same moment; try again",
+          HttpStatus.CONFLICT,
+        );
+      current = await this.load(id);
+      this.draft(current);
+    }
+    return this.get(org, id);
+  }
+
+  private async saveMapping(
+    org: OrgContext,
+    user: AuthUser,
+    id: string,
+    m: DataMigrationDoc,
+    input: {
+      accounts?: { key: string; accountId: string | null }[];
+      taxes?: { code: string; taxRateId: string | null }[];
+      contacts?: ContactChoice[];
+      openingDate?: string | null;
+      replaceOpening?: boolean;
+    },
+    merge: <T, K extends keyof T>(old: T[], add: T[] | undefined, key: K) => T[],
+  ): Promise<boolean> {
+    return this.prisma.$transaction(async (tx) => {
+      const r = await this.col().updateOne(
+        { id, status: "DRAFT", updatedAt: m.updatedAt },
         {
           $set: {
             accountMap: merge(m.accountMap, input.accounts, "key"),
@@ -344,6 +376,7 @@ export class DataMigrationService {
           },
         },
       );
+      if (!r.matched) return false;
       await this.audit.append(tx, {
         orgId: org.id,
         actorId: user.id,
@@ -358,8 +391,8 @@ export class DataMigrationService {
           replaceOpening: input.replaceOpening,
         },
       });
+      return true;
     });
-    return this.get(org, id);
   }
 
   /** The migration with its files, mapping (suggestions filled in) and the preview of what would be posted. */

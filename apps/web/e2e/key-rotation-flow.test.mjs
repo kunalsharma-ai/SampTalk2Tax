@@ -43,6 +43,7 @@ test('an administrator sees which key encrypts the stored secrets', async () => 
   const table = page.getByRole('table', { name: 'Encrypted secrets' });
   await table.waitFor();
   const rows = await table.locator('tbody tr').allInnerTexts();
+  assert.deepEqual(rows.map((r) => r.split('\t')[0].trim()), ['AI and email keys (Settings → Integrations)', "Organisations' payment gateways", 'Platform payment gateways', 'CRM webhook signing secrets', 'Single sign-on client secrets', 'Two-step sign-in authenticators', 'Automation API secrets', 'Banking data provider keys']);
   assert.deepEqual(rows.map((r) => r.split('\t')[0].trim()), ['AI and email keys (Settings → Integrations)', "Organisations' payment gateways", 'Platform payment gateways', 'CRM webhook signing secrets', 'Single sign-on client secrets', 'Two-step sign-in authenticators', 'Banking data provider keys', 'Bank account verification provider keys']);
   await page.getByText('No previous key listed').waitFor();
   // Uploaded files are counted too (SEC-011); every new upload is under the current key.
