@@ -12084,7 +12084,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 - Module: Internationalization
 - Status: **Implementing**
-- Notes: Hindi covers the navigation, header, roles, the preferences page, and now every page title and description, table heading, field label, button, dialog and card title that matches a catalogue entry (about 180 common words such as Status, Amount, Date, Save, Cancel). Text built with numbers or names ("New invoice", status badges, tabs) still falls back to English. Translations not yet reviewed by a professional translator.
+- Notes: Hindi covers the navigation, header, roles, the preferences page, and now every page title and description, table heading, field label, button, dialog and card title that matches a catalogue entry (about 180 common words such as Status, Amount, Date, Save, Cancel). Status badges now translate through the shared badge (about 320 status words such as Awaiting payment, Overdue, Reconciled), about 230 more button labels, and the invoice and bill list tabs and New invoice / New bill buttons. Text built with numbers or names still falls back to English. Translations not yet reviewed by a professional translator.
 - Evidence:
   - packages/accounting-engine/src/locale.ts
   - packages/accounting-engine/test/locale.test.ts

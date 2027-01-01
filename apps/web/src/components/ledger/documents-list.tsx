@@ -1,6 +1,6 @@
 'use client';
 import { useQuery } from '@tanstack/react-query';
-import { Button, Card, DateRangeField, EmptyState, ErrorState, FilterBar, Input, LoadingState, Select, cn, type ActiveFilter } from '@talk2tax/ui';
+import { Button, Card, DateRangeField, EmptyState, ErrorState, FilterBar, Input, LoadingState, Select, cn, UiText, type ActiveFilter } from '@talk2tax/ui';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
@@ -77,8 +77,8 @@ function List({ l }: { l: LedgerConfig }) {
         actions={
           canManage ? (
             <>
-              <Link href={`/orgs/${orgId}/${l.docsPath}/new?kind=${l.credit.kind}`}><Button variant="secondary">New {l.credit.label.toLowerCase()}</Button></Link>
-              <Link href={`/orgs/${orgId}/${l.docsPath}/new`}><Button>New {l.charge.label.toLowerCase()}</Button></Link>
+              <Link href={`/orgs/${orgId}/${l.docsPath}/new?kind=${l.credit.kind}`}><Button variant="secondary">{`New ${l.credit.label.toLowerCase()}`}</Button></Link>
+              <Link href={`/orgs/${orgId}/${l.docsPath}/new`}><Button>{`New ${l.charge.label.toLowerCase()}`}</Button></Link>
             </>
           ) : null
         }
@@ -93,7 +93,7 @@ function List({ l }: { l: LedgerConfig }) {
               className={cn('rounded px-3 py-1 text-sm', view === v ? 'bg-accent/15 text-fg' : 'text-fg-muted hover:text-fg')}
               onClick={() => setParam('view', v)}
             >
-              {label}
+              <UiText text={label} />
             </button>
           ))}
         </div>
