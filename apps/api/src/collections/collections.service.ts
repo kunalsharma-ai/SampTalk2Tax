@@ -11,13 +11,15 @@ import { fromDbDate, istDate, toDbDate } from '../common/dates';
 import { DomainError } from '../common/errors';
 import { disputedIds, roundPg, withOpen } from '../db/subledger-queries';
 import { PrismaService, Tx } from '../common/prisma.service';
-import { tenantStorage } from '../common/tenant-context';
+import { runInOrg, tenantStorage } from '../common/tenant-context';
 import { AppConfig, CONFIG } from '../config';
 import { CopilotModel, CopilotRequest, CopilotTool } from '../copilot/copilot.model';
 import { injectionSignals } from '../copilot/safety';
 import { CommunicationPolicyService } from '../communication-policy/communication-policy.service';
 import { MailerService } from '../workflows/email';
 import { lockName, lockRow } from '../db/locks';
+import { DocumentStoreService } from '../common/document-store.service';
+import { customerReplies } from '../db/collections/reminder-sequences';
 
 type Actor = { id: string };
 type Member = { orgId: string; role: RoleName };
@@ -108,6 +110,7 @@ export class CollectionsService {
     @Inject(CONFIG) private readonly config: AppConfig,
     private readonly integrations: IntegrationsService,
     private readonly communication: CommunicationPolicyService,
+    private readonly store: DocumentStoreService,
   ) {}
 
   // ------------------------------------------------------------------ reading
@@ -159,11 +162,14 @@ export class CollectionsService {
     const receipts = contactIds.length
       ? await this.prisma.payment.findMany({ where: { orgId, kind: 'RECEIPT', status: 'POSTED', contactId: { in: contactIds }, date: { gte: toDbDate(reminders[0]!.sentOn) } }, select: { contactId: true, date: true, currency: true, amount: true, createdAt: true } })
       : [];
+    // Replies members recorded from these customers (Sales → Payment reminders), to show how each reminder was answered.
+    const replies = contactIds.length ? await runInOrg(orgId, () => this.store.collection(customerReplies).find({ contactId: { $in: contactIds }, createdAt: { $gte: new Date(`${reminders[0]!.sentOn}T00:00:00+05:30`) } })) : [];
     const { results, byCurrency } = reminderResults(
       reminders,
       receipts.map((p) => ({ contactId: p.contactId!, date: fromDbDate(p.date), currency: p.currency, amount: p.amount.toString(), recordedAt: p.createdAt.toISOString() })),
       today,
       windowDays,
+      replies.map((r) => ({ contactId: r.contactId, kind: r.kind, promisedFor: r.promisedFor, recordedOn: istDate(r.createdAt), recordedAt: r.createdAt.toISOString() })),
     );
     return { today, from, days, windowDays, byCurrency, reminders: results };
   }

@@ -11,6 +11,8 @@ export interface TriggerDef {
   description: string;
   kind: 'event' | 'schedule';
   emailsContact: boolean;
+  /** Whether the event's record can hold a generated document. */
+  attachesDocuments?: boolean;
   facts: FactDef[];
 }
 export interface TriggerParams {
@@ -28,7 +30,7 @@ export interface Catalogue {
   operators: Record<FactType, { op: string; label: string }[]>;
   roles: { role: string; label: string }[];
   members: { userId: string; name: string; email: string; role: string }[];
-  limits: { conditions: number; actions: number; webhookAttempts: number; retryDelaysSeconds: number[] };
+  limits: { conditions: number; actions: number; webhookAttempts: number; retryDelaysSeconds: number[]; parallelTasks?: number; escalationDays?: number };
   webhooksMustBeHttps: boolean;
 }
 
@@ -42,11 +44,26 @@ export interface Condition {
 }
 export type AssignTo = { role: string } | { userId: string };
 export type EmailTo = { role: string } | { userId: string } | { contact: true };
+export interface TaskEscalation {
+  afterDays: number;
+  to: { role: string };
+}
+export interface TaskTemplate {
+  title: string;
+  description?: string;
+  assignTo: AssignTo;
+  dueInDays: number | null;
+}
 export type Action =
-  | { type: 'CREATE_TASK'; title: string; description?: string; assignTo: AssignTo; dueInDays: number | null }
+  | { type: 'CREATE_TASK'; title: string; description?: string; assignTo: AssignTo; dueInDays: number | null; escalate?: TaskEscalation | null }
+  | { type: 'PARALLEL_TASKS'; tasks: TaskTemplate[]; then?: TaskTemplate | null }
+  | { type: 'GENERATE_DOCUMENT'; fileName: string; title: string; body: string }
   | { type: 'WEBHOOK'; url: string }
+  | { type: 'CALL_API'; method: ApiMethod; url: string; headers: { name: string; value: string }[]; body: string | null }
   | { type: 'SEND_EMAIL'; to: EmailTo; subject: string; body: string };
 export type ActionType = Action['type'];
+export const API_METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] as const;
+export type ApiMethod = (typeof API_METHODS)[number];
 
 export type RunStatus = 'SKIPPED' | 'RUNNING' | 'SUCCEEDED' | 'FAILED' | 'TEST';
 export type ActionStatus = 'PENDING' | 'SUCCEEDED' | 'FAILED' | 'SKIPPED';
@@ -108,6 +125,15 @@ export interface Run {
       body?: string;
       problem?: string | null;
       testSentTo?: string;
+      /** Parallel tasks: the tasks made at once, and the one made once all are done. */
+      tasks?: { title: string; assigneeLabel: string; dueDate: string | null }[];
+      then?: { title: string; assigneeLabel: string } | null;
+      /** A generated document: its file name, the record it goes on, and why it could not be made. */
+      fileName?: string;
+      attachTo?: string | null;
+      /** An API call: the request as sent, with {{secret}} left as written. */
+      method?: string;
+      headers?: { name: string; value: string }[];
     };
     taskId: string | null;
     attempts: number;
@@ -139,6 +165,8 @@ export interface Workflow {
   actions: Action[];
   otherwise?: Action[];
   signingSecret: string;
+  /** The API secret used by API calls, shown by its last four characters only. */
+  apiSecret: { hint: string; updatedAt: string } | null;
   createdBy: string | null;
   createdAt: string;
   updatedAt: string;
@@ -188,7 +216,12 @@ export function emailToLabel(to: EmailTo, cat: Catalogue | undefined, contactWor
   return assigneeLabel(to, cat);
 }
 
-export const ACTION_LABEL: Record<ActionType, string> = { CREATE_TASK: 'Task', WEBHOOK: 'Webhook', SEND_EMAIL: 'Email' };
+/** How a task's due and escalation read in a sentence. */
+export function dueWords(d: number | null): string {
+  return d === null ? '' : `, due ${d === 0 ? 'the same day' : `in ${d} day${d === 1 ? '' : 's'}`}`;
+}
+
+export const ACTION_LABEL: Record<ActionType, string> = { CREATE_TASK: 'Task', PARALLEL_TASKS: 'Tasks side by side', GENERATE_DOCUMENT: 'Document', WEBHOOK: 'Webhook', CALL_API: 'API call', SEND_EMAIL: 'Email' };
 
 export type PathState = 'done' | 'failed' | 'skipped' | 'waiting';
 export interface PathStep {
