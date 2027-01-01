@@ -93,6 +93,7 @@ export * from './bank-transfers';
 export * from './tax-notices';
 export * from './financial-tags';
 export * from './bill-checks';
+export * from './bill-pipeline';
 export * from './bill-exceptions';
 export * from './account-reconciliation';
 export * from './expense-report';

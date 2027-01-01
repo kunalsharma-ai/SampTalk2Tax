@@ -96,6 +96,8 @@ import { JournalApprovalsService } from './journal-approvals/journal-approvals.s
 import { FinancialTagsController } from './financial-tags/financial-tags.controller';
 import { FinancialTagsService } from './financial-tags/financial-tags.service';
 import { BillChecksController } from './bill-checks/bill-checks.controller';
+import { BillPipelineController } from './bill-pipeline/bill-pipeline.controller';
+import { BillPipelineService } from './bill-pipeline/bill-pipeline.service';
 import { CommunicationPolicyController } from './communication-policy/communication-policy.controller';
 import { CommunicationPolicyService } from './communication-policy/communication-policy.service';
 import { ContractMatchingController } from './contract-matching/contract-matching.controller';
@@ -639,6 +641,7 @@ export class AppModule {
         TaxAuditController,
         JournalApprovalsController,
         BillChecksController,
+        BillPipelineController,
         CommunicationPolicyController,
         ContractMatchingController,
         ExpenseCategorizationController,
@@ -889,6 +892,7 @@ export class AppModule {
         GstPaymentsService,
         JournalApprovalsService,
         BillChecksService,
+        BillPipelineService,
         CommunicationPolicyService,
         ContractMatchingService,
         ExpenseCategorizationService,

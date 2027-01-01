@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 99 |
+| Not started | 98 |
 | Designed | 0 |
 | Implementing | 35 |
 | Implemented | 24 |
-| Tested | 1143 |
+| Tested | 1144 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -37,7 +37,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
-| Autonomous financial workflows | M5 | 22 | 7 | 15 |
+| Autonomous financial workflows | M5 | 22 | 6 | 16 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
 | Inventory, manufacturing and service finance | M6 | 21 | 0 | 21 |
 | Project financial management | M6 | 33 | 0 | 33 |
@@ -6550,6 +6550,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - docs/AI_COLLECTIONS.md
   - packages/accounting-engine/src/collection-results.ts
   - packages/accounting-engine/test/collection-results.test.ts
+
+### WFLOW-020 — Invoice received → Document extracted → Supplier validated → Duplicate check → PO matching → Tax validation → Approval → Ledger posting → Payment scheduling
+
+- Module: Autonomous financial workflows
+- Status: **Tested**
+- Notes: Bill pipeline: each bill from the last 120 days shown step by step (read from a document, supplier checked, duplicate check, PO match, tax check, approval, posting, payment scheduled), standing at the first step that needs someone, with links to the page that does each step. Read only; the steps are the existing features. Not covered: an automatic run of the steps without a person, and bill-level GST findings before the bill is posted.
+- Evidence:
+  - packages/accounting-engine/src/bill-pipeline.ts
+  - packages/accounting-engine/test/bill-pipeline.test.ts
+  - apps/api/src/bill-pipeline/bill-pipeline.service.ts
+  - apps/api/test/bill-pipeline.e2e.test.ts
+  - apps/web/e2e/bill-pipeline-flow.test.mjs
 
 ### WFLOW-021 — Period approaches closing → Reconciliation tasks generated → Missing records identified → Exceptions investigated → Adjustments proposed → Accountant approves → Reports generated → Period locked
 

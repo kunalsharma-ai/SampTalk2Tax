@@ -15584,6 +15584,17 @@
         "apps/api/test/fx-risk.e2e.test.ts"
       ],
       "notes": "Umbrella: treasury is covered by TRS-002..028, all tested: cash positioning, liquidity and forecasting, working capital, cash pooling and intercompany funding, debt, covenants and refinancing, investments, currency risk, bank relationships and treasury risk, with nothing executed by the system (TRS-028)."
+    },
+    "WFLOW-020": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/bill-pipeline.ts",
+        "packages/accounting-engine/test/bill-pipeline.test.ts",
+        "apps/api/src/bill-pipeline/bill-pipeline.service.ts",
+        "apps/api/test/bill-pipeline.e2e.test.ts",
+        "apps/web/e2e/bill-pipeline-flow.test.mjs"
+      ],
+      "notes": "Bill pipeline: each bill from the last 120 days shown step by step (read from a document, supplier checked, duplicate check, PO match, tax check, approval, posting, payment scheduled), standing at the first step that needs someone, with links to the page that does each step. Read only; the steps are the existing features. Not covered: an automatic run of the steps without a person, and bill-level GST findings before the bill is posted."
     }
   }
 }
