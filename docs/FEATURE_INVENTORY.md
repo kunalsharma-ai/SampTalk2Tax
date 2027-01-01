@@ -771,14 +771,14 @@ Part 22 · M6 · priority P3 · depends on: AR, INTG
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
 | CRM-001 |  | rule | Provide native lightweight CRM functionality and integration APIs for external CRM systems | Tested |
-| CRM-002 |  | capability | Customer records | Not started |
+| CRM-002 |  | capability | Customer records | Tested |
 | CRM-003 |  | capability | Leads | Tested |
 | CRM-004 |  | capability | Opportunities | Tested |
 | CRM-005 |  | capability | Quotations | Tested |
 | CRM-006 |  | capability | Contracts | Tested |
 | CRM-007 |  | capability | Sales orders | Tested |
 | CRM-008 |  | capability | Billing | Tested |
-| CRM-009 |  | capability | Collections | Not started |
+| CRM-009 |  | capability | Collections | Tested |
 | CRM-010 |  | capability | Customer profitability | Tested |
 | CRM-011 |  | capability | Customer lifetime value | Tested |
 | CRM-012 |  | capability | Credit risk | Tested |
@@ -802,8 +802,8 @@ Part 23 · M4 · priority P2 · depends on: GL, AP, BANK
 | RISK-010 |  | capability | Payment approval anomalies | Tested |
 | RISK-011 |  | capability | Supplier concentration risk | Tested |
 | RISK-012 |  | capability | Customer concentration risk | Tested |
-| RISK-013 |  | capability | Liquidity risk | Not started |
-| RISK-014 |  | capability | Currency exposure risk | Not started |
+| RISK-013 |  | capability | Liquidity risk | Tested |
+| RISK-014 |  | capability | Currency exposure risk | Tested |
 | RISK-015 |  | capability | Credit risk | Tested |
 | RISK-016 |  | capability | Operational financial risk | Tested |
 | RISK-017 |  | rule | Use explainable risk scoring | Tested |

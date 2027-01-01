@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 99 |
+| Not started | 95 |
 | Designed | 0 |
 | Implementing | 35 |
 | Implemented | 24 |
-| Tested | 1143 |
+| Tested | 1147 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -41,8 +41,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Enterprise financial management | M6 | 29 | 14 | 15 |
 | Inventory, manufacturing and service finance | M6 | 21 | 0 | 21 |
 | Project financial management | M6 | 33 | 0 | 33 |
-| CRM and finance integration | M6 | 13 | 2 | 11 |
-| Financial fraud and risk intelligence | M4 | 19 | 2 | 17 |
+| CRM and finance integration | M6 | 13 | 0 | 13 |
+| Financial fraud and risk intelligence | M4 | 19 | 0 | 19 |
 | Continuous audit and governance | M6 | 30 | 0 | 30 |
 | Document intelligence | M2 | 27 | 0 | 27 |
 | Advanced financial reporting | M6 | 41 | 0 | 41 |
@@ -7572,6 +7572,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - docs/CRM_PIPELINE.md
   - docs/CRM_EXTERNAL_API.md
 
+### CRM-002 — Customer records
+
+- Module: CRM and finance integration
+- Status: **Tested**
+- Notes: Customer records are the organisation's contacts (customers and vendors, with tax ids, addresses and email consent) plus the customer 360 view (CRM-001/010) on the contact page: lifetime value, 12-month revenue, profitability, payment behaviour and credit risk with the credit limit and hold. No separate CRM customer table.
+- Evidence:
+  - apps/api/src/contacts/contacts.service.ts
+  - apps/api/src/crm/customer-insights.service.ts
+  - apps/api/test/customer-insights.e2e.test.ts
+  - apps/web/e2e/customer-360-flow.test.mjs
+
 ### CRM-003 — Leads
 
 - Module: CRM and finance integration
@@ -7662,6 +7673,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/quotes-orders-flow.test.mjs
   - docs/QUOTES_AND_ORDERS.md
   - apps/api/src/ledgers/documents.service.ts
+
+### CRM-009 — Collections
+
+- Module: CRM and finance integration
+- Status: **Tested**
+- Notes: Collections in the CRM are the existing collections features: overdue reminders drafted and approved before sending, collection priorities, payment predictions, payment plans and the collection forecast (AR-033/034/039/040); payment behaviour and credit risk also show on the customer 360 view.
+- Evidence:
+  - apps/api/src/collections/collections.service.ts
+  - packages/accounting-engine/test/collections.test.ts
+  - apps/api/test/collections.e2e.test.ts
+  - apps/web/e2e/collections-flow.test.mjs
 
 ### CRM-010 — Customer profitability
 
@@ -7883,6 +7905,28 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/kpis.e2e.test.ts
   - apps/web/e2e/kpis-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/reports/kpis
+
+### RISK-013 — Liquidity risk
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Liquidity risk is covered by Treasury > Liquidity (TRS-003/004/005/006): working capital and current ratio, cash reserve against a policy, a predicted cash shortage with the levers to close it, and bank visibility. No separate risk score.
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/e2e/liquidity-flow.test.mjs
+
+### RISK-014 — Currency exposure risk
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Currency exposure risk is covered by Treasury > Currency risk (TRS-014/022): open foreign-currency receivables, payables and bank balances by currency, the effect of a rate move, and the FX_EXPOSURE alert. Needs multi-currency on. No hedging.
+- Evidence:
+  - packages/accounting-engine/src/fx-risk.ts
+  - packages/accounting-engine/test/fx-risk.test.ts
+  - apps/api/test/fx-risk.e2e.test.ts
+  - apps/web/e2e/currency-risk-flow.test.mjs
 
 ### RISK-015 — Credit risk
 

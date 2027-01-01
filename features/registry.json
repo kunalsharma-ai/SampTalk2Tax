@@ -20025,9 +20025,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/src/contacts/contacts.service.ts",
+        "apps/api/src/crm/customer-insights.service.ts",
+        "apps/api/test/customer-insights.e2e.test.ts",
+        "apps/web/e2e/customer-360-flow.test.mjs"
+      ],
+      "notes": "Customer records are the organisation's contacts (customers and vendors, with tax ids, addresses and email consent) plus the customer 360 view (CRM-001/010) on the contact page: lifetime value, 12-month revenue, profitability, payment behaviour and credit risk with the credit limit and hold. No separate CRM customer table."
     },
     {
       "id": "CRM-003",
@@ -20255,9 +20260,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "apps/api/src/collections/collections.service.ts",
+        "packages/accounting-engine/test/collections.test.ts",
+        "apps/api/test/collections.e2e.test.ts",
+        "apps/web/e2e/collections-flow.test.mjs"
+      ],
+      "notes": "Collections in the CRM are the existing collections features: overdue reminders drafted and approved before sending, collection priorities, payment predictions, payment plans and the collection forecast (AR-033/034/039/040); payment behaviour and credit risk also show on the customer 360 view."
     },
     {
       "id": "CRM-010",
@@ -20818,9 +20828,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/treasury-liquidity.ts",
+        "packages/accounting-engine/test/treasury-liquidity.test.ts",
+        "apps/api/test/treasury-liquidity.e2e.test.ts",
+        "apps/web/e2e/liquidity-flow.test.mjs"
+      ],
+      "notes": "Liquidity risk is covered by Treasury > Liquidity (TRS-003/004/005/006): working capital and current ratio, cash reserve against a policy, a predicted cash shortage with the levers to close it, and bank visibility. No separate risk score."
     },
     {
       "id": "RISK-014",
@@ -20844,9 +20859,14 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/fx-risk.ts",
+        "packages/accounting-engine/test/fx-risk.test.ts",
+        "apps/api/test/fx-risk.e2e.test.ts",
+        "apps/web/e2e/currency-risk-flow.test.mjs"
+      ],
+      "notes": "Currency exposure risk is covered by Treasury > Currency risk (TRS-014/022): open foreign-currency receivables, payables and bank balances by currency, the effect of a rate move, and the FX_EXPOSURE alert. Needs multi-currency on. No hedging."
     },
     {
       "id": "RISK-015",
