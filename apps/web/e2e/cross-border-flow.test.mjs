@@ -92,6 +92,10 @@ test('a German company reports its sales abroad by country', async () => {
   await page.getByRole('link', { name: 'Cross-border report', exact: true }).click();
   await page.waitForURL(new RegExp(`/orgs/${orgId}/tax/cross-border$`));
   await page.getByRole('heading', { name: 'Cross-border report', exact: true }).waitFor();
+  // The invoices are dated two days ago, which early in January is last fiscal year: ask for that range.
+  await page.getByLabel('From').fill(D);
+  await page.getByLabel('To date').fill(T);
+  await page.getByRole('button', { name: 'Show', exact: true }).click();
   const trade = page.getByRole('table', { name: 'Trade by country' });
   await trade.getByRole('row', { name: /France FR, EU/ }).waitFor();
   assert.equal(await trade.getByRole('row').count(), 4);
