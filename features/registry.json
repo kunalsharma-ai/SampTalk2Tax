@@ -16784,14 +16784,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "apps/web/e2e/automations-flow.test.mjs",
         "apps/web/e2e/automations-schedule-email.test.mjs",
         "apps/web/src/app/orgs/[orgId]/automations",
-        "apps/web/src/components/workflows/editor.tsx"
+        "apps/web/src/components/workflows/editor.tsx",
+        "apps/web/src/lib/workflow-flow.ts",
+        "apps/web/src/components/workflows/flow-canvas.tsx",
+        "apps/web/test/workflow-flow.test.ts",
+        "apps/web/e2e/workflow-visual-builder-flow.test.mjs",
+        "docs/WORKFLOW_AUTOMATIONS.md"
       ],
-      "notes": "Form-based builder: one trigger (an event, a schedule, or a date an invoice or bill reaches), conditions that must all hold, and up to five actions (task, email or webhook). No visual canvas, branches or drag and drop yet."
+      "notes": "Visual builder: the workflow is drawn as a flow (trigger in words, conditions with all or any, and the When they hold / Otherwise branches) while it is built; clicking a step opens its settings; actions are dragged to reorder or move between branches (or moved with buttons), with refused moves explained. Up to five actions per branch: tasks, tasks side by side, emails, webhooks, API calls and documents. Steps cannot be placed freely or wired in new ways."
     },
     {
       "id": "WFLOW-002",

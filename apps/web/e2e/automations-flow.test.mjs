@@ -91,7 +91,7 @@ test('an owner builds, tests and turns on a workflow; the next large invoice giv
   await page.getByRole('button', { name: 'Create workflow' }).click();
   await page.waitForURL(/\/automations\/[0-9a-f-]{36}$/);
   await page.getByText('This workflow is off').waitFor();
-  await page.getByText('Total is at least 100000').waitFor();
+  await page.getByLabel('Flow', { exact: true }).getByText('Total is at least 100000').waitFor();
 
   // Test on the invoice already posted: nothing is created.
   await page.getByRole('button', { name: 'Test', exact: true }).click();
@@ -164,7 +164,7 @@ test('an owner builds, tests and turns on a workflow; the next large invoice giv
   await page.getByLabel('What changed (optional)').fill('Only very large invoices');
   await page.getByRole('button', { name: 'Save changes' }).click();
   await page.waitForURL(/\/automations\/[0-9a-f-]{36}$/);
-  await page.getByText('Total is at least 500000').waitFor();
+  await page.getByLabel('Flow', { exact: true }).getByText('Total is at least 500000').waitFor();
   await page.getByRole('table', { name: 'Versions' }).getByText('Only very large invoices').waitFor();
   // The one refused save (the ftp:// address) is the only failed request.
   assert.deepEqual(consoleErrors, ['Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)']);

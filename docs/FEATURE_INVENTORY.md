@@ -637,7 +637,7 @@ Part 18 · M5 · priority P2 · depends on: SEC
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| WFLOW-001 |  | rule | Create a visual no-code and low-code workflow automation builder | Implementing |
+| WFLOW-001 |  | rule | Create a visual no-code and low-code workflow automation builder | Tested |
 | WFLOW-002 |  | capability | Trigger-based automation | Tested |
 | WFLOW-003 |  | capability | Scheduled automation | Tested |
 | WFLOW-004 |  | capability | Event-based automation | Tested |

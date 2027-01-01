@@ -10,9 +10,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 |---|---|
 | Not started | 84 |
 | Designed | 0 |
-| Implementing | 34 |
+| Implementing | 33 |
 | Implemented | 24 |
-| Tested | 1158 |
+| Tested | 1159 |
 | Integration pending | 43 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -6391,13 +6391,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### WFLOW-001 — Create a visual no-code and low-code workflow automation builder
 
 - Module: Autonomous financial workflows
-- Status: **Implementing**
-- Notes: Form-based builder: one trigger (an event, a schedule, or a date an invoice or bill reaches), conditions that must all hold, and up to five actions (task, email or webhook). No visual canvas, branches or drag and drop yet.
+- Status: **Tested**
+- Notes: Visual builder: the workflow is drawn as a flow (trigger in words, conditions with all or any, and the When they hold / Otherwise branches) while it is built; clicking a step opens its settings; actions are dragged to reorder or move between branches (or moved with buttons), with refused moves explained. Up to five actions per branch: tasks, tasks side by side, emails, webhooks, API calls and documents. Steps cannot be placed freely or wired in new ways.
 - Evidence:
   - apps/web/e2e/automations-flow.test.mjs
   - apps/web/e2e/automations-schedule-email.test.mjs
   - apps/web/src/app/orgs/[orgId]/automations
   - apps/web/src/components/workflows/editor.tsx
+  - apps/web/src/lib/workflow-flow.ts
+  - apps/web/src/components/workflows/flow-canvas.tsx
+  - apps/web/test/workflow-flow.test.ts
+  - apps/web/e2e/workflow-visual-builder-flow.test.mjs
+  - docs/WORKFLOW_AUTOMATIONS.md
 
 ### WFLOW-002 — Trigger-based automation
 
