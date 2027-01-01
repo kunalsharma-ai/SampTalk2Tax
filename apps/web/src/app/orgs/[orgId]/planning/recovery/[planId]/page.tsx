@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { Money } from '@/components/money';
 import { OptionGroups, Targets } from '@/components/recovery/option-card';
+import { RecoveryBriefCard, recoveryBriefKey } from '@/components/recovery/recovery-brief';
 import { PageHeader } from '@/components/shell';
 import { TwinCashChart } from '@/components/twin/twin-chart';
 import { api } from '@/lib/api';
@@ -31,6 +32,7 @@ export default function RecoveryPlanPage() {
   const refresh = () => {
     void qc.invalidateQueries({ queryKey: key });
     void qc.invalidateQueries({ queryKey: ['recovery-plans', orgId] });
+    void qc.invalidateQueries({ queryKey: recoveryBriefKey(orgId, planId) });
   };
   const add = useMutation({ mutationFn: (optionKey: string) => api(`${base}/actions`, { method: 'POST', body: { optionKey } }), onSuccess: refresh });
   const setStatus = useMutation({ mutationFn: (status: 'DRAFT' | 'ACTIVE' | 'CLOSED') => api(base, { method: 'PUT', body: { status } }), onSuccess: refresh });
@@ -106,6 +108,8 @@ export default function RecoveryPlanPage() {
               </ul>
             ) : null}
           </Card>
+
+          <RecoveryBriefCard orgId={orgId} planId={planId} base={base} canAsk={manage} titles={Object.fromEntries([...d.actions.map((a) => [a.id, a.title]), ...d.options.map((o) => [o.key, o.title])])} />
 
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <Card className="p-4">

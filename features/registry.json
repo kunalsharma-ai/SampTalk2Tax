@@ -28739,19 +28739,25 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/recovery.ts",
+        "packages/accounting-engine/src/recovery-brief.ts",
         "apps/api/src/db/guards",
         "apps/api/src/db/constraints/catalog.json",
         "apps/api/src/recovery/recovery.service.ts",
+        "apps/api/src/recovery/recovery-brief.service.ts",
         "apps/web/src/app/orgs/[orgId]/planning/recovery/[planId]/page.tsx",
+        "apps/web/src/components/recovery/recovery-brief.tsx",
         "packages/accounting-engine/test/recovery.test.ts",
+        "packages/accounting-engine/test/recovery-brief.test.ts",
         "apps/api/test/recovery.e2e.test.ts",
+        "apps/api/test/recovery-brief.e2e.test.ts",
         "apps/web/e2e/recovery-flow.test.mjs",
+        "apps/web/e2e/recovery-brief-flow.test.mjs",
         "docs/RECOVERY_PLANNER.md"
       ],
-      "notes": "Recovery workspace: options from the books, plans with owners, due dates, status and notes, liquidity forecast, and copying into a twin scenario. Rule-based, not AI-assisted yet."
+      "notes": "Recovery workspace: options from the books, plans with owners, due dates, status and notes, liquidity forecast, copying into a twin scenario, and an AI-written brief (summary, next steps, risks) checked against the plan's own figures."
     },
     {
       "id": "RECOV-002",

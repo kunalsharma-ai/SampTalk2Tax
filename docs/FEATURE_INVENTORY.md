@@ -1101,7 +1101,7 @@ Part 31 · M7 · priority P3 · depends on: FPA, TWIN
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| RECOV-001 |  | rule | Create an AI-assisted business financial recovery workspace | Implementing |
+| RECOV-001 |  | rule | Create an AI-assisted business financial recovery workspace | Tested |
 | RECOV-002 |  | capability | Cash conservation scenarios | Tested |
 | RECOV-003 |  | capability | Collection acceleration plans | Tested |
 | RECOV-004 |  | capability | Expense reduction options | Tested |

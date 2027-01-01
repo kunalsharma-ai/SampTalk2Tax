@@ -222,4 +222,5 @@ export * from './revenue-intelligence';
 export * from './cash-position';
 export * from './product-analytics';
 export * from './platform-integration-health';
+export * from './recovery-brief';
 export * from './war-room-live';
