@@ -14,7 +14,7 @@ const PlanBody = z
     name: z.string().max(60),
     description: z.string().max(300).default(''),
     prices: z.object({ INR: Price, USD: Price }).strict(),
-    limits: z.object({ members: Limit, aiCreditsPerMonth: Limit, documentUploadsPerMonth: Limit }).strict(),
+    limits: z.object({ members: Limit, aiCreditsPerMonth: Limit, documentUploadsPerMonth: Limit, apiRequestsPerMonth: Limit }).strict(),
     features: z.array(z.enum(PLAN_FEATURES)).max(10),
     isActive: z.boolean().default(true),
     sortOrder: z.number().int().min(0).max(1000).default(0),
@@ -31,7 +31,7 @@ const ContractBody = z
     price: z.string().max(14),
     startsOn: z.string().max(10),
     endsOn: z.string().max(10),
-    limits: z.object({ members: z.number().int(), aiCreditsPerMonth: z.number().int(), documentUploadsPerMonth: z.number().int() }).partial().strict().default({}),
+    limits: z.object({ members: z.number().int(), aiCreditsPerMonth: z.number().int(), documentUploadsPerMonth: z.number().int(), apiRequestsPerMonth: z.number().int() }).partial().strict().default({}),
     notes: z.string().max(1000).default(''),
     activate: z.boolean(),
   })

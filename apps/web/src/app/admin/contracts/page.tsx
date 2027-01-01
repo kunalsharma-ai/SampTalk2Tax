@@ -20,7 +20,7 @@ interface Contract {
   price: string;
   startsOn: string;
   lastDay: string;
-  limits: { members?: number; aiCreditsPerMonth?: number; documentUploadsPerMonth?: number };
+  limits: { members?: number; aiCreditsPerMonth?: number; documentUploadsPerMonth?: number; apiRequestsPerMonth?: number };
   notes: string;
   status: 'ACTIVE' | 'ENDED';
   endedAt: string | null;
@@ -29,9 +29,9 @@ interface Contract {
 interface Sub { orgId: string; organisation: string; status: string; currency: string; plan: { name: string } }
 interface Plan { code: string; name: string; isActive: boolean }
 
-const LIMITS: [keyof Contract['limits'], string][] = [['members', 'Members'], ['aiCreditsPerMonth', 'AI requests a month'], ['documentUploadsPerMonth', 'Uploads a month']];
+const LIMITS: [keyof Contract['limits'], string][] = [['members', 'Members'], ['aiCreditsPerMonth', 'AI requests a month'], ['documentUploadsPerMonth', 'Uploads a month'], ['apiRequestsPerMonth', 'API requests a month']];
 const today = () => new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);
-const blank = { orgId: '', reference: '', plan: 'ENTERPRISE', interval: 'ANNUAL' as 'MONTHLY' | 'ANNUAL', price: '', startsOn: today(), endsOn: '', notes: '', activate: true, limits: { members: '', aiCreditsPerMonth: '', documentUploadsPerMonth: '' } as Record<keyof Contract['limits'], string> };
+const blank = { orgId: '', reference: '', plan: 'ENTERPRISE', interval: 'ANNUAL' as 'MONTHLY' | 'ANNUAL', price: '', startsOn: today(), endsOn: '', notes: '', activate: true, limits: { members: '', aiCreditsPerMonth: '', documentUploadsPerMonth: '', apiRequestsPerMonth: '' } as Record<keyof Contract['limits'], string> };
 
 /** Enterprise contracts (SUBS-023): an organisation's plan at its own price, term and limits. */
 export default function AdminContractsPage() {

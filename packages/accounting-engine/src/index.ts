@@ -222,3 +222,4 @@ export * from './revenue-intelligence';
 export * from './cash-position';
 export * from './product-analytics';
 export * from './platform-integration-health';
+export * from './api-usage';

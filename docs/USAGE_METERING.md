@@ -31,6 +31,19 @@ AI requests count whether the organisation uses its own Claude key or the server
 
 Packs of extra AI requests (SUBS-018) are used once the plan's requests for the month run out. Each such request is recorded with the pack it came from (`creditGrantId`). The AI meter counts only the plan's requests, and `ai.extra` counts the rest. The Usage page has an **Extra AI requests** card that shows the requests left and each pack bought, and lets owners buy another. See [`SUBSCRIPTION_PAYMENTS.md`](SUBSCRIPTION_PAYMENTS.md#extra-ai-requests-subs-018).
 
+## API requests (SUBS-022)
+
+Every plan includes a number of calls to the public API (the CRM API at `/v1/crm-api`, also reached through the app at `/api/crm`) with an API key each month: `limits.apiRequestsPerMonth`, or no limit.
+
+- **Limits.** The starting limits are Starter 1,000, Growth 10,000, Professional 50,000 and Enterprise 250,000 (and so the trial, which runs on Enterprise). Platform administrators change them under Platform admin → Plans. A plan must have a number or "no limit". An enterprise contract can set its own, like its other limits.
+- **Counting.** A call counts once the key is accepted and has the scope the route needs. A wrong, revoked or expired key, a missing scope, or a role the key's owner no longer has uses nothing. The count is one row per organisation and month in `api_usage_months` (India time, starting again at 00:00 IST on the 1st). A call goes through only while the count is below the limit. The count is read and raised in one transaction, so calls from several servers at the same moment cannot pass the limit.
+- **Past the limit.** Calls are refused with 429 `API_QUOTA_REACHED` until the month turns. The message names the plan, the limit and the day it starts again. Refused calls are counted apart (`refused`).
+- **Headers.** While the plan has a limit, every answer carries `X-Api-Quota-Limit`, `X-Api-Quota-Remaining` and `X-Api-Quota-Reset` (the instant the month turns), so an integration can slow down before it is refused. The app's `/api/crm` route passes them on.
+- **Screens.**
+  - Usage has an **API requests** meter with the refusals this month.
+  - Platform admin → Usage has a total and a column per organisation.
+  - The subscription page lists the limit with the plan's others.
+
 ## Months
 
 Usage counts by calendar month in India time, like every business date. The counts start again at 00:00 IST on the 1st. They are kept in `usage_events`, one row per unit. The table is append-only (a trigger enforces this) and has forced RLS.
@@ -62,7 +75,7 @@ The AI control center's own per-agent token budgets still apply on top of these 
 
 | Method | Path | Who | What |
 |---|---|---|---|
-| GET | `/v1/orgs/:orgId/usage` | members | This month: `ai` and `uploads` (`used`, `limit`, `remaining`, `percent`, `state`, tokens or bytes), `days`, `history` (six months), `resetsAt` |
+| GET | `/v1/orgs/:orgId/usage` | members | This month: `ai`, `uploads` and `api` (`used`, `limit`, `remaining`, `percent`, `state`, tokens or bytes), `days`, `history` (six months), `resetsAt` |
 | GET | `/v1/admin/usage?month=YYYY-MM` | platform.read | `totals`, `organisations`, `months` (the last 12) |
 
 ## Tests
@@ -75,11 +88,11 @@ The AI control center's own per-agent token budgets still apply on top of these 
   - the platform view and its permissions;
   - the append-only table.
 - Browser: `e2e/usage-flow.test.mjs`. An owner uploads a receipt and sees it counted, and a support person sees the organisation in Platform admin.
+- API requests: engine `test/api-usage.test.ts`, API `test/api-usage-plans.e2e.test.ts` (counting, headers, refusals that do not count, the limit under an enterprise contract, many calls at once, the month turning, the platform view), browser `e2e/api-usage-plans-flow.test.mjs`.
 
 ## Not yet
 
 - Buying extra uploads beyond the plan. Extra AI requests can be bought (SUBS-018, see [Extra AI requests](SUBSCRIPTION_PAYMENTS.md#extra-ai-requests-subs-018)).
 - Usage-based billing.
-- API usage plans and metering of API calls.
 - Bank statement imports and e-invoice and e-way bill files are not counted as uploads.
 - Warning emails when usage nears a limit.

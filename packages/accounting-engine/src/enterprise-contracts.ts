@@ -19,7 +19,7 @@ export interface ContractInput {
 
 export const CONTRACT_REFERENCE = /^[A-Za-z0-9][A-Za-z0-9/_.-]{2,39}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const LIMIT_KEYS: (keyof PlanLimits)[] = ['members', 'aiCreditsPerMonth', 'documentUploadsPerMonth'];
+const LIMIT_KEYS: (keyof PlanLimits)[] = ['members', 'aiCreditsPerMonth', 'documentUploadsPerMonth', 'apiRequestsPerMonth'];
 
 /** Checks a contract before it is saved; returns the problems. */
 export function contractProblems(c: ContractInput): string[] {

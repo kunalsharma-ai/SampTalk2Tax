@@ -19,6 +19,7 @@ interface Usage {
   plan: string | null;
   ai: Level & { inputTokens: number; outputTokens: number; ownKey: number; talk2taxKey: number; extra: number };
   uploads: Level & { bytes: number };
+  api: Level & { refused: number };
   days: { day: string; ai: number; uploads: number }[];
   history: { month: string; ai: number; uploads: number; tokens: number }[];
   credits: Credits | null;
@@ -57,6 +58,7 @@ function Usage() {
           <div className="mb-6 grid gap-4 md:grid-cols-2">
             <UsageMeter label="AI requests" level={u.ai} unit="requests" detail={`Each answered call to the AI model counts once, whichever agent made it. ${(u.ai.inputTokens + u.ai.outputTokens).toLocaleString('en-IN')} tokens this month.${u.ai.extra ? ` ${u.ai.extra.toLocaleString('en-IN')} more came from extra requests you bought.` : ''}`} />
             <UsageMeter label="Uploads" level={u.uploads} unit="files" detail={`Receipts and documents attached to records; ${bytes(u.uploads.bytes)} this month.`} />
+            <UsageMeter label="API requests" level={u.api} unit="requests" detail={`Calls to the Talk2Tax API with your API keys (Settings → CRM connection). Past the limit, calls are refused until the month starts again.${u.api.refused ? ` ${u.api.refused.toLocaleString('en-IN')} refused this month.` : ''}`} />
           </div>
           <Card className="mb-6" aria-label="This month by day">
             <CardHeader title="This month by day" description="AI requests and uploads each day, India time." />
