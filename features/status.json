@@ -15584,6 +15584,17 @@
         "apps/api/test/fx-risk.e2e.test.ts"
       ],
       "notes": "Umbrella: treasury is covered by TRS-002..028, all tested: cash positioning, liquidity and forecasting, working capital, cash pooling and intercompany funding, debt, covenants and refinancing, investments, currency risk, bank relationships and treasury risk, with nothing executed by the system (TRS-028)."
+    },
+    "WFLOW-022": {
+      "status": "Tested",
+      "evidence": [
+        "packages/tax-engine/src/india/filing-runs.ts",
+        "packages/tax-engine/test/filing-runs.test.ts",
+        "apps/api/src/filing-runs/filing-runs.service.ts",
+        "apps/api/test/filing-runs.e2e.test.ts",
+        "apps/web/e2e/filing-runs-flow.test.mjs"
+      ],
+      "notes": "Filing runs: each return from the compliance calendar, from its deadline to the stored confirmation: records confirmed, reconciliation (GST returns via the GST reconciliation, TDS/TCS statements via the register), exceptions explained, a review by someone other than the preparer, a filing package kept as prepared (stale if exceptions change), authorisation by an owner or admin, and the portal acknowledgement stored as the compliance filing. Kept in filing_runs; every step audited. Talk2Tax never files a return itself. Not covered: reconciliation for PF, ESI, PT, GSTR-9 and salary TDS statements (checked by hand), and starting runs automatically."
     }
   }
 }

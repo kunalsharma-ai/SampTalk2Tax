@@ -1015,4 +1015,9 @@ export const SECTION_HELP: Record<string, Help> = {
   'Leakage findings': { what: 'Each finding, with how much revenue it affects and an estimate of what can still be recovered.', how: 'Show evidence lists the records and assumptions behind it. Mark it recovered once billed or claimed back, or dismiss it with the reason.' },
   'Bank balances': { what: 'Each bank and cash account: the bank\'s latest balance and when it arrived, the books, the position, and the difference.', how: 'Match the lines waiting on an account to close the difference. Unexplained shows what matching will not close.' },
   'Position by currency': { what: 'Totals of books and position in each account currency, without converting.', how: 'Use it to see how much is held in each currency by the bank\'s own figures.' },
+  'Steps': { what: 'Each step of the return from its deadline to the stored confirmation, with who signed it off and when.', how: 'The return stands at the step outlined. Steps after it wait until it is done.' },
+  'Next step': { what: 'The one thing the return needs now, and the button to do it.', how: 'Add a note where asked. The review must be by someone other than the person who confirmed the records, and only owners and admins authorise submission.' },
+  'Exceptions': { what: 'What the reconciliation finds for this return, worked out from the books each time the page opens.', how: 'Correct high and medium exceptions in the books, or explain why they are right, before the review. Low ones are for information.' },
+  'Filing package': { what: 'What the return was prepared on: the period, the exceptions and their explanation, and who confirmed and reviewed it.', how: 'Kept as it stood. If the exceptions change afterwards, prepare the package again.' },
+  'tax/filing-runs > Returns': { what: 'Every return due soon or recently, and older ones not filed yet, with where each stands.', how: 'Open a return to start preparing it or to do its next step.' },
 };

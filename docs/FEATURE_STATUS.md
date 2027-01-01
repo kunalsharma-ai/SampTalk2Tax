@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 99 |
+| Not started | 98 |
 | Designed | 0 |
 | Implementing | 35 |
 | Implemented | 24 |
-| Tested | 1143 |
+| Tested | 1144 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -37,7 +37,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
-| Autonomous financial workflows | M5 | 22 | 7 | 15 |
+| Autonomous financial workflows | M5 | 22 | 6 | 16 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
 | Inventory, manufacturing and service finance | M6 | 21 | 0 | 21 |
 | Project financial management | M6 | 33 | 0 | 33 |
@@ -6570,6 +6570,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/src/close/close-runner.service.ts
   - apps/api/test/close-auto-start.e2e.test.ts
   - apps/web/e2e/close-auto-start-flow.test.mjs
+
+### WFLOW-022 — Filing deadline approaches → Required records collected → Reconciliation performed → Exceptions highlighted → Tax professional reviews → Filing package prepared → Authorized submission → Confirmation stored
+
+- Module: Autonomous financial workflows
+- Status: **Tested**
+- Notes: Filing runs: each return from the compliance calendar, from its deadline to the stored confirmation: records confirmed, reconciliation (GST returns via the GST reconciliation, TDS/TCS statements via the register), exceptions explained, a review by someone other than the preparer, a filing package kept as prepared (stale if exceptions change), authorisation by an owner or admin, and the portal acknowledgement stored as the compliance filing. Kept in filing_runs; every step audited. Talk2Tax never files a return itself. Not covered: reconciliation for PF, ESI, PT, GSTR-9 and salary TDS statements (checked by hand), and starting runs automatically.
+- Evidence:
+  - packages/tax-engine/src/india/filing-runs.ts
+  - packages/tax-engine/test/filing-runs.test.ts
+  - apps/api/src/filing-runs/filing-runs.service.ts
+  - apps/api/test/filing-runs.e2e.test.ts
+  - apps/web/e2e/filing-runs-flow.test.mjs
 
 ### ENT-001 — Multi-company accounting
 
