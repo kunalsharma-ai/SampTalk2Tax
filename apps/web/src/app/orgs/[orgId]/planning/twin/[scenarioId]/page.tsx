@@ -6,6 +6,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { PageHeader } from '@/components/shell';
+import { BudgetSimulation } from '@/components/twin/budget-simulation';
 import { ScenarioBuilder } from '@/components/twin/scenario-builder';
 import { api } from '@/lib/api';
 import { dateTime } from '@/lib/format';
@@ -62,6 +63,7 @@ export default function ScenarioPage() {
             initial={s}
             onSaved={(x) => (setSavedAs(x.version), refresh())}
           />
+          <BudgetSimulation orgId={orgId} scenarioId={s.id} version={s.version} />
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
             <Notes orgId={orgId} d={d} myId={me.data?.user.id} canManage={manage} onDone={refresh} />
             <Versions orgId={orgId} d={d} canRestore={manage && !locked} onDone={refresh} />

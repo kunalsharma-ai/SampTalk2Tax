@@ -481,6 +481,31 @@ export interface CreateTaskAction {
   assignTo: { role: AssignableRole } | { userId: string };
   /** Due this many days after the event (India time); null for no due date. */
   dueInDays: number | null;
+  /**
+   * Escalation (WFLOW-008): if the task is still open this many days after it is due (or after
+   * it was created, without a due date), a task goes to this role to chase it.
+   */
+  escalate?: TaskEscalation | null;
+}
+export interface TaskEscalation {
+  afterDays: number;
+  to: { role: AssignableRole };
+}
+/** One task of a parallel group, or the task that follows when all are done. */
+export interface TaskTemplate {
+  title: string;
+  description?: string;
+  assignTo: { role: AssignableRole } | { userId: string };
+  dueInDays: number | null;
+}
+/**
+ * Parallel tasks (WFLOW-007): two to five tasks created at once for different people; when every
+ * one is done, the `then` task is created. A cancelled one stops the group.
+ */
+export interface ParallelTasksAction {
+  type: 'PARALLEL_TASKS';
+  tasks: TaskTemplate[];
+  then?: TaskTemplate | null;
 }
 export interface WebhookAction {
   type: 'WEBHOOK';
@@ -495,8 +520,83 @@ export interface SendEmailAction {
   subject: string;
   body: string;
 }
-export type WorkflowAction = CreateTaskAction | WebhookAction | SendEmailAction;
-export const WORKFLOW_ACTION_TYPES = ['CREATE_TASK', 'WEBHOOK', 'SEND_EMAIL'] as const;
+/**
+ * Document generation (WFLOW-010): a PDF made from a title and text with {{fact}} placeholders,
+ * attached to the record the event is about (an invoice, bill, payment, journal or expense claim).
+ */
+export interface GenerateDocumentAction {
+  type: 'GENERATE_DOCUMENT';
+  /** The file name without ".pdf"; placeholders allowed. */
+  fileName: string;
+  title: string;
+  body: string;
+}
+/**
+ * An API call (WFLOW-011): a request to another system with the method, address, headers and JSON
+ * body chosen here, filled with the event's values. `{{secret}}` in a header value stands for the
+ * workflow's API secret, kept encrypted and put in only when the request is sent.
+ */
+export interface CallApiAction {
+  type: 'CALL_API';
+  method: (typeof API_METHODS)[number];
+  url: string;
+  headers: { name: string; value: string }[];
+  /** JSON text; placeholders go inside strings. Null for GET and DELETE. */
+  body: string | null;
+}
+export const API_METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] as const;
+export const MAX_API_HEADERS = 5;
+/** Headers Talk2Tax sets itself or that would change how the request travels. */
+const RESERVED_HEADERS = new Set(['host', 'content-length', 'content-type', 'connection', 'transfer-encoding', 'cookie', 'user-agent', 'expect', 'upgrade', 'te', 'trailer', 'proxy-authorization']);
+export type WorkflowAction = CreateTaskAction | WebhookAction | SendEmailAction | ParallelTasksAction | GenerateDocumentAction | CallApiAction;
+export const WORKFLOW_ACTION_TYPES = ['CREATE_TASK', 'WEBHOOK', 'SEND_EMAIL', 'PARALLEL_TASKS', 'GENERATE_DOCUMENT', 'CALL_API'] as const;
+
+/** The address with each placeholder filled and URL-encoded. */
+export function renderApiUrl(template: string, facts: Facts): string {
+  return template.replace(/\{\{\s*([a-zA-Z]+)\s*\}\}/g, (_m, key: string) => encodeURIComponent(facts[key] ?? ''));
+}
+/** The JSON body with each placeholder filled as JSON string content (quotes and backslashes escaped). */
+export function renderApiBody(template: string, facts: Facts): string {
+  return template.replace(/\{\{\s*([a-zA-Z]+)\s*\}\}/g, (_m, key: string) => JSON.stringify(facts[key] ?? '').slice(1, -1));
+}
+/** Triggers whose record can hold a file, so a generated document has somewhere to go. */
+export const DOCUMENT_TRIGGERS: readonly WorkflowTrigger[] = ['INVOICE_POSTED', 'BILL_POSTED', 'DOCUMENT_VOIDED', 'RECEIPT_RECORDED', 'VENDOR_PAYMENT_RECORDED', 'JOURNAL_POSTED', 'EXPENSE_CLAIM_SUBMITTED', 'INVOICE_OVERDUE', 'BILL_DUE_SOON'];
+export const MAX_DOCUMENT_BODY = 8000;
+
+/** A safe file name for a generated document: letters, digits, spaces, dots, dashes and underscores, ending in .pdf. */
+export function documentFileName(rendered: string): string {
+  // Each run of spaces and dashes becomes one dash if it holds a dash, else one space. Trimmed by
+  // hand: no pattern here backtracks on long runs.
+  const cleaned = rendered
+    .slice(0, 400)
+    .replace(/\.pdf$/i, '')
+    .replace(/[^A-Za-z0-9 ._-]+/g, '-')
+    .replace(/[ -]+/g, (run) => (run.includes('-') ? '-' : ' '));
+  const edge = (c: string) => c === '-' || c === '.' || c === ' ';
+  let start = 0;
+  let end = cleaned.length;
+  while (start < end && edge(cleaned[start])) start++;
+  while (end > start && edge(cleaned[end - 1])) end--;
+  const base = cleaned.slice(start, end).slice(0, 100);
+  return `${base || 'document'}.pdf`;
+}
+export const MAX_PARALLEL_TASKS = 5;
+export const MAX_ESCALATION_DAYS = 90;
+
+/** The day a task escalates: this many days after its due date, or after the day it was created without one. */
+export function escalationDate(dueDate: string | null, createdOn: string, afterDays: number): string {
+  const base = dueDate ?? createdOn;
+  const d = new Date(`${base}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + afterDays);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Where a parallel group stands: still open, every task done (start the next one), or stopped by a cancelled task. */
+export function parallelGroupState(statuses: readonly string[]): 'OPEN' | 'ALL_DONE' | 'STOPPED' {
+  if (statuses.some((s) => s === 'CANCELLED')) return 'STOPPED';
+  if (statuses.length && statuses.every((s) => s === 'DONE')) return 'ALL_DONE';
+  return 'OPEN';
+}
 
 export interface WorkflowDefinition {
   trigger: WorkflowTrigger;
@@ -575,8 +675,32 @@ export function validateWorkflow(def: WorkflowDefinition, opts: { allowHttp?: bo
   const placeholders = (s: string, where: string) => {
     for (const m of s.matchAll(PLACEHOLDER)) if (!known.has(m[1])) issues.push(`${where}: {{${m[1]}}} is not available for ${t.label.toLowerCase()}`);
   };
+  const checkTemplate = (a: TaskTemplate, n: string): TaskTemplate => {
+    const title = (a.title ?? '').trim();
+    const description = (a.description ?? '').trim();
+    if (!title) issues.push(`${n}: give the task a title`);
+    if (title.length > 200) issues.push(`${n}: keep the title under 200 characters`);
+    if (description.length > 2000) issues.push(`${n}: keep the description under 2,000 characters`);
+    placeholders(title, n);
+    placeholders(description, n);
+    if (!a.assignTo || ('role' in a.assignTo ? !(ASSIGNABLE_ROLES as readonly string[]).includes(a.assignTo.role) : !/^[0-9a-f-]{36}$/i.test(a.assignTo.userId ?? ''))) issues.push(`${n}: choose who the task is for`);
+    if (a.dueInDays !== null && (!Number.isInteger(a.dueInDays) || a.dueInDays < 0 || a.dueInDays > 365)) issues.push(`${n}: due in 0 to 365 days, or no due date`);
+    return { title, ...(description ? { description } : {}), assignTo: a.assignTo, dueInDays: a.dueInDays };
+  };
   const checkAction = (a: WorkflowAction, n: string): WorkflowAction => {
+    if (a.type === 'PARALLEL_TASKS') {
+      const list = Array.isArray(a.tasks) ? a.tasks : [];
+      if (list.length < 2 || list.length > MAX_PARALLEL_TASKS) issues.push(`${n}: parallel tasks are 2 to ${MAX_PARALLEL_TASKS} tasks`);
+      const tasks = list.map((t, i) => checkTemplate(t, `${n}, task ${i + 1}`));
+      const then = a.then ? checkTemplate(a.then, `${n}, the task after`) : null;
+      return { type: 'PARALLEL_TASKS', tasks, then };
+    }
     if (a.type === 'CREATE_TASK') {
+      if (a.escalate) {
+        const e = a.escalate as Partial<TaskEscalation>;
+        if (!Number.isInteger(e.afterDays) || (e.afterDays as number) < 1 || (e.afterDays as number) > MAX_ESCALATION_DAYS) issues.push(`${n}: escalate after 1 to ${MAX_ESCALATION_DAYS} days`);
+        if (!e.to || !(ASSIGNABLE_ROLES as readonly string[]).includes(e.to.role ?? '')) issues.push(`${n}: choose who the escalation goes to`);
+      }
       const title = (a.title ?? '').trim();
       const description = (a.description ?? '').trim();
       if (!title) issues.push(`${n}: give the task a title`);
@@ -586,7 +710,73 @@ export function validateWorkflow(def: WorkflowDefinition, opts: { allowHttp?: bo
       placeholders(description, n);
       if (!a.assignTo || ('role' in a.assignTo ? !(ASSIGNABLE_ROLES as readonly string[]).includes(a.assignTo.role) : !/^[0-9a-f-]{36}$/i.test(a.assignTo.userId ?? ''))) issues.push(`${n}: choose who the task is for`);
       if (a.dueInDays !== null && (!Number.isInteger(a.dueInDays) || a.dueInDays < 0 || a.dueInDays > 365)) issues.push(`${n}: due in 0 to 365 days, or no due date`);
-      return { type: 'CREATE_TASK', title, ...(description ? { description } : {}), assignTo: a.assignTo, dueInDays: a.dueInDays };
+      return { type: 'CREATE_TASK', title, ...(description ? { description } : {}), assignTo: a.assignTo, dueInDays: a.dueInDays, ...(a.escalate ? { escalate: { afterDays: a.escalate.afterDays, to: { role: a.escalate.to.role } } } : {}) };
+    }
+    if (a.type === 'CALL_API') {
+      const method = a.method;
+      if (!(API_METHODS as readonly string[]).includes(method)) issues.push(`${n}: choose GET, POST, PUT, PATCH or DELETE`);
+      const url = (a.url ?? '').trim();
+      // Placeholders may sit in the path or query, never in the host. Parsed by hand: no URL
+      // global in the engine's build, and no backtracking patterns.
+      const schemeEnd = url.indexOf('://');
+      const scheme = schemeEnd > 0 ? url.slice(0, schemeEnd).toLowerCase() : '';
+      const rest = schemeEnd > 0 ? url.slice(schemeEnd + 3) : '';
+      const cut = rest.search(/[/?#]/);
+      const authority = cut === -1 ? rest : rest.slice(0, cut);
+      const hostPort = authority.slice(authority.lastIndexOf('@') + 1).replace(PLACEHOLDER, 'x');
+      const host = hostPort.startsWith('[') ? hostPort.slice(0, hostPort.indexOf(']') + 1) : hostPort.split(':')[0];
+      const port = hostPort.slice(host.length);
+      const validHost = /^[A-Za-z0-9.-]+$/.test(host) || /^\[[0-9A-Fa-f:.]+\]$/.test(host);
+      if (!/^[a-z][a-z0-9+.-]*$/.test(scheme) || !validHost || /\s/.test(url) || (port !== '' && !/^:\d{1,5}$/.test(port))) issues.push(`${n}: enter a web address`);
+      else {
+        if (scheme !== 'https' && !(opts.allowHttp && scheme === 'http')) issues.push(`${n}: the address must start with https://`);
+        if (authority.includes('@')) issues.push(`${n}: put no user name or password in the address`);
+        if (authority.includes('{{')) issues.push(`${n}: placeholders can go in the path or query, not the host`);
+      }
+      if (url.length > 500) issues.push(`${n}: keep the address under 500 characters`);
+      placeholders(url, n);
+      const list = Array.isArray(a.headers) ? a.headers : [];
+      if (list.length > MAX_API_HEADERS) issues.push(`${n}: at most ${MAX_API_HEADERS} headers`);
+      const headers = list.map((h, i) => {
+        const name = (h?.name ?? '').trim();
+        const value = (h?.value ?? '').trim();
+        if (!/^[A-Za-z0-9-]{1,40}$/.test(name)) issues.push(`${n}, header ${i + 1}: a header name is letters, digits and dashes`);
+        else if (RESERVED_HEADERS.has(name.toLowerCase()) || /^t2t-/i.test(name)) issues.push(`${n}, header ${i + 1}: ${name} is set by Talk2Tax`);
+        if (!value || value.length > 500 || /[\r\n]/.test(value)) issues.push(`${n}, header ${i + 1}: give a value on one line, under 500 characters`);
+        placeholders(value.replace(/\{\{\s*secret\s*\}\}/g, ''), `${n}, header ${i + 1}`);
+        return { name, value };
+      });
+      let body: string | null = typeof a.body === 'string' && a.body.trim() ? a.body.trim() : null;
+      if (method === 'GET' || method === 'DELETE') {
+        if (body) issues.push(`${n}: ${method} requests have no body`);
+        body = null;
+      } else if (body) {
+        if (body.length > 5000) issues.push(`${n}: keep the body under 5,000 characters`);
+        if (/\{\{\s*secret\s*\}\}/.test(body)) issues.push(`${n}: the secret can go in a header only`);
+        placeholders(body.replace(/\{\{\s*secret\s*\}\}/g, ''), n);
+        try {
+          JSON.parse(body.replace(PLACEHOLDER, 'x'));
+        } catch {
+          issues.push(`${n}: the body must be JSON, with placeholders inside strings`);
+        }
+      }
+      return { type: 'CALL_API', method, url, headers, body };
+    }
+    if (a.type === 'GENERATE_DOCUMENT') {
+      const fileName = (a.fileName ?? '').trim();
+      const title = (a.title ?? '').trim();
+      const body = (a.body ?? '').trim();
+      if (!DOCUMENT_TRIGGERS.includes(t.key)) issues.push(`${n}: ${t.label.toLowerCase()} has no record to attach a document to`);
+      if (!fileName) issues.push(`${n}: give the document a file name`);
+      if (fileName.length > 100) issues.push(`${n}: keep the file name under 100 characters`);
+      if (!title) issues.push(`${n}: give the document a title`);
+      if (title.length > 200) issues.push(`${n}: keep the title under 200 characters`);
+      if (!body) issues.push(`${n}: write the document`);
+      if (body.length > MAX_DOCUMENT_BODY) issues.push(`${n}: keep the document under 8,000 characters`);
+      placeholders(fileName, n);
+      placeholders(title, n);
+      placeholders(body, n);
+      return { type: 'GENERATE_DOCUMENT', fileName, title, body };
     }
     if (a.type === 'WEBHOOK') {
       const url = (a.url ?? '').trim();

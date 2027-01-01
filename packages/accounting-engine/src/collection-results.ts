@@ -34,6 +34,25 @@ export interface CustomerReceipt {
   recordedAt?: string;
 }
 
+/** A reply the customer gave, as recorded by a member (promise to pay, dispute, already paid, other). */
+export interface CustomerReplyFact {
+  contactId: string;
+  kind: 'PROMISED_TO_PAY' | 'DISPUTED' | 'ALREADY_PAID' | 'OTHER';
+  promisedFor: string | null;
+  /** The day it was recorded, YYYY-MM-DD (organisation's time zone). */
+  recordedOn: string;
+  /** When it was recorded (ISO instant): a reply recorded the day a reminder went counts only if after it. */
+  recordedAt?: string;
+}
+
+export interface ReminderReply {
+  kind: CustomerReplyFact['kind'];
+  promisedFor: string | null;
+  recordedOn: string;
+  /** For a promise: KEPT when it was paid in full by the promised day, BROKEN when the day passed without it, OPEN before. */
+  promise: 'KEPT' | 'BROKEN' | 'OPEN' | null;
+}
+
 export type ReminderOutcome = 'PAID' | 'PART_PAID' | 'WAITING' | 'NOT_PAID';
 
 export interface ReminderResult {
@@ -51,6 +70,8 @@ export interface ReminderResult {
   outcome: ReminderOutcome;
   /** The last day receipts count for this reminder. */
   windowEnds: string;
+  /** The customer's latest reply in the window after this reminder, if one was recorded. */
+  reply: ReminderReply | null;
 }
 
 export interface CurrencySummary {
@@ -66,9 +87,13 @@ export interface CurrencySummary {
   waiting: number;
   /** Average days to the first payment over reminders that were paid in part or in full. */
   averageDaysToPay: number | null;
+  /** Reminders the customer replied to, and promises to pay among them that were kept or broken. */
+  replied: number;
+  promisesKept: number;
+  promisesBroken: number;
 }
 
-export function reminderResults(reminders: SentReminder[], receipts: CustomerReceipt[], today: string, windowDays = 30): { results: ReminderResult[]; byCurrency: CurrencySummary[] } {
+export function reminderResults(reminders: SentReminder[], receipts: CustomerReceipt[], today: string, windowDays = 30, replies: CustomerReplyFact[] = []): { results: ReminderResult[]; byCurrency: CurrencySummary[] } {
   if (!Number.isInteger(windowDays) || windowDays < 1) throw new Error('The window is a whole number of days, at least 1');
   const sorted = [...reminders].sort((a, b) => a.sentOn.localeCompare(b.sentOn) || a.id.localeCompare(b.id));
   const collected = new Map<string, Dec>();
@@ -91,13 +116,33 @@ export function reminderResults(reminders: SentReminder[], receipts: CustomerRec
     collected.set(owner.id, so_far.plus(take));
     if (!first.has(owner.id)) first.set(owner.id, r.date);
   }
+  // Each reply goes to the latest reminder to that customer sent on or before it, within the window;
+  // the latest reply wins.
+  const replyOf = new Map<string, CustomerReplyFact>();
+  for (const r of [...replies].sort((a, b) => a.recordedOn.localeCompare(b.recordedOn) || (a.recordedAt ?? '').localeCompare(b.recordedAt ?? ''))) {
+    let owner: SentReminder | null = null;
+    for (const m of sorted) {
+      if (m.contactId !== r.contactId || m.sentOn > r.recordedOn || daysBetween(m.sentOn, r.recordedOn) > windowDays) continue;
+      if (m.sentOn === r.recordedOn && m.sentAt && r.recordedAt && r.recordedAt < m.sentAt) continue;
+      owner = m;
+    }
+    if (owner) replyOf.set(owner.id, r);
+  }
   const results = sorted.map((m): ReminderResult => {
     const got = collected.get(m.id) ?? new D(0);
     const windowEnds = addDays(m.sentOn, windowDays);
     const owed = new D(m.overdueThen);
     const outcome: ReminderOutcome = got.gt(0) && got.gte(owed) ? 'PAID' : got.gt(0) ? 'PART_PAID' : today <= windowEnds ? 'WAITING' : 'NOT_PAID';
     const f = first.get(m.id);
-    return { id: m.id, contactId: m.contactId, customer: m.customer, sentOn: m.sentOn, currency: m.currency, overdueThen: owed.toFixed(2), collected: got.toFixed(2), daysToFirstPayment: f ? daysBetween(m.sentOn, f) : null, outcome, windowEnds };
+    const r = replyOf.get(m.id);
+    let reply: ReminderReply | null = null;
+    if (r) {
+      // A promise is kept when the reminder was paid in full by the promised day.
+      const fullBy = outcome === 'PAID' ? lastCountedOn(m, receipts, windowDays, owed) : null;
+      const promise = r.kind !== 'PROMISED_TO_PAY' || !r.promisedFor ? null : fullBy && fullBy <= r.promisedFor ? 'KEPT' : today > r.promisedFor ? 'BROKEN' : 'OPEN';
+      reply = { kind: r.kind, promisedFor: r.promisedFor, recordedOn: r.recordedOn, promise };
+    }
+    return { id: m.id, contactId: m.contactId, customer: m.customer, sentOn: m.sentOn, currency: m.currency, overdueThen: owed.toFixed(2), collected: got.toFixed(2), daysToFirstPayment: f ? daysBetween(m.sentOn, f) : null, outcome, windowEnds, reply };
   });
   const currencies = [...new Set(results.map((r) => r.currency))].sort();
   const byCurrency = currencies.map((currency): CurrencySummary => {
@@ -116,7 +161,23 @@ export function reminderResults(reminders: SentReminder[], receipts: CustomerRec
       notPaid: rs.filter((r) => r.outcome === 'NOT_PAID').length,
       waiting: rs.filter((r) => r.outcome === 'WAITING').length,
       averageDaysToPay: days.length ? Math.round(days.reduce((a, b) => a + b, 0) / days.length) : null,
+      replied: rs.filter((r) => r.reply).length,
+      promisesKept: rs.filter((r) => r.reply?.promise === 'KEPT').length,
+      promisesBroken: rs.filter((r) => r.reply?.promise === 'BROKEN').length,
     };
   });
   return { results: results.reverse(), byCurrency };
+}
+
+/**
+ * The day the reminder's overdue amount was reached by receipts from that customer in its currency
+ * within the window (simple running total from the day it was sent); null if it never was.
+ */
+function lastCountedOn(m: SentReminder, receipts: CustomerReceipt[], windowDays: number, owed: Dec): string | null {
+  let total = new D(0);
+  for (const r of receipts.filter((x) => x.contactId === m.contactId && x.currency === m.currency && x.date >= m.sentOn && daysBetween(m.sentOn, x.date) <= windowDays).sort((a, b) => a.date.localeCompare(b.date))) {
+    total = total.plus(r.amount);
+    if (total.gte(owed)) return r.date;
+  }
+  return null;
 }

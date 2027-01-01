@@ -35,7 +35,9 @@ const expected = (paidDays) =>
     pf: { member: true, eps: true, onFullWages: false },
     esiCoveredForPeriod: null,
     pt: { stateCode: '27', category: 'GENERAL' },
-    tax: { incomeBefore: '900000', tdsBefore: '30000', futureMonths: monthsLeftInTaxYear(PERIOD) - 1, hasPan: true },
+    // Large enough that tax is due in every month of the year (late in the year the rest of the
+    // year's salary alone would fall under the rebate).
+    tax: { incomeBefore: '1500000', tdsBefore: '30000', futureMonths: monthsLeftInTaxYear(PERIOD) - 1, hasPan: true },
   });
 
 async function call(p, path, body, method = body ? 'POST' : 'GET') {
@@ -117,7 +119,7 @@ test('an owner sets up payroll and adds an employee', async () => {
   await d.getByLabel('Work state').selectOption('27');
   await d.getByText('Salary from a previous employer this tax year').click();
   await d.getByLabel('Tax year').fill(taxYearLabel(PERIOD));
-  await d.getByLabel('Taxable salary (₹)').fill('900000');
+  await d.getByLabel('Taxable salary (₹)').fill('1500000');
   await d.getByLabel('TDS deducted (₹)').fill('30000');
   await d.getByLabel('Monthly amount for component 1').fill('60000');
   await d.getByLabel('Monthly amount for component 2').fill('30000');

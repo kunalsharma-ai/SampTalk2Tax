@@ -96,6 +96,8 @@ import { JournalApprovalsService } from './journal-approvals/journal-approvals.s
 import { FinancialTagsController } from './financial-tags/financial-tags.controller';
 import { FinancialTagsService } from './financial-tags/financial-tags.service';
 import { BillChecksController } from './bill-checks/bill-checks.controller';
+import { BillPipelineController } from './bill-pipeline/bill-pipeline.controller';
+import { BillPipelineService } from './bill-pipeline/bill-pipeline.service';
 import { CommunicationPolicyController } from './communication-policy/communication-policy.controller';
 import { CommunicationPolicyService } from './communication-policy/communication-policy.service';
 import { ContractMatchingController } from './contract-matching/contract-matching.controller';
@@ -179,6 +181,12 @@ import { HealthController } from './health/health.controller';
 import { RegionsController } from './regions/regions.controller';
 import { AdminController, AnnouncementsController } from './admin/admin.controller';
 import { AdminService } from './admin/admin.service';
+import { ProductAnalyticsController } from './product-analytics/product-analytics.controller';
+import { ProductAnalyticsService } from './product-analytics/product-analytics.service';
+import { PlatformIntegrationsController } from './platform-integrations/platform-integrations.controller';
+import { PlatformIntegrationsService } from './platform-integrations/platform-integrations.service';
+import { PlatformAuditController } from './platform-audit/platform-audit.controller';
+import { PlatformAuditService } from './platform-audit/platform-audit.service';
 import { ReportStudioController } from './report-studio/report-studio.controller';
 import { ReportStudioService } from './report-studio/report-studio.service';
 import { PlatformDashboardService } from './admin/platform-dashboard.service';
@@ -414,6 +422,8 @@ import { ForecastLabService } from './forecast-lab/forecast-lab.service';
 import { RecoveryController } from './recovery/recovery.controller';
 import { RecoveryService } from './recovery/recovery.service';
 import { TwinController } from './twin/twin.controller';
+import { BudgetSimulationController } from './twin/budget-simulation.controller';
+import { BudgetSimulationService } from './twin/budget-simulation.service';
 import { TwinService } from './twin/twin.service';
 import { ReportExportService } from './report-exports/report-exports.service';
 import { ReportSchedulesController } from './report-schedules/report-schedules.controller';
@@ -513,6 +523,9 @@ export class AppModule {
         HealthController,
         RegionsController,
         AdminController,
+        ProductAnalyticsController,
+        PlatformIntegrationsController,
+        PlatformAuditController,
         ReportStudioController,
         StatusController,
         OrgFlagsController,
@@ -643,6 +656,7 @@ export class AppModule {
         TaxAuditController,
         JournalApprovalsController,
         BillChecksController,
+        BillPipelineController,
         CommunicationPolicyController,
         ContractMatchingController,
         ExpenseCategorizationController,
@@ -743,6 +757,7 @@ export class AppModule {
         ConsolidationController,
         GroupTreasuryController,
         TwinController,
+        BudgetSimulationController,
         RecoveryController,
         CfoController,
         BenchmarkingController,
@@ -766,6 +781,9 @@ export class AppModule {
       providers: [
         RegionsService,
         AdminService,
+        ProductAnalyticsService,
+        PlatformIntegrationsService,
+        PlatformAuditService,
         ReportStudioService,
         PlatformDashboardService,
         SupportService,
@@ -893,6 +911,7 @@ export class AppModule {
         GstPaymentsService,
         JournalApprovalsService,
         BillChecksService,
+        BillPipelineService,
         CommunicationPolicyService,
         ContractMatchingService,
         ExpenseCategorizationService,
@@ -1016,6 +1035,7 @@ export class AppModule {
         IntercompanyService,
         GroupTreasuryService,
         TwinService,
+        BudgetSimulationService,
         RecoveryService,
         CfoService,
         BenchmarkingService,

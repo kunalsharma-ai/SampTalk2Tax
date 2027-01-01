@@ -13,12 +13,18 @@ import {
   latestOccurrence,
   nextDeliveryAttempt,
   nextWebhookAttempt,
+  ParallelTasksAction,
   renderTemplate,
   SendEmailAction,
   TriggerParams,
   triggerDef,
   WorkflowAction,
   WorkflowDefinition,
+  documentFileName,
+  type GenerateDocumentAction,
+  type CallApiAction,
+  renderApiBody,
+  renderApiUrl,
   WorkflowTrigger,
 } from '@talk2tax/accounting-engine';
 import { Prisma } from '@talk2tax/database';
@@ -27,10 +33,16 @@ import { PrismaService, Tx } from '../common/prisma.service';
 import { tenantStorage } from '../common/tenant-context';
 import { AppConfig, CONFIG } from '../config';
 import { HeartbeatsService } from '../operations/heartbeats.service';
-import { addDays, ROLE_LABELS, TasksService, todayIst } from '../tasks/tasks.service';
+import { addDays, type Assignee, ROLE_LABELS, TasksService, todayIst } from '../tasks/tasks.service';
 import { EMAIL_NOT_SET_UP, MailerService } from './email';
 import { CommunicationPolicyService } from '../communication-policy/communication-policy.service';
-import { sendWebhook, signPayload, WebhookResult } from './webhook';
+import { checkWebhookUrl, sendHttp, sendWebhook, signPayload, WebhookAddressError, WebhookResult } from './webhook';
+import { workflowApiSecrets } from '../db/collections/workflow-api-secrets';
+import { runInOrg } from '../common/tenant-context';
+import { secretBoxFor } from '../integrations/secret-box';
+import { AttachmentEntity } from '@talk2tax/database';
+import { AttachmentsService } from '../attachments/attachments.service';
+import { documentPdf } from './document-pdf';
 import { dueDocuments, EventFacts, loadDueDocumentFacts, loadEventFacts, loadScheduleFacts, WATCHED_ACTIONS } from './workflow-facts';
 
 /** A stored version as a definition; versions saved before branches existed are ALL with no otherwise actions. */
@@ -38,6 +50,8 @@ export function versionDef(v: { trigger: string; conditions: unknown; match?: st
   return { trigger: v.trigger as WorkflowTrigger, conditions: v.conditions as Condition[], match: (v.match ?? 'ALL') as ConditionMatch, actions: v.actions as WorkflowAction[], otherwise: (v.otherwise ?? []) as WorkflowAction[] };
 }
 import { lockRow } from '../db/locks';
+import { DocumentStoreService } from '../common/document-store.service';
+import { taskEscalations } from '../db/collections/task-flows';
 import { withLease } from '../db/counters';
 import { claimRecords } from '../db/mirror-writes';
 
@@ -68,6 +82,30 @@ export interface EmailPreview {
 
 /** Where a live run came from: an audit event, or an occurrence of a schedule trigger. */
 type RunSource = { eventId: bigint } | { occurrenceKey: string };
+
+/** Where a generated document is attached, by the kind of record the event is about. */
+const ATTACH_ON: Partial<Record<string, AttachmentEntity>> = { DOCUMENT: 'DOCUMENT', PAYMENT: 'PAYMENT', JOURNAL: 'JOURNAL_ENTRY', EXPENSE_CLAIM: 'EXPENSE_CLAIM' };
+
+/** What an API call (WFLOW-011) sends. `{{secret}}` stays as written: the secret is put in only when sending. */
+export interface ApiCallPreview {
+  method: string;
+  url: string;
+  headers: { name: string; value: string }[];
+  body: string | null;
+  usesSecret: boolean;
+  problem: string | null;
+}
+const SECRET_PLACEHOLDER = /\{\{\s*secret\s*\}\}/g;
+
+export interface DocumentPreview {
+  fileName: string;
+  title: string;
+  body: string;
+  footer: string;
+  /** The record it is attached to, in words; null when the event has none. */
+  attachTo: string | null;
+  problem: string | null;
+}
 
 export interface TaskPreview {
   title: string;
@@ -111,6 +149,8 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
     @Inject(CONFIG) private readonly config: AppConfig,
     private readonly heartbeats: HeartbeatsService,
     private readonly communication: CommunicationPolicyService,
+    private readonly store: DocumentStoreService,
+    private readonly attachments: AttachmentsService,
   ) {}
 
   onApplicationBootstrap() {
@@ -136,11 +176,29 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
     if (!this.inFlight) {
       this.inFlight = (async () => {
         const runs = (await this.processEvents()) + (await this.processSchedules(opts.now ?? new Date()));
+        await this.processEscalations(opts.now ?? new Date());
         const deliveries = await this.deliverDue();
         return { runs, deliveries };
       })().finally(() => (this.inFlight = null));
     }
     return this.inFlight;
+  }
+
+  // ------------------------------------------------------------------ escalations (WFLOW-008)
+
+  /** Escalate workflow tasks still open on their escalation day (India time). */
+  async processEscalations(now: Date): Promise<number> {
+    const today = todayIst(now);
+    const rows = await tenantStorage.run({ bypass: true }, async () => this.store.collection(taskEscalations).find({ status: 'WATCHING', escalateOn: { $lte: today } }, { projection: { orgId: 1 } }));
+    let n = 0;
+    for (const orgId of [...new Set(rows.map((r) => r.orgId))]) {
+      try {
+        n += await tenantStorage.run({ orgId }, () => this.tasks.escalateDueInOrg(orgId, today));
+      } catch (e) {
+        this.logger.error(`Escalations for organisation ${orgId} failed: ${(e as Error).message}`);
+      }
+    }
+    return n;
   }
 
   // ------------------------------------------------------------------ events
@@ -303,6 +361,47 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
     return { title, description, assignTo: a.assignTo, assigneeLabel, dueDate: a.dueInDays === null ? null : addDays(todayIst(eventDate), a.dueInDays) };
   }
 
+  /** The tasks a parallel action would create, and the one after. */
+  async previewParallel(tx: Tx, orgId: string, a: ParallelTasksAction, facts: Facts, eventDate: Date): Promise<{ tasks: TaskPreview[]; then: TaskPreview | null }> {
+    const tasks: TaskPreview[] = [];
+    for (const t of a.tasks) tasks.push(await this.previewTask(tx, orgId, { type: 'CREATE_TASK', ...t }, facts, eventDate));
+    const then = a.then ? await this.previewTask(tx, orgId, { type: 'CREATE_TASK', ...a.then }, facts, eventDate) : null;
+    // The next task's due date counts from when it is created, not from the event.
+    return { tasks, then: then ? { ...then, dueDate: null } : null };
+  }
+
+  /** What a document action would make for these facts, with amounts and dates written for people. */
+  async previewDocument(tx: Tx, orgId: string, workflowName: string, a: GenerateDocumentAction, ev: EventFacts, at: Date): Promise<DocumentPreview> {
+    const org = await tx.organization.findUniqueOrThrow({ where: { id: orgId }, select: { name: true, functionalCurrency: true } });
+    const types = new Map(triggerDef(ev.trigger).facts.map((f) => [f.key, f.type]));
+    const format = (key: string, value: string) => (types.get(key) === 'money' ? formatAmountText(value, org.functionalCurrency) : types.get(key) === 'date' ? formatDateText(value) : value);
+    const attachTo = ev.link && ATTACH_ON[ev.link.type] ? ev.link.label : null;
+    return {
+      fileName: documentFileName(renderTemplate(a.fileName, ev.facts)),
+      title: renderTemplate(a.title, ev.facts, format).replace(/[\r\n]+/g, ' ').slice(0, 200),
+      body: renderTemplate(a.body, ev.facts, format).slice(0, 8000),
+      footer: `Made by the automation "${workflowName}" in Talk2Tax for ${org.name} on ${formatDateText(todayIst(at))}.`,
+      attachTo,
+      problem: attachTo ? null : 'This event has no record a document can be attached to',
+    };
+  }
+
+  /** The request an API call would send for these facts: raw values, URL-encoded in the address, JSON-escaped in the body. */
+  async previewApiCall(orgId: string, workflowId: string, a: CallApiAction, ev: EventFacts): Promise<ApiCallPreview> {
+    const url = renderApiUrl(a.url, ev.facts);
+    const headers = a.headers.map((h) => ({ name: h.name, value: renderTemplate(h.value.replace(SECRET_PLACEHOLDER, '\u0000secret\u0000'), ev.facts).replace(/[\r\n]+/g, ' ').replaceAll('\u0000secret\u0000', '{{secret}}') }));
+    const usesSecret = a.headers.some((h) => /\{\{\s*secret\s*\}\}/.test(h.value));
+    let problem: string | null = null;
+    try {
+      checkWebhookUrl(url, this.config.WEBHOOK_ALLOW_PRIVATE_NETWORKS);
+    } catch (e) {
+      if (!(e instanceof WebhookAddressError)) throw e;
+      problem = e.message;
+    }
+    if (!problem && usesSecret && !(await runInOrg(orgId, () => this.store.collection(workflowApiSecrets).findOne({ workflowId }, { projection: { hint: 1 } })))) problem = 'Set the API secret of this automation first';
+    return { method: a.method, url, headers, body: a.body === null ? null : renderApiBody(a.body, ev.facts), usesSecret, problem };
+  }
+
   /**
    * What an email action would send for these facts: the addresses, and the subject and body
    * with amounts and dates written for people. Emails to members end with a link to the
@@ -380,10 +479,29 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
         const preview = await this.previewTask(tx, orgId, a, ev.facts, eventDate);
         try {
           const task = await this.tasks.createInTx(tx, orgId, { title: preview.title, description: preview.description, assignTo: a.assignTo, dueDate: preview.dueDate, link: ev.link, workflowRunId: run.id, createdById: null });
-          await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'SUCCEEDED', input: preview as unknown as Prisma.InputJsonValue, result: { taskId: task.id }, attempts: 1, finishedAt: now } });
+          // Escalation (WFLOW-008): watched until closed; the runner escalates it on the day.
+          if (a.escalate) await this.tasks.watchForEscalationInTx(tx, task.id, run.id, preview.dueDate, todayIst(eventDate), a.escalate);
+          await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'SUCCEEDED', input: { ...preview, ...(a.escalate ? { escalate: a.escalate } : {}) } as unknown as Prisma.InputJsonValue, result: { taskId: task.id }, attempts: 1, finishedAt: now } });
         } catch (e) {
           if (!(e instanceof DomainError)) throw e;
           await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'FAILED', input: preview as unknown as Prisma.InputJsonValue, attempts: 1, error: e.message, finishedAt: now } });
+        }
+      } else if (a.type === 'PARALLEL_TASKS') {
+        // Parallel tasks (WFLOW-007): all at once; the next one is created when every one is done.
+        const previews = await this.previewParallel(tx, orgId, a, ev.facts, eventDate);
+        try {
+          const g = await this.tasks.createGroupInTx(
+            tx,
+            orgId,
+            run.id,
+            previews.tasks.map((p) => ({ title: p.title, description: p.description, assignTo: p.assignTo as Assignee, dueDate: p.dueDate, createdById: null })),
+            previews.then ? { title: previews.then.title, description: previews.then.description, assignTo: previews.then.assignTo, dueInDays: a.then!.dueInDays } : null,
+            ev.link,
+          );
+          await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'SUCCEEDED', input: previews as unknown as Prisma.InputJsonValue, result: g, attempts: 1, finishedAt: now } });
+        } catch (e) {
+          if (!(e instanceof DomainError)) throw e;
+          await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'FAILED', input: previews as unknown as Prisma.InputJsonValue, attempts: 1, error: e.message, finishedAt: now } });
         }
       } else if (a.type === 'SEND_EMAIL') {
         const preview = await this.previewEmail(tx, orgId, w.name, a, ev);
@@ -393,7 +511,28 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
             ? { orgId, runId: run.id, position, type: a.type, status: 'FAILED', input: preview as unknown as Prisma.InputJsonValue, attempts: 0, error: problem, finishedAt: now }
             : { orgId, runId: run.id, position, type: a.type, status: 'PENDING', input: preview as unknown as Prisma.InputJsonValue, nextAttemptAt: now },
         });
-      } else {
+      } else if (a.type === 'GENERATE_DOCUMENT') {
+        // Document generation (WFLOW-010): made and attached in the run's transaction.
+        const preview = await this.previewDocument(tx, orgId, w.name, a, ev, eventDate);
+        const input = preview as unknown as Prisma.InputJsonValue;
+        try {
+          if (preview.problem || !ev.link) throw new DomainError('NO_RECORD', preview.problem ?? 'No record to attach to');
+          const content = await documentPdf({ title: preview.title, body: preview.body, footer: preview.footer, createdAt: now });
+          const file = await this.attachments.attachGeneratedInTx(tx, orgId, { entityType: ATTACH_ON[ev.link.type]!, entityId: ev.link.id, fileName: preview.fileName, content, byUserId: v.createdById, source: { workflowId: w.id, runId: run.id } });
+          await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'SUCCEEDED', input, result: { attachmentId: file.id, sizeBytes: file.sizeBytes }, attempts: 1, finishedAt: now } });
+        } catch (e) {
+          if (!(e instanceof DomainError)) throw e;
+          await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'FAILED', input, attempts: 1, error: e.message, finishedAt: now } });
+        }
+      } else if (a.type === 'CALL_API') {
+        // API call (WFLOW-011): sent by the delivery queue with retries, like a webhook.
+        const preview = await this.previewApiCall(orgId, w.id, a, ev);
+        await tx.workflowActionRun.create({
+          data: preview.problem
+            ? { orgId, runId: run.id, position, type: a.type, status: 'FAILED', input: preview as unknown as Prisma.InputJsonValue, attempts: 0, error: preview.problem, finishedAt: now }
+            : { orgId, runId: run.id, position, type: a.type, status: 'PENDING', input: preview as unknown as Prisma.InputJsonValue, nextAttemptAt: now },
+        });
+      } else if (a.type === 'WEBHOOK') {
         await tx.workflowActionRun.create({ data: { orgId, runId: run.id, position, type: a.type, status: 'PENDING', input: { url: a.url }, nextAttemptAt: now } });
       }
     }
@@ -441,7 +580,7 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
   /** Claims webhooks and emails that are due and sends them. Returns how many were attempted. */
   async deliverDue(): Promise<number> {
     const now = new Date();
-    const claimed = await claimRecords(this.prisma, 'WorkflowActionRun', { status: 'PENDING', type: { $in: ['WEBHOOK', 'SEND_EMAIL'] }, nextAttemptAt: { $lte: now }, $or: [{ lockedUntil: null }, { lockedUntil: { $lt: now } }] }, 'nextAttemptAt', DELIVERY_BATCH, { lockedUntil: new Date(now.getTime() + CLAIM_SECONDS * 1000) });
+    const claimed = await claimRecords(this.prisma, 'WorkflowActionRun', { status: 'PENDING', type: { $in: ['WEBHOOK', 'SEND_EMAIL', 'CALL_API'] }, nextAttemptAt: { $lte: now }, $or: [{ lockedUntil: null }, { lockedUntil: { $lt: now } }] }, 'nextAttemptAt', DELIVERY_BATCH, { lockedUntil: new Date(now.getTime() + CLAIM_SECONDS * 1000) });
     for (const c of claimed) {
       try {
         await tenantStorage.run({ orgId: c.org_id }, () => this.deliverOne(c.org_id, c.id));
@@ -463,6 +602,12 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
       await this.recordAttempt(a.id, a.runId, attempt, { status: res.status, ok: res.ok, durationMs: res.durationMs, error: res.error, responseSnippet: res.responseSnippet }, res.ok ? null : nextDeliveryAttempt(attempt, res.retryable, now), now);
       return;
     }
+    if (a.type === 'CALL_API') {
+      const res = await this.callApi(orgId, a.run.workflow.id, a.id, attempt, a.input as unknown as ApiCallPreview);
+      const now = new Date();
+      await this.recordAttempt(a.id, a.runId, attempt, { status: res.status, ok: res.ok, durationMs: res.durationMs, error: res.error, responseSnippet: res.responseSnippet }, res.ok || res.final ? null : nextWebhookAttempt(attempt, res.status, now), now);
+      return;
+    }
     const body = this.webhookBody({
       deliveryId: a.id,
       orgId,
@@ -477,6 +622,24 @@ export class WorkflowRunnerService implements OnApplicationBootstrap, OnModuleDe
     const res = await this.send(a.run.workflow.signingSecret, (a.input as { url: string }).url, a.id, a.run.trigger, attempt, body);
     const now = new Date();
     await this.recordAttempt(a.id, a.runId, attempt, { status: res.status, ok: res.ok, durationMs: res.durationMs, error: res.error, responseSnippet: res.responseSnippet }, res.ok ? null : nextWebhookAttempt(attempt, res.status, now), now);
+  }
+
+  /**
+   * Sends one API call. The secret is read and opened here, put into the headers that ask for it,
+   * and never written anywhere. `t2t-delivery` is the same on every attempt, so the receiver can
+   * ignore a repeat.
+   */
+  async callApi(orgId: string, workflowId: string, deliveryId: string, attempt: number, p: ApiCallPreview): Promise<WebhookResult & { final?: boolean }> {
+    let secret: string | null = null;
+    if (p.usesSecret) {
+      const row = await runInOrg(orgId, () => this.store.collection(workflowApiSecrets).findOne({ workflowId }));
+      secret = row ? secretBoxFor(this.config).open(row.secretCipher, row.secretKeyId) : null;
+      if (secret === null) return { ok: false, status: null, durationMs: 0, responseSnippet: null, error: row ? 'The API secret could not be opened; set it again' : 'Set the API secret of this automation first', final: true };
+    }
+    const headers: Record<string, string> = {};
+    for (const h of p.headers) headers[h.name.toLowerCase()] = secret === null ? h.value : h.value.replace(SECRET_PLACEHOLDER, () => secret!);
+    Object.assign(headers, { 't2t-delivery': deliveryId, 't2t-attempt': String(attempt), 't2t-workflow': workflowId });
+    return sendHttp(p.url, { method: p.method, body: p.body, headers, userAgent: 'Talk2Tax-Automations/1' }, { allowPrivateNetworks: this.config.WEBHOOK_ALLOW_PRIVATE_NETWORKS, timeoutMs: this.config.WEBHOOK_TIMEOUT_SECONDS * 1000 });
   }
 
   /** Records one delivery attempt: done, waiting for the next try, or failed for good. */
