@@ -34,6 +34,18 @@ Each suggestion is tested by running the scenario again with the suggestion appl
 
 The suggestions are rules, not advice written by AI, and they are hypothetical like the rest of the scenario.
 
+## Against the budget
+
+Budget simulations (WAR-007, `packages/accounting-engine/src/budget-simulation.ts`). The card **Against the budget** sets the saved scenario's projected months against a budget, month by month:
+
+* **Revenue** is the scenario's revenue plus other income. **Expenses** are everything between that and net profit: cost of sales, payroll, running costs, depreciation, interest and tax. This lines up with a budget's revenue and expense accounts.
+* For each month the budget covers, it shows the scenario's revenue, expenses and net income against the budget, with the variance and its share. Revenue above the budget, spending below it and higher net income are favourable. It also shows the no-change net income for the same month.
+* The totals cover the months compared, with the **shortfall**: the net income the scenario gives up against the budget. The month with the largest shortfall is named.
+* Projected months outside the budget's year are listed, not compared.
+* The budget used is, for the first fiscal year the scenario reaches, its approved version, else its newest. Any budget for the years the scenario covers can be chosen instead.
+
+It reads the saved scenario, re-run against the latest actuals, and the budget as saved. Nothing is written.
+
 ## Versions
 
 Every save that changes the inputs creates a new version (1, 2, 3…). A version records the name, description, baseline, horizon and changes, who saved it, when, and why: created, edited, or restored from version n. Versions can never be changed or deleted; the database refuses it.
@@ -81,6 +93,7 @@ All routes are under `v1/orgs/:orgId/twin/scenarios/:id`:
 | `POST notes` `{ body, month?, changeNumber? }` | reports.read | Add a note |
 | `PUT notes/:noteId` `{ resolved }` | reports.read (author) or scenarios.manage | Resolve or reopen |
 | `DELETE notes/:noteId` | reports.read (author only) | Delete |
+| `GET budget-simulation?budgetId=` | reports.read | The scenario against a budget (WAR-007): `budgets` (those covering the projected years), `budget` (the one used), and `simulation` with `months`, `totals`, `outsideBudget`, `notProjected`, `shortfalls` and `netShortfall`. It is `null` when no budget covers the months. |
 
 `POST …/twin/simulate` also returns `insights`: `impacts`, `interaction`, `departments`, `suggestions` and `total`.
 
@@ -96,10 +109,13 @@ All routes are under `v1/orgs/:orgId/twin/scenarios/:id`:
   * the audit trail;
   * tenant isolation.
 * `apps/web/e2e/war-room-flow.test.mjs` runs the whole flow in two browsers: an owner and an approver.
+* `packages/accounting-engine/test/budget-simulation.test.ts` covers budget simulations: months compared and left out, revenue including other income, variances and which way is favourable, no-change figures, shortfalls by size, no overlap, and a budget that does not line up.
+* `apps/api/test/budget-simulation.e2e.test.ts` covers no budget, the default budget, choosing another version, an unknown budget, tenant isolation and nothing posted.
+* `apps/web/e2e/budget-simulation-flow.test.mjs` shows the card with no budget, then against a budget with the hire's shortfall, then with another version chosen.
 
 ## Not built yet
 
 * Live collaboration. Others see changes when they reload; there is no presence, no live cursors and no notifications for notes.
 * Recommendations written by AI. The suggestions are rules measured on the model.
-* Budget simulations linked to the budgets module.
+* Budget simulations compare whole-organisation totals, not account by account or by department, and cannot yet turn a scenario into a budget.
 * Approval of a scenario does not feed into budgets or the cash-flow forecast.

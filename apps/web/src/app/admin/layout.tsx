@@ -17,6 +17,7 @@ const NAV = [
   { href: '/admin/subscriptions', label: 'Subscriptions' },
   { href: '/admin/invoices', label: 'Invoices' },
   { href: '/admin/usage', label: 'Usage' },
+  { href: '/admin/product-analytics', label: 'Product analytics' },
   { href: '/admin/plans', label: 'Plans' },
   { href: '/admin/coupons', label: 'Coupons' },
   { href: '/admin/contracts', label: 'Contracts' },
@@ -30,6 +31,8 @@ const NAV = [
   { href: '/admin/encryption-keys', label: 'Encryption keys' },
   { href: '/admin/file-scanning', label: 'File scanning' },
   { href: '/admin/security', label: 'Security monitoring' },
+  { href: '/admin/integrations', label: 'Integration health' },
+  { href: '/admin/audit', label: 'Audit log search' },
   { href: '/admin/backups', label: 'Backups' },
 ];
 

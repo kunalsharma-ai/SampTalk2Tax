@@ -203,8 +203,8 @@ interface ResultsView {
   today: string;
   days: number;
   windowDays: number;
-  byCurrency: { currency: string; reminders: number; overdueThen: string; collected: string; collectedShare: string | null; paid: number; partPaid: number; notPaid: number; waiting: number; averageDaysToPay: number | null }[];
-  reminders: { id: string; customer: string; sentOn: string; currency: string; overdueThen: string; collected: string; daysToFirstPayment: number | null; outcome: 'PAID' | 'PART_PAID' | 'WAITING' | 'NOT_PAID'; windowEnds: string }[];
+  byCurrency: { currency: string; reminders: number; overdueThen: string; collected: string; collectedShare: string | null; paid: number; partPaid: number; notPaid: number; waiting: number; averageDaysToPay: number | null; replied: number; promisesKept: number; promisesBroken: number }[];
+  reminders: { id: string; customer: string; sentOn: string; currency: string; overdueThen: string; collected: string; daysToFirstPayment: number | null; outcome: 'PAID' | 'PART_PAID' | 'WAITING' | 'NOT_PAID'; windowEnds: string; reply: { kind: 'PROMISED_TO_PAY' | 'DISPUTED' | 'ALREADY_PAID' | 'OTHER'; promisedFor: string | null; recordedOn: string; promise: 'KEPT' | 'BROKEN' | 'OPEN' | null } | null }[];
 }
 const OUTCOME: Record<ResultsView['reminders'][number]['outcome'], { label: string; tone: 'positive' | 'warning' | 'neutral' | 'negative' }> = {
   PAID: { label: 'Paid', tone: 'positive' },
@@ -213,7 +213,10 @@ const OUTCOME: Record<ResultsView['reminders'][number]['outcome'], { label: stri
   NOT_PAID: { label: 'Not paid', tone: 'negative' },
 };
 
-/** What the reminders sent in the last 90 days achieved, from receipts in the books. */
+const REPLY_WORDS = { PROMISED_TO_PAY: 'Promised to pay', DISPUTED: 'Disputed', ALREADY_PAID: 'Says already paid', OTHER: 'Replied' } as const;
+const PROMISE = { KEPT: { label: 'kept', tone: 'positive' }, BROKEN: { label: 'broken', tone: 'negative' }, OPEN: { label: 'open', tone: 'neutral' } } as const;
+
+/** What the reminders sent in the last 90 days achieved, from receipts in the books, and how customers answered. */
 function ReminderResults({ base }: { base: string }) {
   // Receipts are recorded elsewhere, so read the results again each time the page opens.
   const q = useQuery({ queryKey: ['collections-results', base], queryFn: () => api<ResultsView>(`${base}/results`), refetchOnMount: 'always' });
@@ -222,7 +225,7 @@ function ReminderResults({ base }: { base: string }) {
     <Card className="mt-6" role="region" aria-label="What reminders achieved">
       <CardHeader
         title="What reminders achieved"
-        description={v ? `Reminders sent in the last ${v.days} days, and what each customer paid in the ${v.windowDays} days after, against what was overdue when it went. A payment counts for the latest reminder before it, and only up to what was overdue then.` : 'What customers paid after each reminder.'}
+        description={v ? `Reminders sent in the last ${v.days} days, and what each customer paid in the ${v.windowDays} days after, against what was overdue when it went. A payment counts for the latest reminder before it, and only up to what was overdue then. Replies are the ones recorded under Payment reminders.` : 'What customers paid after each reminder.'}
       />
       <ErrorAlert title="Could not load the results" error={q.error} />
       {v ? (
@@ -233,7 +236,7 @@ function ReminderResults({ base }: { base: string }) {
                 <Stat label={`Collected after reminders${v.byCurrency.length > 1 ? `, ${c.currency}` : ''}`} value={<Money value={c.collected} currency={c.currency} />} tone="positive" sub={c.collectedShare === null ? 'Nothing was overdue' : `${c.collectedShare}% of the overdue reminded about`} />
                 <Stat label="Overdue when reminded" value={<Money value={c.overdueThen} currency={c.currency} />} sub={`${c.reminders} reminder${c.reminders === 1 ? '' : 's'}`} />
                 <Stat label="Paid in full" value={`${c.paid} of ${c.reminders}`} sub={`${c.partPaid} part paid, ${c.notPaid} not paid, ${c.waiting} waiting`} />
-                <Stat label="Days to first payment" value={c.averageDaysToPay ?? '—'} sub="On average, where something was paid" />
+                <Stat label="Days to first payment" value={c.averageDaysToPay ?? '—'} sub={`On average, where something was paid. ${c.replied} replied; promises ${c.promisesKept} kept, ${c.promisesBroken} broken`} />
               </div>
             ))}
             <div className="mt-4 overflow-x-auto">
@@ -246,6 +249,7 @@ function ReminderResults({ base }: { base: string }) {
                     <Th className="text-right">Collected after</Th>
                     <Th className="text-right">First payment</Th>
                     <Th>Result</Th>
+                    <Th>Customer&apos;s reply</Th>
                   </tr>
                 </thead>
                 <tbody>
@@ -259,6 +263,18 @@ function ReminderResults({ base }: { base: string }) {
                       <Td>
                         <Badge tone={OUTCOME[r.outcome].tone}>{OUTCOME[r.outcome].label}</Badge>
                         {r.outcome === 'WAITING' ? <span className="ml-2 text-xs text-fg-faint">until {date(r.windowEnds)}</span> : null}
+                      </Td>
+                      <Td className="text-sm">
+                        {r.reply ? (
+                          <>
+                            {REPLY_WORDS[r.reply.kind]}
+                            {r.reply.promisedFor ? ` for ${date(r.reply.promisedFor)}` : ''}
+                            {r.reply.promise ? <Badge className="ml-2" tone={PROMISE[r.reply.promise].tone}>{PROMISE[r.reply.promise].label}</Badge> : null}
+                            <div className="text-xs text-fg-faint">Recorded {date(r.reply.recordedOn)}</div>
+                          </>
+                        ) : (
+                          <span className="text-fg-faint">None recorded</span>
+                        )}
                       </Td>
                     </Tr>
                   ))}
