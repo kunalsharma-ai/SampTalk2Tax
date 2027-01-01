@@ -1,6 +1,6 @@
 import { gstinCheckCharacter, openStatus } from '@talk2tax/tax-engine';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { bootApp, createOrg, Ctx, registerUser, TestUser, today } from './helpers';
+import { bootApp, createOrg, Ctx, registerUser, TestUser, today, validatePayroll } from './helpers';
 import { sqlWrite } from './sql-writes';
 
 // Months inside the fiscal year created at onboarding (April to March of the current year).
@@ -130,6 +130,7 @@ describe('payments settled by the books', () => {
 
     // Payroll: one employee paid for April.
     await ctx.http().put(`${org.base}/payroll/settings`).set(owner.auth).send({}).expect(200);
+    await validatePayroll(ctx, org.base, owner.auth);
     await ctx
       .http()
       .post(`${org.base}/payroll/employees`)

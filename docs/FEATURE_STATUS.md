@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 83 |
+| Not started | 80 |
 | Designed | 0 |
-| Implementing | 34 |
+| Implementing | 24 |
 | Implemented | 24 |
-| Tested | 1159 |
+| Tested | 1172 |
 | Integration pending | 43 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -34,7 +34,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Expense management | M2 | 27 | 0 | 27 |
 | Treasury management | M6 | 28 | 0 | 28 |
 | Financial planning and analysis | M4 | 35 | 0 | 35 |
-| Financial digital twin | M7 | 28 | 1 | 27 |
+| Financial digital twin | M7 | 28 | 0 | 28 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
 | Autonomous financial workflows | M5 | 22 | 1 | 21 |
@@ -53,11 +53,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Financial recovery planner | M7 | 11 | 0 | 11 |
 | Privacy-preserving financial benchmarking | M7 | 21 | 0 | 21 |
 | Internationalization | M8 | 16 | 0 | 16 |
-| Integration marketplace | M6 | 50 | 2 | 48 |
+| Integration marketplace | M6 | 50 | 1 | 49 |
 | Security and enterprise governance | M1 | 38 | 0 | 38 |
 | User experience and onboarding | M1 | 22 | 0 | 22 |
 | Accounting data migration | M6 | 20 | 0 | 20 |
-| Subscription and monetization engine | M9 | 32 | 2 | 30 |
+| Subscription and monetization engine | M9 | 32 | 1 | 31 |
 | Platform super admin | M9 | 22 | 0 | 22 |
 | Mobile experience | M8 | 16 | 14 | 2 |
 | Performance and scalability | M9 | 21 | 0 | 21 |
@@ -2935,8 +2935,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### TAX-037 — Withholding taxes
 
 - Module: Global taxation engine
-- Status: **Implementing**
-- Notes: The engine supports one withholding (deduct or collect) per document with its own payable account. Jurisdictions: India TDS/TCS (sections, thresholds, PAN rules, deposits, certificates data) and the UK Construction Industry Scheme (subcontractor verification status 0/20/30%, deductions on bills without VAT less materials posted as a vendor credit to CIS deductions payable, tax months 6th to 5th, the monthly return and subcontractor statements; nothing sent to HMRC; rules need adviser review). Other countries' withholding (US backup withholding, other contractor schemes) is not built.
+- Status: **Tested**
+- Notes: The engine supports one withholding (deduct or collect) per document with its own payable account. Jurisdictions: India TDS/TCS (sections, thresholds, PAN rules, deposits, certificates data) and the UK Construction Industry Scheme (subcontractor verification status 0/20/30%, deductions on bills without VAT less materials posted as a vendor credit to CIS deductions payable, tax months 6th to 5th, the monthly return and subcontractor statements; nothing sent to HMRC; rules need adviser review). US backup withholding (24% for payees with no W-9, no TIN or an IRS notice; vendor credit to Backup withholding payable; Form 945 and 1099 box 4; nothing sent to the IRS; rules need adviser review). Other countries' contractor schemes are added one jurisdiction at a time.
 - Evidence:
   - packages/tax-engine/src/india/withholding.ts
   - packages/accounting-engine/src/documents.ts
@@ -2945,6 +2945,13 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/cis.e2e.test.ts
   - apps/web/e2e/cis-flow.test.mjs
   - docs/UK_CIS.md
+  - packages/tax-engine/src/us/backup-withholding.ts
+  - packages/tax-engine/test/us-backup-withholding.test.ts
+  - apps/api/src/us-sales-tax/backup-withholding.service.ts
+  - apps/api/test/us-backup-withholding.e2e.test.ts
+  - apps/web/src/components/us-tax/backup-withholding.tsx
+  - apps/web/e2e/us-backup-withholding-flow.test.mjs
+  - docs/US_REPORTING.md
 
 ### TAX-038 — Cross-border tax reporting
 
@@ -3470,10 +3477,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### PAY-026 — Country-specific payroll calculations must be activated only after appropriate regulatory validation
 
 - Module: Payroll and workforce finance
-- Status: **Implementing**
-- Notes: Every rate is cited to its source in the engine and on the settings page, but the rules have not been reviewed by a payroll professional; that review is required before real use.
+- Status: **Tested**
+- Notes: Every rate is cited to its source. Posting a pay run is refused until an owner or admin records who reviewed the current version of the India rules (INDIA_PAYROLL_RULES_VERSION), when and what they covered; a withdrawal or a change of rules blocks posting again. Runs can still be worked out and approved before sign-off. Demo organisations are exempt. Talk2Tax never records the sign-off itself.
 - Evidence:
+  - apps/api/src/payroll/payroll-validation.controller.ts
+  - apps/api/src/payroll/payroll-validation.service.ts
+  - apps/api/test/payroll-validation.e2e.test.ts
+  - apps/web/e2e/payroll-flow.test.mjs
+  - apps/web/src/components/payroll/rules-validation.tsx
   - docs/PAYROLL_INDIA.md
+  - packages/tax-engine/src/india/payroll-validation.ts
+  - packages/tax-engine/test/payroll-validation.test.ts
 
 ### PAY-027 — Payroll anomaly detection
 
@@ -5231,6 +5245,27 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/cash-flow-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/planning/cash-flow
 
+### TWIN-001 — This must be a signature differentiator
+
+- Module: Financial digital twin
+- Status: **Tested**
+- Notes: Umbrella: the financial digital twin is covered by TWIN-002..028, all tested: a driver model built from the organisation's own posted figures, revenue, cost, hiring, expansion, pricing, tax, debt, investment, supplier, churn, currency, downturn, inflation and working-capital scenarios, missing inputs, surfaces and comparisons, and the war room (WAR-*) where a team works a scenario live to an approved decision with AI-written briefs.
+- Evidence:
+  - docs/DIGITAL_TWIN.md
+  - docs/WAR_ROOM.md
+  - packages/accounting-engine/src/twin.ts
+  - packages/accounting-engine/src/twin-insights.ts
+  - packages/accounting-engine/src/budget-simulation.ts
+  - packages/accounting-engine/src/war-room-live.ts
+  - apps/web/src/app/orgs/[orgId]/planning/twin
+  - packages/accounting-engine/test/twin.test.ts
+  - apps/api/test/twin.e2e.test.ts
+  - apps/web/e2e/twin-flow.test.mjs
+  - apps/api/test/war-room.e2e.test.ts
+  - apps/web/e2e/war-room-flow.test.mjs
+  - apps/api/test/war-room-live.e2e.test.ts
+  - apps/web/e2e/war-room-live-flow.test.mjs
+
 ### TWIN-002 — Create a simulation environment representing an organization's financial structure and operating drivers
 
 - Module: Financial digital twin
@@ -5941,8 +5976,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### VCFO-018 — Financial benchmarking
 
 - Module: AI Virtual CFO
-- Status: **Implementing**
-- Notes: Compares with the organisation's own history (previous months, same months last year) only; peer and industry benchmarks are the benchmarking module.
+- Status: **Tested**
+- Notes: Compares with the organisation's own history (previous months, same months last year), and with peers: the CFO question "How do we compare with similar businesses?" uses the benchmarking pool (shared ratios against the peer median of the narrowest group with enough participants) for organisations that join.
 - Evidence:
   - packages/accounting-engine/src/cfo.ts
   - apps/api/src/db/guards
@@ -5953,6 +5988,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/cfo.e2e.test.ts
   - apps/web/e2e/cfo-flow.test.mjs
   - docs/VIRTUAL_CFO.md
+  - packages/accounting-engine/test/cfo-peer-comparison.test.ts
+  - apps/api/test/cfo-peer-comparison.e2e.test.ts
+  - apps/api/src/benchmarking/benchmarking.service.ts
 
 ### VCFO-019 — Why did profit decrease?
 
@@ -5973,8 +6011,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### VCFO-020 — Which clients are most profitable?
 
 - Module: AI Virtual CFO
-- Status: **Implementing**
-- Notes: Clients ranked by revenue, share, change, overdue and days late. Costs are not recorded per client, so profit per client is not known; the answer says so with low confidence.
+- Status: **Tested**
+- Notes: Clients ranked by revenue, share, change, overdue and days late, with project costs, contribution and margin for clients whose projects are linked to them or mostly billed to them (80%); shared projects count for nobody; confidence follows how much revenue has costs.
 - Evidence:
   - packages/accounting-engine/src/cfo.ts
   - apps/api/src/db/guards
@@ -5985,6 +6023,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/cfo.e2e.test.ts
   - apps/web/e2e/cfo-flow.test.mjs
   - docs/VIRTUAL_CFO.md
+  - packages/accounting-engine/test/cfo-client-profit.test.ts
+  - apps/api/test/cfo-client-profit.e2e.test.ts
 
 ### VCFO-021 — Which projects are losing money?
 
@@ -6391,13 +6431,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### WFLOW-001 — Create a visual no-code and low-code workflow automation builder
 
 - Module: Autonomous financial workflows
-- Status: **Implementing**
-- Notes: Form-based builder: one trigger (an event, a schedule, or a date an invoice or bill reaches), conditions that must all hold, and up to five actions (task, email or webhook). No visual canvas, branches or drag and drop yet.
+- Status: **Tested**
+- Notes: Visual builder: the workflow is drawn as a flow (trigger in words, conditions with all or any, and the When they hold / Otherwise branches) while it is built; clicking a step opens its settings; actions are dragged to reorder or move between branches (or moved with buttons), with refused moves explained. Up to five actions per branch: tasks, tasks side by side, emails, webhooks, API calls and documents. Steps cannot be placed freely or wired in new ways.
 - Evidence:
   - apps/web/e2e/automations-flow.test.mjs
   - apps/web/e2e/automations-schedule-email.test.mjs
   - apps/web/src/app/orgs/[orgId]/automations
   - apps/web/src/components/workflows/editor.tsx
+  - apps/web/src/lib/workflow-flow.ts
+  - apps/web/src/components/workflows/flow-canvas.tsx
+  - apps/web/test/workflow-flow.test.ts
+  - apps/web/e2e/workflow-visual-builder-flow.test.mjs
+  - docs/WORKFLOW_AUTOMATIONS.md
 
 ### WFLOW-002 — Trigger-based automation
 
@@ -10813,8 +10858,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### WAR-001 — Create an immersive collaborative financial planning environment
 
 - Module: AI financial war room
-- Status: **Implementing**
-- Notes: One page per scenario where the team works together: model, impacts, suggestions, notes, versions and approval. Not live: others see changes on reload, with no presence or live cursors.
+- Status: **Tested**
+- Notes: One page per scenario where the team works together: model, impacts, suggestions, notes, versions and approval, live. Here now lists who has it open and who holds unsaved edits; each page says in words what others changed, loads notes, status and new versions by itself, and asks before replacing unsaved edits. Pages check every 5 seconds; no live cursors.
 - Evidence:
   - packages/accounting-engine/src/twin-insights.ts
   - apps/api/src/db/guards
@@ -10825,6 +10870,14 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/war-room.e2e.test.ts
   - apps/web/e2e/war-room-flow.test.mjs
   - docs/WAR_ROOM.md
+  - packages/accounting-engine/src/war-room-live.ts
+  - apps/api/src/twin/war-room-live.service.ts
+  - apps/api/src/twin/war-room-live.controller.ts
+  - apps/api/src/db/collections/war-room.ts
+  - apps/web/src/components/twin/war-room-live.tsx
+  - packages/accounting-engine/test/war-room-live.test.ts
+  - apps/api/test/war-room-live.e2e.test.ts
+  - apps/web/e2e/war-room-live-flow.test.mjs
 
 ### WAR-002 — Scenario comparison
 
@@ -11039,8 +11092,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### WAR-016 — Right: AI recommendations, risks and explanations
 
 - Module: AI financial war room
-- Status: **Implementing**
-- Notes: Suggested next moves (fund the gap, collect sooner, price rise, delay the largest cost, set the tax rate) measured by re-running the model, plus risks and assumptions in words. Rule-based, not written by AI yet.
+- Status: **Tested**
+- Notes: Suggested next moves (fund the gap, collect sooner, price rise, delay the largest cost, set the tax rate) measured by re-running the model, plus risks and assumptions in words, and a written brief by AI from the scenario's own figures: summary, recommendations (tested suggestions named) and risks, with parts quoting other numbers left out and listed.
 - Evidence:
   - packages/accounting-engine/src/twin-insights.ts
   - apps/api/src/db/guards
@@ -11051,6 +11104,14 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/war-room.e2e.test.ts
   - apps/web/e2e/war-room-flow.test.mjs
   - docs/WAR_ROOM.md
+  - packages/accounting-engine/src/war-room-live.ts
+  - apps/api/src/twin/war-room-live.service.ts
+  - apps/api/src/twin/war-room-live.controller.ts
+  - apps/api/src/db/collections/war-room.ts
+  - apps/web/src/components/twin/war-room-live.tsx
+  - packages/accounting-engine/test/war-room-live.test.ts
+  - apps/api/test/war-room-live.e2e.test.ts
+  - apps/web/e2e/war-room-live-flow.test.mjs
 
 ### WAR-017 — Executives should be able to compare multiple scenarios simultaneously
 
@@ -11279,17 +11340,23 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### RECOV-001 — Create an AI-assisted business financial recovery workspace
 
 - Module: Financial recovery planner
-- Status: **Implementing**
-- Notes: Recovery workspace: options from the books, plans with owners, due dates, status and notes, liquidity forecast, and copying into a twin scenario. Rule-based, not AI-assisted yet.
+- Status: **Tested**
+- Notes: Recovery workspace: options from the books, plans with owners, due dates, status and notes, liquidity forecast, copying into a twin scenario, and an AI-written brief (summary, next steps, risks) checked against the plan's own figures.
 - Evidence:
   - packages/accounting-engine/src/recovery.ts
+  - packages/accounting-engine/src/recovery-brief.ts
   - apps/api/src/db/guards
   - apps/api/src/db/constraints/catalog.json
   - apps/api/src/recovery/recovery.service.ts
+  - apps/api/src/recovery/recovery-brief.service.ts
   - apps/web/src/app/orgs/[orgId]/planning/recovery/[planId]/page.tsx
+  - apps/web/src/components/recovery/recovery-brief.tsx
   - packages/accounting-engine/test/recovery.test.ts
+  - packages/accounting-engine/test/recovery-brief.test.ts
   - apps/api/test/recovery.e2e.test.ts
+  - apps/api/test/recovery-brief.e2e.test.ts
   - apps/web/e2e/recovery-flow.test.mjs
+  - apps/web/e2e/recovery-brief-flow.test.mjs
   - docs/RECOVERY_PLANNER.md
 
 ### RECOV-002 — Cash conservation scenarios
@@ -11711,8 +11778,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### BENCH-017 — Privacy-preserving processing
 
 - Module: Privacy-preserving financial benchmarking
-- Status: **Implementing**
-- Notes: Rounded ratios under random keys in a system-only pool; no differential-privacy noise yet (differencing over time is a documented limitation).
+- Status: **Tested**
+- Notes: Rounded ratios under random keys in a system-only pool, and differential privacy on every peer figure: the exponential mechanism for quantiles over clamped values (log scale for money), epsilon 2 per figure by default (0 refused in production), seeded from the pool so repeated looks cannot average the noise away. Budget is per figure, not capped over time.
 - Evidence:
   - packages/accounting-engine/src/benchmark.ts
   - apps/api/src/db/guards
@@ -11723,6 +11790,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/benchmarking.e2e.test.ts
   - apps/web/e2e/benchmarking-flow.test.mjs
   - docs/BENCHMARKING.md
+  - packages/accounting-engine/test/benchmark-privacy.test.ts
 
 ### BENCH-018 — Tenant isolation
 
@@ -12251,6 +12319,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/connected-apps-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
   - docs/INTEGRATION_PLATFORM.md
+
+### INTG-015 — Tally-compatible imports
+
+- Module: Integration marketplace
+- Status: **Tested**
+- Notes: Tally's own XML exports (UTF-16 or UTF-8) go straight into a data migration: ledger masters as opening or closing trial balances, vouchers as journals. Cancelled, deleted and optional vouchers are left out and listed. Stock items, cost centres and bill-wise details are not brought in.
+- Evidence:
+  - packages/accounting-engine/src/tally-xml.ts
+  - apps/api/src/data-migration/data-migration.service.ts
+  - apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx
+  - packages/accounting-engine/test/tally-xml.test.ts
+  - apps/api/test/tally-xml-import.e2e.test.ts
+  - apps/web/e2e/tally-xml-import-flow.test.mjs
+  - docs/DATA_MIGRATION.md
 
 ### INTG-016 — NetSuite
 
@@ -14241,6 +14323,21 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/settings/subscription/page.tsx
   - apps/web/e2e/subscription-flow.test.mjs
   - docs/PLANS_AND_SUBSCRIPTIONS.md
+
+### SUBS-021 — Multi-entity add-ons
+
+- Module: Subscription and monetization engine
+- Status: **Tested**
+- Notes: Extra entities priced in Platform admin (INR/USD, monthly/annual, most per subscription). An owner of both organisations puts another organisation on a paid subscription from Settings → Subscription; the covered organisation's subscription mirrors the paying one (plan, add-ons, status, period) so module, limit and access checks follow it; each entity is a line on the paying organisation's renewal invoice (first charged at the next renewal); covered ones follow payments, activation, cancellation and complimentary changes; taking off (either side) runs to the end of the paid period. Refusals: not owner of both, trial, contract, already covered, own paid period, limit.
+- Evidence:
+  - packages/accounting-engine/src/multi-entity.ts
+  - packages/accounting-engine/test/multi-entity.test.ts
+  - apps/api/src/billing/entities.service.ts
+  - apps/api/src/billing/payments/subscription-payments.service.ts
+  - apps/api/test/multi-entity.e2e.test.ts
+  - apps/web/e2e/multi-entity-flow.test.mjs
+  - apps/web/src/components/billing/entities-card.tsx
+  - docs/SUBSCRIPTION_PAYMENTS.md
 
 ### SUBS-023 — Enterprise contracts
 
@@ -16326,12 +16423,15 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### NAV-036 — Automation Studio
 
 - Module: Navigation structure
-- Status: **Implementing**
-- Notes: Automations list, builder (events, schedules, dates), test (emails go to the tester only), run log with each email and webhook attempt, versions and webhook signing secret for owners and admins.
+- Status: **Tested**
+- Notes: Automation Studio: automations list, visual builder (the flow drawn while building, drag and drop between branches) over events, schedules and dates, conditions with an otherwise branch, tasks, parallel tasks, escalations, emails, webhooks, API calls and documents; test (emails go to the tester only), run log with each attempt, versions and signing secrets for owners and admins.
 - Evidence:
   - apps/web/e2e/automations-flow.test.mjs
   - apps/web/e2e/automations-schedule-email.test.mjs
   - apps/web/src/app/orgs/[orgId]/automations
+  - apps/web/src/components/workflows/flow-canvas.tsx
+  - apps/web/e2e/workflow-visual-builder-flow.test.mjs
+  - apps/web/e2e/automations-branches.test.mjs
 
 ### NAV-037 — Financial Recovery
 

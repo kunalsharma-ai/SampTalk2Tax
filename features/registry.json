@@ -7346,7 +7346,7 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/tax-engine/src/india/withholding.ts",
         "packages/accounting-engine/src/documents.ts",
@@ -7354,9 +7354,16 @@
         "packages/tax-engine/test/uk-cis.test.ts",
         "apps/api/test/cis.e2e.test.ts",
         "apps/web/e2e/cis-flow.test.mjs",
-        "docs/UK_CIS.md"
+        "docs/UK_CIS.md",
+        "packages/tax-engine/src/us/backup-withholding.ts",
+        "packages/tax-engine/test/us-backup-withholding.test.ts",
+        "apps/api/src/us-sales-tax/backup-withholding.service.ts",
+        "apps/api/test/us-backup-withholding.e2e.test.ts",
+        "apps/web/src/components/us-tax/backup-withholding.tsx",
+        "apps/web/e2e/us-backup-withholding-flow.test.mjs",
+        "docs/US_REPORTING.md"
       ],
-      "notes": "The engine supports one withholding (deduct or collect) per document with its own payable account. Jurisdictions: India TDS/TCS (sections, thresholds, PAN rules, deposits, certificates data) and the UK Construction Industry Scheme (subcontractor verification status 0/20/30%, deductions on bills without VAT less materials posted as a vendor credit to CIS deductions payable, tax months 6th to 5th, the monthly return and subcontractor statements; nothing sent to HMRC; rules need adviser review). Other countries' withholding (US backup withholding, other contractor schemes) is not built."
+      "notes": "The engine supports one withholding (deduct or collect) per document with its own payable account. Jurisdictions: India TDS/TCS (sections, thresholds, PAN rules, deposits, certificates data) and the UK Construction Industry Scheme (subcontractor verification status 0/20/30%, deductions on bills without VAT less materials posted as a vendor credit to CIS deductions payable, tax months 6th to 5th, the monthly return and subcontractor statements; nothing sent to HMRC; rules need adviser review). US backup withholding (24% for payees with no W-9, no TIN or an IRS notice; vendor credit to Backup withholding payable; Form 945 and 1099 box 4; nothing sent to the IRS; rules need adviser review). Other countries' contractor schemes are added one jurisdiction at a time."
     },
     {
       "id": "TAX-038",
@@ -8741,11 +8748,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
-        "docs/PAYROLL_INDIA.md"
+        "apps/api/src/payroll/payroll-validation.controller.ts",
+        "apps/api/src/payroll/payroll-validation.service.ts",
+        "apps/api/test/payroll-validation.e2e.test.ts",
+        "apps/web/e2e/payroll-flow.test.mjs",
+        "apps/web/src/components/payroll/rules-validation.tsx",
+        "docs/PAYROLL_INDIA.md",
+        "packages/tax-engine/src/india/payroll-validation.ts",
+        "packages/tax-engine/test/payroll-validation.test.ts"
       ],
-      "notes": "Every rate is cited to its source in the engine and on the settings page, but the rules have not been reviewed by a payroll professional; that review is required before real use."
+      "notes": "Every rate is cited to its source. Posting a pay run is refused until an owner or admin records who reviewed the current version of the India rules (INDIA_PAYROLL_RULES_VERSION), when and what they covered; a withdrawal or a change of rules blocks posting again. Runs can still be worked out and approved before sign-off. Demo organisations are exempt. Talk2Tax never records the sign-off itself."
     },
     {
       "id": "PAY-027",
@@ -12991,9 +13005,24 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "docs/DIGITAL_TWIN.md",
+        "docs/WAR_ROOM.md",
+        "packages/accounting-engine/src/twin.ts",
+        "packages/accounting-engine/src/twin-insights.ts",
+        "packages/accounting-engine/src/budget-simulation.ts",
+        "packages/accounting-engine/src/war-room-live.ts",
+        "apps/web/src/app/orgs/[orgId]/planning/twin",
+        "packages/accounting-engine/test/twin.test.ts",
+        "apps/api/test/twin.e2e.test.ts",
+        "apps/web/e2e/twin-flow.test.mjs",
+        "apps/api/test/war-room.e2e.test.ts",
+        "apps/web/e2e/war-room-flow.test.mjs",
+        "apps/api/test/war-room-live.e2e.test.ts",
+        "apps/web/e2e/war-room-live-flow.test.mjs"
+      ],
+      "notes": "Umbrella: the financial digital twin is covered by TWIN-002..028, all tested: a driver model built from the organisation's own posted figures, revenue, cost, hiring, expansion, pricing, tax, debt, investment, supplier, churn, currency, downturn, inflation and working-capital scenarios, missing inputs, surfaces and comparisons, and the war room (WAR-*) where a team works a scenario live to an approved decision with AI-written briefs."
     },
     {
       "id": "TWIN-002",
@@ -14559,7 +14588,7 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/cfo.ts",
         "apps/api/src/db/guards",
@@ -14569,9 +14598,12 @@
         "packages/accounting-engine/test/cfo.test.ts",
         "apps/api/test/cfo.e2e.test.ts",
         "apps/web/e2e/cfo-flow.test.mjs",
-        "docs/VIRTUAL_CFO.md"
+        "docs/VIRTUAL_CFO.md",
+        "packages/accounting-engine/test/cfo-peer-comparison.test.ts",
+        "apps/api/test/cfo-peer-comparison.e2e.test.ts",
+        "apps/api/src/benchmarking/benchmarking.service.ts"
       ],
-      "notes": "Compares with the organisation's own history (previous months, same months last year) only; peer and industry benchmarks are the benchmarking module."
+      "notes": "Compares with the organisation's own history (previous months, same months last year), and with peers: the CFO question \"How do we compare with similar businesses?\" uses the benchmarking pool (shared ratios against the peer median of the narrowest group with enough participants) for organisations that join."
     },
     {
       "id": "VCFO-019",
@@ -14629,7 +14661,7 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/cfo.ts",
         "apps/api/src/db/guards",
@@ -14639,9 +14671,11 @@
         "packages/accounting-engine/test/cfo.test.ts",
         "apps/api/test/cfo.e2e.test.ts",
         "apps/web/e2e/cfo-flow.test.mjs",
-        "docs/VIRTUAL_CFO.md"
+        "docs/VIRTUAL_CFO.md",
+        "packages/accounting-engine/test/cfo-client-profit.test.ts",
+        "apps/api/test/cfo-client-profit.e2e.test.ts"
       ],
-      "notes": "Clients ranked by revenue, share, change, overdue and days late. Costs are not recorded per client, so profit per client is not known; the answer says so with low confidence."
+      "notes": "Clients ranked by revenue, share, change, overdue and days late, with project costs, contribution and margin for clients whose projects are linked to them or mostly billed to them (80%); shared projects count for nobody; confidence follows how much revenue has costs."
     },
     {
       "id": "VCFO-021",
@@ -16784,14 +16818,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "apps/web/e2e/automations-flow.test.mjs",
         "apps/web/e2e/automations-schedule-email.test.mjs",
         "apps/web/src/app/orgs/[orgId]/automations",
-        "apps/web/src/components/workflows/editor.tsx"
+        "apps/web/src/components/workflows/editor.tsx",
+        "apps/web/src/lib/workflow-flow.ts",
+        "apps/web/src/components/workflows/flow-canvas.tsx",
+        "apps/web/test/workflow-flow.test.ts",
+        "apps/web/e2e/workflow-visual-builder-flow.test.mjs",
+        "docs/WORKFLOW_AUTOMATIONS.md"
       ],
-      "notes": "Form-based builder: one trigger (an event, a schedule, or a date an invoice or bill reaches), conditions that must all hold, and up to five actions (task, email or webhook). No visual canvas, branches or drag and drop yet."
+      "notes": "Visual builder: the workflow is drawn as a flow (trigger in words, conditions with all or any, and the When they hold / Otherwise branches) while it is built; clicking a step opens its settings; actions are dragged to reorder or move between branches (or moved with buttons), with refused moves explained. Up to five actions per branch: tasks, tasks side by side, emails, webhooks, API calls and documents. Steps cannot be placed freely or wired in new ways."
     },
     {
       "id": "WFLOW-002",
@@ -27644,7 +27683,7 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/twin-insights.ts",
         "apps/api/src/db/guards",
@@ -27654,9 +27693,17 @@
         "packages/accounting-engine/test/twin-insights.test.ts",
         "apps/api/test/war-room.e2e.test.ts",
         "apps/web/e2e/war-room-flow.test.mjs",
-        "docs/WAR_ROOM.md"
+        "docs/WAR_ROOM.md",
+        "packages/accounting-engine/src/war-room-live.ts",
+        "apps/api/src/twin/war-room-live.service.ts",
+        "apps/api/src/twin/war-room-live.controller.ts",
+        "apps/api/src/db/collections/war-room.ts",
+        "apps/web/src/components/twin/war-room-live.tsx",
+        "packages/accounting-engine/test/war-room-live.test.ts",
+        "apps/api/test/war-room-live.e2e.test.ts",
+        "apps/web/e2e/war-room-live-flow.test.mjs"
       ],
-      "notes": "One page per scenario where the team works together: model, impacts, suggestions, notes, versions and approval. Not live: others see changes on reload, with no presence or live cursors."
+      "notes": "One page per scenario where the team works together: model, impacts, suggestions, notes, versions and approval, live. Here now lists who has it open and who holds unsaved edits; each page says in words what others changed, loads notes, status and new versions by itself, and asks before replacing unsaved edits. Pages check every 5 seconds; no live cursors."
     },
     {
       "id": "WAR-002",
@@ -28140,7 +28187,7 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/twin-insights.ts",
         "apps/api/src/db/guards",
@@ -28150,9 +28197,17 @@
         "packages/accounting-engine/test/twin-insights.test.ts",
         "apps/api/test/war-room.e2e.test.ts",
         "apps/web/e2e/war-room-flow.test.mjs",
-        "docs/WAR_ROOM.md"
+        "docs/WAR_ROOM.md",
+        "packages/accounting-engine/src/war-room-live.ts",
+        "apps/api/src/twin/war-room-live.service.ts",
+        "apps/api/src/twin/war-room-live.controller.ts",
+        "apps/api/src/db/collections/war-room.ts",
+        "apps/web/src/components/twin/war-room-live.tsx",
+        "packages/accounting-engine/test/war-room-live.test.ts",
+        "apps/api/test/war-room-live.e2e.test.ts",
+        "apps/web/e2e/war-room-live-flow.test.mjs"
       ],
-      "notes": "Suggested next moves (fund the gap, collect sooner, price rise, delay the largest cost, set the tax rate) measured by re-running the model, plus risks and assumptions in words. Rule-based, not written by AI yet."
+      "notes": "Suggested next moves (fund the gap, collect sooner, price rise, delay the largest cost, set the tax rate) measured by re-running the model, plus risks and assumptions in words, and a written brief by AI from the scenario's own figures: summary, recommendations (tested suggestions named) and risks, with parts quoting other numbers left out and listed."
     },
     {
       "id": "WAR-017",
@@ -28702,19 +28757,25 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/recovery.ts",
+        "packages/accounting-engine/src/recovery-brief.ts",
         "apps/api/src/db/guards",
         "apps/api/src/db/constraints/catalog.json",
         "apps/api/src/recovery/recovery.service.ts",
+        "apps/api/src/recovery/recovery-brief.service.ts",
         "apps/web/src/app/orgs/[orgId]/planning/recovery/[planId]/page.tsx",
+        "apps/web/src/components/recovery/recovery-brief.tsx",
         "packages/accounting-engine/test/recovery.test.ts",
+        "packages/accounting-engine/test/recovery-brief.test.ts",
         "apps/api/test/recovery.e2e.test.ts",
+        "apps/api/test/recovery-brief.e2e.test.ts",
         "apps/web/e2e/recovery-flow.test.mjs",
+        "apps/web/e2e/recovery-brief-flow.test.mjs",
         "docs/RECOVERY_PLANNER.md"
       ],
-      "notes": "Recovery workspace: options from the books, plans with owners, due dates, status and notes, liquidity forecast, and copying into a twin scenario. Rule-based, not AI-assisted yet."
+      "notes": "Recovery workspace: options from the books, plans with owners, due dates, status and notes, liquidity forecast, copying into a twin scenario, and an AI-written brief (summary, next steps, risks) checked against the plan's own figures."
     },
     {
       "id": "RECOV-002",
@@ -29647,7 +29708,7 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/benchmark.ts",
         "apps/api/src/db/guards",
@@ -29657,9 +29718,10 @@
         "packages/accounting-engine/test/benchmark.test.ts",
         "apps/api/test/benchmarking.e2e.test.ts",
         "apps/web/e2e/benchmarking-flow.test.mjs",
-        "docs/BENCHMARKING.md"
+        "docs/BENCHMARKING.md",
+        "packages/accounting-engine/test/benchmark-privacy.test.ts"
       ],
-      "notes": "Rounded ratios under random keys in a system-only pool; no differential-privacy noise yet (differencing over time is a documented limitation)."
+      "notes": "Rounded ratios under random keys in a system-only pool, and differential privacy on every peer figure: the exponential mechanism for quantiles over clamped values (log scale for money), epsilon 2 per figure by default (0 refused in production), seeded from the pool so repeated looks cannot average the noise away. Budget is per figure, not capped over time."
     },
     {
       "id": "BENCH-018",
@@ -30800,9 +30862,17 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/tally-xml.ts",
+        "apps/api/src/data-migration/data-migration.service.ts",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "packages/accounting-engine/test/tally-xml.test.ts",
+        "apps/api/test/tally-xml-import.e2e.test.ts",
+        "apps/web/e2e/tally-xml-import-flow.test.mjs",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Tally's own XML exports (UTF-16 or UTF-8) go straight into a data migration: ledger masters as opening or closing trial balances, vouchers as journals. Cancelled, deleted and optional vouchers are left out and listed. Stock items, cost centres and bill-wise details are not brought in."
     },
     {
       "id": "INTG-016",
@@ -35174,9 +35244,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/multi-entity.ts",
+        "packages/accounting-engine/test/multi-entity.test.ts",
+        "apps/api/src/billing/entities.service.ts",
+        "apps/api/src/billing/payments/subscription-payments.service.ts",
+        "apps/api/test/multi-entity.e2e.test.ts",
+        "apps/web/e2e/multi-entity-flow.test.mjs",
+        "apps/web/src/components/billing/entities-card.tsx",
+        "docs/SUBSCRIPTION_PAYMENTS.md"
+      ],
+      "notes": "Extra entities priced in Platform admin (INR/USD, monthly/annual, most per subscription). An owner of both organisations puts another organisation on a paid subscription from Settings → Subscription; the covered organisation's subscription mirrors the paying one (plan, add-ons, status, period) so module, limit and access checks follow it; each entity is a line on the paying organisation's renewal invoice (first charged at the next renewal); covered ones follow payments, activation, cancellation and complimentary changes; taking off (either side) runs to the end of the paid period. Refusals: not owner of both, trial, contract, already covered, own paid period, limit."
     },
     {
       "id": "SUBS-022",
@@ -40396,13 +40475,16 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "apps/web/e2e/automations-flow.test.mjs",
         "apps/web/e2e/automations-schedule-email.test.mjs",
-        "apps/web/src/app/orgs/[orgId]/automations"
+        "apps/web/src/app/orgs/[orgId]/automations",
+        "apps/web/src/components/workflows/flow-canvas.tsx",
+        "apps/web/e2e/workflow-visual-builder-flow.test.mjs",
+        "apps/web/e2e/automations-branches.test.mjs"
       ],
-      "notes": "Automations list, builder (events, schedules, dates), test (emails go to the tester only), run log with each email and webhook attempt, versions and webhook signing secret for owners and admins."
+      "notes": "Automation Studio: automations list, visual builder (the flow drawn while building, drag and drop between branches) over events, schedules and dates, conditions with an otherwise branch, tasks, parallel tasks, escalations, emails, webhooks, API calls and documents; test (emails go to the tester only), run log with each attempt, versions and signing secrets for owners and admins."
     },
     {
       "id": "NAV-037",

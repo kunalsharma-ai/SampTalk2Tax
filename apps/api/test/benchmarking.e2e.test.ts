@@ -41,7 +41,9 @@ const get = async (who: TestUser = viewer, o: Org = org) => (await ctx.http().ge
 const cmp = (body: { comparison: { key: string }[] }, key: string) => body.comparison.find((c) => c.key === key) as Record<string, any>;
 
 beforeAll(async () => {
-  ctx = await bootApp();
+  // Exact figures, so the aggregation rules can be checked number by number; the privacy noise
+  // (on by default) is checked with its own app at the end.
+  ctx = await bootApp({ BENCHMARK_PRIVACY_EPSILON: '0' });
   prisma = ctx.app.get(PrismaService);
   // The pool is platform-wide; start this file from an empty one.
   await prisma.benchmarkContribution.deleteMany();
@@ -187,5 +189,36 @@ describe('benchmarking', () => {
     expect(events.map((e) => e.action)).toEqual(['benchmark.opted_in', 'benchmark.updated', 'benchmark.refreshed', 'benchmark.withdrawn', 'benchmark.opted_in']);
     expect(events[0]!.data).toMatchObject({ industry: 'RETAIL', consentVersion: 1, metricsContributed: 4 });
     expect(events[3]!.data).toMatchObject({ contributionsDeleted: 1 });
+  });
+});
+
+describe('privacy noise (BENCH-017)', () => {
+  it('adds noise by default: figures stay in range and ordered, repeat exactly for the same pool, and change when it changes', async () => {
+    const noisy = await bootApp();
+    try {
+      const look = async () => (await noisy.http().get(`${org.base}/benchmarking`).set(owner.auth).expect(200)).body;
+      const a = await look();
+      expect(a.methodology.privacyEpsilon).toBe(2);
+      const gm = cmp(a, 'GROSS_MARGIN');
+      expect(gm.aggregate.epsilon).toBe(2);
+      expect(gm.aggregate.peers).toBe('10 to 24');
+      const [lq, med, uq] = [gm.aggregate.lowerQuartile, gm.aggregate.median, gm.aggregate.upperQuartile].map(Number) as [number, number, number];
+      expect(lq).toBeLessThanOrEqual(med);
+      expect(med).toBeLessThanOrEqual(uq);
+      for (const x of [lq, med, uq]) {
+        expect(x).toBeGreaterThanOrEqual(-50);
+        expect(x).toBeLessThanOrEqual(90);
+      }
+      expect(gm.aggregate.median).toMatch(/^-?\d+\.\d$/);
+      // Asking again over the same participants cannot average the noise away.
+      expect(cmp(await look(), 'GROSS_MARGIN').aggregate).toEqual(gm.aggregate);
+      // Someone joining redraws the figures.
+      for (const g of ['61.0', '62.0', '63.0']) await peer({ GROSS_MARGIN: g });
+      const after = cmp(await look(), 'GROSS_MARGIN').aggregate;
+      expect(after.epsilon).toBe(2);
+      expect([after.median, after.lowerQuartile, after.upperQuartile]).not.toEqual([gm.aggregate.median, gm.aggregate.lowerQuartile, gm.aggregate.upperQuartile]);
+    } finally {
+      await noisy.app.close();
+    }
   });
 });

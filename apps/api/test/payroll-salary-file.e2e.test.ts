@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { bootApp, createOrg, Ctx, registerUser, TestUser, today } from './helpers';
+import { bootApp, createOrg, Ctx, registerUser, TestUser, today, validatePayroll } from './helpers';
 
 /**
  * Salary payment preparation (PAY-017): employees' salary accounts, checked when saved and shown
@@ -26,6 +26,7 @@ beforeAll(async () => {
   org = await createOrg(ctx, owner);
   await ctx.http().post(`${org.base}/members`).set(owner.auth).send({ email: viewer.email, role: 'VIEWER' }).expect(201);
   await ctx.http().put(`${org.base}/payroll/settings`).set(owner.auth).send({}).expect(200);
+  await validatePayroll(ctx, org.base, owner.auth);
 });
 afterAll(async () => {
   await ctx.app.close();

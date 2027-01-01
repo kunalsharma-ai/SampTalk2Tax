@@ -47,6 +47,7 @@ test('leave is recorded against balances and unpaid leave reduces the draft pays
   const FY = Number(t.slice(5, 7)) >= 4 ? Number(t.slice(0, 4)) : Number(t.slice(0, 4)) - 1;
   const APR = `${FY}-04`;
   assert.equal((await call(`${base}/payroll/settings`, {}, 'PUT')).status, 200);
+  assert.equal((await call(`${base}/payroll/rules-validation`, { action: "VALIDATED", validatedBy: "Test payroll reviewer", validatedOn: new Date(Date.now() + 5.5 * 3_600_000).toISOString().slice(0, 10), note: "Test organisation" })).status, 200);
   const structure = { effectiveFrom: `${APR}-01`, components: [{ code: 'BASIC', name: 'Basic', kind: 'WAGES', monthlyAmount: '30000' }] };
   assert.equal((await call(`${base}/payroll/employees`, { code: 'V001', name: 'Pooja Nair', dateOfJoining: `${APR}-01`, structure })).status, 201);
   const run = (await call(`${base}/payroll/runs`, { period: APR, payDate: `${APR}-30` })).body;

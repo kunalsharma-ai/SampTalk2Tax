@@ -7,6 +7,7 @@ import { DomainError } from '../common/errors';
 import { PrismaService, Tx, withSystemAccess } from '../common/prisma.service';
 import { BillingService, serializePlan } from './billing.service';
 import { accessOf } from './limits';
+import { EntitiesService } from './entities.service';
 
 /**
  * Plans and subscriptions as the platform sees them. Plans are edited here; a requested plan is
@@ -19,6 +20,7 @@ export class PlatformBillingService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly billing: BillingService,
+    private readonly entities: EntitiesService,
   ) {}
 
   private system<T>(fn: (tx: Tx) => Promise<T>): Promise<T> {
@@ -104,6 +106,7 @@ export class PlatformBillingService {
       });
       await this.billing.event(tx, orgId, actor.id, 'ACTIVATED', { plan: plan.code, interval, currency, price: price.toFixed(2), periodStart: now.toISOString(), periodEnd: end.toISOString(), paymentReference: ref, from: s.status });
       await this.audit.append(tx, { orgId, actorId: actor.id, action: 'platform.subscription_activated', entityType: 'subscription', entityId: orgId, data: { plan: plan.code, interval, price: price.toFixed(2), currency, paymentReference: ref } });
+      await this.entities.syncChildrenInTx(tx, orgId);
     });
     return this.one(orgId);
   }
@@ -132,6 +135,7 @@ export class PlatformBillingService {
       await tx.subscription.update({ where: { orgId }, data: { status: 'CANCELLED' } });
       await this.billing.event(tx, orgId, actor.id, 'CANCELLED', { reason: reason.trim(), runsUntil: s.currentPeriodEnd?.toISOString() ?? null });
       await this.audit.append(tx, { orgId, actorId: actor.id, action: 'platform.subscription_cancelled', entityType: 'subscription', entityId: orgId, data: { reason: reason.trim() } });
+      await this.entities.syncChildrenInTx(tx, orgId);
     });
     return this.one(orgId);
   }
@@ -144,6 +148,7 @@ export class PlatformBillingService {
       if (!s) throw new DomainError('NOT_FOUND', 'Organisation not found', HttpStatus.NOT_FOUND);
       if (s.status === 'COMPLIMENTARY') throw new DomainError('ALREADY_COMPLIMENTARY', 'Already complimentary', HttpStatus.CONFLICT);
       await tx.subscription.update({ where: { orgId }, data: { status: 'COMPLIMENTARY', billingInterval: null, price: null, currentPeriodStart: null, currentPeriodEnd: null, trialEndsAt: null } });
+      await this.entities.syncChildrenInTx(tx, orgId);
       await this.billing.event(tx, orgId, actor.id, 'COMPLIMENTARY', { reason: reason.trim(), from: s.status });
       await this.audit.append(tx, { orgId, actorId: actor.id, action: 'platform.subscription_complimentary', entityType: 'subscription', entityId: orgId, data: { reason: reason.trim() } });
     });

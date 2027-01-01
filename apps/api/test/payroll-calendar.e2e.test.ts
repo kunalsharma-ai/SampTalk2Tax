@@ -10,6 +10,7 @@ import {
   registerUser,
   TestUser,
   today,
+  validatePayroll,
 } from "./helpers";
 
 // Payroll calendars (PAY-004): pay day, inputs cut-off and approval dates per month, and where
@@ -49,6 +50,7 @@ beforeAll(async () => {
     .set(owner.auth)
     .send({})
     .expect(200);
+  await validatePayroll(ctx, org.base, owner.auth);
   await http()
     .post(`${org.base}/payroll/employees`)
     .set(owner.auth)

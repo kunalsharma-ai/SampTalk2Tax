@@ -80,6 +80,7 @@ test("an owner reads the payroll, AI agent and financial analyst dashboards", as
       fiscalYear: Number(periods[0].startDate.slice(0, 4)) - 1,
     });
   ok(await call(`${base}/payroll/settings`, {}, "PUT"), "payroll settings");
+  ok(await call(`${base}/payroll/rules-validation`, { action: "VALIDATED", validatedBy: "Test payroll reviewer", validatedOn: new Date(Date.now() + 5.5 * 3_600_000).toISOString().slice(0, 10), note: "Test organisation" }), "payroll sign-off");
   ok(
     await call(`${base}/payroll/employees`, {
       code: "E001",

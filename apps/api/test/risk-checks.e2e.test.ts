@@ -7,6 +7,7 @@ import {
   registerUser,
   TestUser,
   today,
+  validatePayroll,
 } from "./helpers";
 
 /**
@@ -125,6 +126,7 @@ beforeAll(async () => {
     .set(owner.auth)
     .send({})
     .expect(200);
+  await validatePayroll(ctx, org.base, owner.auth);
   for (const code of ["E001", "E002"])
     await ctx
       .http()

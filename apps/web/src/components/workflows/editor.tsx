@@ -3,9 +3,11 @@ import { IntegrationsLink } from '@/components/integrations-link';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button, Card, CardHeader, Field, Input, Select, Textarea } from '@talk2tax/ui';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { api } from '@/lib/api';
+import { FlowCanvas, focusSection } from '@/components/workflows/flow-canvas';
+import { nodeId, workflowFlow } from '@/lib/workflow-flow';
 import { API_METHODS, type Action, type ApiMethod, type Catalogue, type Condition, type ConditionMatch, type EmailTo, type FactDef, type TaskTemplate, type TriggerDef, type TriggerParams, type Workflow } from '@/lib/workflows';
 
 /** A condition being edited: the value is kept as typed until saving. */
@@ -71,6 +73,7 @@ export function WorkflowEditor({ orgId, catalogue, workflow }: { orgId: string; 
   });
 
   const placeholders = t.facts.map((f) => `{{${f.key}}}`).join(' ');
+  const flow = useMemo(() => workflowFlow(d, t, catalogue), [d, t, catalogue]);
   return (
     <form
       className="flex flex-col gap-4"
@@ -79,6 +82,8 @@ export function WorkflowEditor({ orgId, catalogue, workflow }: { orgId: string; 
         save.mutate();
       }}
     >
+      <FlowCanvas flow={flow} draft={d} limit={catalogue.limits.actions} onChange={(lists) => set(lists)} onSelect={focusSection} />
+
       <Card>
         <CardHeader title="Name" />
         <div className="grid gap-4 p-5 md:grid-cols-2">
@@ -87,7 +92,7 @@ export function WorkflowEditor({ orgId, catalogue, workflow }: { orgId: string; 
         </div>
       </Card>
 
-      <Card>
+      <Card id="wf-trigger">
         <CardHeader title="1. When" description="What starts this workflow: something recorded in the books, a schedule, or a date an invoice or bill reaches." />
         <div className="flex flex-col gap-4 p-5">
           <Field label="Trigger" hint={t.description}>
@@ -125,7 +130,7 @@ export function WorkflowEditor({ orgId, catalogue, workflow }: { orgId: string; 
         </div>
       </Card>
 
-      <Card>
+      <Card id="wf-conditions">
         <CardHeader title="2. Only if" description="All of the conditions, or any one of them. With no conditions, the workflow acts every time." />
         <div className="flex flex-col gap-3 p-5">
           {d.conditions.length > 1 ? (
@@ -158,7 +163,9 @@ export function WorkflowEditor({ orgId, catalogue, workflow }: { orgId: string; 
         <CardHeader title="3. Do" description={`${d.conditions.length ? 'When the conditions hold: up' : 'Up'} to ${catalogue.limits.actions} actions, in order. In tasks and emails, ${placeholders} are replaced by the values when it runs.`} />
         <div className="flex flex-col gap-3 p-5">
           {d.actions.map((a, i) => (
-            <ActionCard key={i} index={i} a={a} t={t} catalogue={catalogue} onChange={(x) => setAction(i, x)} onRemove={() => set({ actions: d.actions.filter((_, j) => j !== i) })} />
+            <div key={i} id={nodeId('THEN', i)}>
+              <ActionCard index={i} a={a} t={t} catalogue={catalogue} onChange={(x) => setAction(i, x)} onRemove={() => set({ actions: d.actions.filter((_, j) => j !== i) })} />
+            </div>
           ))}
           <AddActionButtons t={t} full={d.actions.length >= catalogue.limits.actions} onAdd={(a) => set({ actions: [...d.actions, a] })} />
         </div>
@@ -169,7 +176,9 @@ export function WorkflowEditor({ orgId, catalogue, workflow }: { orgId: string; 
           <CardHeader title="4. Otherwise (optional)" description="Done instead when the conditions do not hold. Leave it empty to do nothing then." />
           <div className="flex flex-col gap-3 p-5">
             {d.otherwise.map((a, i) => (
-              <ActionCard key={i} index={i} label="Otherwise action" a={a} t={t} catalogue={catalogue} onChange={(x) => setOtherwise(i, x)} onRemove={() => set({ otherwise: d.otherwise.filter((_, j) => j !== i) })} />
+              <div key={i} id={nodeId('OTHERWISE', i)}>
+                <ActionCard index={i} label="Otherwise action" a={a} t={t} catalogue={catalogue} onChange={(x) => setOtherwise(i, x)} onRemove={() => set({ otherwise: d.otherwise.filter((_, j) => j !== i) })} />
+              </div>
             ))}
             <AddActionButtons instead t={t} full={d.otherwise.length >= catalogue.limits.actions} onAdd={(a) => set({ otherwise: [...d.otherwise, a] })} />
           </div>

@@ -6,6 +6,7 @@ import {
   registerUser,
   TestUser,
   today,
+  validatePayroll,
 } from "./helpers";
 
 // Variable pay (PAY-008 commissions, PAY-010 overtime), attendance (PAY-012) and overtime
@@ -61,6 +62,7 @@ beforeAll(async () => {
     .set(owner.auth)
     .send({})
     .expect(200);
+  await validatePayroll(ctx, org.base, owner.auth);
   const structure = (basic: string) => ({
     effectiveFrom: `${APR}-01`,
     components: [

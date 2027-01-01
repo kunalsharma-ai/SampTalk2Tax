@@ -9,6 +9,8 @@ import { ErrorAlert } from '@/components/budgets/error-alert';
 import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
 import { useOrg } from '@/lib/org';
+import { FlowCanvas } from '@/components/workflows/flow-canvas';
+import { workflowFlow } from '@/lib/workflow-flow';
 import { ACTION_LABEL, ACTION_STATUS, assigneeLabel, dateTime, describeCondition, dueWords, emailToLabel, RUN_STATUS, runPath, seconds, type Action, type PathState, type Catalogue, type Run, type RunStatus, type Workflow } from '@/lib/workflows';
 
 export default function WorkflowPage() {
@@ -88,6 +90,8 @@ export default function WorkflowPage() {
           {hasEmail && cat.data && !cat.data.email.ready ? (
             <Notice tone="warning" title="Email is not set up yet">Its emails fail, with that reason in the run log, until an owner or admin adds your mail server in <IntegrationsLink />. Tasks and webhooks still work.</Notice>
           ) : null}
+
+          {t && cat.data ? <FlowCanvas flow={workflowFlow({ trigger: wf.trigger, triggerParams: wf.triggerParams ?? {}, conditions: wf.conditions, match: wf.match ?? 'ALL', actions: wf.actions, otherwise: wf.otherwise ?? [] }, t, cat.data)} /> : null}
 
           <Card>
             <CardHeader title="What it does" description={wf.description ?? undefined} />

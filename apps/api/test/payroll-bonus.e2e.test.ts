@@ -1,6 +1,6 @@
 import { D } from '@talk2tax/accounting-engine';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { bootApp, createOrg, Ctx, registerUser, TestUser, today } from './helpers';
+import { bootApp, createOrg, Ctx, registerUser, TestUser, today, validatePayroll } from './helpers';
 
 /**
  * Statutory bonus (PAY-007) from posted payslips, paid as a one-off earning on a
@@ -43,6 +43,7 @@ beforeAll(async () => {
   org = await createOrg(ctx, owner);
   await ctx.http().post(`${org.base}/members`).set(owner.auth).send({ email: viewer.email, role: 'VIEWER' }).expect(201);
   await ctx.http().put(`${org.base}/payroll/settings`).set(owner.auth).send({}).expect(200);
+  await validatePayroll(ctx, org.base, owner.auth);
   const add = async (code: string, body: Record<string, unknown>) => (emp[code] = (await ctx.http().post(`${org.base}/payroll/employees`).set(owner.auth).send({ code, ...body }).expect(201)).body.id);
   await add('B001', { name: 'Kiran Patil', dateOfJoining: `${APR}-01`, structure: structure(`${APR}-01`, '12000', '5000') });
   await add('B002', { name: 'Meera Rao', dateOfJoining: `${APR}-01`, structure: structure(`${APR}-01`, '30000') });

@@ -94,9 +94,14 @@ test('an owner joins benchmarking, compares with five peers, changes what is sha
   }
   await page.goto(`${WEB}/orgs/${orgId}/benchmarking`);
   const gm = metrics.getByRole('row', { name: /Gross margin/ });
-  await gm.getByText('40.0%').waitFor();
-  await gm.getByText('Better than the median').waitFor();
+  // Peers' figures carry privacy noise (BENCH-017): the median of 20% to 60% is drawn near 40%, not shown exactly.
   await gm.getByText('Peers: Education, More than 250 people, IN (5 to 9)').waitFor();
+  await gm.getByText('Peer figures include privacy noise').waitFor();
+  const shown = (await call(`/v1/orgs/${orgId}/benchmarking`)).body.comparison.find((c) => c.key === 'GROSS_MARGIN').aggregate;
+  assert.equal(shown.epsilon, 2);
+  assert.ok(Number(shown.median) >= -50 && Number(shown.median) <= 90);
+  await gm.getByText(`${shown.median}%`).waitFor();
+  await page.getByLabel('Methodology').getByText(/privacy noise \(differential privacy, ε = 2 for each figure\)/).waitFor();
   await gm.getByText('Needs 10+').waitFor();
   await metrics.getByRole('row', { name: /Net margin/ }).getByText(/Fewer than 5 other participants/).waitFor();
 

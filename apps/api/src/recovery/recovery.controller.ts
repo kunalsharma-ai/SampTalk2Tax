@@ -3,6 +3,7 @@ import { ApiBearerAuth, ApiBody, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 import { AuthUser, CurrentOrg, CurrentUser, OrgContext, RequirePermission } from '../auth/decorators';
 import { openApi, ZodPipe } from '../common/zod';
+import { RecoveryBriefService } from './recovery-brief.service';
 import { RecoveryService } from './recovery.service';
 
 const baselineMonths = z.union([z.literal(3), z.literal(6), z.literal(12)]);
@@ -30,7 +31,10 @@ const ActionBody = z
 @ApiBearerAuth()
 @Controller('v1/orgs/:orgId/recovery')
 export class RecoveryController {
-  constructor(private readonly svc: RecoveryService) {}
+  constructor(
+    private readonly svc: RecoveryService,
+    private readonly briefs: RecoveryBriefService,
+  ) {}
 
   @Get('options')
   @RequirePermission('reports.read')
@@ -96,5 +100,20 @@ export class RecoveryController {
   @RequirePermission('scenarios.manage')
   toScenario(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {
     return this.svc.toScenario(org.id, user, id);
+  }
+
+  /** The latest AI-written brief on the plan (RECOV-001), and whether AI is available. */
+  @Get('plans/:id/ai-brief')
+  @RequirePermission('reports.read')
+  brief(@CurrentOrg() org: OrgContext, @Param('id', ParseUUIDPipe) id: string) {
+    return this.briefs.latest(org.id, id);
+  }
+
+  /** Asks the AI for a brief on the plan. Advice only: nothing in the plan changes. */
+  @Post('plans/:id/ai-brief')
+  @HttpCode(201)
+  @RequirePermission('scenarios.manage')
+  writeBrief(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {
+    return this.briefs.write(org.id, user, id);
   }
 }
