@@ -86,6 +86,11 @@ test('a person reads Talk2Tax in Hindi with their own formats, and the organisat
   await page.getByRole('heading', { name: 'इनवॉइस और क्रेडिट नोट', exact: true }).waitFor();
   for (const col of ['संख्या', 'ग्राहक', 'तारीख़', 'देय', 'स्थिति', 'कुल', 'अभी बाकी']) await page.getByRole('columnheader', { name: col, exact: true }).waitFor();
   await page.getByText('पोस्ट करने पर जर्नल अपने-आप बनता है।', { exact: false }).waitFor();
+  // Status badges, filter tabs and the new-document buttons are in Hindi as well.
+  await page.getByText('भुगतान की प्रतीक्षा', { exact: true }).first().waitFor();
+  for (const tab of ['सभी', 'मसौदे', 'निपटाए गए']) await page.getByRole('tab', { name: tab, exact: true }).waitFor();
+  await page.getByRole('button', { name: 'नया इनवॉइस', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'नया क्रेडिट नोट', exact: true }).waitFor();
 
   // The owner sets the organisation's time zone.
   await page.goto(`${WEB}/orgs/${orgId}/account`);
