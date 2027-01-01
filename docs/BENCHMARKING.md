@@ -53,6 +53,13 @@ Comparison is **give-to-get**: a metric is compared only if the organisation sha
   * fewer than 5 other participants with a value: nothing is shown;
   * 5 to 9: the median only;
   * 10 or more: the median and the quartiles (the middle half).
+* **Privacy noise (differential privacy, BENCH-017).** Every peer figure shown (median and quartiles) carries noise:
+  * **How a figure is drawn.** Each figure uses the exponential mechanism for quantiles. Values are clamped to the metric's fixed range (`METRIC_RANGES`: margins −50% to 90%, days 0 to 180, and so on), and the figure is drawn near its true rank. Revenue per employee works on a log scale.
+  * **What the noise protects.** Adding or removing one participant changes the chance of any figure by at most a factor of e^ε. That also covers someone who joined or left between two looks, so the differencing risk is limited.
+  * **The budget.** ε is `BENCHMARK_PRIVACY_EPSILON`, default 2 per figure. A comparison shows at most three figures per metric. 0 shows exact figures, and production refuses it.
+  * **The same pool always gives the same figures.** The noise is seeded from the pool: the metric, peer group and values, keyed with a secret derived from `JWT_SECRET`. Asking again cannot average the noise away; a change of membership redraws it.
+  * **Small groups are noisier.** With 5 to 9 peers the median can be well off. The page says when peer figures include noise, and the methodology explains it.
+  * **The comparison uses the noisy figures too.** Your position (above or below the median, top or bottom quarter) is worked out from the same noisy figures that are shown.
 * **Counts are banded.** The number of participants is shown only as 5 to 9, 10 to 24, or 25 or more.
 * **Peer groups.** Each metric uses the narrowest group with enough participants, in this order:
   1. same industry, size band and country;
@@ -100,6 +107,8 @@ Audit events:
 
 ## Tests
 
+* `packages/accounting-engine/test/benchmark-privacy.test.ts` covers figures inside the range, closeness for large groups, the same figures for the same pool, the log scale for money, and seeds that follow membership. `apps/api/test/benchmarking.e2e.test.ts` § privacy noise covers the default budget over the API. `apps/api/test/secrets-management.e2e.test.ts` covers production refusing 0.
+
 * `packages/accounting-engine/test/benchmark.test.ts` (7) covers:
   * all ten metrics;
   * the reasons when a metric cannot be worked out;
@@ -123,7 +132,7 @@ Audit events:
 
 ## Not built yet
 
-* **No added noise.** The pool does not add statistical noise (differential privacy). Someone watching aggregates change over time could learn something about a participant who joined or left in between. Rounding, banded counts and thresholds limit this, but do not rule it out.
+* **Noise per figure, not a total budget over time.** Each look at a changed pool spends ε again on its figures. There is no cap on how many times the pool changes, so privacy over a long run of changes is weaker than for one look. Rotating the noise secret (changing JWT_SECRET) redraws every figure.
 * **No protection against fake participants.** One person running several organisations could add them all. Nothing detects colluding participants yet.
 * **No protection from database operators.** Operators with direct database access can link a participant key to its organisation. The pool protects participants from other tenants, not from the operator.
 * **No external sources.** There are no industry or public datasets, and no third-party benchmark sources.

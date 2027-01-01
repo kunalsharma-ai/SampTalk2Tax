@@ -1300,6 +1300,7 @@ export const hi: Record<string, string> = {
   'When all are done': 'जब सब पूरे हों',
   'Remove the task after': 'बाद वाला कार्य हटाएँ',
   'Against the budget': 'बजट के मुकाबले',
+  'Peer figures include privacy noise': 'साथियों के आंकड़ों में गोपनीयता के लिए शोर जोड़ा गया है',
   'No budget for these months': 'इन महीनों के लिए कोई बजट नहीं',
   'Net income, scenario': 'शुद्ध आय, परिदृश्य',
   'Shortfall': 'कमी',

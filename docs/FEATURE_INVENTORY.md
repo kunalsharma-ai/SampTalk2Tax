@@ -1135,7 +1135,7 @@ Part 32 · M7 · priority P3 · depends on: RPT, SEC
 | BENCH-014 |  | capability | Aggregation thresholds | Tested |
 | BENCH-015 |  | capability | Suppression of small groups | Tested |
 | BENCH-016 |  | capability | No exposure of competitor-specific financial data | Tested |
-| BENCH-017 |  | capability | Privacy-preserving processing | Implementing |
+| BENCH-017 |  | capability | Privacy-preserving processing | Tested |
 | BENCH-018 |  | capability | Tenant isolation | Tested |
 | BENCH-019 |  | capability | Transparent benchmark methodology | Tested |
 | BENCH-020 |  | rule | Do not fabricate benchmark datasets | Tested |
