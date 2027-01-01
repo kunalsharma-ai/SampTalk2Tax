@@ -10,9 +10,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 |---|---|
 | Not started | 81 |
 | Designed | 0 |
-| Implementing | 25 |
+| Implementing | 24 |
 | Implemented | 24 |
-| Tested | 1170 |
+| Tested | 1171 |
 | Integration pending | 43 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -5976,8 +5976,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### VCFO-018 — Financial benchmarking
 
 - Module: AI Virtual CFO
-- Status: **Implementing**
-- Notes: Compares with the organisation's own history (previous months, same months last year) only; peer and industry benchmarks are the benchmarking module.
+- Status: **Tested**
+- Notes: Compares with the organisation's own history (previous months, same months last year), and with peers: the CFO question "How do we compare with similar businesses?" uses the benchmarking pool (shared ratios against the peer median of the narrowest group with enough participants) for organisations that join.
 - Evidence:
   - packages/accounting-engine/src/cfo.ts
   - apps/api/src/db/guards
@@ -5988,6 +5988,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/cfo.e2e.test.ts
   - apps/web/e2e/cfo-flow.test.mjs
   - docs/VIRTUAL_CFO.md
+  - packages/accounting-engine/test/cfo-peer-comparison.test.ts
+  - apps/api/test/cfo-peer-comparison.e2e.test.ts
+  - apps/api/src/benchmarking/benchmarking.service.ts
 
 ### VCFO-019 — Why did profit decrease?
 

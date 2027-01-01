@@ -6,6 +6,7 @@ import {
   CFO_QUESTIONS,
   checkSummaryFigures,
   clientProfitability,
+  peerComparison,
   projectOwners,
   D,
   type Dec,
@@ -45,7 +46,9 @@ import { tenantStorage } from '../common/tenant-context';
 import { ComplianceService } from '../compliance/compliance.service';
 import { AppConfig, CONFIG } from '../config';
 import type { CopilotModel, CopilotRequest } from '../copilot/copilot.model';
+import { BenchmarkingService } from '../benchmarking/benchmarking.service';
 import { DimensionsService } from '../dimensions/dimensions.service';
+import { FlagsService } from '../operations/flags.service';
 import { IntegrationsService } from '../integrations/integrations.service';
 import { KpisService } from '../kpis/kpis.service';
 import { SubledgerService } from '../ledgers/subledger.service';
@@ -122,6 +125,8 @@ export class CfoService {
     private readonly integrations: IntegrationsService,
     @Inject(CONFIG) private readonly config: AppConfig,
     private readonly store: DocumentStoreService,
+    private readonly benchmarking: BenchmarkingService,
+    private readonly flags: FlagsService,
   ) {}
 
   // ------------------------------------------------------------------ reading the books
@@ -383,6 +388,12 @@ export class CfoService {
       case 'LATE_INVOICES': {
         const [open, history] = await Promise.all([this.openInvoices(org.id, today), this.paymentHistory(org.id, today)]);
         return lateInvoices({ ...c, invoices: open.map((i) => ({ number: i.number, customer: i.name, dueDate: fromDbDate(i.due_date), balance: new D(i.open.toString()).toFixed(scale), averageDaysLate: history.get(i.contact_id)?.late ?? null, paidInvoices: history.get(i.contact_id)?.count ?? 0 })) });
+      }
+      case 'PEER_COMPARISON': {
+        // VCFO-018: the benchmarking module's comparison, when it is on and the organisation takes part.
+        if (!(await this.flags.isOn('benchmarking', org.id))) return peerComparison({ ...c, participating: null, periodLabel: 'Last 12 months', pool: 'LIVE', comparison: null });
+        const b = await this.benchmarking.overview({ id: org.id, role: org.role, functionalCurrency: o.functionalCurrency });
+        return peerComparison({ ...c, participating: b.participation?.status === 'OPTED_IN', periodLabel: `12 months to ${b.period.label}`, pool: b.pool, comparison: b.comparison });
       }
     }
   }
