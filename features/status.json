@@ -15650,6 +15650,33 @@
       ],
       "notes": "Escalation on automation tasks: a task still open 1 to 90 days after its due date (or creation) gives a role an 'Escalated:' task, once; closing in time stops the watch. Kept in task_escalations, audited task.escalated. Not covered: escalation chains, emailing on escalation, tasks created by hand."
     },
+    "SUBS-021": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/multi-entity.ts",
+        "packages/accounting-engine/test/multi-entity.test.ts",
+        "apps/api/src/billing/entities.service.ts",
+        "apps/api/src/billing/payments/subscription-payments.service.ts",
+        "apps/api/test/multi-entity.e2e.test.ts",
+        "apps/web/e2e/multi-entity-flow.test.mjs",
+        "apps/web/src/components/billing/entities-card.tsx",
+        "docs/SUBSCRIPTION_PAYMENTS.md"
+      ],
+      "notes": "Extra entities priced in Platform admin (INR/USD, monthly/annual, most per subscription). An owner of both organisations puts another organisation on a paid subscription from Settings → Subscription; the covered organisation's subscription mirrors the paying one (plan, add-ons, status, period) so module, limit and access checks follow it; each entity is a line on the paying organisation's renewal invoice (first charged at the next renewal); covered ones follow payments, activation, cancellation and complimentary changes; taking off (either side) runs to the end of the paid period. Refusals: not owner of both, trial, contract, already covered, own paid period, limit."
+    },
+    "INTG-015": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/tally-xml.ts",
+        "apps/api/src/data-migration/data-migration.service.ts",
+        "apps/web/src/app/orgs/[orgId]/migrations/[migrationId]/page.tsx",
+        "packages/accounting-engine/test/tally-xml.test.ts",
+        "apps/api/test/tally-xml-import.e2e.test.ts",
+        "apps/web/e2e/tally-xml-import-flow.test.mjs",
+        "docs/DATA_MIGRATION.md"
+      ],
+      "notes": "Tally's own XML exports (UTF-16 or UTF-8) go straight into a data migration: ledger masters as opening or closing trial balances, vouchers as journals. Cancelled, deleted and optional vouchers are left out and listed. Stock items, cost centres and bill-wise details are not brought in."
+    },
     "WAR-007": {
       "status": "Tested",
       "evidence": [

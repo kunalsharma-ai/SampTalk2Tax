@@ -1184,7 +1184,7 @@ Part 34 · M6 · priority P2 · depends on: SEC
 | INTG-012 | Accounting | capability | QuickBooks | Integration pending |
 | INTG-013 | Accounting | capability | Xero | Integration pending |
 | INTG-014 | Accounting | capability | Zoho Books | Integration pending |
-| INTG-015 | Accounting | capability | Tally-compatible imports | Not started |
+| INTG-015 | Accounting | capability | Tally-compatible imports | Tested |
 | INTG-016 | Accounting | capability | NetSuite | Integration pending |
 | INTG-017 | Accounting | capability | Dynamics 365 | Integration pending |
 | INTG-018 | Accounting | capability | Other supported financial systems | Integration pending |
@@ -1348,7 +1348,7 @@ Part 38 · M9 · priority P2 · depends on: SEC
 | SUBS-018 | Billing Capabilities | capability | Usage-based AI credits | Tested |
 | SUBS-019 | Billing Capabilities | capability | Document processing quotas | Tested |
 | SUBS-020 | Billing Capabilities | capability | User-based licensing | Tested |
-| SUBS-021 | Billing Capabilities | capability | Multi-entity add-ons | Not started |
+| SUBS-021 | Billing Capabilities | capability | Multi-entity add-ons | Tested |
 | SUBS-022 | Billing Capabilities | capability | API usage plans | Not started |
 | SUBS-023 | Billing Capabilities | capability | Enterprise contracts | Tested |
 | SUBS-024 | Billing Capabilities | capability | Coupons | Tested |
