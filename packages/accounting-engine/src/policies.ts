@@ -153,6 +153,10 @@ function actionWords(a: WorkflowAction): string {
       const who = (t: { assignTo: { role: string } | { userId: string } }) => ('role' in t.assignTo ? (ROLE_NAMES[t.assignTo.role] ?? t.assignTo.role) : 'one member');
       return `give ${a.tasks.map((t) => `${who(t)} "${t.title}"`).join(' and ')} at the same time${a.then ? `, then ${who(a.then)} "${a.then.title}" once all are done` : ''}`;
     }
+    case 'GENERATE_DOCUMENT':
+      return `make the document "${a.title}" and attach it to the record`;
+    case 'CALL_API':
+      return `call ${a.method} ${a.url}`;
   }
 }
 
