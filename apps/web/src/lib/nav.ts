@@ -199,6 +199,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { href: '/tax/income-computation', label: 'Income tax computation', needs: 'COMPLIANCE_CALENDAR', perm: 'reports.read' },
       { href: '/tax/audit-preparation', label: 'Tax audit preparation', needs: 'COMPLIANCE_CALENDAR', perm: 'reports.read' },
       { href: '/tax/compliance-documents', label: 'Compliance documents', needs: 'COMPLIANCE_CALENDAR', perm: 'reports.read' },
+      { href: '/tax/filing-runs', label: 'Filing runs', needs: 'COMPLIANCE_CALENDAR', perm: 'reports.read' },
       { href: '/tax/forecast', label: 'Tax forecast', needs: 'COMPLIANCE_CALENDAR', perm: 'reports.read' },
       { href: '/tax/scenarios', label: 'Tax scenarios', needs: 'COMPLIANCE_CALENDAR', perm: 'reports.read' },
       { href: '/tax/compliance-predictions', label: 'Deadline risk', needs: 'COMPLIANCE_CALENDAR', perm: 'reports.read' },

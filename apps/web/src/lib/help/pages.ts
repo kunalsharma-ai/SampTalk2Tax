@@ -250,6 +250,11 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Choose a step to list the bills standing there, and open a bill to see every step. Each step links to the page where it is done: the bill reader, supplier tax checks, unusual bills, bill exceptions, approvals, the bill itself and the payment schedule.',
     where: 'Purchases. Needs purchases.read. Read only: it gathers what those pages already know and changes nothing. GST findings about a particular bill show once the bill is posted.',
   },
+  'tax/filing-runs': {
+    what: 'Every return due in the last 60 days and the next 45, and older ones not yet filed, with where each stands on its way from the deadline to the stored confirmation.',
+    how: 'Open a return and press Start preparing. Then work through the steps: confirm the records, explain any exceptions the reconciliation finds, have someone other than the preparer review it, prepare the package, get an owner or admin to authorise submission, file on the portal and store the acknowledgement number.',
+    where: 'Tax. Needs reports.read to see; accounts.manage to prepare; org.manage (owners and admins) to authorise. Talk2Tax never files a return itself. GST returns are reconciled with the GST reconciliation and TDS or TCS statements with the register; other returns are checked by hand.',
+  },
   'purchases/payment-schedule/predicted': {
     what: 'A suggested payment date for each open bill over the next 30, 60 or 90 days. The cash starts at the bank balances today, less bills already in payment batches; each open customer invoice comes in on its predicted payment date (from how that customer has paid). Bills are taken by due date, then by priority score, and each is paid on its due date (today, if overdue) when the bank stays at or above the balance to keep on every later day; otherwise on the first day it does, waiting for receipts.',
     how: 'Set the balance to keep and how far ahead to plan. Check the bills paid late and those not covered: chase the receipts they wait for, or talk to the vendor. Plan these dates (or one bill at a time) to add them to the payment schedule, then prepare a payment batch from there.',

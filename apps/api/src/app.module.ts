@@ -98,6 +98,8 @@ import { FinancialTagsService } from './financial-tags/financial-tags.service';
 import { BillChecksController } from './bill-checks/bill-checks.controller';
 import { BillPipelineController } from './bill-pipeline/bill-pipeline.controller';
 import { BillPipelineService } from './bill-pipeline/bill-pipeline.service';
+import { FilingRunsController } from './filing-runs/filing-runs.controller';
+import { FilingRunsService } from './filing-runs/filing-runs.service';
 import { CommunicationPolicyController } from './communication-policy/communication-policy.controller';
 import { CommunicationPolicyService } from './communication-policy/communication-policy.service';
 import { ContractMatchingController } from './contract-matching/contract-matching.controller';
@@ -663,6 +665,7 @@ export class AppModule {
         JournalApprovalsController,
         BillChecksController,
         BillPipelineController,
+        FilingRunsController,
         CommunicationPolicyController,
         ContractMatchingController,
         ExpenseCategorizationController,
@@ -920,6 +923,7 @@ export class AppModule {
         JournalApprovalsService,
         BillChecksService,
         BillPipelineService,
+        FilingRunsService,
         CommunicationPolicyService,
         ContractMatchingService,
         ExpenseCategorizationService,
