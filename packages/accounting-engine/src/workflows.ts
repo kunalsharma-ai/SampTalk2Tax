@@ -716,18 +716,20 @@ export function validateWorkflow(def: WorkflowDefinition, opts: { allowHttp?: bo
       const method = a.method;
       if (!(API_METHODS as readonly string[]).includes(method)) issues.push(`${n}: choose GET, POST, PUT, PATCH or DELETE`);
       const url = (a.url ?? '').trim();
-      // Placeholders may sit in the path or query, never in the host.
+      // Placeholders may sit in the path or query, never in the host. Parsed by hand: no URL
+      // global in the engine's build, and no backtracking patterns.
       const schemeEnd = url.indexOf('://');
-      const authority = schemeEnd > 0 ? url.slice(schemeEnd + 3).split(/[/?#]/, 1)[0] : '';
-      let parsed: URL | null = null;
-      try {
-        parsed = new URL(url.replace(PLACEHOLDER, 'x'));
-      } catch {
-        parsed = null;
-      }
-      if (!parsed || !parsed.hostname) issues.push(`${n}: enter a web address`);
+      const scheme = schemeEnd > 0 ? url.slice(0, schemeEnd).toLowerCase() : '';
+      const rest = schemeEnd > 0 ? url.slice(schemeEnd + 3) : '';
+      const cut = rest.search(/[/?#]/);
+      const authority = cut === -1 ? rest : rest.slice(0, cut);
+      const hostPort = authority.slice(authority.lastIndexOf('@') + 1).replace(PLACEHOLDER, 'x');
+      const host = hostPort.startsWith('[') ? hostPort.slice(0, hostPort.indexOf(']') + 1) : hostPort.split(':')[0];
+      const port = hostPort.slice(host.length);
+      const validHost = /^[A-Za-z0-9.-]+$/.test(host) || /^\[[0-9A-Fa-f:.]+\]$/.test(host);
+      if (!/^[a-z][a-z0-9+.-]*$/.test(scheme) || !validHost || /\s/.test(url) || (port !== '' && !/^:\d{1,5}$/.test(port))) issues.push(`${n}: enter a web address`);
       else {
-        if (parsed.protocol !== 'https:' && !(opts.allowHttp && parsed.protocol === 'http:')) issues.push(`${n}: the address must start with https://`);
+        if (scheme !== 'https' && !(opts.allowHttp && scheme === 'http')) issues.push(`${n}: the address must start with https://`);
         if (authority.includes('@')) issues.push(`${n}: put no user name or password in the address`);
         if (authority.includes('{{')) issues.push(`${n}: placeholders can go in the path or query, not the host`);
       }
