@@ -1061,7 +1061,7 @@ Part 29 · M7 · priority P3 · depends on: VCFO
 | WAR-004 |  | capability | Cash-flow projections | Tested |
 | WAR-005 |  | capability | Strategic planning boards | Tested |
 | WAR-006 |  | capability | Risk maps | Tested |
-| WAR-007 |  | capability | Budget simulations | Not started |
+| WAR-007 |  | capability | Budget simulations | Tested |
 | WAR-008 |  | capability | Departmental financial impact | Tested |
 | WAR-009 |  | capability | Investment scenarios | Tested |
 | WAR-010 |  | capability | Business expansion scenarios | Tested |

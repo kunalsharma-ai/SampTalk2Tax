@@ -410,6 +410,8 @@ import { ForecastLabService } from './forecast-lab/forecast-lab.service';
 import { RecoveryController } from './recovery/recovery.controller';
 import { RecoveryService } from './recovery/recovery.service';
 import { TwinController } from './twin/twin.controller';
+import { BudgetSimulationController } from './twin/budget-simulation.controller';
+import { BudgetSimulationService } from './twin/budget-simulation.service';
 import { TwinService } from './twin/twin.service';
 import { ReportExportService } from './report-exports/report-exports.service';
 import { ReportSchedulesController } from './report-schedules/report-schedules.controller';
@@ -739,6 +741,7 @@ export class AppModule {
         ConsolidationController,
         GroupTreasuryController,
         TwinController,
+        BudgetSimulationController,
         RecoveryController,
         CfoController,
         BenchmarkingController,
@@ -1012,6 +1015,7 @@ export class AppModule {
         IntercompanyService,
         GroupTreasuryService,
         TwinService,
+        BudgetSimulationService,
         RecoveryService,
         CfoService,
         BenchmarkingService,
