@@ -88,6 +88,7 @@ test("payroll cost is allocated, a pay run is approved by someone else, and comp
     await call(owner, `${B}/periods/fiscal-years`, { fiscalYear: fy });
   consoleErrors.length = 0; // refused fiscal years log a 409
   await must(call(owner, `${B}/payroll/settings`, {}, "PUT"));
+  await must(call(owner, `${B}/payroll/rules-validation`, { action: "VALIDATED", validatedBy: "Test payroll reviewer", validatedOn: new Date(Date.now() + 5.5 * 3_600_000).toISOString().slice(0, 10), note: "Test organisation" }));
   for (const [type, code, name] of [
     ["DEPARTMENT", "D01", "Sales"],
     ["DEPARTMENT", "D02", "Operations"],

@@ -93,3 +93,16 @@ export function today(): string {
 export async function setOrgFields(ctx: Ctx, orgId: string, fields: Record<string, unknown>) {
   await ctx.db.collection('organizations').updateOne({ _id: orgId as never }, { $set: fields });
 }
+
+/**
+ * Records a sign-off of the India payroll rules (PAY-026) so pay runs can post in a test
+ * organisation. Test data only: a real organisation records its own reviewer.
+ */
+export async function validatePayroll(ctx: Ctx, base: string, auth: Record<string, string>) {
+  await ctx
+    .http()
+    .post(`${base}/payroll/rules-validation`)
+    .set(auth)
+    .send({ action: 'VALIDATED', validatedBy: 'Test payroll reviewer', validatedOn: today(), note: 'Test organisation' })
+    .expect(200);
+}

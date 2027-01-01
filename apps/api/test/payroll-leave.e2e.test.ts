@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { bootApp, createOrg, Ctx, registerUser, TestUser, today } from './helpers';
+import { bootApp, createOrg, Ctx, registerUser, TestUser, today, validatePayroll } from './helpers';
 
 /**
  * Leave (PAY-011): leave types, balances for the April-March year, and unpaid leave carried
@@ -28,6 +28,7 @@ beforeAll(async () => {
   org = await createOrg(ctx, owner);
   await ctx.http().post(`${org.base}/members`).set(owner.auth).send({ email: viewer.email, role: 'VIEWER' }).expect(201);
   await ctx.http().put(`${org.base}/payroll/settings`).set(owner.auth).send({}).expect(200);
+  await validatePayroll(ctx, org.base, owner.auth);
   const structure = { effectiveFrom: `${APR}-01`, components: [{ code: 'BASIC', name: 'Basic', kind: 'WAGES', monthlyAmount: '30000' }] };
   emp = (await ctx.http().post(`${org.base}/payroll/employees`).set(owner.auth).send({ code: 'L001', name: 'Anil Gupta', dateOfJoining: `${APR}-01`, structure }).expect(201)).body.id;
   other = (await ctx.http().post(`${org.base}/payroll/employees`).set(owner.auth).send({ code: 'L002', name: 'Farah Khan', dateOfJoining: `${APR}-01`, structure }).expect(201)).body.id;
@@ -115,6 +116,7 @@ describe('recording leave', () => {
     const stranger = await registerUser(ctx, 'Leave Stranger');
     const theirs = await createOrg(ctx, stranger);
     await ctx.http().put(`${theirs.base}/payroll/settings`).set(stranger.auth).send({}).expect(200);
+    await validatePayroll(ctx, theirs.base, stranger.auth);
     expect((await ctx.http().get(`${theirs.base}/payroll/leave?year=${YEAR}`).set(stranger.auth).expect(200)).body).toEqual([]);
     await ctx.http().post(`${theirs.base}/payroll/leave`).set(stranger.auth).send({ employeeId: emp, leaveTypeId: types.EL, from: `${MAY}-20`, to: `${MAY}-20`, days: '1' }).expect(404);
   });

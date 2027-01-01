@@ -7,6 +7,7 @@ import {
   registerUser,
   TestUser,
   today,
+  validatePayroll,
 } from "./helpers";
 
 // Workforce planning: salary cost forecast (PAY-028), budget simulations (PAY-034) and cost
@@ -45,6 +46,7 @@ beforeAll(async () => {
     .set(owner.auth)
     .send({})
     .expect(200);
+  await validatePayroll(ctx, org.base, owner.auth);
   for (const [code, name] of [
     ["D01", "Sales"],
     ["D02", "Operations"],

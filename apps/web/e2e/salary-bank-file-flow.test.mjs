@@ -51,6 +51,7 @@ test('salaries are paid from the bank file to employees with a salary account', 
   base = `${WEB}/orgs/${orgId}`;
   const api = `/v1/orgs/${orgId}`;
   assert.equal((await call(`${api}/payroll/settings`, {}, 'PUT')).status, 200);
+  assert.equal((await call(`${api}/payroll/rules-validation`, { action: "VALIDATED", validatedBy: "Test payroll reviewer", validatedOn: new Date(Date.now() + 5.5 * 3_600_000).toISOString().slice(0, 10), note: "Test organisation" })).status, 200);
   const structure = { effectiveFrom: `${FY}-04-01`, components: [{ code: 'BASIC', name: 'Basic', kind: 'WAGES', monthlyAmount: '30000' }] };
   assert.equal((await call(`${api}/payroll/employees`, { code: 'E002', name: 'Kiran Rao (synthetic)', dateOfJoining: `${FY}-04-01`, structure })).status, 201);
 

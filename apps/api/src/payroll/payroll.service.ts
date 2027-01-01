@@ -33,6 +33,7 @@ import { JournalsService } from '../journals/journals.service';
 import { PayrollControlsService } from './payroll-controls.service';
 import { EmployeeLoansService } from './employee-loans.service';
 import { PayrollInputsService } from './payroll-inputs.service';
+import { PayrollValidationService } from './payroll-validation.service';
 import { nextCounter } from '../db/counters';
 import { holdLock, lockRow } from '../db/locks';
 
@@ -140,6 +141,7 @@ export class PayrollService {
     private readonly controls: PayrollControlsService,
     private readonly inputs: PayrollInputsService,
     private readonly loans: EmployeeLoansService,
+    private readonly validation: PayrollValidationService,
   ) {}
 
   // ------------------------------------------------------------------ settings
@@ -333,6 +335,8 @@ export class PayrollService {
   /** Post a draft: recalculates every payslip from the latest history, refuses if anything moved since it was reviewed, and posts one journal. */
   async postRun(org: PayrollOrg, actor: { id: string }, id: string) {
     if (!hasPermission(org.role, 'journals.post')) throw new DomainError('FORBIDDEN', `Your role (${org.role}) cannot post pay runs; it needs journals.post`, HttpStatus.FORBIDDEN);
+    // PAY-026: the India rules must be validated for this organisation before pay is posted.
+    await this.validation.assertMayPost(org.id);
     return this.prisma.$transaction(async (tx) => {
       const run = await this.lockRun(tx, org.id, id);
       if (run.status !== 'DRAFT') throw new DomainError('PAY_RUN_POSTED', `${run.number} is already ${run.status.toLowerCase()}`, HttpStatus.CONFLICT);

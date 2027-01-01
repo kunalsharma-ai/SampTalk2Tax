@@ -48,6 +48,7 @@ test('the bonus for the year is worked out and added to a draft pay run', async 
   const FY = Number(t.slice(5, 7)) >= 4 ? Number(t.slice(0, 4)) : Number(t.slice(0, 4)) - 1;
   const YEAR = `${FY}-${String((FY + 1) % 100).padStart(2, '0')}`;
   assert.equal((await call(`${base}/payroll/settings`, {}, 'PUT')).status, 200);
+  assert.equal((await call(`${base}/payroll/rules-validation`, { action: "VALIDATED", validatedBy: "Test payroll reviewer", validatedOn: new Date(Date.now() + 5.5 * 3_600_000).toISOString().slice(0, 10), note: "Test organisation" })).status, 200);
   const salary = (basic, hra) => ({ effectiveFrom: `${FY}-04-01`, components: [{ code: 'BASIC', name: 'Basic', kind: 'WAGES', monthlyAmount: basic }, { code: 'HRA', name: 'House rent allowance', kind: 'EXCLUDED', monthlyAmount: hra }] });
   assert.equal((await call(`${base}/payroll/employees`, { code: 'W001', name: 'Kavita Shinde', dateOfJoining: `${FY}-04-01`, structure: salary('14000', '6000') })).status, 201);
   assert.equal((await call(`${base}/payroll/employees`, { code: 'W002', name: 'Rahul Desai', dateOfJoining: `${FY}-04-01`, structure: salary('40000', '20000') })).status, 201);
