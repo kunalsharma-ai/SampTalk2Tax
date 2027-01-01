@@ -2202,14 +2202,19 @@
       "notes": "Organisation-wide emergency stop with a reason (owners and admins), shown in every refusal; every agent checks before each model call, so work already running stops and what it had not reached is marked as not done. Per-agent switches too. Not built: a platform-wide stop across all organisations (only removing the API key does that)."
     },
     "WFLOW-001": {
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "apps/web/e2e/automations-flow.test.mjs",
         "apps/web/e2e/automations-schedule-email.test.mjs",
         "apps/web/src/app/orgs/[orgId]/automations",
-        "apps/web/src/components/workflows/editor.tsx"
+        "apps/web/src/components/workflows/editor.tsx",
+        "apps/web/src/lib/workflow-flow.ts",
+        "apps/web/src/components/workflows/flow-canvas.tsx",
+        "apps/web/test/workflow-flow.test.ts",
+        "apps/web/e2e/workflow-visual-builder-flow.test.mjs",
+        "docs/WORKFLOW_AUTOMATIONS.md"
       ],
-      "notes": "Form-based builder: one trigger (an event, a schedule, or a date an invoice or bill reaches), conditions that must all hold, and up to five actions (task, email or webhook). No visual canvas, branches or drag and drop yet."
+      "notes": "Visual builder: the workflow is drawn as a flow (trigger in words, conditions with all or any, and the When they hold / Otherwise branches) while it is built; clicking a step opens its settings; actions are dragged to reorder or move between branches (or moved with buttons), with refused moves explained. Up to five actions per branch: tasks, tasks side by side, emails, webhooks, API calls and documents. Steps cannot be placed freely or wired in new ways."
     },
     "WFLOW-002": {
       "status": "Tested",
@@ -2315,13 +2320,16 @@
       "notes": "One work queue for tasks from people, automations, the AI assistant (confirmed actions), alerts and the month-end close. Each task records its source (backfilled for earlier tasks), shows it, and the queue filters by it; tasks for a person or a role, due dates, overdue, links to the record, done or cancelled with a note, audit trail. Alert tasks close themselves."
     },
     "NAV-036": {
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "apps/web/e2e/automations-flow.test.mjs",
         "apps/web/e2e/automations-schedule-email.test.mjs",
-        "apps/web/src/app/orgs/[orgId]/automations"
+        "apps/web/src/app/orgs/[orgId]/automations",
+        "apps/web/src/components/workflows/flow-canvas.tsx",
+        "apps/web/e2e/workflow-visual-builder-flow.test.mjs",
+        "apps/web/e2e/automations-branches.test.mjs"
       ],
-      "notes": "Automations list, builder (events, schedules, dates), test (emails go to the tester only), run log with each email and webhook attempt, versions and webhook signing secret for owners and admins."
+      "notes": "Automation Studio: automations list, visual builder (the flow drawn while building, drag and drop between branches) over events, schedules and dates, conditions with an otherwise branch, tasks, parallel tasks, escalations, emails, webhooks, API calls and documents; test (emails go to the tester only), run log with each attempt, versions and signing secrets for owners and admins."
     },
     "WFLOW-003": {
       "status": "Tested",

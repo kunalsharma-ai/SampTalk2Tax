@@ -637,7 +637,7 @@ Part 18 · M5 · priority P2 · depends on: SEC
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| WFLOW-001 |  | rule | Create a visual no-code and low-code workflow automation builder | Implementing |
+| WFLOW-001 |  | rule | Create a visual no-code and low-code workflow automation builder | Tested |
 | WFLOW-002 |  | capability | Trigger-based automation | Tested |
 | WFLOW-003 |  | capability | Scheduled automation | Tested |
 | WFLOW-004 |  | capability | Event-based automation | Tested |
@@ -1573,7 +1573,7 @@ Part 45 · M1 · priority P1 · depends on: DS
 | NAV-033 |  | capability | Audit | Tested |
 | NAV-034 |  | capability | Documents | Tested |
 | NAV-035 |  | capability | AI Agent Workforce | Implemented |
-| NAV-036 |  | capability | Automation Studio | Implementing |
+| NAV-036 |  | capability | Automation Studio | Tested |
 | NAV-037 |  | capability | Financial Recovery | Tested |
 | NAV-038 |  | capability | Financial Benchmarking | Tested |
 | NAV-039 |  | capability | Integrations | Tested |
