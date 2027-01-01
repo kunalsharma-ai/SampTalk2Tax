@@ -8,12 +8,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 97 |
+| Not started | 96 |
 | Designed | 0 |
 | Implementing | 35 |
 | Implemented | 24 |
 | Tested | 1145 |
-| Integration pending | 42 |
+| Integration pending | 43 |
 | External approval required | 0 |
 | Blocked | 0 |
 | Production ready | 0 |
@@ -53,7 +53,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Financial recovery planner | M7 | 11 | 0 | 11 |
 | Privacy-preserving financial benchmarking | M7 | 21 | 0 | 21 |
 | Internationalization | M8 | 16 | 0 | 16 |
-| Integration marketplace | M6 | 50 | 2 | 48 |
+| Integration marketplace | M6 | 50 | 1 | 49 |
 | Security and enterprise governance | M1 | 38 | 0 | 38 |
 | User experience and onboarding | M1 | 22 | 0 | 22 |
 | Accounting data migration | M6 | 20 | 0 | 20 |
@@ -12002,6 +12002,21 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/connected-apps-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/settings/connected-apps/page.tsx
   - docs/INTEGRATION_PLATFORM.md
+
+### INTG-005 — Bank account verification
+
+- Module: Integration marketplace
+- Status: **Integration pending**
+- Notes: Settings → Connected apps → Bank account verification: the organisation's own RazorpayX keys (sealed, never returned, rotatable) and the account that pays the verification credit. On a vendor's Bank details card, Check with the bank runs a fund account validation of the Indian account: active / not valid / could not check, the name the bank holds compared with the account holder entered (matches, partly, does not match; noise words and initials handled). Evidence only: never marks the details verified, so the second-person check stays. Only the last 4 digits are stored. Tested against a local stand-in; waiting for a live RazorpayX key.
+- Evidence:
+  - packages/accounting-engine/src/bank-account-verification.ts
+  - packages/accounting-engine/test/bank-account-verification.test.ts
+  - apps/api/src/bank-verification/bank-verification.service.ts
+  - apps/api/src/bank-verification/razorpayx-client.ts
+  - apps/api/test/bank-verification.e2e.test.ts
+  - apps/web/e2e/bank-verification-flow.test.mjs
+  - apps/web/src/components/purchases/bank-checks.tsx
+  - docs/BANK_ACCOUNT_VERIFICATION.md
 
 ### INTG-006 — Banking reconciliation
 

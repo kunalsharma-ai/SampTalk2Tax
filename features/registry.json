@@ -30419,9 +30419,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Integration pending",
+      "evidence": [
+        "packages/accounting-engine/src/bank-account-verification.ts",
+        "packages/accounting-engine/test/bank-account-verification.test.ts",
+        "apps/api/src/bank-verification/bank-verification.service.ts",
+        "apps/api/src/bank-verification/razorpayx-client.ts",
+        "apps/api/test/bank-verification.e2e.test.ts",
+        "apps/web/e2e/bank-verification-flow.test.mjs",
+        "apps/web/src/components/purchases/bank-checks.tsx",
+        "docs/BANK_ACCOUNT_VERIFICATION.md"
+      ],
+      "notes": "Settings → Connected apps → Bank account verification: the organisation's own RazorpayX keys (sealed, never returned, rotatable) and the account that pays the verification credit. On a vendor's Bank details card, Check with the bank runs a fund account validation of the Indian account: active / not valid / could not check, the name the bank holds compared with the account holder entered (matches, partly, does not match; noise words and initials handled). Evidence only: never marks the details verified, so the second-person check stays. Only the last 4 digits are stored. Tested against a local stand-in; waiting for a live RazorpayX key."
     },
     {
       "id": "INTG-006",

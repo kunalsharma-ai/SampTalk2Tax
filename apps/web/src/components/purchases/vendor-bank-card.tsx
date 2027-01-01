@@ -6,6 +6,7 @@ import { ErrorAlert } from '@/components/budgets/error-alert';
 import { api } from '@/lib/api';
 import { date, istDay } from '@/lib/format';
 import type { VendorBankDetails } from '@/lib/payment-batches';
+import { BankChecksPanel } from './bank-checks';
 
 /** A vendor's bank account for payment batches, its verification and its change history. */
 export function VendorBankCard({ orgId, contactId }: { orgId: string; contactId: string }) {
@@ -60,6 +61,7 @@ export function VendorBankCard({ orgId, contactId }: { orgId: string; contactId:
             </ul>
           </details>
         ) : null}
+        {d ? <BankChecksPanel orgId={orgId} contactId={contactId} detailsKey={key} /> : null}
       </div>
       {editing ? <EditDialog orgId={orgId} contactId={contactId} current={d ?? null} onClose={() => setEditing(false)} onDone={() => qc.invalidateQueries({ queryKey: key })} /> : null}
       {verifying && d ? <VerifyDialog orgId={orgId} contactId={contactId} summary={`${d.accountName} · ${d.accountNumberMasked} · ${d.ifsc ?? `${d.swiftBic} (${d.bankCountry})`}`} onClose={() => setVerifying(false)} onDone={() => qc.invalidateQueries({ queryKey: key })} /> : null}
