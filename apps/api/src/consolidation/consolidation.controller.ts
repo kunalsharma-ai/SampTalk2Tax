@@ -1,11 +1,12 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, Query, Res } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseUUIDPipe, Post, Put, Query, Res } from '@nestjs/common';
 import { ApiBearerAuth, ApiBody, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { z } from 'zod';
 import { AuthUser, CurrentOrg, CurrentUser, OrgContext, RequirePermission, RequireFeature } from '../auth/decorators';
+import { DomainError } from '../common/errors';
 import { isoDate, openApi, ZodPipe } from '../common/zod';
 import { parseExportFormat } from '../report-exports/report-exports.service';
-import { ConsolidationService } from './consolidation.service';
+import { CONSOLIDATED_STATEMENTS, ConsolidationService } from './consolidation.service';
 import { IntercompanyService } from './intercompany.service';
 
 const name = z.string().trim().min(1, 'Give it a name').max(120, 'Keep the name under 120 characters');
@@ -232,7 +233,11 @@ export class ConsolidationController {
     @Res() res: Response,
   ) {
     const format = parseExportFormat(q.format);
-    const file = await this.svc.export(org, user, id, statement, format, { from: q.from, to: q.to });
+    // Only a known statement name goes further, and the value passed on is the list's own string,
+    // never the request's.
+    const known = CONSOLIDATED_STATEMENTS.find((s) => s === statement);
+    if (!known) throw new DomainError('NOT_FOUND', `Choose a statement: ${CONSOLIDATED_STATEMENTS.join(', ')}`, HttpStatus.NOT_FOUND);
+    const file = await this.svc.export(org, user, id, known, format, { from: q.from, to: q.to });
     res.setHeader('Content-Type', file.contentType);
     res.setHeader('Content-Disposition', `attachment; filename="${file.fileName}"; filename*=UTF-8''${encodeURIComponent(file.fileName)}`);
     res.setHeader('Content-Length', String(file.body.length));

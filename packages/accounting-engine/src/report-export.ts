@@ -82,7 +82,13 @@ export function checkExportReport(r: ExportReport): void {
 }
 
 export function exportFileName(r: ExportReport, format: ExportFormat): string {
-  const safe = r.fileName.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '') || 'report';
+  const dashed = r.fileName.toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+  // Trim dashes from both ends by hand: a -+$ pattern backtracks on long runs of dashes.
+  let from = 0;
+  let to = dashed.length;
+  while (from < to && dashed[from] === '-') from++;
+  while (to > from && dashed[to - 1] === '-') to--;
+  const safe = dashed.slice(from, to) || 'report';
   return `${safe}.${format}`;
 }
 

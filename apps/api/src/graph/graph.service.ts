@@ -196,7 +196,15 @@ export class GraphService {
     const term = q.trim();
     if (term.length < 2) return [];
     const like = { contains: term, mode: 'insensitive' as const };
-    const num = /^je-?0*(\d+)$/i.exec(term)?.[1] ?? (/^\d+$/.test(term) ? term : null);
+    // JE-00042, je42 or 42. The digits are taken as a whole and their leading zeros dropped by hand,
+    // because a pattern with 0* followed by \d+ backtracks badly on long runs of zeros.
+    const digits = /^je-?(\d+)$/i.exec(term)?.[1] ?? (/^\d+$/.test(term) ? term : null);
+    let num = digits;
+    if (num) {
+      let k = 0;
+      while (k < num.length - 1 && num[k] === '0') k++;
+      num = num.slice(k);
+    }
     const ids = (coll: unknown, fields: SearchField[], limit = 8) => searchIds(coll as SearchCollection, fields, term, limit);
     const [contactIds, docIds, payIds, journalIds, accountIds] = await Promise.all([
       ids(this.store.collection(contactsCollection), [{ field: 'name', dir: 1 }]),

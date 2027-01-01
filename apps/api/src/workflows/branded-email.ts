@@ -12,9 +12,10 @@ function lineHtml(line: string): string {
     .map((p, i) => {
       if (i % 2 === 0) return escapeHtml(p);
       // A sentence's closing punctuation is not part of the link.
-      const m = /^(.*?)([.,;:!?)]*)$/.exec(p)!;
-      const href = escapeHtml(m[1]);
-      return `<a href="${href}" style="color:#0369a1;text-decoration:underline">${href}</a>${escapeHtml(m[2])}`;
+      let end = p.length;
+      while (end > 0 && '.,;:!?)'.includes(p[end - 1]!)) end--;
+      const href = escapeHtml(p.slice(0, end));
+      return `<a href="${href}" style="color:#0369a1;text-decoration:underline">${href}</a>${escapeHtml(p.slice(end))}`;
     })
     .join('');
 }

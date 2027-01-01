@@ -105,7 +105,10 @@ export interface OidcProvider {
 
 /** The issuer as entered: no trailing slash, and the comparison with the provider's own is exact. */
 export function normaliseIssuer(issuer: string): string {
-  return issuer.trim().replace(/\/+$/, '');
+  const s = issuer.trim();
+  let end = s.length;
+  while (end > 0 && s[end - 1] === '/') end--;
+  return s.slice(0, end);
 }
 
 /** Reads the provider's /.well-known/openid-configuration and checks it names the same issuer. */

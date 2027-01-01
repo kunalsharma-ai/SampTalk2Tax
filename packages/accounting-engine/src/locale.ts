@@ -70,7 +70,9 @@ export const DEFAULT_PREFERENCES: DisplayPreferences = Object.freeze({ language:
 
 /** Whether this runtime knows the IANA time zone (rejects abbreviations such as "IST"). */
 export function isTimeZone(tz: string): boolean {
-  if (typeof tz !== 'string' || !/^[A-Za-z]+(?:[/_+-][A-Za-z0-9]+)*(?:\/[A-Za-z0-9_+-]+)*$/.test(tz) || tz.length > 64) return false;
+  // Checked part by part (letters first, then letters, digits, _ + -), so no pattern can backtrack.
+  if (typeof tz !== 'string' || tz.length > 64 || !/^[A-Za-z]/.test(tz)) return false;
+  if (!tz.split('/').every((part) => part.length > 0 && /^[A-Za-z0-9_+-]+$/.test(part))) return false;
   if (tz !== 'UTC' && !tz.includes('/')) return false;
   try {
     new Intl.DateTimeFormat('en', { timeZone: tz });

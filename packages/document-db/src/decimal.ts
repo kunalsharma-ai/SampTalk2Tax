@@ -70,9 +70,8 @@ export function decodeDecimals<T>(value: T): T {
   if (value instanceof Decimal128) return decimalToString(value) as unknown as T;
   if (Array.isArray(value)) return value.map((v) => decodeDecimals(v)) as unknown as T;
   if (value && typeof value === 'object' && isPlainObject(value)) {
-    const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value)) out[k] = decodeDecimals(v);
-    return out as T;
+    // Object.fromEntries defines own properties, so a key such as __proto__ cannot reach the prototype.
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, decodeDecimals(v)])) as T;
   }
   return value;
 }

@@ -229,7 +229,10 @@ const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 
 /** Base64url to UTF-8 text, without Node's Buffer or the browser's atob, so it runs in both. */
 function base64UrlText(part: string): string {
-  const clean = part.replace(/-/g, '+').replace(/_/g, '/').replace(/=+$/, '');
+  let clean = part.replace(/-/g, '+').replace(/_/g, '/');
+  let end = clean.length;
+  while (end > 0 && clean[end - 1] === '=') end--;
+  clean = clean.slice(0, end);
   if (/[^A-Za-z0-9+/]/.test(clean)) throw new Error('Not base64url');
   const bytes: number[] = [];
   let bits = 0;
