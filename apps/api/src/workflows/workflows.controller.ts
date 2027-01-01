@@ -1,6 +1,6 @@
-import { Body, Controller, Get, HttpCode, Param, Post, Put, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, Post, Put, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiBody, ApiTags } from '@nestjs/swagger';
-import { ASSIGNABLE_ROLES, CONDITION_MATCHES, SCHEDULE_FREQUENCIES, WORKFLOW_TRIGGERS } from '@talk2tax/accounting-engine';
+import { API_METHODS, ASSIGNABLE_ROLES, CONDITION_MATCHES, SCHEDULE_FREQUENCIES, WORKFLOW_TRIGGERS } from '@talk2tax/accounting-engine';
 import { z } from 'zod';
 import { AuthUser, CurrentOrg, CurrentUser, OrgContext, RequirePermission } from '../auth/decorators';
 import { openApi, ZodPipe } from '../common/zod';
@@ -40,6 +40,16 @@ export const ActionBody = z.discriminatedUnion('type', [
   z.object({ type: z.literal('WEBHOOK'), url: z.string().max(500) }).strict(),
   z
     .object({
+      type: z.literal('CALL_API'),
+      method: z.enum(API_METHODS),
+      url: z.string().max(600),
+      headers: z.array(z.object({ name: z.string().max(60), value: z.string().max(600) }).strict()).max(10),
+      body: z.string().max(6000).nullable(),
+    })
+    .strict(),
+  z.object({ type: z.literal('GENERATE_DOCUMENT'), fileName: z.string().max(200), title: z.string().max(400), body: z.string().max(10000) }).strict(),
+  z
+    .object({
       type: z.literal('SEND_EMAIL'),
       to: z.union([z.object({ role: z.enum(ASSIGNABLE_ROLES) }).strict(), z.object({ userId: z.string().uuid('Choose a member') }).strict(), z.object({ contact: z.literal(true) }).strict()]),
       subject: z.string().max(300),
@@ -47,6 +57,8 @@ export const ActionBody = z.discriminatedUnion('type', [
     })
     .strict(),
 ]);
+const ApiSecretBody = z.object({ secret: z.string().max(2000) }).strict();
+
 /** Settings of a schedule trigger; the rules engine checks which apply to which trigger. */
 export const TriggerParamsBody = z
   .object({
@@ -132,6 +144,20 @@ export class WorkflowsController {
   }
 
   /** A new signing secret for this workflow's webhooks. The old one stops working at once. */
+  /** Sets the API secret used by API calls as {{secret}}. It is never shown again, only its last four characters. */
+  @Put('workflows/:workflowId/api-secret')
+  @RequirePermission('workflows.manage')
+  @ApiBody({ schema: openApi(ApiSecretBody) })
+  setApiSecret(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Param('workflowId', new ZodPipe(id)) workflowId: string, @Body(new ZodPipe(ApiSecretBody)) body: z.infer<typeof ApiSecretBody>) {
+    return this.workflows.setApiSecret(org, user, workflowId, body.secret);
+  }
+
+  @Delete('workflows/:workflowId/api-secret')
+  @RequirePermission('workflows.manage')
+  removeApiSecret(@CurrentOrg() org: OrgContext, @CurrentUser() user: AuthUser, @Param('workflowId', new ZodPipe(id)) workflowId: string) {
+    return this.workflows.removeApiSecret(org, user, workflowId);
+  }
+
   @Post('workflows/:workflowId/rotate-secret')
   @HttpCode(200)
   @RequirePermission('workflows.manage')

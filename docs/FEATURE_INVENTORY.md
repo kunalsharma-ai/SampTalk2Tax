@@ -646,8 +646,8 @@ Part 18 · M5 · priority P2 · depends on: SEC
 | WFLOW-007 |  | capability | Parallel tasks | Tested |
 | WFLOW-008 |  | capability | Escalations | Tested |
 | WFLOW-009 |  | capability | Notifications | Integration pending |
-| WFLOW-010 |  | capability | Document generation | Not started |
-| WFLOW-011 |  | capability | API calls | Not started |
+| WFLOW-010 |  | capability | Document generation | Tested |
+| WFLOW-011 |  | capability | API calls | Tested |
 | WFLOW-012 |  | capability | Webhooks | Tested |
 | WFLOW-013 |  | capability | AI agent actions | Not started |
 | WFLOW-014 |  | capability | Retry policies | Tested |

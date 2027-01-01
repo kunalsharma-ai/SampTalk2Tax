@@ -15608,6 +15608,31 @@
         "apps/web/e2e/automations-task-flows.test.mjs"
       ],
       "notes": "Escalation on automation tasks: a task still open 1 to 90 days after its due date (or creation) gives a role an 'Escalated:' task, once; closing in time stops the watch. Kept in task_escalations, audited task.escalated. Not covered: escalation chains, emailing on escalation, tasks created by hand."
+    },
+    "WFLOW-010": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workflows.ts",
+        "packages/accounting-engine/test/workflow-parallel.test.ts",
+        "apps/api/src/workflows/document-pdf.ts",
+        "apps/api/src/workflows/workflow-runner.service.ts",
+        "apps/api/test/workflow-documents.e2e.test.ts",
+        "apps/web/e2e/automations-documents.test.mjs"
+      ],
+      "notes": "Automation action 'Make a document': a PDF from a file name, title and text with {{fact}} placeholders, attached to the invoice, bill, payment, journal or expense claim the event is about, in the run's transaction; previewed in test runs. Not covered: letterhead, logos, tables, templates with loops, or documents for alert and schedule triggers."
+    },
+    "WFLOW-011": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/workflows.ts",
+        "packages/accounting-engine/test/workflow-parallel.test.ts",
+        "apps/api/src/workflows/webhook.ts",
+        "apps/api/src/workflows/workflow-runner.service.ts",
+        "apps/api/src/db/collections/workflow-api-secrets.ts",
+        "apps/api/test/workflow-api-calls.e2e.test.ts",
+        "apps/web/e2e/automations-api-calls.test.mjs"
+      ],
+      "notes": "Automation action 'Call an API': GET/POST/PUT/PATCH/DELETE to a public https address with {{fact}} placeholders URL-encoded in path and query, up to 5 headers, a JSON body with JSON-escaped values, and a per-automation API secret (sealed, last 4 shown, put in only at send time, resealed by key rotation). Same queue, address checks and retries as webhooks, with a stable t2t-delivery id; never sent from test runs. Not covered: OAuth, signing, reading the answer into later actions, per-call secrets."
     }
   }
 }

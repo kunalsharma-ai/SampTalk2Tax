@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 97 |
+| Not started | 95 |
 | Designed | 0 |
 | Implementing | 35 |
 | Implemented | 24 |
-| Tested | 1145 |
+| Tested | 1147 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -37,7 +37,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
-| Autonomous financial workflows | M5 | 22 | 5 | 17 |
+| Autonomous financial workflows | M5 | 22 | 3 | 19 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
 | Inventory, manufacturing and service finance | M6 | 21 | 0 | 21 |
 | Project financial management | M6 | 33 | 0 | 33 |
@@ -6495,6 +6495,33 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/workflow-schedules.e2e.test.ts
   - apps/web/e2e/automations-schedule-email.test.mjs
   - test-support/smtp-stand-in.mjs
+
+### WFLOW-010 — Document generation
+
+- Module: Autonomous financial workflows
+- Status: **Tested**
+- Notes: Automation action 'Make a document': a PDF from a file name, title and text with {{fact}} placeholders, attached to the invoice, bill, payment, journal or expense claim the event is about, in the run's transaction; previewed in test runs. Not covered: letterhead, logos, tables, templates with loops, or documents for alert and schedule triggers.
+- Evidence:
+  - packages/accounting-engine/src/workflows.ts
+  - packages/accounting-engine/test/workflow-parallel.test.ts
+  - apps/api/src/workflows/document-pdf.ts
+  - apps/api/src/workflows/workflow-runner.service.ts
+  - apps/api/test/workflow-documents.e2e.test.ts
+  - apps/web/e2e/automations-documents.test.mjs
+
+### WFLOW-011 — API calls
+
+- Module: Autonomous financial workflows
+- Status: **Tested**
+- Notes: Automation action 'Call an API': GET/POST/PUT/PATCH/DELETE to a public https address with {{fact}} placeholders URL-encoded in path and query, up to 5 headers, a JSON body with JSON-escaped values, and a per-automation API secret (sealed, last 4 shown, put in only at send time, resealed by key rotation). Same queue, address checks and retries as webhooks, with a stable t2t-delivery id; never sent from test runs. Not covered: OAuth, signing, reading the answer into later actions, per-call secrets.
+- Evidence:
+  - packages/accounting-engine/src/workflows.ts
+  - packages/accounting-engine/test/workflow-parallel.test.ts
+  - apps/api/src/workflows/webhook.ts
+  - apps/api/src/workflows/workflow-runner.service.ts
+  - apps/api/src/db/collections/workflow-api-secrets.ts
+  - apps/api/test/workflow-api-calls.e2e.test.ts
+  - apps/web/e2e/automations-api-calls.test.mjs
 
 ### WFLOW-012 — Webhooks
 
