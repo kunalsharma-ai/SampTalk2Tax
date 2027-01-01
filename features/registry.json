@@ -17286,18 +17286,19 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Implementing",
+      "status": "Integration pending",
       "evidence": [
         "apps/api/src/collections/collections.service.ts",
         "apps/api/test/collections.e2e.test.ts",
         "apps/web/src/app/orgs/[orgId]/sales/collections/page.tsx",
         "apps/web/src/app/orgs/[orgId]/sales/collections/[reminderId]/page.tsx",
         "apps/web/e2e/collections-flow.test.mjs",
+        "apps/api/src/reminder-sequences/reminder-sequences.service.ts",
         "docs/AI_COLLECTIONS.md",
         "packages/accounting-engine/src/collection-results.ts",
         "packages/accounting-engine/test/collection-results.test.ts"
       ],
-      "notes": "Built: overdue invoices → AI risk assessment → drafted reminder → checks against the books → sent only once a person approves; and what reminders achieved (what each customer paid in the 30 days after a reminder against what was overdue then, from receipts in the books, with totals per currency). Not built: reading or tracking customers' email replies; the AI step is waiting on a live key."
+      "notes": "Overdue invoices → AI risk assessment → drafted reminder → checks against the books → sent only once a person approves → response monitored → collections dashboard updated: what each customer paid in the 30 days after a reminder against what was overdue then, and the customer's reply recorded after it (promise kept, broken or open), with totals per currency. Replies are recorded by members; customers' emails are not read. The AI step is waiting on a live key."
     },
     {
       "id": "WFLOW-020",

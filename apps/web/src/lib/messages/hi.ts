@@ -1291,4 +1291,7 @@ export const hi: Record<string, string> = {
   'Position by currency': 'मुद्रा अनुसार स्थिति',
   'No bank or cash accounts': 'कोई बैंक या नकद खाता नहीं',
   'Could not load the cash position': 'नकद स्थिति लोड नहीं हो सकी',
+  "Customer's reply": 'ग्राहक का उत्तर',
+  'None recorded': 'कुछ दर्ज नहीं',
+  'Promised to pay': 'भुगतान का वादा',
 };

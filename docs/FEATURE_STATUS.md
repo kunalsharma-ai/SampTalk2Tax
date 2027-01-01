@@ -10,10 +10,10 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 |---|---|
 | Not started | 99 |
 | Designed | 0 |
-| Implementing | 35 |
+| Implementing | 34 |
 | Implemented | 24 |
 | Tested | 1143 |
-| Integration pending | 42 |
+| Integration pending | 43 |
 | External approval required | 0 |
 | Blocked | 0 |
 | Production ready | 0 |
@@ -6539,14 +6539,15 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### WFLOW-019 — Invoice becomes overdue → AI assesses risk → Drafts reminder → Checks communication policy → Sends approved reminder → Monitors response → Updates collections dashboard
 
 - Module: Autonomous financial workflows
-- Status: **Implementing**
-- Notes: Built: overdue invoices → AI risk assessment → drafted reminder → checks against the books → sent only once a person approves; and what reminders achieved (what each customer paid in the 30 days after a reminder against what was overdue then, from receipts in the books, with totals per currency). Not built: reading or tracking customers' email replies; the AI step is waiting on a live key.
+- Status: **Integration pending**
+- Notes: Overdue invoices → AI risk assessment → drafted reminder → checks against the books → sent only once a person approves → response monitored → collections dashboard updated: what each customer paid in the 30 days after a reminder against what was overdue then, and the customer's reply recorded after it (promise kept, broken or open), with totals per currency. Replies are recorded by members; customers' emails are not read. The AI step is waiting on a live key.
 - Evidence:
   - apps/api/src/collections/collections.service.ts
   - apps/api/test/collections.e2e.test.ts
   - apps/web/src/app/orgs/[orgId]/sales/collections/page.tsx
   - apps/web/src/app/orgs/[orgId]/sales/collections/[reminderId]/page.tsx
   - apps/web/e2e/collections-flow.test.mjs
+  - apps/api/src/reminder-sequences/reminder-sequences.service.ts
   - docs/AI_COLLECTIONS.md
   - packages/accounting-engine/src/collection-results.ts
   - packages/accounting-engine/test/collection-results.test.ts
