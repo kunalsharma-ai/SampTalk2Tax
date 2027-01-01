@@ -4274,7 +4274,7 @@
       "notes": "Debt: loans outstanding, principal and interest due in 12 months, interest cover, debt service cover, liabilities to equity."
     },
     "VCFO-018": {
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/cfo.ts",
         "apps/api/src/db/guards",
@@ -4284,9 +4284,12 @@
         "packages/accounting-engine/test/cfo.test.ts",
         "apps/api/test/cfo.e2e.test.ts",
         "apps/web/e2e/cfo-flow.test.mjs",
-        "docs/VIRTUAL_CFO.md"
+        "docs/VIRTUAL_CFO.md",
+        "packages/accounting-engine/test/cfo-peer-comparison.test.ts",
+        "apps/api/test/cfo-peer-comparison.e2e.test.ts",
+        "apps/api/src/benchmarking/benchmarking.service.ts"
       ],
-      "notes": "Compares with the organisation's own history (previous months, same months last year) only; peer and industry benchmarks are the benchmarking module."
+      "notes": "Compares with the organisation's own history (previous months, same months last year), and with peers: the CFO question \"How do we compare with similar businesses?\" uses the benchmarking pool (shared ratios against the peer median of the narrowest group with enough participants) for organisations that join."
     },
     "VCFO-019": {
       "status": "Tested",

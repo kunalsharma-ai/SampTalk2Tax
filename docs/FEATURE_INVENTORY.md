@@ -545,7 +545,7 @@ Part 16 · M7 · priority P3 · depends on: RPT, AIGW
 | VCFO-015 |  | capability | Capital allocation analysis | Tested |
 | VCFO-016 |  | capability | Business expansion analysis | Tested |
 | VCFO-017 |  | capability | Debt management analysis | Tested |
-| VCFO-018 |  | capability | Financial benchmarking | Implementing |
+| VCFO-018 |  | capability | Financial benchmarking | Tested |
 | VCFO-019 | Conversational Interface | capability | Why did profit decrease? | Tested |
 | VCFO-020 | Conversational Interface | capability | Which clients are most profitable? | Implementing |
 | VCFO-021 | Conversational Interface | capability | Which projects are losing money? | Tested |

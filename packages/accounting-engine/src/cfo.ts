@@ -8,6 +8,7 @@
  * `checkSummaryFigures` rejects a summary that quotes any figure not found in the facts it was
  * given. No framework or database code. Money is decimal strings.
  */
+import { BENCHMARK_METRICS, type BenchmarkComparison, type BenchmarkPosition } from './benchmark';
 import { plFigures, type MonthFigures } from './kpis';
 import { D, Dec } from './money';
 import type { TwinResult } from './twin';
@@ -650,6 +651,7 @@ export const CFO_QUESTIONS = [
   { key: 'VENDOR_PRICES', question: 'Which vendors are charging more than expected?' },
   { key: 'TAX_EXPOSURE', question: 'What is our current tax exposure?' },
   { key: 'LATE_INVOICES', question: 'Which invoices are likely to be paid late?' },
+  { key: 'PEER_COMPARISON', question: 'How do we compare with similar businesses?' },
 ] as const;
 export type CfoQuestionKey = (typeof CFO_QUESTIONS)[number]['key'];
 export type CfoAnswer = CfoFinding & { question: string };
@@ -1104,4 +1106,86 @@ export function checkSummaryFigures(summary: string, facts: string): string[] {
     if (!allowed.has(n) && !allowed.has(trimZeros(n))) bad.add(n);
   }
   return [...bad];
+}
+
+const POSITION_TEXT: Readonly<Record<BenchmarkPosition, string>> = {
+  TOP_QUARTER: 'in the best quarter',
+  ABOVE_MEDIAN: 'better than the median',
+  AT_MEDIAN: 'at the median',
+  BELOW_MEDIAN: 'worse than the median',
+  BOTTOM_QUARTER: 'in the weakest quarter',
+};
+
+/**
+ * VCFO-018: how the business compares with similar businesses, from the benchmarking pool (peer
+ * median and quartiles by industry, size and country; the narrowest group with enough peers).
+ * Only for organisations that take part; otherwise the answer says how to join.
+ */
+export function peerComparison(input: {
+  currency: string;
+  scale: number;
+  today: string;
+  /** null when the benchmarking module is switched off for the organisation. */
+  participating: boolean | null;
+  periodLabel: string;
+  pool: 'LIVE' | 'SYNTHETIC';
+  comparison: BenchmarkComparison[] | null;
+}): CfoAnswer {
+  const label = (k: string) => BENCHMARK_METRICS.find((m) => m.key === k)?.label ?? k;
+  const unit = (k: string) => BENCHMARK_METRICS.find((m) => m.key === k)?.unit ?? 'RATIO';
+  const f = new Fmt(input.currency, input.scale);
+  const show = (k: string, v: string | null) => (v === null ? 'n/a' : unit(k) === 'PERCENT' ? `${new D(v).toDecimalPlaces(1).toFixed(1)}%` : unit(k) === 'DAYS' ? f.days(new D(v)) : unit(k) === 'MONEY' ? f.money(v) : v);
+  const rows = (input.comparison ?? []).filter((c) => c.aggregate && c.position && c.value !== null);
+  const strong = rows.filter((c) => c.position === 'TOP_QUARTER' || c.position === 'ABOVE_MEDIAN');
+  const weak = rows.filter((c) => c.position === 'BOTTOM_QUARTER' || c.position === 'BELOW_MEDIAN');
+  const base = {
+    area: 'PLANNING' as const,
+    period: { from: '', to: input.today, label: input.periodLabel },
+    sources: [{ label: 'Benchmarking', path: '/benchmarking' }, SRC.kpis],
+  };
+  if (!input.participating) {
+    return answer('PEER_COMPARISON', {
+      ...base,
+      title: 'Not comparing with peers yet',
+      verdict: 'NO_DATA',
+      summary:
+        input.participating === null
+          ? 'Benchmarking is switched off for this organisation, so there is no peer comparison.'
+          : 'This organisation does not take part in benchmarking, so there are no peers to compare with. An owner or admin can join under Planning → Benchmarking and choose which ratios to share; only rounded ratios are shared, never names or amounts.',
+      figures: [],
+      method: 'Peer medians and quartiles come from the benchmarking pool of organisations that chose to share their ratios.',
+      assumptions: [],
+      confidence: 'LOW',
+      confidenceReason: 'No peer data.',
+      actions: input.participating === false ? [{ text: 'Join benchmarking to compare with similar businesses', path: '/benchmarking', approval: 'An owner or admin decides what is shared' }] : [],
+    });
+  }
+  const group = rows[0]?.group?.label ?? null;
+  return answer('PEER_COMPARISON', {
+    ...base,
+    title: rows.length ? `${strong.length} of ${rows.length} ratios better than similar businesses` : 'Not enough peers to compare yet',
+    verdict: !rows.length ? 'NO_DATA' : weak.length > strong.length ? 'WATCH' : 'GOOD',
+    summary: rows.length
+      ? `Against ${group ?? 'similar businesses'}${input.pool === 'SYNTHETIC' ? ' (a synthetic pool for demo organisations)' : ''}: ${strong.length ? `stronger on ${strong.map((c) => `${label(c.key).toLowerCase()} (${show(c.key, c.value)} against a median of ${show(c.key, c.aggregate!.median)})`).join(', ')}` : 'no ratio is above the median'}${weak.length ? `; weaker on ${weak.map((c) => `${label(c.key).toLowerCase()} (${show(c.key, c.value)} against ${show(c.key, c.aggregate!.median)})`).join(', ')}` : ''}.`
+      : 'You take part in benchmarking, but no peer group has enough participants for any shared ratio yet. Groups need at least five other organisations.',
+    figures: [
+      { label: 'Ratios compared', value: String(rows.length), unit: 'COUNT' },
+      { label: 'Better than the median', value: String(strong.length), unit: 'COUNT' },
+    ],
+    method: 'Each shared ratio is compared with the narrowest peer group (industry, size and country, then wider) that has at least five other organisations; position uses each ratio’s better direction (higher margins, lower days sales outstanding).',
+    assumptions: ['Peers’ ratios are rounded and may be a month older than yours.', 'Only ratios you share are compared.'],
+    confidence: rows.length >= 4 && input.pool === 'LIVE' ? 'MEDIUM' : 'LOW',
+    confidenceReason: input.pool === 'SYNTHETIC' ? 'The peers are synthetic demo data.' : rows.length >= 4 ? 'Several ratios compared with real peers; peers differ in ways the groups do not capture.' : 'Few ratios could be compared.',
+    actions: weak.length ? [{ text: `Look into ${label(weak[0]!.key).toLowerCase()}, where you trail similar businesses`, path: '/benchmarking', approval: null }] : [],
+    table: {
+      columns: [
+        { key: 'ratio', label: 'Ratio', unit: 'TEXT' },
+        { key: 'you', label: 'You', unit: 'TEXT' },
+        { key: 'median', label: 'Peer median', unit: 'TEXT' },
+        { key: 'position', label: 'Position', unit: 'TEXT' },
+        { key: 'group', label: 'Peer group', unit: 'TEXT' },
+      ],
+      rows: rows.map((c) => ({ ratio: label(c.key), you: show(c.key, c.value), median: show(c.key, c.aggregate!.median), position: POSITION_TEXT[c.position!], group: c.group?.label ?? '' })),
+    },
+  });
 }
