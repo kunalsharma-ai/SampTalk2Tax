@@ -571,18 +571,18 @@ Part 17 · M5 · priority P3 · depends on: AIGW, WFLOW
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
 | AGENT-001 |  | rule | Create a dedicated AI Agent Control Center | Tested |
-| AGENT-002 | Accounting Agents | capability | General Ledger Agent | Not started |
-| AGENT-003 | Accounting Agents | capability | Journal Entry Agent | Not started |
+| AGENT-002 | Accounting Agents | capability | General Ledger Agent | Tested |
+| AGENT-003 | Accounting Agents | capability | Journal Entry Agent | Tested |
 | AGENT-004 | Accounting Agents | capability | Bank Reconciliation Agent | Integration pending |
 | AGENT-005 | Accounting Agents | capability | Month-End Closing Agent | Integration pending |
-| AGENT-006 | Accounting Agents | capability | Accounting Policy Agent | Not started |
-| AGENT-007 | Accounting Agents | capability | Financial Statement Agent | Not started |
-| AGENT-008 | Tax Agents | capability | GST Agent | Not started |
-| AGENT-009 | Tax Agents | capability | Income Tax Agent | Not started |
-| AGENT-010 | Tax Agents | capability | TDS Agent | Not started |
-| AGENT-011 | Tax Agents | capability | Global Tax Agent | Not started |
-| AGENT-012 | Tax Agents | capability | Compliance Monitoring Agent | Not started |
-| AGENT-013 | Tax Agents | capability | Tax Audit Agent | Not started |
+| AGENT-006 | Accounting Agents | capability | Accounting Policy Agent | Tested |
+| AGENT-007 | Accounting Agents | capability | Financial Statement Agent | Tested |
+| AGENT-008 | Tax Agents | capability | GST Agent | Tested |
+| AGENT-009 | Tax Agents | capability | Income Tax Agent | Tested |
+| AGENT-010 | Tax Agents | capability | TDS Agent | Tested |
+| AGENT-011 | Tax Agents | capability | Global Tax Agent | Tested |
+| AGENT-012 | Tax Agents | capability | Compliance Monitoring Agent | Tested |
+| AGENT-013 | Tax Agents | capability | Tax Audit Agent | Tested |
 | AGENT-014 | Finance Agents | capability | Virtual CFO Agent | Not started |
 | AGENT-015 | Finance Agents | capability | Cash-Flow Forecasting Agent | Not started |
 | AGENT-016 | Finance Agents | capability | Budget Planning Agent | Not started |

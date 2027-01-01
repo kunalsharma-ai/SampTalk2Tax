@@ -9,11 +9,23 @@ number. Agents read as the member who asked, so they see only what that member m
 
 | Agent | Reads | Permission |
 | --- | --- | --- |
+| General ledger agent (AGENT-002) | Account reconciliations at the last month end: unreconciled, draft or changed accounts and sub-ledger differences | `reports.read` |
+| Journal entry agent (AGENT-003) | Journal suggestions for the month (GL-036); proposes each for a person to post | `journals.read` |
+| Accounting policy agent (AGENT-006) | Policy studio: failing tests, versions awaiting approval, untested active policies | `reports.read` |
+| Financial statement agent (AGENT-007) | Trial balance and balance sheet today: balance checks, accounts on the wrong side | `reports.read` |
+| GST agent (AGENT-008) | GST reconciliation for last month (TAX-044/045) | `reports.read` |
+| Income tax agent (AGENT-009) | Income tax computation (TAX-019/020): warnings, changes since finalised, tax payable | `reports.read` |
+| TDS agent (AGENT-010) | TDS register for the financial year: overdue deposits, missing PANs, ledger difference | `reports.read` |
+| Global tax agent (AGENT-011) | Cross-border report (TAX-038) | `reports.read` |
+| Compliance monitoring agent (AGENT-012) | Compliance deadline predictions (TAX-047) | `reports.read` |
+| Tax audit agent (AGENT-013) | Tax audit preparation (TAX-051): missing items and items needing attention | `reports.read` |
 | Revenue leakage agent (AGENT-021) | Revenue leakage checks (LEAK-001..015): open findings, recoverable value, checks skipped for lack of permission | `reports.read` |
 | Expense audit agent (AGENT-027) | Unusual expenses and fraud risk (EXP-023/024) over the last 90 days | `expenses.read` |
 | Fraud detection agent (AGENT-030) | Payment fraud checks (AP-028) | `reports.read` |
 | Accounts payable agent (AGENT-022) | Bill exceptions against purchase orders (AP-035) | `purchases.read` |
 | Accounts receivable agent (AGENT-023) | Collection priorities (AR-034) | `reports.read` |
+
+A check that does not apply to the organisation (no GST registration, TDS not set up, not an Indian company) finishes as "not checked" with the reason, instead of failing and retrying.
 
 The catalogue is `WORKFORCE_AGENTS` in `packages/accounting-engine/src/agent-workforce.ts`; each
 agent's reader is in `apps/api/src/agent-workforce/agent-readers.ts`. An agent is only listed

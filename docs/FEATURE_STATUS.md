@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 82 |
+| Not started | 72 |
 | Designed | 0 |
 | Implementing | 33 |
 | Implemented | 24 |
-| Tested | 1162 |
+| Tested | 1172 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -36,7 +36,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Financial planning and analysis | M4 | 35 | 0 | 35 |
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
-| Multi-agent AI finance workforce | M5 | 60 | 32 | 28 |
+| Multi-agent AI finance workforce | M5 | 60 | 22 | 38 |
 | Autonomous financial workflows | M5 | 22 | 7 | 15 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
 | Inventory, manufacturing and service finance | M6 | 21 | 0 | 21 |
@@ -6241,6 +6241,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/src/db/constraints/catalog.json
   - docs/AI_CONTROL_CENTER.md
 
+### AGENT-002 — General Ledger Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: General ledger agent in the AI workforce: reads account reconciliations at the last month end, reports balance sheet accounts with a balance that are not reconciled, in draft or changed since, and sub-ledger differences, and proposes a reconcile follow-up task for each.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-003 — Journal Entry Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Journal entry agent in the AI workforce: reads journal suggestions for the month (GL-036, repeat journals and accruals) and proposes each as a high-risk 'review and post' action for a person with journals.create; it never posts a journal itself.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
 ### AGENT-004 — Bank Reconciliation Agent
 
 - Module: Multi-agent AI finance workforce
@@ -6268,6 +6294,110 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/orgs/[orgId]/close/[periodId]/page.tsx
   - apps/web/e2e/close-flow.test.mjs
   - docs/MONTH_END_CLOSE.md
+
+### AGENT-006 — Accounting Policy Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Accounting policy agent in the AI workforce: reads the policy studio and reports policies whose tests fail, versions waiting for approval and active policies with no tests, with a follow-up task for an admin.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-007 — Financial Statement Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Financial statement agent in the AI workforce: checks today's trial balance and balance sheet balance and flags asset or liability accounts on the wrong side, with a follow-up task to check the postings.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-008 — GST Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: GST agent in the AI workforce: reads last month's GST reconciliation (TAX-044/045) and reports each discrepancy with a link to the invoice or bill and a fix follow-up task; orgs without GST registration are reported as not checked.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-009 — Income Tax Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Income tax agent in the AI workforce: reads the income tax computation (TAX-019/020), reports warnings, a finalised computation that no longer matches the books, and tax still payable (high-risk payment action for a person); non-India orgs are reported as not checked.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-010 — TDS Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: TDS agent in the AI workforce: reads the TDS register for the financial year, reports TDS overdue for deposit (high-risk deposit action for a person), deductees without a PAN and a TDS payable account that differs from the register; orgs without TDS set up are reported as not checked.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-011 — Global Tax Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Global tax agent in the AI workforce: reads the cross-border report (TAX-038) and reports documents whose tax treatment needs checking and contacts without a country.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-012 — Compliance Monitoring Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Compliance monitoring agent in the AI workforce: reads compliance deadline predictions (TAX-047) and reports each upcoming deadline by risk of being missed, with a prepare follow-up task for medium and high risk ones.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
+
+### AGENT-013 — Tax Audit Agent
+
+- Module: Multi-agent AI finance workforce
+- Status: **Tested**
+- Notes: Tax audit agent in the AI workforce: reads tax audit preparation (TAX-051) for the year and reports missing items (with a follow-up task) and items needing attention.
+- Evidence:
+  - packages/accounting-engine/src/agent-workforce.ts
+  - packages/accounting-engine/test/agent-workforce.test.ts
+  - apps/api/src/agent-workforce/agent-workforce.service.ts
+  - apps/api/src/agent-workforce/agent-readers.ts
+  - apps/api/test/agent-workforce.e2e.test.ts
+  - docs/AI_WORKFORCE.md
 
 ### AGENT-021 — Revenue Leakage Agent
 

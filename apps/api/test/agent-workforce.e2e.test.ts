@@ -174,6 +174,16 @@ describe("agents and their levels", () => {
   it("lists every agent, on at level 1 by default, with what each action risks", async () => {
     const r = (await ctx.http().get(W()).set(viewer.auth).expect(200)).body;
     expect(r.agents.map((a: { id: string }) => a.id)).toEqual([
+      "GENERAL_LEDGER",
+      "JOURNAL_ENTRY",
+      "ACCOUNTING_POLICY",
+      "FINANCIAL_STATEMENTS",
+      "GST",
+      "INCOME_TAX",
+      "TDS",
+      "GLOBAL_TAX",
+      "COMPLIANCE_MONITORING",
+      "TAX_AUDIT",
       "REVENUE_LEAKAGE",
       "EXPENSE_AUDIT",
       "FRAUD_DETECTION",
@@ -747,6 +757,61 @@ describe("level 4 authorisations and the high-risk rule (AGENT-058, AGENT-059)",
           .updateOne({ id: human.id }, { $set: { status: "EXECUTED" } }),
       ),
     ).rejects.toThrow(/needs a person's approval/);
+  });
+});
+
+describe("accounting and tax agents (AGENT-002, 003, 006..013)", () => {
+  const runAgent = async (agent: string) => {
+    const r = await create({ agent, request: "Check the books" }).expect(201);
+    await run();
+    return get(r.body.id);
+  };
+
+  it("each one reads its own module and finishes, reporting checks that do not apply as not checked", async () => {
+    for (const agent of [
+      "GENERAL_LEDGER",
+      "JOURNAL_ENTRY",
+      "ACCOUNTING_POLICY",
+      "FINANCIAL_STATEMENTS",
+      "GST",
+      "INCOME_TAX",
+      "TDS",
+      "GLOBAL_TAX",
+      "COMPLIANCE_MONITORING",
+      "TAX_AUDIT",
+    ]) {
+      const t = await runAgent(agent);
+      expect(t.status, `${agent}: ${JSON.stringify(t.lastError)}`).toBe("DONE");
+      expect(t.attempts).toBe(1);
+      expect(t.result!.summary.length).toBeGreaterThan(10);
+      expect(t.result!.sources.length).toBe(1);
+    }
+  });
+
+  it("the general ledger agent asks for the receivables account to be reconciled", async () => {
+    const t = await runAgent("GENERAL_LEDGER");
+    const ar = t.result!.findings.find((f) => f.key === `recon:${org.acc["1200"]}`);
+    expect(ar).toMatchObject({ severity: "MEDIUM" });
+    expect(ar!.title).toMatch(/not reconciled/);
+    expect(t.proposals.some((p) => p.kind === "FOLLOW_UP_TASK" && p.title.startsWith("Reconcile 1200"))).toBe(true);
+  });
+
+  it("the financial statements agent confirms the statements balance", async () => {
+    const t = await runAgent("FINANCIAL_STATEMENTS");
+    expect(t.result!.findings.filter((f) => f.severity === "HIGH")).toEqual([]);
+    expect(t.result!.summary).toMatch(/balance/);
+  });
+
+  it("routes tax questions to the tax agents", async () => {
+    for (const [request, agent] of [
+      ["Is our GSTR-3B matching the invoices?", "GST"],
+      ["Has the TDS been deposited on time?", "TDS"],
+      ["Which filing deadlines are we at risk of missing?", "COMPLIANCE_MONITORING"],
+    ]) {
+      const r = await create({ request: request! }).expect(201);
+      expect(r.body.agent, request).toBe(agent);
+      await ctx.http().post(`${W()}/tasks/${r.body.id}/cancel`).set(owner.auth).send({ reason: "Test only" });
+    }
   });
 });
 

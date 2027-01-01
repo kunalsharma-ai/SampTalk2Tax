@@ -8,6 +8,18 @@ import {
   type WorkforceAgentId,
 } from "@talk2tax/accounting-engine";
 import type { OrgContext } from "../auth/decorators";
+import { AccountReconciliationsService } from "../account-reconciliations/account-reconciliations.service";
+import { DomainError } from "../common/errors";
+import { CompliancePredictionsService } from "../compliance/compliance-predictions.service";
+import { CrossBorderService } from "../cross-border/cross-border.service";
+import { GstReconciliationService } from "../gst/gst-reconciliation.service";
+import { IncomeTaxService } from "../income-tax/income-tax.service";
+import { JournalSuggestionsService } from "../journal-suggestions/journal-suggestions.service";
+import { PoliciesService } from "../policies/policies.service";
+import { ReportsService } from "../reports/reports.service";
+import { TaxAuditPreparationService } from "../tax-audit-preparation/tax-audit-preparation.service";
+import { todayIst } from "../tasks/tasks.service";
+import { WithholdingService } from "../withholding/withholding.service";
 import { ExpenseRiskService } from "../expense-risk/expense-risk.service";
 import { CollectionPrioritiesService } from "../payment-predictions/collection-priorities.service";
 import { PaymentFraudService } from "../payment-fraud/payment-fraud.service";
@@ -26,6 +38,27 @@ const joined = (parts: (string | null | undefined)[]) =>
     .join(" ")
     .slice(0, 600);
 
+/** The last day of the month before `today`. */
+const lastMonthEnd = (today: string) => new Date(Date.parse(`${today.slice(0, 7)}-01T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const docPath = (kind: string | null, id: string | null) =>
+  !id ? null : kind === "BILL" || kind === "VENDOR_CREDIT" ? `/purchases/bills/${id}` : kind === "INVOICE" || kind === "CREDIT_NOTE" ? `/sales/invoices/${id}` : null;
+
+/**
+ * A check that does not apply to this organisation (not set up, another country) is reported as
+ * not checked, with the check's own reason, instead of failing the task.
+ */
+async function orSkip(sources: string[], read: () => Promise<AgentReport>): Promise<AgentReport> {
+  try {
+    return await read();
+  } catch (e) {
+    if (e instanceof DomainError && (e.status === 409 || e.status === 422 || e.status === 404)) {
+      return { summary: `Not checked: ${e.message}.`, findings: [], figures: [], sources, skipped: [e.message] };
+    }
+    throw e;
+  }
+}
+
 /**
  * How each specialist agent reads the books: through the same checks its screen uses, as the
  * member who gave it the task, so it sees only what they may see. Figures come from those checks
@@ -39,6 +72,16 @@ export class AgentReadersService {
     private readonly fraud: PaymentFraudService,
     private readonly bills: BillExceptionsService,
     private readonly priorities: CollectionPrioritiesService,
+    private readonly recons: AccountReconciliationsService,
+    private readonly journals: JournalSuggestionsService,
+    private readonly policies: PoliciesService,
+    private readonly reports: ReportsService,
+    private readonly gst: GstReconciliationService,
+    private readonly incomeTax: IncomeTaxService,
+    private readonly withholding: WithholdingService,
+    private readonly crossBorder: CrossBorderService,
+    private readonly deadlines: CompliancePredictionsService,
+    private readonly taxAudit: TaxAuditPreparationService,
   ) {}
 
   readonly readers: Record<WorkforceAgentId, AgentReader> = {
@@ -47,6 +90,16 @@ export class AgentReadersService {
     FRAUD_DETECTION: (org) => this.fraudDetection(org),
     ACCOUNTS_PAYABLE: (org) => this.accountsPayable(org),
     ACCOUNTS_RECEIVABLE: (org) => this.accountsReceivable(org),
+    GENERAL_LEDGER: (org) => this.generalLedger(org),
+    JOURNAL_ENTRY: (org) => this.journalEntry(org),
+    ACCOUNTING_POLICY: (org) => this.accountingPolicy(org),
+    FINANCIAL_STATEMENTS: (org) => this.financialStatements(org),
+    GST: (org) => this.gstAgent(org),
+    INCOME_TAX: (org) => this.incomeTaxAgent(org),
+    TDS: (org) => this.tds(org),
+    GLOBAL_TAX: (org) => this.globalTax(org),
+    COMPLIANCE_MONITORING: (org) => this.compliance(org),
+    TAX_AUDIT: (org) => this.taxAuditAgent(org),
   };
 
   private async revenueLeakage(org: OrgContext): Promise<AgentReport> {
@@ -346,5 +399,254 @@ export class AgentReadersService {
       sources: ["Collection priorities (AR-034)"],
       skipped: [],
     };
+  }
+
+  private async generalLedger(org: OrgContext): Promise<AgentReport> {
+    const asOf = lastMonthEnd(todayIst());
+    const r = await this.recons.list(org, asOf);
+    const findings: AgentFinding[] = [];
+    for (const a of r.accounts) {
+      const label = `${a.code} ${a.name}`;
+      if (a.subledgerDifference && !new D(a.subledgerDifference).isZero()) {
+        findings.push({ key: `subledger:${a.accountId}`, severity: "HIGH", title: `${label} differs from its sub-ledger by ${r.currency} ${a.subledgerDifference}`, detail: `On ${asOf} the ledger shows ${a.ledgerBalance} and the sub-ledger ${a.subledgerBalance}.`, amount: new D(a.subledgerDifference).abs().toFixed(), link: "/account-reconciliations", proposals: [{ kind: "FOLLOW_UP_TASK", title: `Find why ${label} differs from its sub-ledger`, target: `subledger:${a.accountId}:${asOf}`, role: "ACCOUNTANT", link: "/account-reconciliations" }] });
+      }
+      if (new D(a.ledgerBalance).isZero() || a.state === "REVIEWED" || a.state === "PREPARED") continue;
+      const severity: AgentFindingSeverity = a.state === "CHANGED" ? "HIGH" : a.state === "NOT_STARTED" ? "MEDIUM" : "LOW";
+      const what = a.state === "CHANGED" ? "changed after it was reconciled" : a.state === "DRAFT" ? "has a reconciliation in draft" : "is not reconciled";
+      findings.push({ key: `recon:${a.accountId}`, severity, title: `${label} ${what}`, detail: `Balance ${r.currency} ${a.ledgerBalance} on ${asOf}.`, amount: new D(a.ledgerBalance).abs().toFixed(), link: "/account-reconciliations", proposals: [{ kind: "FOLLOW_UP_TASK", title: `Reconcile ${label} at ${asOf}`, target: `recon:${a.accountId}:${asOf}`, role: "ACCOUNTANT", link: "/account-reconciliations" }] });
+    }
+    return {
+      summary: findings.length ? `${plural(findings.length, "account")} need attention for ${asOf}: ${r.counts.REVIEWED} of ${r.accounts.length} are reviewed.` : `Every balance sheet account with a balance is reconciled for ${asOf}.`,
+      findings: sortFindings(findings),
+      figures: [
+        { label: "Accounts", value: String(r.accounts.length) },
+        { label: "Reviewed", value: String(r.counts.REVIEWED) },
+        { label: "Not started", value: String(r.counts.NOT_STARTED) },
+        { label: "Changed since", value: String(r.counts.CHANGED) },
+      ],
+      sources: [`Account reconciliations at ${asOf}`],
+      skipped: [],
+    };
+  }
+
+  private async journalEntry(org: OrgContext): Promise<AgentReport> {
+    const month = todayIst().slice(0, 7);
+    const r = await this.journals.list(org, month);
+    const findings: AgentFinding[] = r.suggestions.map((j) => ({
+      key: `journal:${j.key}`,
+      severity: j.kind === "REPEAT" ? "MEDIUM" : "LOW",
+      title: j.title,
+      detail: joined([j.reason, `Would post ${j.lines.map((l) => `${l.accountCode} ${new D(l.debit).gt(0) ? "Dr" : "Cr"} ${new D(l.debit).gt(0) ? l.debit : l.credit}`).join(", ")} on ${j.date}.`]),
+      amount: j.total,
+      link: "/journal-suggestions",
+      proposals: [{ kind: "HUMAN_ACTION", title: `Review and post the journal: ${j.title}`.slice(0, 280), target: `journal:${j.key}`, permission: "journals.create", link: "/journal-suggestions", amount: j.total }],
+    }));
+    return {
+      summary: findings.length ? `${plural(findings.length, "journal")} look missing for ${month}.` : `No usual journals look missing for ${month}.`,
+      findings: sortFindings(findings),
+      figures: [
+        { label: "Suggested journals", value: String(r.suggestions.length) },
+        { label: "Already decided", value: String(r.decisions.length) },
+      ],
+      sources: [`Journal suggestions for ${month} (GL-036)`],
+      skipped: r.notes ?? [],
+    };
+  }
+
+  private async accountingPolicy(org: OrgContext): Promise<AgentReport> {
+    const r = await this.policies.list(org.id);
+    const findings: AgentFinding[] = [];
+    for (const p of r.items) {
+      if (p.status === "RETIRED") continue;
+      const link = `/governance/policies/${p.id}`;
+      if (!p.testsPassing) findings.push({ key: `policy-tests:${p.id}`, severity: "HIGH", title: `${p.number} ${p.name}: ${plural(p.testResults.filter((t) => !t.passed).length, "test")} fail`, detail: p.statement, link, proposals: [{ kind: "FOLLOW_UP_TASK", title: `Fix the rules or tests of ${p.number} ${p.name}`, target: `policy-tests:${p.id}:${p.version}`, role: "ADMIN", link }] });
+      else if (p.status === "DRAFT" || (p.activeVersion != null && p.version !== p.activeVersion)) findings.push({ key: `policy-draft:${p.id}`, severity: "MEDIUM", title: `${p.number} ${p.name}: version ${p.version} waits for approval`, detail: p.statement, link, proposals: [{ kind: "FOLLOW_UP_TASK", title: `Approve or drop version ${p.version} of ${p.number} ${p.name}`, target: `policy-draft:${p.id}:${p.version}`, role: "ADMIN", link }] });
+      else if (p.status === "ACTIVE" && !p.tests.length) findings.push({ key: `policy-untested:${p.id}`, severity: "LOW", title: `${p.number} ${p.name} is active with no tests`, detail: "Tests show the rules do what the statement says before they are changed.", link, proposals: [{ kind: "FOLLOW_UP_TASK", title: `Add tests to ${p.number} ${p.name}`, target: `policy-untested:${p.id}`, role: "ADMIN", link }] });
+    }
+    const active = r.items.filter((p) => p.status === "ACTIVE").length;
+    return {
+      summary: findings.length ? `${plural(findings.length, "policy", "policies")} need attention; ${active} active.` : r.items.length ? `All ${active} active policies pass their tests.` : "No financial policies yet.",
+      findings: sortFindings(findings),
+      figures: [
+        { label: "Policies", value: String(r.items.length) },
+        { label: "Active", value: String(active) },
+        { label: "Failing tests", value: String(r.items.filter((p) => p.status !== "RETIRED" && !p.testsPassing).length) },
+      ],
+      sources: ["Policy studio"],
+      skipped: [],
+    };
+  }
+
+  private async financialStatements(org: OrgContext): Promise<AgentReport> {
+    const asOf = todayIst();
+    const [bs, tb] = await Promise.all([this.reports.balanceSheet(org.id, { asOf }), this.reports.trialBalance(org.id, { asOf })]);
+    const findings: AgentFinding[] = [];
+    if (!tb.balanced) findings.push({ key: "tb", severity: "HIGH", title: "The trial balance does not balance", detail: `Debits ${tb.totals.debit}, credits ${tb.totals.credit} on ${asOf}.`, amount: new D(tb.totals.debit).minus(tb.totals.credit).abs().toFixed(), link: "/reports/trial-balance", proposals: [{ kind: "FOLLOW_UP_TASK", title: "Find why the trial balance does not balance", target: `tb:${asOf}`, role: "ACCOUNTANT", link: "/reports/trial-balance" }] });
+    if (!bs.balanced) findings.push({ key: "bs", severity: "HIGH", title: "The balance sheet does not balance", detail: `Assets ${bs.totalAssets}, liabilities ${bs.totalLiabilities}, equity ${bs.totalEquity}.`, link: "/reports/balance-sheet", proposals: [{ kind: "FOLLOW_UP_TASK", title: "Find why the balance sheet does not balance", target: `bs:${asOf}`, role: "ACCOUNTANT", link: "/reports/balance-sheet" }] });
+    const wrongSide = (group: string, lines: { accountId: string; code: string; name: string; amount: string }[]) =>
+      lines.filter((l) => new D(l.amount).lt(0)).map<AgentFinding>((l) => ({ key: `side:${l.accountId}`, severity: "MEDIUM", title: `${l.code} ${l.name} shows ${bs.currency} ${l.amount} in ${group}`, detail: `A negative ${group.replace(/s$/, "")} balance usually means a posting to the wrong account or a missing entry.`, amount: new D(l.amount).abs().toFixed(), link: `/reports/general-ledger?accountId=${l.accountId}`, proposals: [{ kind: "FOLLOW_UP_TASK", title: `Check the postings to ${l.code} ${l.name}`, target: `side:${l.accountId}`, role: "ACCOUNTANT", link: `/reports/general-ledger?accountId=${l.accountId}` }] }));
+    findings.push(...wrongSide("assets", bs.assets), ...wrongSide("liabilities", bs.liabilities));
+    return {
+      summary: findings.length ? `${plural(findings.length, "problem")} in the statements on ${asOf}.` : `The statements on ${asOf} balance and no account sits on the wrong side.`,
+      findings: sortFindings(findings),
+      figures: [
+        { label: `Total assets (${bs.currency})`, value: bs.totalAssets },
+        { label: `Total liabilities (${bs.currency})`, value: bs.totalLiabilities },
+        { label: `Total equity (${bs.currency})`, value: bs.totalEquity },
+        { label: "Trial balance", value: tb.balanced ? "Balances" : "Does not balance" },
+      ],
+      sources: [`Balance sheet and trial balance on ${asOf}`],
+      skipped: [],
+    };
+  }
+
+  private gstAgent(org: OrgContext): Promise<AgentReport> {
+    const month = lastMonthEnd(todayIst()).slice(0, 7);
+    return orSkip([`GST reconciliation for ${month}`], async () => {
+      const r = await this.gst.month(org, month);
+      const findings: AgentFinding[] = r.discrepancies.map((d, i) => {
+        const link = docPath(d.documentKind, d.documentId) ?? "/tax/gst-reconciliation";
+        return { key: `gst:${d.kind}:${d.documentId ?? i}:${d.lineNo ?? 0}`, severity: level(d.severity), title: `${d.documentNumber ? `${d.documentNumber}: ` : ""}${d.message}`.slice(0, 300), detail: joined([d.date ? `Dated ${d.date}.` : null, d.amount ? `Tax concerned ${d.amount}.` : null]), amount: d.amount, link, proposals: [{ kind: "FOLLOW_UP_TASK" as const, title: `Fix GST: ${d.documentNumber ?? d.kind} (${month})`, target: `gst:${d.kind}:${d.documentId ?? i}:${d.lineNo ?? 0}:${month}`, role: "ACCOUNTANT" as const, link }] };
+      });
+      return {
+        summary: findings.length ? `${plural(findings.length, "GST discrepancy", "GST discrepancies")} for ${month} (${r.discrepancyCounts.high} high) across ${plural(r.documentsChecked, "document")}.` : `GST for ${month} agrees with the ${plural(r.documentsChecked, "document")} behind it.`,
+        findings: sortFindings(findings),
+        figures: [
+          { label: "Documents checked", value: String(r.documentsChecked) },
+          { label: "High", value: String(r.discrepancyCounts.high) },
+          { label: "Medium", value: String(r.discrepancyCounts.medium) },
+          { label: "Low", value: String(r.discrepancyCounts.low) },
+        ],
+        sources: [`GST reconciliation for ${month} (TAX-044/045)`],
+        skipped: [],
+      };
+    });
+  }
+
+  private incomeTaxAgent(org: OrgContext): Promise<AgentReport> {
+    return orSkip(["Income tax computation"], async () => {
+      const r = await this.incomeTax.get(org);
+      const findings: AgentFinding[] = r.warnings.map((w: string, i: number) => ({ key: `it-warning:${i}`, severity: "MEDIUM" as const, title: w, detail: `Tax year ${r.taxYear}.`, link: "/tax/income-computation" }));
+      if (r.changedSince) findings.push({ key: "it-changed", severity: "HIGH", title: `The finalised computation for ${r.taxYear} no longer matches the books`, detail: `The first line was ${r.changedSince.then} when finalised and is ${r.changedSince.now} now.`, link: "/tax/income-computation", proposals: [{ kind: "FOLLOW_UP_TASK", title: `Review the income tax computation for ${r.taxYear}: the books changed after it was finalised`, target: `it-changed:${r.taxYear}`, role: "ACCOUNTANT", link: "/tax/income-computation" }] });
+      if (new D(r.payable).gt(0)) findings.push({ key: "it-payable", severity: r.yearEnded ? "HIGH" : "MEDIUM", title: `Income tax of ${r.currency} ${r.payable} is still payable for ${r.taxYear}`, detail: `Tax ${r.tax.total} less credits ${r.credits.total} (TDS ${r.credits.tds}, advance tax ${r.credits.advanceTax}).`, amount: r.payable, link: "/tax/income-computation", proposals: [{ kind: "HUMAN_ACTION", title: `Pay the income tax balance of ${r.currency} ${r.payable} for ${r.taxYear}`, target: `it-payable:${r.taxYear}`, permission: "accounts.manage", link: "/tax/income-computation", amount: r.payable }] });
+      return {
+        summary: `Tax year ${r.taxYear} (${r.status === "FINAL" ? "finalised" : "draft"}): total income ${r.totalIncome}, tax ${r.tax.total}, ${new D(r.payable).gt(0) ? `payable ${r.payable}` : `refund ${r.refund}`}.`,
+        findings: sortFindings(findings),
+        figures: [
+          { label: `Total income (${r.currency})`, value: r.totalIncome },
+          { label: `Tax (${r.currency})`, value: r.tax.total },
+          { label: `Credits (${r.currency})`, value: r.credits.total },
+          { label: `Payable (${r.currency})`, value: r.payable },
+        ],
+        sources: [`Income tax computation for ${r.taxYear} (TAX-019/020)`],
+        skipped: [],
+      };
+    });
+  }
+
+  private tds(org: OrgContext): Promise<AgentReport> {
+    const today = todayIst();
+    const [y, m] = today.split("-").map(Number) as [number, number];
+    const from = `${m >= 4 ? y : y - 1}-04-01`;
+    return orSkip(["TDS register"], async () => {
+      const r = await this.withholding.register(org, "TDS", from, today);
+      const findings: AgentFinding[] = [];
+      for (const d of r.rows) {
+        if (d.status !== "POSTED") continue;
+        const link = docPath(d.kind, d.documentId) ?? "/tax/tds-tcs";
+        if (d.overdue) findings.push({ key: `tds-overdue:${d.documentId}`, severity: "HIGH", title: `TDS of ${org.functionalCurrency} ${d.amount} on ${d.number ?? "a bill"} (${d.contact.name}) was due for deposit on ${d.dueDate}`, detail: `Section ${d.section.code}, ${d.rate}% of ${d.base}. Interest runs from the due date.`, amount: d.amount, link, proposals: [{ kind: "HUMAN_ACTION", title: `Deposit the TDS on ${d.number ?? "the bill"} for ${d.contact.name}`, target: `tds-deposit:${d.documentId}`, permission: "accounts.manage", link: "/tax/tds-tcs", amount: d.amount }] });
+        if (!d.pan && new D(d.amount).gt(0)) findings.push({ key: `tds-pan:${d.documentId}`, severity: "MEDIUM", title: `${d.contact.name} has no PAN on ${d.number ?? "a bill"}`, detail: "Without a PAN the higher rate may apply and the return cannot name the deductee.", link, proposals: [{ kind: "FOLLOW_UP_TASK", title: `Get the PAN of ${d.contact.name}`, target: `pan:${d.contact.id}`, role: "ACCOUNTANT", link: `/purchases/vendors/${d.contact.id}` }] });
+      }
+      if (r.ledger && !r.ledger.agrees) findings.push({ key: "tds-ledger", severity: "HIGH", title: `The TDS payable account shows ${r.ledger.balance}, the register ${r.ledger.expected}`, detail: `On ${r.ledger.asOf}.`, amount: new D(r.ledger.balance).minus(r.ledger.expected).abs().toFixed(), link: "/tax/tds-tcs", proposals: [{ kind: "FOLLOW_UP_TASK", title: "Find why the TDS payable account differs from the register", target: `tds-ledger:${r.ledger.asOf}`, role: "ACCOUNTANT", link: "/tax/tds-tcs" }] });
+      return {
+        summary: findings.length ? `${plural(findings.length, "TDS issue")} this year: ${org.functionalCurrency} ${r.totals.overdue} overdue for deposit.` : `TDS this year is deposited on time and every deductee has a PAN.`,
+        findings: sortFindings(findings),
+        figures: [
+          { label: `Withheld (${org.functionalCurrency})`, value: r.totals.withheld },
+          { label: `Deposited (${org.functionalCurrency})`, value: r.totals.deposited },
+          { label: `Pending (${org.functionalCurrency})`, value: r.totals.pending },
+          { label: `Overdue (${org.functionalCurrency})`, value: r.totals.overdue },
+        ],
+        sources: [`TDS register ${from} to ${today}`],
+        skipped: [],
+      };
+    });
+  }
+
+  private globalTax(org: OrgContext): Promise<AgentReport> {
+    return orSkip(["Cross-border report"], async () => {
+      const r = await this.crossBorder.report(org, {});
+      const findings: AgentFinding[] = r.checks.map((c) => {
+        const link = docPath(c.documentKind, c.documentId) ?? "/tax/cross-border";
+        return { key: `xb:${c.kind}:${c.documentId}`, severity: "MEDIUM" as const, title: `${c.number ?? "A document"}: ${c.label}`, detail: c.message, link, proposals: [{ kind: "FOLLOW_UP_TASK" as const, title: `Check the tax on ${c.number ?? "a document"}: ${c.label}`.slice(0, 280), target: `xb:${c.kind}:${c.documentId}`, role: "ACCOUNTANT" as const, link }] };
+      });
+      if (r.contactsWithoutCountry > 0) findings.push({ key: "xb:no-country", severity: "LOW", title: `${plural(r.contactsWithoutCountry, "contact")} have no country`, detail: "Without a country, cross-border sales and purchases cannot be told apart from home ones.", link: "/tax/cross-border", proposals: [{ kind: "FOLLOW_UP_TASK", title: `Add the country to ${plural(r.contactsWithoutCountry, "contact")}`, target: "xb:no-country", role: "ACCOUNTANT", link: "/tax/cross-border" }] });
+      return {
+        summary: `${plural(r.documents, "document")} from ${r.from} to ${r.to}: ${r.byCountry.length} other ${r.byCountry.length === 1 ? "country" : "countries"}, ${plural(r.checks.length, "document")} to check.`,
+        findings: sortFindings(findings),
+        figures: [
+          { label: "Documents", value: String(r.documents) },
+          { label: "Other countries", value: String(r.byCountry.length) },
+          { label: "To check", value: String(r.checks.length) },
+          { label: "Contacts without a country", value: String(r.contactsWithoutCountry) },
+        ],
+        sources: [`Cross-border report ${r.from} to ${r.to} (TAX-038)`],
+        skipped: [],
+      };
+    });
+  }
+
+  private compliance(org: OrgContext): Promise<AgentReport> {
+    return orSkip(["Compliance deadline predictions"], async () => {
+      const r = await this.deadlines.predict(org);
+      const findings: AgentFinding[] = r.items.map((d) => ({
+        key: `deadline:${d.key}`,
+        severity: level(d.risk),
+        title: `${d.name} for ${d.periodLabel} is due ${d.dueDate} (${d.daysLeft < 0 ? `${-d.daysLeft} days late` : `${d.daysLeft} days left`})`,
+        detail: joined(d.reasons.map((x) => `${x}.`)),
+        link: "/tax/compliance-predictions",
+        proposals: d.risk === "LOW" ? [] : [{ kind: "FOLLOW_UP_TASK" as const, title: `Prepare ${d.name} for ${d.periodLabel} before ${d.dueDate}`, target: `deadline:${d.key}`, role: "ACCOUNTANT" as const, link: "/tax/compliance" }],
+      }));
+      return {
+        summary: r.items.length ? `${plural(r.items.length, "deadline")} in the next ${r.days} days: ${r.summary.high} at high risk of being missed.` : `No deadlines in the next ${r.days} days${r.configured ? "" : ": the compliance calendar is not set up"}.`,
+        findings: sortFindings(findings),
+        figures: [
+          { label: "Deadlines", value: String(r.items.length) },
+          { label: "High risk", value: String(r.summary.high) },
+          { label: "Medium risk", value: String(r.summary.medium) },
+          { label: "Past deadlines learnt from", value: String(r.history) },
+        ],
+        sources: [`Compliance deadline predictions to ${r.to} (TAX-047)`],
+        skipped: r.configured ? [] : ["The compliance calendar is not set up"],
+      };
+    });
+  }
+
+  private taxAuditAgent(org: OrgContext): Promise<AgentReport> {
+    return orSkip(["Tax audit preparation"], async () => {
+      const r = await this.taxAudit.get(org);
+      const findings: AgentFinding[] = r.checks
+        .filter((c) => c.status === "MISSING" || c.status === "ATTENTION")
+        .map((c) => ({
+          key: `prep:${c.key}`,
+          severity: c.status === "MISSING" ? ("HIGH" as const) : ("MEDIUM" as const),
+          title: `${c.reference ? `${c.reference}: ` : ""}${c.title}`,
+          detail: joined([c.detail, c.items.length ? `For example ${c.items.slice(0, 3).join("; ")}.` : null, c.note ? `Note: ${c.note}` : null]),
+          link: "/tax/audit-preparation",
+          proposals: c.status === "MISSING" ? [{ kind: "FOLLOW_UP_TASK" as const, title: `Tax audit ${r.taxYear}: ${c.title}`.slice(0, 280), target: `prep:${r.taxYear}:${c.key}`, role: "ACCOUNTANT" as const, link: "/tax/audit-preparation" }] : [],
+        }));
+      return {
+        summary: `Tax year ${r.taxYear} is ${r.status === "READY" ? "marked ready" : "not ready"} for the tax audit: ${plural(r.blockers.length, "blocker")}.`,
+        findings: sortFindings(findings),
+        figures: [
+          { label: "Checks", value: String(r.checks.length) },
+          { label: "Missing", value: String(r.checks.filter((c) => c.status === "MISSING").length) },
+          { label: "Need attention", value: String(r.checks.filter((c) => c.status === "ATTENTION").length) },
+          { label: "Blockers", value: String(r.blockers.length) },
+        ],
+        sources: [`Tax audit preparation for ${r.taxYear} (TAX-051)`],
+        skipped: [],
+      };
+    });
   }
 }
