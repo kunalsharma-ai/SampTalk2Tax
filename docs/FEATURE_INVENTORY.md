@@ -493,7 +493,7 @@ Part 15 · M7 · priority P3 · depends on: FPA, AIGW
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| TWIN-001 |  | rule | This must be a signature differentiator | Not started |
+| TWIN-001 |  | rule | This must be a signature differentiator | Tested |
 | TWIN-002 |  | rule | Create a simulation environment representing an organization's financial structure and operating drivers | Tested |
 | TWIN-003 |  | capability | Revenue simulations | Tested |
 | TWIN-004 |  | capability | Expense simulations | Tested |
@@ -1055,7 +1055,7 @@ Part 29 · M7 · priority P3 · depends on: VCFO
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| WAR-001 |  | rule | Create an immersive collaborative financial planning environment | Implementing |
+| WAR-001 |  | rule | Create an immersive collaborative financial planning environment | Tested |
 | WAR-002 |  | capability | Scenario comparison | Tested |
 | WAR-003 |  | capability | Financial simulations | Tested |
 | WAR-004 |  | capability | Cash-flow projections | Tested |
@@ -1070,7 +1070,7 @@ Part 29 · M7 · priority P3 · depends on: VCFO
 | WAR-013 |  | capability | Scenario version history | Tested |
 | WAR-014 |  | rule | Left: Assumptions and controls | Tested |
 | WAR-015 |  | rule | Center: Interactive financial model | Tested |
-| WAR-016 |  | rule | Right: AI recommendations, risks and explanations | Implementing |
+| WAR-016 |  | rule | Right: AI recommendations, risks and explanations | Tested |
 | WAR-017 |  | rule | Executives should be able to compare multiple scenarios simultaneously | Tested |
 
 ## Revenue leakage and profit optimization

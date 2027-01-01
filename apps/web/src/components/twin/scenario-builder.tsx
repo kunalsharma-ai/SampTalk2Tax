@@ -2,7 +2,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, Badge, Button, Card, CardHeader, Field, Input, Select, Stat, Table, Td, Th, Tr } from '@talk2tax/ui';
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { Money } from '@/components/money';
 import { MovingMoney } from '@/components/moving-money';
@@ -35,6 +35,7 @@ export function ScenarioBuilder({
   canManage,
   locked = false,
   onSaved,
+  onDirtyChange,
 }: {
   orgId: string;
   initial: Pick<Scenario, 'name' | 'description' | 'baselineMonths' | 'horizonMonths' | 'drivers'>;
@@ -43,6 +44,8 @@ export function ScenarioBuilder({
   /** Waiting for approval or approved: shown read-only until withdrawn or reopened. */
   locked?: boolean;
   onSaved?: (s: Scenario) => void;
+  /** Told whether the form holds changes not yet saved (the war room tells others). */
+  onDirtyChange?: (dirty: boolean) => void;
 }) {
   const editable = canManage && !locked;
   const tryable = editable || !scenarioId;
@@ -58,6 +61,11 @@ export function ScenarioBuilder({
   const [adding, setAdding] = useState<DriverKind>('HIRING');
   const [saved, setSaved] = useState(false);
   const body = useMemo(() => ({ baselineMonths, horizonMonths, drivers }), [baselineMonths, horizonMonths, drivers]);
+  const snapshot = JSON.stringify({ name, description, baselineMonths, horizonMonths, drivers });
+  const start = useRef<string | null>(null);
+  if (start.current === null) start.current = snapshot;
+  const dirty = snapshot !== start.current;
+  useEffect(() => onDirtyChange?.(dirty), [dirty, onDirtyChange]);
   const debounced = useDebounced(body);
   const base = `/v1/orgs/${orgId}/twin`;
   const run = useQuery({ queryKey: ['twin-simulate', orgId, debounced], queryFn: () => api<TwinRun>(`${base}/simulate`, { method: 'POST', body: debounced }), placeholderData: (p) => p, retry: false });

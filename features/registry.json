@@ -12991,9 +12991,24 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Not started",
-      "evidence": [],
-      "notes": null
+      "status": "Tested",
+      "evidence": [
+        "docs/DIGITAL_TWIN.md",
+        "docs/WAR_ROOM.md",
+        "packages/accounting-engine/src/twin.ts",
+        "packages/accounting-engine/src/twin-insights.ts",
+        "packages/accounting-engine/src/budget-simulation.ts",
+        "packages/accounting-engine/src/war-room-live.ts",
+        "apps/web/src/app/orgs/[orgId]/planning/twin",
+        "packages/accounting-engine/test/twin.test.ts",
+        "apps/api/test/twin.e2e.test.ts",
+        "apps/web/e2e/twin-flow.test.mjs",
+        "apps/api/test/war-room.e2e.test.ts",
+        "apps/web/e2e/war-room-flow.test.mjs",
+        "apps/api/test/war-room-live.e2e.test.ts",
+        "apps/web/e2e/war-room-live-flow.test.mjs"
+      ],
+      "notes": "Umbrella: the financial digital twin is covered by TWIN-002..028, all tested: a driver model built from the organisation's own posted figures, revenue, cost, hiring, expansion, pricing, tax, debt, investment, supplier, churn, currency, downturn, inflation and working-capital scenarios, missing inputs, surfaces and comparisons, and the war room (WAR-*) where a team works a scenario live to an approved decision with AI-written briefs."
     },
     {
       "id": "TWIN-002",
@@ -27596,7 +27611,7 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/twin-insights.ts",
         "apps/api/src/db/guards",
@@ -27606,9 +27621,17 @@
         "packages/accounting-engine/test/twin-insights.test.ts",
         "apps/api/test/war-room.e2e.test.ts",
         "apps/web/e2e/war-room-flow.test.mjs",
-        "docs/WAR_ROOM.md"
+        "docs/WAR_ROOM.md",
+        "packages/accounting-engine/src/war-room-live.ts",
+        "apps/api/src/twin/war-room-live.service.ts",
+        "apps/api/src/twin/war-room-live.controller.ts",
+        "apps/api/src/db/collections/war-room.ts",
+        "apps/web/src/components/twin/war-room-live.tsx",
+        "packages/accounting-engine/test/war-room-live.test.ts",
+        "apps/api/test/war-room-live.e2e.test.ts",
+        "apps/web/e2e/war-room-live-flow.test.mjs"
       ],
-      "notes": "One page per scenario where the team works together: model, impacts, suggestions, notes, versions and approval. Not live: others see changes on reload, with no presence or live cursors."
+      "notes": "One page per scenario where the team works together: model, impacts, suggestions, notes, versions and approval, live. Here now lists who has it open and who holds unsaved edits; each page says in words what others changed, loads notes, status and new versions by itself, and asks before replacing unsaved edits. Pages check every 5 seconds; no live cursors."
     },
     {
       "id": "WAR-002",
@@ -28092,7 +28115,7 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Automated test proving the rule is enforced (positive and negative case)."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/twin-insights.ts",
         "apps/api/src/db/guards",
@@ -28102,9 +28125,17 @@
         "packages/accounting-engine/test/twin-insights.test.ts",
         "apps/api/test/war-room.e2e.test.ts",
         "apps/web/e2e/war-room-flow.test.mjs",
-        "docs/WAR_ROOM.md"
+        "docs/WAR_ROOM.md",
+        "packages/accounting-engine/src/war-room-live.ts",
+        "apps/api/src/twin/war-room-live.service.ts",
+        "apps/api/src/twin/war-room-live.controller.ts",
+        "apps/api/src/db/collections/war-room.ts",
+        "apps/web/src/components/twin/war-room-live.tsx",
+        "packages/accounting-engine/test/war-room-live.test.ts",
+        "apps/api/test/war-room-live.e2e.test.ts",
+        "apps/web/e2e/war-room-live-flow.test.mjs"
       ],
-      "notes": "Suggested next moves (fund the gap, collect sooner, price rise, delay the largest cost, set the tax rate) measured by re-running the model, plus risks and assumptions in words. Rule-based, not written by AI yet."
+      "notes": "Suggested next moves (fund the gap, collect sooner, price rise, delay the largest cost, set the tax rate) measured by re-running the model, plus risks and assumptions in words, and a written brief by AI from the scenario's own figures: summary, recommendations (tested suggestions named) and risks, with parts quoting other numbers left out and listed."
     },
     {
       "id": "WAR-017",
