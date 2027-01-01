@@ -15624,6 +15624,27 @@
         "apps/web/e2e/collections-flow.test.mjs"
       ],
       "notes": "Collections in the CRM are the existing collections features: overdue reminders drafted and approved before sending, collection priorities, payment predictions, payment plans and the collection forecast (AR-033/034/039/040); payment behaviour and credit risk also show on the customer 360 view."
+    },
+    "ADMIN-009": {
+      "status": "Tested",
+      "evidence": [
+        "apps/api/src/ai-control/model-access.ts",
+        "apps/api/src/ai-control/platform-ai.controller.ts",
+        "apps/web/src/app/admin/ai/page.tsx",
+        "apps/api/test/model-access.e2e.test.ts",
+        "apps/web/e2e/model-access-flow.test.mjs"
+      ],
+      "notes": "AI model configuration for the platform is Platform admin > AI (SEC-034): super admins choose the models allowed across Talk2Tax, with a reason and an insert-only audited history, and can stop AI for every organisation at once. Organisations narrow the list and set their own keys under Settings > Integrations. No per-plan model tiers."
+    },
+    "ADMIN-018": {
+      "status": "Tested",
+      "evidence": [
+        "apps/api/src/security-monitor/security-monitor.service.ts",
+        "apps/web/src/app/admin/security/page.tsx",
+        "apps/api/test/security-monitor.e2e.test.ts",
+        "apps/web/e2e/security-monitoring-flow.test.mjs"
+      ],
+      "notes": "Security alerts for platform staff are Platform admin > Security monitoring (SEC-023): security events read from the audit trail, six alert rules (lockouts, failed two-step codes and others), filtered by severity and acknowledged with a note. No paging or email to an on-call rota."
     }
   }
 }

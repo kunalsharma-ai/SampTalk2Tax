@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 95 |
+| Not started | 93 |
 | Designed | 0 |
 | Implementing | 35 |
 | Implemented | 24 |
-| Tested | 1147 |
+| Tested | 1149 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -58,7 +58,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | User experience and onboarding | M1 | 22 | 0 | 22 |
 | Accounting data migration | M6 | 20 | 0 | 20 |
 | Subscription and monetization engine | M9 | 32 | 2 | 30 |
-| Platform super admin | M9 | 22 | 5 | 17 |
+| Platform super admin | M9 | 22 | 3 | 19 |
 | Mobile experience | M8 | 16 | 14 | 2 |
 | Performance and scalability | M9 | 21 | 0 | 21 |
 | Testing and quality assurance | M1 | 31 | 0 | 31 |
@@ -14481,6 +14481,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/usage-flow.test.mjs
   - docs/USAGE_METERING.md
 
+### ADMIN-009 — AI model configuration
+
+- Module: Platform super admin
+- Status: **Tested**
+- Notes: AI model configuration for the platform is Platform admin > AI (SEC-034): super admins choose the models allowed across Talk2Tax, with a reason and an insert-only audited history, and can stop AI for every organisation at once. Organisations narrow the list and set their own keys under Settings > Integrations. No per-plan model tiers.
+- Evidence:
+  - apps/api/src/ai-control/model-access.ts
+  - apps/api/src/ai-control/platform-ai.controller.ts
+  - apps/web/src/app/admin/ai/page.tsx
+  - apps/api/test/model-access.e2e.test.ts
+  - apps/web/e2e/model-access-flow.test.mjs
+
 ### ADMIN-010 — API usage monitoring
 
 - Module: Platform super admin
@@ -14577,6 +14589,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/operations.e2e.test.ts
   - apps/web/e2e/operations-flow.test.mjs
   - docs/OPERATIONS.md
+
+### ADMIN-018 — Security alerts
+
+- Module: Platform super admin
+- Status: **Tested**
+- Notes: Security alerts for platform staff are Platform admin > Security monitoring (SEC-023): security events read from the audit trail, six alert rules (lockouts, failed two-step codes and others), filtered by severity and acknowledged with a note. No paging or email to an on-call rota.
+- Evidence:
+  - apps/api/src/security-monitor/security-monitor.service.ts
+  - apps/web/src/app/admin/security/page.tsx
+  - apps/api/test/security-monitor.e2e.test.ts
+  - apps/web/e2e/security-monitoring-flow.test.mjs
 
 ### ADMIN-019 — System announcements
 
