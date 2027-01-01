@@ -37,6 +37,20 @@ const GSTIN = /^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
  * administration → Payments. Keys are sealed (AES-256-GCM) before they are stored and never
  * returned; only their last four characters are shown.
  */
+
+/**
+ * One @, something before it, and a domain with a dot that is neither first nor last, no spaces.
+ * Checked by hand rather than with a regular expression, whose backtracking could be made slow.
+ */
+export function looksLikeEmail(v: string): boolean {
+  if (v.length > 254 || /\s/.test(v)) return false;
+  const at = v.indexOf('@');
+  if (at < 1 || at !== v.lastIndexOf('@')) return false;
+  const domain = v.slice(at + 1);
+  const dot = domain.lastIndexOf('.');
+  return dot > 0 && dot < domain.length - 1;
+}
+
 @Injectable()
 export class PaymentSettingsService {
   private readonly box: SecretBox;
@@ -210,7 +224,7 @@ export class PaymentSettingsService {
     if (!/^\d{1,2}(\.\d{1,2})?$/.test(input.gstRate) || Number(input.gstRate) > 28) problems.push('The GST rate is from 0 to 28');
     if (!/^\d{4,8}$/.test(input.sacCode)) problems.push('The SAC code is 4 to 8 digits');
     if (!/^[A-Z0-9]{1,4}$/.test(input.invoicePrefix)) problems.push('The invoice prefix is 1-4 capital letters or digits');
-    if (input.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) problems.push('The billing email is not an email address');
+    if (input.email && !looksLikeEmail(input.email)) problems.push('The billing email is not an email address');
     if (problems.length) throw new DomainError('PROFILE_INVALID', problems[0]!, HttpStatus.UNPROCESSABLE_ENTITY, { issues: problems });
     const data = {
       legalName: input.legalName.trim(),

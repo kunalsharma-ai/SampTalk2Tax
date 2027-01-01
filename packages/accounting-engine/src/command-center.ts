@@ -365,6 +365,8 @@ export function explainMetric(
   accounts: readonly MetricAccountMovement[],
   scale = 2,
 ): MetricExplanation {
+  // The metric names a function in IN_METRIC; refuse anything that is not one of its own keys.
+  if (!Object.prototype.hasOwnProperty.call(IN_METRIC, metric)) throw new Error(`Unknown metric ${String(metric)}`);
   const sign = (type: string) =>
     metric === "operatingExpenses" ? 1 : type === "REVENUE" ? 1 : -1;
   const rows = accounts

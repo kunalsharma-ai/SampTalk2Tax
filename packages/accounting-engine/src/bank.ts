@@ -111,8 +111,11 @@ export function parseStatementDate(raw: string, format: DateFormat): string {
     if (!r) throw new Error(`"${raw}" is not a YYYY-MM-DD date`);
     [, y, m, d] = r;
   } else {
-    const sep = format[2];
-    const r = new RegExp(`^(\\d{1,2})\\${sep}(\\d{1,2})\\${sep}(\\d{4})$`).exec(v);
+    // The separator comes from the chosen format, one of DATE_FORMATS; a fixed pattern per
+    // separator, so no regular expression is built from what the caller passed.
+    if (!(DATE_FORMATS as readonly string[]).includes(format)) throw new Error(`Unknown date format ${String(format)}`);
+    const pattern = format[2] === '/' ? /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/ : format[2] === '.' ? /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/ : /^(\d{1,2})-(\d{1,2})-(\d{4})$/;
+    const r = pattern.exec(v);
     if (!r) throw new Error(`"${raw}" is not a ${format} date`);
     if (format.startsWith('DD')) [, d, m, y] = r;
     else [, m, d, y] = r;
