@@ -56,7 +56,7 @@ function NodeBox({
     </>
   );
   const cls = cn(
-    "w-full rounded-[var(--t2t-radius-md)] border px-3 py-2 text-left",
+    "w-full rounded-[var(--t2t-radius-md)] border px-3 py-2 text-start",
     tone === "trigger" && "border-accent/40 bg-accent/10",
     tone === "condition" && "border-warning/40 bg-warning/10",
     tone === "action" && "border-line bg-surface",

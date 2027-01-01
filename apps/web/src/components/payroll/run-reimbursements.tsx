@@ -159,14 +159,14 @@ export function RunReimbursementsCard({
                     ) : null}
                     {c.journalEntryId ? (
                       <Link
-                        className="ml-2 text-xs text-accent hover:underline"
+                        className="ms-2 text-xs text-accent hover:underline"
                         href={`/orgs/${orgId}/journals/${c.journalEntryId}`}
                       >
                         Journal
                       </Link>
                     ) : null}
                   </Td>
-                  <Td className="text-right">
+                  <Td className="text-end">
                     {draft && canManage ? (
                       <Button
                         size="sm"
@@ -207,7 +207,7 @@ export function RunReimbursementsCard({
                       <Td>
                         <Badge>Can be added</Badge>
                       </Td>
-                      <Td className="text-right">
+                      <Td className="text-end">
                         {canManage ? (
                           <Button
                             size="sm"

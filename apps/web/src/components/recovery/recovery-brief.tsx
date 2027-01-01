@@ -56,7 +56,7 @@ export function RecoveryBriefCard({ orgId, planId, base, canAsk, titles }: { org
           {b.steps.length ? (
             <div>
               <h3 className="font-medium">Next steps</h3>
-              <ol className="ml-5 list-decimal space-y-1" aria-label="Next steps">
+              <ol className="ms-5 list-decimal space-y-1" aria-label="Next steps">
                 {b.steps.map((s, i) => (
                   <li key={i}>
                     {s.text}
@@ -70,7 +70,7 @@ export function RecoveryBriefCard({ orgId, planId, base, canAsk, titles }: { org
           {b.risks.length ? (
             <div>
               <h3 className="font-medium">Risks</h3>
-              <ul className="ml-5 list-disc space-y-1" aria-label="Brief risks">
+              <ul className="ms-5 list-disc space-y-1" aria-label="Brief risks">
                 {b.risks.map((r, i) => (
                   <li key={i}>{r}</li>
                 ))}
