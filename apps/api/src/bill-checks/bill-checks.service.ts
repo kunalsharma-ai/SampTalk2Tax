@@ -106,6 +106,11 @@ export class BillChecksService {
     return d;
   }
 
+  /** Findings for these bills, for other features that show them (the bill pipeline). */
+  evaluateBills(org: OrgContext, bills: DocumentDoc[]) {
+    return bills.length ? this.evaluate(org, bills) : Promise.resolve([]);
+  }
+
   async forBill(org: OrgContext, id: string) {
     const d = await this.bill(id);
     if (d.status === 'VOID') return { ...(await this.evaluate(org, [d]))[0]!, findings: [] as BillCheckFinding[], highest: null, fingerprint: '' };
