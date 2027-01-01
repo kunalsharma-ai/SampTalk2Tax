@@ -902,6 +902,8 @@ export const SECTION_HELP: Record<string, Help> = {
   'GST payments recorded': { what: 'Each GST payment recorded, with its challan, cash, interest and the credit it used.', how: 'Open the number to see the journal. Void the latest one if it was entered wrongly; that reverses its journal.' },
   '4. Otherwise (optional)': { what: 'Actions done instead when the conditions do not hold, so one workflow can handle both cases.', how: 'Add a task, email or webhook for the other case, or leave it empty to do nothing then. Each run shows which branch it took.' },
   'What it does': { what: 'The workflow\'s trigger, conditions and actions in words.', how: 'Read it to check the workflow does what you mean.' },
+  'Use by product area': { what: 'For each part of the product, how many organisations used it in the period and the period before.', how: 'Share is of organisations active in the period. Change shows growth or decline.' },
+  'Actions without an area': { what: 'Audit actions no product area claims yet.', how: 'Add them to the area map so they count.' },
   'Webhook signing': { what: 'The secret used to sign webhook calls this workflow makes.', how: 'Give it to the receiving system so it can check calls come from you.' },
   'The policy in words': { what: 'The policy as people read it.', how: 'Write it clearly; it is what people follow.' },
   'The policy': { what: 'The published policy and its version.', how: 'Publish a new version to change it.' },

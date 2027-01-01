@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 99 |
+| Not started | 98 |
 | Designed | 0 |
 | Implementing | 35 |
 | Implemented | 24 |
-| Tested | 1143 |
+| Tested | 1144 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -58,7 +58,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | User experience and onboarding | M1 | 22 | 0 | 22 |
 | Accounting data migration | M6 | 20 | 0 | 20 |
 | Subscription and monetization engine | M9 | 32 | 2 | 30 |
-| Platform super admin | M9 | 22 | 5 | 17 |
+| Platform super admin | M9 | 22 | 4 | 18 |
 | Mobile experience | M8 | 16 | 14 | 2 |
 | Performance and scalability | M9 | 21 | 0 | 21 |
 | Testing and quality assurance | M1 | 31 | 0 | 31 |
@@ -14513,6 +14513,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/src/app/admin/invoices/page.tsx
   - apps/web/e2e/subscription-payments-flow.test.mjs
   - docs/SUBSCRIPTION_PAYMENTS.md
+
+### ADMIN-016 — Product analytics
+
+- Module: Platform super admin
+- Status: **Tested**
+- Notes: Platform admin > Product analytics: active and new organisations, active people (day, 7, 30 days) and sign-ups, and adoption of 14 product areas with change against the period before, for 7, 30 or 90 days, from audit-trail action counts. Counts only, no organisation named. Not covered: page views, funnels, retention cohorts, per-plan breakdowns.
+- Evidence:
+  - packages/accounting-engine/src/product-analytics.ts
+  - packages/accounting-engine/test/product-analytics.test.ts
+  - apps/api/src/product-analytics/product-analytics.service.ts
+  - apps/web/src/app/admin/product-analytics/page.tsx
+  - apps/api/test/product-analytics.e2e.test.ts
+  - apps/web/e2e/admin-product-analytics-flow.test.mjs
+  - docs/OPERATIONS.md
 
 ### ADMIN-017 — Error monitoring
 

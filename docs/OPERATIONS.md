@@ -124,3 +124,13 @@ every 30 seconds through `/api/status`.
 - Flags for more modules, and flags by plan or country (plans and country modules already gate
   modules on their own).
 - Product analytics.
+
+## Product analytics (ADMIN-016)
+
+Platform admin → **Product analytics** (`GET /v1/admin/product-analytics?days=7|30|90`, needs `platform.read`) counts product use from the audit trail:
+
+* active organisations in the period (and the period before), all organisations and new ones;
+* people active in the last day, 7 and 30 days, and new sign-ups in the period;
+* for each of 14 product areas (Sales, Purchases, Banking, Expenses, Payroll, Tax, Accounting, Planning, Reports, AI, CRM, Automation, Governance, Team and setup), how many organisations did something there, their share of active organisations, how many actions, and the change from the period before.
+
+Audit actions are mapped to areas by their prefix in `packages/accounting-engine/src/product-analytics.ts`; the most used actions no area claims are listed so the map can be kept up to date. Platform staff and support actions are not product use. Counts only: no organisation is named and no record, amount or event detail is read. Demo organisations count like any other. No page views, funnels or retention cohorts.

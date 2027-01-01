@@ -1382,7 +1382,7 @@ Part 39 · M9 · priority P2 · depends on: SEC
 | ADMIN-013 |  | capability | Audit log search | Not started |
 | ADMIN-014 |  | capability | Integration health | Not started |
 | ADMIN-015 |  | capability | Billing management | Tested |
-| ADMIN-016 |  | capability | Product analytics | Not started |
+| ADMIN-016 |  | capability | Product analytics | Tested |
 | ADMIN-017 |  | capability | Error monitoring | Tested |
 | ADMIN-018 |  | capability | Security alerts | Not started |
 | ADMIN-019 |  | capability | System announcements | Tested |
