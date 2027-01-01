@@ -76,6 +76,39 @@ export interface CfoCustomer {
   /** Average days paid after the due date over the last 12 months; null without history. */
   averageDaysLate: number | null;
   paidInvoices: number;
+  /**
+   * VCFO-020: costs over the last 12 months of the projects this client owns (projects whose
+   * revenue is at least CLIENT_PROJECT_SHARE from this client). Null when no project is theirs.
+   */
+  directCosts?: string | null;
+  /** Revenue over the last 12 months that was tagged with the client's own projects. */
+  projectRevenue?: string | null;
+  /** Codes or names of the projects counted as this client's. */
+  projects?: string[];
+}
+
+/** A project counts as one client's when at least this share of its revenue came from that client. */
+export const CLIENT_PROJECT_SHARE = 0.8;
+
+/**
+ * VCFO-020: which client, if any, owns each project: the one with at least CLIENT_PROJECT_SHARE of
+ * the project's revenue. Projects shared between clients, or with no revenue, belong to nobody.
+ */
+export function projectOwners(revenue: { projectId: string; clientId: string; amount: string }[]): Map<string, string> {
+  const per = new Map<string, Map<string, InstanceType<typeof D>>>();
+  for (const r of revenue) {
+    const m = per.get(r.projectId) ?? new Map();
+    m.set(r.clientId, (m.get(r.clientId) ?? new D(0)).plus(r.amount));
+    per.set(r.projectId, m);
+  }
+  const out = new Map<string, string>();
+  for (const [project, clients] of per) {
+    const total = [...clients.values()].reduce((a, b) => a.plus(b), new D(0));
+    if (!total.greaterThan(0)) continue;
+    const [best, amount] = [...clients.entries()].sort((a, b) => b[1].comparedTo(a[1]) || a[0].localeCompare(b[0]))[0]!;
+    if (amount.dividedBy(total).greaterThanOrEqualTo(CLIENT_PROJECT_SHARE)) out.set(project, best);
+  }
+  return out;
 }
 
 export interface CfoInput {
@@ -709,40 +742,95 @@ export function profitChange(input: Pick<CfoInput, 'months' | 'accounts' | 'curr
   });
 }
 
-/** Clients ranked by revenue and how promptly they pay. Costs are not recorded per client, which the answer says. */
+/**
+ * Clients ranked by revenue and how promptly they pay, with profit where it can be measured
+ * (VCFO-020): a client's contribution is its revenue less the costs of the projects it owns
+ * (see projectOwners). Clients without a project of their own show revenue only, and the answer
+ * says how much of the revenue is covered.
+ */
 export function clientProfitability(input: Pick<CfoInput, 'customers' | 'currency' | 'scale' | 'today'>): CfoAnswer {
   const f = new Fmt(input.currency, input.scale);
   const rows = [...input.customers].filter((c) => !new D(c.revenue12).isZero()).sort((a, b) => new D(b.revenue12).comparedTo(a.revenue12));
   const tot = sum(rows.map((r) => new D(r.revenue12)));
   const top = rows.slice(0, 3);
+  const costed = rows
+    .filter((r) => r.directCosts !== null && r.directCosts !== undefined)
+    .map((r) => {
+      const contribution = new D(r.revenue12).minus(r.directCosts!);
+      return { ...r, contribution, margin: new D(r.revenue12).greaterThan(0) ? pct(contribution, new D(r.revenue12)) : null };
+    })
+    .sort((a, b) => b.contribution.comparedTo(a.contribution));
+  const costedRevenue = sum(costed.map((r) => new D(r.revenue12)));
+  const coverage = tot.greaterThan(0) ? pct(costedRevenue, tot) : null;
+  const byName = new Map(costed.map((r) => [r.name, r]));
+  const losing = costed.filter((r) => r.contribution.lessThan(0));
+  const revenueText = `Over the last 12 months the largest clients were ${top.map((r) => `${r.name} (${f.money(r.revenue12)}, ${f.pct(pct(new D(r.revenue12), tot))})`).join(', ')}.`;
+  const profitText = costed.length
+    ? ` After the costs of their own projects, the most profitable ${costed.length === 1 ? 'client was' : 'clients were'} ${costed
+        .slice(0, 3)
+        .map((r) => `${r.name} (${f.money(r.contribution.toFixed(input.scale))}${r.margin !== null ? `, ${f.pct(r.margin)} margin` : ''})`)
+        .join(', ')}${losing.length ? `; ${losing.map((r) => r.name).join(', ')} cost more than ${losing.length === 1 ? 'it' : 'they'} brought in` : ''}. Costs are known for ${f.pct(coverage!)} of revenue; other clients are ranked by revenue and how promptly they pay.`
+    : ' Talk2Tax does not record costs per client here, so this ranks clients by revenue and how promptly they pay, not by profit.';
+  const confidence = costed.length && coverage !== null && coverage.greaterThanOrEqualTo(80) ? 'HIGH' : costed.length && coverage !== null && coverage.greaterThanOrEqualTo(50) ? 'MEDIUM' : 'LOW';
   return answer('CLIENT_PROFITABILITY', {
     area: 'PROFITABILITY',
-    title: 'Clients by revenue and payment',
-    verdict: rows.length ? 'GOOD' : 'NO_DATA',
-    summary: rows.length
-      ? `Over the last 12 months the largest clients were ${top.map((r) => `${r.name} (${f.money(r.revenue12)}, ${f.pct(pct(new D(r.revenue12), tot))})`).join(', ')}. Talk2Tax does not record costs per client, so this ranks clients by revenue and how promptly they pay, not by profit.`
-      : 'No invoiced revenue in the last 12 months.',
+    title: costed.length ? 'Clients by profit, revenue and payment' : 'Clients by revenue and payment',
+    verdict: !rows.length ? 'NO_DATA' : losing.length ? 'WATCH' : 'GOOD',
+    summary: rows.length ? revenueText + profitText : 'No invoiced revenue in the last 12 months.',
     figures: [
       { label: 'Invoiced revenue, last 12 months', value: f.m(tot), unit: 'MONEY' },
       { label: 'Clients invoiced', value: String(rows.length), unit: 'COUNT' },
+      ...(costed.length
+        ? [
+            { label: 'Clients with costs', value: String(costed.length), unit: 'COUNT' as const },
+            { label: 'Revenue with costs known', value: p1(coverage), unit: 'PERCENT' as const },
+          ]
+        : []),
     ],
     period: { from: '', to: input.today, label: 'Last 12 months' },
-    method: 'Revenue from posted invoices less credit notes, by client, over the last 12 months. Average days late is from invoices paid in full in that time.',
-    assumptions: ['Costs of serving each client are not in the books, so profit per client cannot be worked out. Tag invoices and bills with a project per client to measure it with Profit by project.'],
-    confidence: 'LOW',
-    confidenceReason: 'Revenue is exact, but without costs per client it shows revenue, not profit.',
+    method: `Revenue from posted invoices less credit notes, by client, over the last 12 months. Average days late is from invoices paid in full in that time. A project counts as a client's when at least ${CLIENT_PROJECT_SHARE * 100}% of its revenue came from that client; the client's contribution is its revenue less the expenses and cost of sales tagged with those projects over the same 12 months.`,
+    assumptions: costed.length
+      ? ['Only costs tagged with a project are counted; overheads are not shared out, so contribution is before overheads.', "Projects shared between clients count for nobody. Tag each client's invoices and bills with its own project to measure more clients."]
+      : ['Costs of serving each client are not in the books, so profit per client cannot be worked out. Tag invoices and bills with a project per client to measure it with Profit by project.'],
+    confidence,
+    confidenceReason: !costed.length
+      ? 'Revenue is exact, but without costs per client it shows revenue, not profit.'
+      : confidence === 'HIGH'
+        ? 'Costs are known for most of the revenue; contribution is before overheads.'
+        : 'Costs are known for only part of the revenue, so the profit ranking covers some clients only.',
     sources: [{ label: 'KPIs (customer concentration)', path: '/reports/kpis' }, SRC.ar, SRC.projects],
-    actions: rows.some((r) => r.averageDaysLate !== null && r.averageDaysLate > 30) ? [{ text: 'Review terms with clients who pay more than 30 days late', path: '/sales/collections', approval: null }] : [],
+    actions: [
+      ...(losing.length ? [{ text: 'Review pricing and the work done for clients who cost more than they bring in', path: '/reports/profit-by-dimension?type=PROJECT', approval: null }] : []),
+      ...(rows.some((r) => r.averageDaysLate !== null && r.averageDaysLate > 30) ? [{ text: 'Review terms with clients who pay more than 30 days late', path: '/sales/collections', approval: null }] : []),
+    ],
     table: {
       columns: [
         { key: 'client', label: 'Client', unit: 'TEXT' },
         { key: 'revenue', label: 'Revenue, 12 months', unit: 'MONEY' },
         { key: 'share', label: 'Share', unit: 'PERCENT' },
+        ...(costed.length
+          ? [
+              { key: 'costs', label: 'Project costs', unit: 'MONEY' as const },
+              { key: 'contribution', label: 'Contribution', unit: 'MONEY' as const },
+              { key: 'margin', label: 'Margin', unit: 'PERCENT' as const },
+            ]
+          : []),
         { key: 'change', label: 'Change on the year before', unit: 'PERCENT' },
         { key: 'overdue', label: 'Overdue now', unit: 'MONEY' },
         { key: 'late', label: 'Average days late', unit: 'DAYS' },
       ],
-      rows: rows.slice(0, 15).map((r) => ({ client: r.name, revenue: r.revenue12, share: tot.greaterThan(0) ? p1(pct(new D(r.revenue12), tot)) : null, change: p1(change(new D(r.revenue12), new D(r.revenuePrev12))), overdue: r.overdue, late: r.averageDaysLate })),
+      rows: rows.slice(0, 15).map((r) => {
+        const c = byName.get(r.name);
+        return {
+          client: r.name,
+          revenue: r.revenue12,
+          share: tot.greaterThan(0) ? p1(pct(new D(r.revenue12), tot)) : null,
+          ...(costed.length ? { costs: c ? r.directCosts! : null, contribution: c ? c.contribution.toFixed(input.scale) : null, margin: c && c.margin !== null ? p1(c.margin) : null } : {}),
+          change: p1(change(new D(r.revenue12), new D(r.revenuePrev12))),
+          overdue: r.overdue,
+          late: r.averageDaysLate,
+        };
+      }),
     },
   });
 }

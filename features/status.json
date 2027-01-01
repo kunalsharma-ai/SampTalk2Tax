@@ -4341,7 +4341,7 @@
       "notes": "Why profit changed (fell or rose) last month: accounts by their effect on profit."
     },
     "VCFO-020": {
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/cfo.ts",
         "apps/api/src/db/guards",
@@ -4351,9 +4351,11 @@
         "packages/accounting-engine/test/cfo.test.ts",
         "apps/api/test/cfo.e2e.test.ts",
         "apps/web/e2e/cfo-flow.test.mjs",
-        "docs/VIRTUAL_CFO.md"
+        "docs/VIRTUAL_CFO.md",
+        "packages/accounting-engine/test/cfo-client-profit.test.ts",
+        "apps/api/test/cfo-client-profit.e2e.test.ts"
       ],
-      "notes": "Clients ranked by revenue, share, change, overdue and days late. Costs are not recorded per client, so profit per client is not known; the answer says so with low confidence."
+      "notes": "Clients ranked by revenue, share, change, overdue and days late, with project costs, contribution and margin for clients whose projects are linked to them or mostly billed to them (80%); shared projects count for nobody; confidence follows how much revenue has costs."
     },
     "VCFO-021": {
       "status": "Tested",
