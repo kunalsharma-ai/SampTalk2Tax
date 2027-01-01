@@ -37,6 +37,8 @@ import { ReceiptFilesService } from './expenses/receipt-files.service';
 import { BankFeedsService } from './bank-feeds/bank-feeds.service';
 import { BankProvidersController } from './bank-providers/bank-providers.controller';
 import { BankProvidersService } from './bank-providers/bank-providers.service';
+import { BankVerificationChecksController, BankVerificationSettingsController } from './bank-verification/bank-verification.controller';
+import { BankVerificationService } from './bank-verification/bank-verification.service';
 import { NotificationsController } from './notifications/notifications.controller';
 import { NotificationsService } from './notifications/notifications.service';
 import { SupplierStatementsController } from './supplier-statements/supplier-statements.controller';
@@ -639,6 +641,8 @@ export class AppModule {
         RiskMonitorController,
         BankFeedsController,
         BankProvidersController,
+        BankVerificationSettingsController,
+        BankVerificationChecksController,
         NotificationsController,
         BankFeedDeliveryController,
         FinancialTagsController,
@@ -913,6 +917,7 @@ export class AppModule {
         SupplierStatementsService,
         BankFeedsService,
         BankProvidersService,
+        BankVerificationService,
         NotificationsService,
         FinancialTagsService,
         AccountReconciliationsService,
