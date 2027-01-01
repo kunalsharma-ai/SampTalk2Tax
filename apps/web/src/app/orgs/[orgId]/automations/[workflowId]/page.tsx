@@ -9,7 +9,7 @@ import { ErrorAlert } from '@/components/budgets/error-alert';
 import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
 import { useOrg } from '@/lib/org';
-import { ACTION_LABEL, ACTION_STATUS, assigneeLabel, dateTime, describeCondition, emailToLabel, RUN_STATUS, runPath, seconds, type Action, type PathState, type Catalogue, type Run, type RunStatus, type Workflow } from '@/lib/workflows';
+import { ACTION_LABEL, ACTION_STATUS, assigneeLabel, dateTime, describeCondition, dueWords, emailToLabel, RUN_STATUS, runPath, seconds, type Action, type PathState, type Catalogue, type Run, type RunStatus, type Workflow } from '@/lib/workflows';
 
 export default function WorkflowPage() {
   const { org, orgId } = useOrg();
@@ -195,7 +195,15 @@ function ActionList({ actions, cat, contactWord }: { actions: Action[]; cat: Cat
       {actions.map((a, i) => (
         <li key={i}>
           {a.type === 'CREATE_TASK' ? (
-            <>Task “{a.title}” for {assigneeLabel(a.assignTo, cat)}{a.dueInDays === null ? '' : `, due ${a.dueInDays === 0 ? 'the same day' : `in ${a.dueInDays} day${a.dueInDays === 1 ? '' : 's'}`}`}</>
+            <>
+              Task “{a.title}” for {assigneeLabel(a.assignTo, cat)}{dueWords(a.dueInDays)}
+              {a.escalate ? `; escalated to ${assigneeLabel(a.escalate.to, cat)} if still open ${a.escalate.afterDays} day${a.escalate.afterDays === 1 ? '' : 's'} after it is due` : ''}
+            </>
+          ) : a.type === 'PARALLEL_TASKS' ? (
+            <>
+              At the same time: {a.tasks.map((t) => `“${t.title}” for ${assigneeLabel(t.assignTo, cat)}`).join(', ')}
+              {a.then ? `; once all are done, “${a.then.title}” for ${assigneeLabel(a.then.assignTo, cat)}` : ''}
+            </>
           ) : a.type === 'SEND_EMAIL' ? (
             <>Email “{a.subject}” to {emailToLabel(a.to, cat, `the ${contactWord}`)}</>
           ) : (
@@ -309,6 +317,11 @@ function RunBody({ run, retry, narrow }: { run: Run; retry?: (position: number) 
                 </div>
                 {a.type === 'CREATE_TASK' ? (
                   <p className="mt-1">“{a.input.title}” for {a.input.assigneeLabel}{a.input.dueDate ? `, due ${a.input.dueDate}` : ''}</p>
+                ) : a.type === 'PARALLEL_TASKS' ? (
+                  <ul className="mt-1 flex flex-col gap-0.5" aria-label={`Tasks ${a.position + 1}`}>
+                    {(a.input.tasks ?? []).map((t, i) => <li key={i}>“{t.title}” for {t.assigneeLabel}{t.dueDate ? `, due ${t.dueDate}` : ''}</li>)}
+                    {a.input.then ? <li className="text-fg-muted">Then “{a.input.then.title}” for {a.input.then.assigneeLabel}, once all are done</li> : null}
+                  </ul>
                 ) : a.type === 'SEND_EMAIL' ? (
                   <div className="mt-1 flex flex-col gap-1" aria-label={`Email ${a.position + 1}`}>
                     <p>

@@ -28,7 +28,7 @@ export interface Catalogue {
   operators: Record<FactType, { op: string; label: string }[]>;
   roles: { role: string; label: string }[];
   members: { userId: string; name: string; email: string; role: string }[];
-  limits: { conditions: number; actions: number; webhookAttempts: number; retryDelaysSeconds: number[] };
+  limits: { conditions: number; actions: number; webhookAttempts: number; retryDelaysSeconds: number[]; parallelTasks?: number; escalationDays?: number };
   webhooksMustBeHttps: boolean;
 }
 
@@ -42,8 +42,19 @@ export interface Condition {
 }
 export type AssignTo = { role: string } | { userId: string };
 export type EmailTo = { role: string } | { userId: string } | { contact: true };
+export interface TaskEscalation {
+  afterDays: number;
+  to: { role: string };
+}
+export interface TaskTemplate {
+  title: string;
+  description?: string;
+  assignTo: AssignTo;
+  dueInDays: number | null;
+}
 export type Action =
-  | { type: 'CREATE_TASK'; title: string; description?: string; assignTo: AssignTo; dueInDays: number | null }
+  | { type: 'CREATE_TASK'; title: string; description?: string; assignTo: AssignTo; dueInDays: number | null; escalate?: TaskEscalation | null }
+  | { type: 'PARALLEL_TASKS'; tasks: TaskTemplate[]; then?: TaskTemplate | null }
   | { type: 'WEBHOOK'; url: string }
   | { type: 'SEND_EMAIL'; to: EmailTo; subject: string; body: string };
 export type ActionType = Action['type'];
@@ -108,6 +119,9 @@ export interface Run {
       body?: string;
       problem?: string | null;
       testSentTo?: string;
+      /** Parallel tasks: the tasks made at once, and the one made once all are done. */
+      tasks?: { title: string; assigneeLabel: string; dueDate: string | null }[];
+      then?: { title: string; assigneeLabel: string } | null;
     };
     taskId: string | null;
     attempts: number;
@@ -188,7 +202,12 @@ export function emailToLabel(to: EmailTo, cat: Catalogue | undefined, contactWor
   return assigneeLabel(to, cat);
 }
 
-export const ACTION_LABEL: Record<ActionType, string> = { CREATE_TASK: 'Task', WEBHOOK: 'Webhook', SEND_EMAIL: 'Email' };
+/** How a task's due and escalation read in a sentence. */
+export function dueWords(d: number | null): string {
+  return d === null ? '' : `, due ${d === 0 ? 'the same day' : `in ${d} day${d === 1 ? '' : 's'}`}`;
+}
+
+export const ACTION_LABEL: Record<ActionType, string> = { CREATE_TASK: 'Task', PARALLEL_TASKS: 'Tasks side by side', WEBHOOK: 'Webhook', SEND_EMAIL: 'Email' };
 
 export type PathState = 'done' | 'failed' | 'skipped' | 'waiting';
 export interface PathStep {

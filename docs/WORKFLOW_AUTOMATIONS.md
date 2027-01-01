@@ -82,6 +82,8 @@ A workflow has one to five actions, carried out in order.
   * Optionally **due** 0–365 days after the event, in India time.
   * The task is created in the same transaction as the run.
   * If the member has left the organisation, that action fails with a reason. The rest of the run still happens.
+  * Optionally **escalated** (WFLOW-008): if the task is still open a set number of days (1–90) after it is due (after it was created, when it has no due date), everyone with the chosen role gets a task "Escalated: <title>" with a link to the same record. It escalates once. Closing the task in time stops the watch. The runner checks every pass, in India time, and `task.escalated` goes to the audit trail.
+* **Create tasks side by side** (WFLOW-007): two to five tasks, each with its own title, assignee and due date, all created at once. Optionally a task **for when all are done**: it is created, due the set number of days after the last one closes, as soon as every task in the set is done. If any task in the set is cancelled, the set stops and the task after is not created. `task.group_completed` or `task.group_stopped` goes to the audit trail.
 * **Send a webhook** to an address. The webhook is queued and sent straight after (see below).
 * **Send an email** (see below) to everyone with a role, one member, or the customer or vendor (on triggers that have one). Subject and message use `{{fact}}` placeholders. The email is queued and sent straight after the run commits.
 
@@ -197,6 +199,7 @@ Workflows can also come from an approved [policy](POLICY_STUDIO.md). They are na
   * **Overdue**, in India time;
   * a link to the record (invoice, bill, receipt, payment, journal, expense claim or alert);
   * the automation that made them, if any.
+* Escalations are kept in `task_escalations` (watching, escalated or closed) and sets in `task_groups` (open, all done or stopped).
 * A closed task is never changed, and tasks are never deleted. Both are enforced by a database trigger.
 * `task.created` (actor empty when an automation made it), `task.completed` and `task.cancelled` go to the audit trail.
 
@@ -242,7 +245,7 @@ All six tables have row-level security by organisation (forced).
 ## Not supported yet (do not rely on these)
 
 * **No other "became true" triggers.** "Bank balance below X" and similar are not triggers. Alerts cover some of these: use **An alert opens**, or a schedule with a condition on its figures.
-* **No nested conditions, loops, waits or parallel paths.** One list of conditions (all or any), then the main actions or the otherwise actions, in order. No reminder sequences (use one workflow per step, such as 3, 10 and 30 days overdue).
+* **No nested conditions, loops or waits.** One list of conditions (all or any), then the main actions or the otherwise actions, in order. Tasks side by side are the only parallel step: emails and webhooks run in order, and nothing waits for a task except the task after a set. No reminder sequences (use one workflow per step, such as 3, 10 and 30 days overdue).
 * **Email is plain text only, and not yet checked against a real mail provider.** It has been tested end to end against a local SMTP server. No HTML, attachments (such as the invoice PDF), reply tracking, bounce handling, unsubscribe or per-contact opt-out. No SMS or chat; use a webhook to a chat service.
 * **No actions that change the books.** No posting, approving, sending invoices, AI agent steps or general API calls; tasks, emails and webhooks only.
 * **No custom webhook headers or bodies, and no signing secrets per address.** The body and headers are fixed.

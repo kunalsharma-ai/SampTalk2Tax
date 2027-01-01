@@ -8,11 +8,11 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 99 |
+| Not started | 97 |
 | Designed | 0 |
 | Implementing | 35 |
 | Implemented | 24 |
-| Tested | 1143 |
+| Tested | 1145 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -37,7 +37,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
-| Autonomous financial workflows | M5 | 22 | 7 | 15 |
+| Autonomous financial workflows | M5 | 22 | 5 | 17 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
 | Inventory, manufacturing and service finance | M6 | 21 | 0 | 21 |
 | Project financial management | M6 | 33 | 0 | 33 |
@@ -6457,6 +6457,32 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/journal-approvals.e2e.test.ts
   - apps/web/e2e/approvals-flow.test.mjs
   - docs/APPROVAL_WORKFLOWS.md
+
+### WFLOW-007 — Parallel tasks
+
+- Module: Autonomous financial workflows
+- Status: **Tested**
+- Notes: Tasks side by side: an automation action creates two to five tasks at once, each with its own assignee and due date, and optionally a task once every one is done. A cancelled task stops the set. Kept in task_groups. Not covered: parallel emails or webhooks, or waiting on anything but tasks.
+- Evidence:
+  - packages/accounting-engine/src/workflows.ts
+  - packages/accounting-engine/test/workflow-parallel.test.ts
+  - apps/api/src/tasks/tasks.service.ts
+  - apps/api/src/workflows/workflow-runner.service.ts
+  - apps/api/test/workflow-task-flows.e2e.test.ts
+  - apps/web/e2e/automations-task-flows.test.mjs
+
+### WFLOW-008 — Escalations
+
+- Module: Autonomous financial workflows
+- Status: **Tested**
+- Notes: Escalation on automation tasks: a task still open 1 to 90 days after its due date (or creation) gives a role an 'Escalated:' task, once; closing in time stops the watch. Kept in task_escalations, audited task.escalated. Not covered: escalation chains, emailing on escalation, tasks created by hand.
+- Evidence:
+  - packages/accounting-engine/src/workflows.ts
+  - packages/accounting-engine/test/workflow-parallel.test.ts
+  - apps/api/src/tasks/tasks.service.ts
+  - apps/api/src/workflows/workflow-runner.service.ts
+  - apps/api/test/workflow-task-flows.e2e.test.ts
+  - apps/web/e2e/automations-task-flows.test.mjs
 
 ### WFLOW-009 — Notifications
 

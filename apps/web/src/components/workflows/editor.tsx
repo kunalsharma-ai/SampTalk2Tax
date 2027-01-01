@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { api } from '@/lib/api';
-import type { Action, Catalogue, Condition, ConditionMatch, EmailTo, FactDef, TriggerDef, TriggerParams, Workflow } from '@/lib/workflows';
+import type { Action, Catalogue, Condition, ConditionMatch, EmailTo, FactDef, TaskTemplate, TriggerDef, TriggerParams, Workflow } from '@/lib/workflows';
 
 /** A condition being edited: the value is kept as typed until saving. */
 interface Draft {
@@ -200,7 +200,10 @@ export function WorkflowEditor({ orgId, catalogue, workflow }: { orgId: string; 
   );
 }
 
-const cleanAction = (a: Action): Action => (a.type === 'CREATE_TASK' ? { ...a, description: a.description || undefined } : a);
+const cleanTask = <T extends TaskTemplate>(t: T): T => ({ ...t, description: t.description || undefined });
+const cleanAction = (a: Action): Action =>
+  a.type === 'CREATE_TASK' ? { ...cleanTask(a), escalate: a.escalate ?? null } : a.type === 'PARALLEL_TASKS' ? { ...a, tasks: a.tasks.map(cleanTask), then: a.then ? cleanTask(a.then) : null } : a;
+const blankTask = (role = 'ACCOUNTANT'): TaskTemplate => ({ title: '', assignTo: { role }, dueInDays: 3 });
 
 /** The add buttons; `instead` names them for the otherwise branch, so the two sets differ. */
 function AddActionButtons({ t, full, onAdd, instead = false }: { t: TriggerDef; full: boolean; onAdd: (a: Action) => void; instead?: boolean }) {
@@ -210,6 +213,9 @@ function AddActionButtons({ t, full, onAdd, instead = false }: { t: TriggerDef; 
     <div className="flex flex-wrap gap-2">
       <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'CREATE_TASK', title: '', assignTo: { role: 'ACCOUNTANT' }, dueInDays: 3 })}>
         {label('task', 'a')}
+      </Button>
+      <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'PARALLEL_TASKS', tasks: [blankTask('OWNER'), blankTask()], then: null })}>
+        {label('tasks side by side', 'a set of')}
       </Button>
       <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'WEBHOOK', url: '' })}>
         {label('webhook', 'a')}
@@ -325,41 +331,19 @@ export function ActionCard({ index, label = 'Action', a, t, catalogue, onChange,
     <fieldset className="rounded-[var(--t2t-radius-md)] border border-line p-4" aria-label={n}>
       <div className="mb-3 flex items-center justify-between">
         <legend className="text-sm font-medium">
-          {n}: {a.type === 'CREATE_TASK' ? 'Create a task' : a.type === 'SEND_EMAIL' ? 'Send an email' : 'Send a webhook'}
+          {n}: {a.type === 'CREATE_TASK' ? 'Create a task' : a.type === 'PARALLEL_TASKS' ? 'Tasks side by side' : a.type === 'SEND_EMAIL' ? 'Send an email' : 'Send a webhook'}
         </legend>
         <Button type="button" variant="ghost" size="sm" onClick={onRemove}>
           Remove
         </Button>
       </div>
       {a.type === 'CREATE_TASK' ? (
-        <div className="grid gap-3 md:grid-cols-2">
-          <div className="md:col-span-2">
-            <Field label="Task title">{(p) => <Input {...p} value={a.title} maxLength={200} onChange={(e) => onChange({ ...a, title: e.target.value })} placeholder="Check {{number}} for {{contactName}}" />}</Field>
-          </div>
-          <div className="md:col-span-2">
-            <Field label="Details (optional)">{(p) => <Textarea {...p} rows={2} value={a.description ?? ''} maxLength={2000} onChange={(e) => onChange({ ...a, description: e.target.value })} />}</Field>
-          </div>
-          <Field label="For">
-            {(p) => (
-              <Select {...p} value={'role' in a.assignTo ? `role:${a.assignTo.role}` : `user:${a.assignTo.userId}`} onChange={(e) => {
-                  const [kind, v] = e.target.value.split(':');
-                  onChange({ ...a, assignTo: kind === 'role' ? { role: v } : { userId: v } });
-                }}>
-                <optgroup label="Everyone with a role">
-                  {catalogue.roles.map((r) => <option key={r.role} value={`role:${r.role}`}>{r.label}</option>)}
-                </optgroup>
-                {catalogue.members.length ? (
-                  <optgroup label="One person">
-                    {catalogue.members.map((m) => <option key={m.userId} value={`user:${m.userId}`}>{m.name}</option>)}
-                  </optgroup>
-                ) : null}
-              </Select>
-            )}
-          </Field>
-          <Field label="Due" hint="Days after the event, by the organisation's calendar. Empty for no due date.">
-            {(p) => <Input {...p} type="number" min={0} max={365} value={a.dueInDays === null ? '' : String(a.dueInDays)} onChange={(e) => onChange({ ...a, dueInDays: e.target.value === '' ? null : Number(e.target.value) })} />}
-          </Field>
+        <div className="flex flex-col gap-3">
+          <TaskFields t={a} catalogue={catalogue} onChange={(x) => onChange({ ...a, ...x })} />
+          <EscalateFields a={a} catalogue={catalogue} onChange={onChange} />
         </div>
+      ) : a.type === 'PARALLEL_TASKS' ? (
+        <ParallelFields a={a} n={n} catalogue={catalogue} onChange={onChange} />
       ) : a.type === 'SEND_EMAIL' ? (
         <EmailFields a={a} t={t} catalogue={catalogue} onChange={onChange} />
       ) : (
@@ -368,6 +352,111 @@ export function ActionCard({ index, label = 'Action', a, t, catalogue, onChange,
         </Field>
       )}
     </fieldset>
+  );
+}
+
+/** The fields of one task: title, details, who and when. `prefix` names them apart when a card holds several. */
+function TaskFields({ t, prefix = '', catalogue, onChange }: { t: TaskTemplate; prefix?: string; catalogue: Catalogue; onChange: (t: TaskTemplate) => void }) {
+  const l = (s: string) => (prefix ? `${prefix} ${s.toLowerCase()}` : s);
+  return (
+    <div className="grid gap-3 md:grid-cols-2">
+      <div className="md:col-span-2">
+        <Field label={l('Task title')}>{(p) => <Input {...p} value={t.title} maxLength={200} onChange={(e) => onChange({ ...t, title: e.target.value })} placeholder="Check {{number}} for {{contactName}}" />}</Field>
+      </div>
+      <div className="md:col-span-2">
+        <Field label={l('Details (optional)')}>{(p) => <Textarea {...p} rows={2} value={t.description ?? ''} maxLength={2000} onChange={(e) => onChange({ ...t, description: e.target.value })} />}</Field>
+      </div>
+      <Field label={l('For')}>
+        {(p) => (
+          <Select {...p} value={'role' in t.assignTo ? `role:${t.assignTo.role}` : `user:${t.assignTo.userId}`} onChange={(e) => {
+              const [kind, v] = e.target.value.split(':');
+              onChange({ ...t, assignTo: kind === 'role' ? { role: v } : { userId: v } });
+            }}>
+            <optgroup label="Everyone with a role">
+              {catalogue.roles.map((r) => <option key={r.role} value={`role:${r.role}`}>{r.label}</option>)}
+            </optgroup>
+            {catalogue.members.length ? (
+              <optgroup label="One person">
+                {catalogue.members.map((m) => <option key={m.userId} value={`user:${m.userId}`}>{m.name}</option>)}
+              </optgroup>
+            ) : null}
+          </Select>
+        )}
+      </Field>
+      <Field label={l('Due')} hint="Days after the event, by the organisation's calendar. Empty for no due date.">
+        {(p) => <Input {...p} type="number" min={0} max={365} value={t.dueInDays === null ? '' : String(t.dueInDays)} onChange={(e) => onChange({ ...t, dueInDays: e.target.value === '' ? null : Number(e.target.value) })} />}
+      </Field>
+    </div>
+  );
+}
+
+/** Escalation (WFLOW-008): a task still open this many days after it is due gives a role a task to chase it. */
+function EscalateFields({ a, catalogue, onChange }: { a: Extract<Action, { type: 'CREATE_TASK' }>; catalogue: Catalogue; onChange: (a: Action) => void }) {
+  const on = !!a.escalate;
+  return (
+    <div className="flex flex-col gap-2 rounded-[var(--t2t-radius-md)] bg-surface-hover p-3">
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" checked={on} onChange={(e) => onChange({ ...a, escalate: e.target.checked ? { afterDays: 2, to: { role: 'OWNER' } } : null })} />
+        Escalate if it is still open
+      </label>
+      {a.escalate ? (
+        <div className="grid gap-3 md:grid-cols-2">
+          <Field label="Days after it is due" hint="Counted from the day it was created when it has no due date. 1 to 90.">
+            {(p) => <Input {...p} type="number" min={1} max={90} value={String(a.escalate!.afterDays)} onChange={(e) => onChange({ ...a, escalate: { ...a.escalate!, afterDays: Number(e.target.value) } })} />}
+          </Field>
+          <Field label="Escalate to">
+            {(p) => (
+              <Select {...p} value={a.escalate!.to.role} onChange={(e) => onChange({ ...a, escalate: { ...a.escalate!, to: { role: e.target.value } } })}>
+                {catalogue.roles.map((r) => <option key={r.role} value={r.role}>{r.label}</option>)}
+              </Select>
+            )}
+          </Field>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** Parallel tasks (WFLOW-007): two to five tasks at once; an optional task once every one is done. */
+function ParallelFields({ a, n, catalogue, onChange }: { a: Extract<Action, { type: 'PARALLEL_TASKS' }>; n: string; catalogue: Catalogue; onChange: (a: Action) => void }) {
+  const max = catalogue.limits.parallelTasks ?? 5;
+  const set = (i: number, t: TaskTemplate) => onChange({ ...a, tasks: a.tasks.map((x, j) => (j === i ? t : x)) });
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-sm text-fg-muted">Everyone gets their task at the same time. If one is cancelled, the task after is not created.</p>
+      {a.tasks.map((t, i) => (
+        <div key={i} className="rounded-[var(--t2t-radius-md)] border border-line p-3" role="group" aria-label={`${n} task ${i + 1}`}>
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-sm font-medium">Task {i + 1}</span>
+            <Button type="button" variant="ghost" size="sm" disabled={a.tasks.length <= 2} onClick={() => onChange({ ...a, tasks: a.tasks.filter((_, j) => j !== i) })}>
+              Remove task {i + 1}
+            </Button>
+          </div>
+          <TaskFields t={t} prefix={`Task ${i + 1}`} catalogue={catalogue} onChange={(x) => set(i, x)} />
+        </div>
+      ))}
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="secondary" size="sm" disabled={a.tasks.length >= max} onClick={() => onChange({ ...a, tasks: [...a.tasks, blankTask()] })}>
+          Add another task
+        </Button>
+        {a.then ? null : (
+          <Button type="button" variant="secondary" size="sm" onClick={() => onChange({ ...a, then: blankTask('OWNER') })}>
+            Add a task for when all are done
+          </Button>
+        )}
+      </div>
+      {a.then ? (
+        <div className="rounded-[var(--t2t-radius-md)] border border-line p-3" role="group" aria-label={`${n} then`}>
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-sm font-medium">When all are done</span>
+            <Button type="button" variant="ghost" size="sm" onClick={() => onChange({ ...a, then: null })}>
+              Remove the task after
+            </Button>
+          </div>
+          <TaskFields t={a.then} prefix="After" catalogue={catalogue} onChange={(x) => onChange({ ...a, then: x })} />
+        </div>
+      ) : null}
+    </div>
   );
 }
 

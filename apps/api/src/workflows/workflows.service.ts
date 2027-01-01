@@ -11,6 +11,8 @@ import {
   istDate,
   latestOccurrence,
   MAX_ACTIONS,
+  MAX_ESCALATION_DAYS,
+  MAX_PARALLEL_TASKS,
   MAX_CONDITIONS,
   OPERATOR_LABELS,
   SCHEDULE_FREQUENCIES,
@@ -105,7 +107,7 @@ export class WorkflowsService {
       operators: Object.fromEntries(Object.entries(CONDITION_OPERATORS).map(([type, ops]) => [type, ops.map((op) => ({ op, label: OPERATOR_LABELS[op] }))])),
       roles: ASSIGNABLE_ROLES.map((r) => ({ role: r, label: ROLE_LABELS[r] })),
       members: members.filter((m) => hasPermission(m.role as RoleName, 'tasks.use')).map((m) => ({ userId: m.userId, name: m.user.name, email: m.user.email, role: m.role })),
-      limits: { conditions: MAX_CONDITIONS, actions: MAX_ACTIONS, webhookAttempts: WEBHOOK_MAX_ATTEMPTS, retryDelaysSeconds: WEBHOOK_RETRY_DELAYS },
+      limits: { conditions: MAX_CONDITIONS, actions: MAX_ACTIONS, webhookAttempts: WEBHOOK_MAX_ATTEMPTS, retryDelaysSeconds: WEBHOOK_RETRY_DELAYS, parallelTasks: MAX_PARALLEL_TASKS, escalationDays: MAX_ESCALATION_DAYS },
       webhooksMustBeHttps: !this.config.WEBHOOK_ALLOW_PRIVATE_NETWORKS,
     };
   }
@@ -132,6 +134,9 @@ export class WorkflowsService {
         }
       }
       if (a.type === 'CREATE_TASK' && 'userId' in a.assignTo && !(await this.tasks.assignableMember(tx, orgId, a.assignTo.userId))) issues.push(`${n}: that person is not a member who can work on tasks`);
+      if (a.type === 'PARALLEL_TASKS')
+        for (const [i, t] of [...a.tasks, ...(a.then ? [a.then] : [])].entries())
+          if ('userId' in t.assignTo && !(await this.tasks.assignableMember(tx, orgId, t.assignTo.userId))) issues.push(`${n}, ${i < a.tasks.length ? `task ${i + 1}` : 'the task after'}: that person is not a member who can work on tasks`);
       if (a.type === 'SEND_EMAIL' && 'userId' in a.to && !(await tx.membership.findFirst({ where: { orgId, userId: a.to.userId }, select: { userId: true } }))) issues.push(`${n}: that person is not a member of the organisation`);
     }
     if (issues.length) throw new DomainError('INVALID_WORKFLOW', issues.length === 1 ? issues[0] : `${issues.length} problems in the workflow`, HttpStatus.UNPROCESSABLE_ENTITY, { issues });
@@ -405,7 +410,7 @@ export class WorkflowsService {
       const chosen = chooseBranch(versionDef(v), found.facts.facts);
       const actions = chosen.branch ? chosen.actions : (v.actions as unknown as WorkflowAction[]);
       const previews = await Promise.all(
-        actions.map((a) => (a.type === 'CREATE_TASK' ? this.runner.previewTask(tx, org.id, a, found.facts.facts, found.at) : a.type === 'SEND_EMAIL' ? this.runner.previewEmail(tx, org.id, w.name, a, found.facts) : null)),
+        actions.map((a) => (a.type === 'CREATE_TASK' ? this.runner.previewTask(tx, org.id, a, found.facts.facts, found.at) : a.type === 'PARALLEL_TASKS' ? this.runner.previewParallel(tx, org.id, a, found.facts.facts, found.at) : a.type === 'SEND_EMAIL' ? this.runner.previewEmail(tx, org.id, w.name, a, found.facts) : null)),
       );
       return { ...found, previews, chosen, actions };
     });
@@ -426,7 +431,7 @@ export class WorkflowsService {
     const actionRows: Prisma.WorkflowActionRunCreateManyInput[] = [];
     const send = input.sendWebhooks && result.branch !== null;
     for (const [position, a] of actions.entries()) {
-      if (a.type === 'CREATE_TASK') {
+      if (a.type === 'CREATE_TASK' || a.type === 'PARALLEL_TASKS') {
         actionRows.push({ orgId: org.id, runId, position, type: a.type, status: 'SKIPPED', input: previews[position] as unknown as Prisma.InputJsonValue, finishedAt: now });
         continue;
       }

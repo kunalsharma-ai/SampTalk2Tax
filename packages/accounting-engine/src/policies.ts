@@ -141,7 +141,7 @@ function actionWords(a: WorkflowAction): string {
   switch (a.type) {
     case 'CREATE_TASK': {
       const who = 'role' in a.assignTo ? (ROLE_NAMES[a.assignTo.role] ?? a.assignTo.role) : 'one member';
-      return `give ${who} a task "${a.title}"${a.dueInDays === null || a.dueInDays === undefined ? '' : a.dueInDays === 0 ? ', due the same day' : `, due in ${a.dueInDays} day${a.dueInDays === 1 ? '' : 's'}`}`;
+      return `give ${who} a task "${a.title}"${a.dueInDays === null || a.dueInDays === undefined ? '' : a.dueInDays === 0 ? ', due the same day' : `, due in ${a.dueInDays} day${a.dueInDays === 1 ? '' : 's'}`}${a.escalate ? `, escalated to ${ROLE_NAMES[a.escalate.to.role] ?? a.escalate.to.role} if still open ${a.escalate.afterDays} day${a.escalate.afterDays === 1 ? '' : 's'} later` : ''}`;
     }
     case 'SEND_EMAIL': {
       const who = 'role' in a.to ? (ROLE_NAMES[a.to.role] ?? a.to.role) : 'contact' in a.to ? 'the customer or vendor' : 'one member';
@@ -149,6 +149,10 @@ function actionWords(a: WorkflowAction): string {
     }
     case 'WEBHOOK':
       return `send a webhook to ${a.url}`;
+    case 'PARALLEL_TASKS': {
+      const who = (t: { assignTo: { role: string } | { userId: string } }) => ('role' in t.assignTo ? (ROLE_NAMES[t.assignTo.role] ?? t.assignTo.role) : 'one member');
+      return `give ${a.tasks.map((t) => `${who(t)} "${t.title}"`).join(' and ')} at the same time${a.then ? `, then ${who(a.then)} "${a.then.title}" once all are done` : ''}`;
+    }
   }
 }
 
