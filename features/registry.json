@@ -29684,7 +29684,7 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "packages/accounting-engine/src/benchmark.ts",
         "apps/api/src/db/guards",
@@ -29694,9 +29694,10 @@
         "packages/accounting-engine/test/benchmark.test.ts",
         "apps/api/test/benchmarking.e2e.test.ts",
         "apps/web/e2e/benchmarking-flow.test.mjs",
-        "docs/BENCHMARKING.md"
+        "docs/BENCHMARKING.md",
+        "packages/accounting-engine/test/benchmark-privacy.test.ts"
       ],
-      "notes": "Rounded ratios under random keys in a system-only pool; no differential-privacy noise yet (differencing over time is a documented limitation)."
+      "notes": "Rounded ratios under random keys in a system-only pool, and differential privacy on every peer figure: the exponential mechanism for quantiles over clamped values (log scale for money), epsilon 2 per figure by default (0 refused in production), seeded from the pool so repeated looks cannot average the noise away. Budget is per figure, not capped over time."
     },
     {
       "id": "BENCH-018",

@@ -1314,6 +1314,7 @@ export const hi: Record<string, string> = {
   'When all are done': 'जब सब पूरे हों',
   'Remove the task after': 'बाद वाला कार्य हटाएँ',
   'Against the budget': 'बजट के मुकाबले',
+  'Peer figures include privacy noise': 'साथियों के आंकड़ों में गोपनीयता के लिए शोर जोड़ा गया है',
   Flow: 'प्रवाह',
   'When they hold': 'जब शर्तें पूरी हों',
   'Every time': 'हर बार',

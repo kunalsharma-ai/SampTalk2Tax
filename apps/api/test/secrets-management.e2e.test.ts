@@ -53,6 +53,7 @@ describe('secret files', () => {
     expect(() => loadConfig({ ...base, JWT_SECRET: strong(), INTEGRATIONS_ENCRYPTION_KEY: 'b'.repeat(40) })).toThrow(/INTEGRATIONS_ENCRYPTION_KEY repeats too few/);
     const same = strong();
     expect(() => loadConfig({ ...base, JWT_SECRET: same, INTEGRATIONS_ENCRYPTION_KEY: same })).toThrow(/must differ from JWT_SECRET/);
+    expect(() => loadConfig({ ...base, JWT_SECRET: strong(), BENCHMARK_PRIVACY_EPSILON: '0' })).toThrow(/BENCHMARK_PRIVACY_EPSILON must be above 0 in production/);
     // Development and tests keep their example values.
     expect(loadConfig({ ...base, NODE_ENV: 'development', JWT_SECRET: 'replace-me-with-a-long-random-string-of-32-chars' }).JWT_SECRET).toMatch(/^replace-me/);
   });

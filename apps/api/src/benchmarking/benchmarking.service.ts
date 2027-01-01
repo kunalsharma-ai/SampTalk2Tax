@@ -1,10 +1,11 @@
-import { HttpStatus, Injectable } from '@nestjs/common';
+import { HttpStatus, Inject, Injectable } from '@nestjs/common';
 import {
   BENCHMARK_INDUSTRIES,
   BENCHMARK_METRICS,
   BENCHMARK_SIZE_BANDS,
   benchmarkMetrics,
   comparePeers,
+  seedFromHex,
   D,
   MIN_PEERS,
   MIN_PEERS_FOR_QUARTILES,
@@ -18,12 +19,13 @@ import {
   type PeerContribution,
 } from '@talk2tax/accounting-engine';
 import type { RoleName } from '@talk2tax/security';
-import { randomUUID } from 'node:crypto';
+import { createHmac, randomUUID } from 'node:crypto';
 import { AuditService } from '../audit/audit.service';
 import { todayIst } from '../cash-flow/cash-flow.service';
 import { toDbDate } from '../common/dates';
 import { DomainError } from '../common/errors';
 import { PrismaService, withSystemAccess, type Tx } from '../common/prisma.service';
+import { AppConfig, CONFIG } from '../config';
 import { DimensionsService } from '../dimensions/dimensions.service';
 import { KpisService } from '../kpis/kpis.service';
 
@@ -74,7 +76,18 @@ export class BenchmarkingService {
     private readonly audit: AuditService,
     private readonly kpis: KpisService,
     private readonly dimensions: DimensionsService,
+    @Inject(CONFIG) private readonly config: AppConfig,
   ) {}
+
+  /**
+   * Privacy noise for peer figures (BENCH-017): the budget from configuration, and a seed for each
+   * pool keyed with a secret derived from JWT_SECRET, so the same participants give the same
+   * figures and no one can work out the noise from the pool alone.
+   */
+  private noise() {
+    const key = createHmac('sha256', this.config.JWT_SECRET).update('talk2tax-benchmark-noise-v1').digest();
+    return { epsilon: this.config.BENCHMARK_PRIVACY_EPSILON, seedFor: (pool: string) => seedFromHex(createHmac('sha256', key).update(pool).digest('hex')) };
+  }
 
   private lastMonth() {
     return shiftMonth(todayIst().slice(0, 7), -1);
@@ -178,6 +191,7 @@ export class BenchmarkingService {
           own.values,
           p!.sharedMetrics as BenchmarkMetricKey[],
           await this.peers(p!.participantKey, own.isDemo, own.month),
+          this.noise(),
         )
       : null;
     return {
@@ -197,6 +211,7 @@ export class BenchmarkingService {
         sizeBands: BENCHMARK_SIZE_BANDS,
         minPeers: MIN_PEERS,
         minPeersForQuartiles: MIN_PEERS_FOR_QUARTILES,
+        privacyEpsilon: this.config.BENCHMARK_PRIVACY_EPSILON,
         freshMonths: FRESH_MONTHS,
         consentVersion: CONSENT_VERSION,
         consentText: CONSENT_TEXT,

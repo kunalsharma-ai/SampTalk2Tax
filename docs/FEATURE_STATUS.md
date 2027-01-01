@@ -10,9 +10,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 |---|---|
 | Not started | 83 |
 | Designed | 0 |
-| Implementing | 29 |
+| Implementing | 28 |
 | Implemented | 24 |
-| Tested | 1164 |
+| Tested | 1165 |
 | Integration pending | 43 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -11748,8 +11748,8 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### BENCH-017 — Privacy-preserving processing
 
 - Module: Privacy-preserving financial benchmarking
-- Status: **Implementing**
-- Notes: Rounded ratios under random keys in a system-only pool; no differential-privacy noise yet (differencing over time is a documented limitation).
+- Status: **Tested**
+- Notes: Rounded ratios under random keys in a system-only pool, and differential privacy on every peer figure: the exponential mechanism for quantiles over clamped values (log scale for money), epsilon 2 per figure by default (0 refused in production), seeded from the pool so repeated looks cannot average the noise away. Budget is per figure, not capped over time.
 - Evidence:
   - packages/accounting-engine/src/benchmark.ts
   - apps/api/src/db/guards
@@ -11760,6 +11760,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/benchmarking.e2e.test.ts
   - apps/web/e2e/benchmarking-flow.test.mjs
   - docs/BENCHMARKING.md
+  - packages/accounting-engine/test/benchmark-privacy.test.ts
 
 ### BENCH-018 — Tenant isolation
 
