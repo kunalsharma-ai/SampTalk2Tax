@@ -7,7 +7,7 @@ export interface BenchmarkComparison {
   key: string;
   value: string | null;
   group: { level: string; label: string } | null;
-  aggregate: { peers: string; median: string; lowerQuartile: string | null; upperQuartile: string | null } | null;
+  aggregate: { peers: string; median: string; lowerQuartile: string | null; upperQuartile: string | null; epsilon?: number } | null;
   position: BenchmarkPosition | null;
   note: string | null;
 }
@@ -41,6 +41,8 @@ export interface BenchmarkOverview {
     sizeBands: { key: string; label: string }[];
     minPeers: number;
     minPeersForQuartiles: number;
+    /** Privacy budget per peer figure (BENCH-017); 0 when figures are exact. */
+    privacyEpsilon?: number;
     freshMonths: number;
     consentVersion: number;
     consentText: string[];

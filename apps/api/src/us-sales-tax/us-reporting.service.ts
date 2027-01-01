@@ -26,6 +26,7 @@ export interface VendorProfileBody {
   w9ReceivedOn?: string | null;
   formKind: Form1099Kind;
   isAttorney?: boolean;
+  irsNoticeOn?: string | null;
 }
 
 /**
@@ -97,7 +98,7 @@ export class UsReportingService {
         return {
           contactId: v.id,
           name: v.name,
-          profile: p ? { classification: p.classification, tinType: p.tinType, tinLast4: p.tinLast4, w9ReceivedOn: p.w9ReceivedOn, formKind: p.formKind, isAttorney: p.isAttorney } : null,
+          profile: p ? { classification: p.classification, tinType: p.tinType, tinLast4: p.tinLast4, w9ReceivedOn: p.w9ReceivedOn, formKind: p.formKind, isAttorney: p.isAttorney, irsNoticeOn: p.irsNoticeOn ?? null } : null,
         };
       }),
       state: {
@@ -130,6 +131,7 @@ export class UsReportingService {
     if (!contact) throw new NotFoundException({ error: 'NOT_FOUND', message: 'Vendor not found' });
     if (!contact.isVendor) throw new DomainError('NOT_A_VENDOR', 'W-9 details are kept for vendors', HttpStatus.UNPROCESSABLE_ENTITY);
     if (body.w9ReceivedOn && body.w9ReceivedOn > todayIso()) throw new DomainError('VALIDATION_FAILED', 'The W-9 date cannot be in the future', HttpStatus.UNPROCESSABLE_ENTITY);
+    if (body.irsNoticeOn && body.irsNoticeOn > todayIso()) throw new DomainError('VALIDATION_FAILED', 'The IRS notice date cannot be in the future', HttpStatus.UNPROCESSABLE_ENTITY);
     if (body.isAttorney && body.formKind !== 'NEC' && body.formKind !== 'MISC_OTHER')
       throw new DomainError('VALIDATION_FAILED', 'Legal services are reported on a 1099-NEC', HttpStatus.UNPROCESSABLE_ENTITY);
     const col = this.store.collection(usVendorTaxProfiles);
@@ -141,6 +143,7 @@ export class UsReportingService {
       w9ReceivedOn: body.w9ReceivedOn || null,
       formKind: body.formKind,
       isAttorney: body.isAttorney ?? false,
+      irsNoticeOn: body.irsNoticeOn || null,
       updatedAt: new Date(),
     };
     if (before) await col.updateOne({ id: before.id }, { $set: fields });
@@ -153,7 +156,7 @@ export class UsReportingService {
         entityType: 'contact',
         entityId: contactId,
         // The last four digits are not written to the audit trail either.
-        data: { classification: fields.classification, tinType: fields.tinType, formKind: fields.formKind, isAttorney: fields.isAttorney, w9ReceivedOn: fields.w9ReceivedOn },
+        data: { classification: fields.classification, tinType: fields.tinType, formKind: fields.formKind, isAttorney: fields.isAttorney, w9ReceivedOn: fields.w9ReceivedOn, irsNoticeOn: fields.irsNoticeOn },
       }),
     );
     return this.overview(org, {});

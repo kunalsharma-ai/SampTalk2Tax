@@ -186,20 +186,103 @@ export interface PeerAggregate {
   /** Only when at least {@link MIN_PEERS_FOR_QUARTILES} others have a value. */
   lowerQuartile: string | null;
   upperQuartile: string | null;
+  /** The privacy budget spent on each figure when noise was added (BENCH-017); absent when exact. */
+  epsilon?: number;
+}
+
+/**
+ * Privacy noise (BENCH-017). Each published figure (median, quartiles) is drawn with the
+ * exponential mechanism for quantiles (Smith, 2011): values are clamped to the metric's fixed
+ * range, and a point is chosen between two neighbouring values with probability that falls off
+ * exponentially with how far that gap is from the true rank. Adding or removing one participant
+ * changes the outcome's probabilities by at most a factor of e^epsilon, so the figure says little
+ * about any one of them, including someone who joined or left between two looks. The noise is
+ * seeded from the pool itself, so asking again over the same participants gives the same answer
+ * and cannot be averaged away. Floating point is used here only, for the draw.
+ */
+export const METRIC_RANGES: Record<BenchmarkMetricKey, { lo: number; hi: number; log?: true }> = {
+  GROSS_MARGIN: { lo: -50, hi: 90 },
+  NET_MARGIN: { lo: -60, hi: 60 },
+  REVENUE_GROWTH: { lo: -60, hi: 150 },
+  OPEX_RATIO: { lo: 0, hi: 150 },
+  DSO: { lo: 0, hi: 180 },
+  DPO: { lo: 0, hi: 180 },
+  WORKING_CAPITAL_DAYS: { lo: -120, hi: 240 },
+  REVENUE_PER_EMPLOYEE: { lo: 0, hi: 100_000_000, log: true },
+  PROJECT_MARGIN: { lo: -60, hi: 90 },
+  CASH_CONVERSION_CYCLE: { lo: -120, hi: 240 },
+};
+
+/** A quantile of `values` with epsilon-differential privacy, within [lo, hi]. `rand` returns [0, 1). */
+export function privateQuantile(values: readonly number[], q: number, epsilon: number, lo: number, hi: number, rand: () => number): number {
+  const z = [lo, ...values.map((v) => Math.min(hi, Math.max(lo, v))).sort((a, b) => a - b), hi];
+  const n = values.length;
+  const target = q * n;
+  // Gap i lies between the i-th and (i+1)-th clamped values, with i values below it; its score is
+  // minus the distance from the target rank, whose sensitivity is 1.
+  const logs = z.slice(0, -1).map((a, i) => {
+    const width = z[i + 1]! - a;
+    return width > 0 ? Math.log(width) - (epsilon * Math.abs(i - target)) / 2 : -Infinity;
+  });
+  const top = Math.max(...logs);
+  const weights = logs.map((l) => (l === -Infinity ? 0 : Math.exp(l - top)));
+  const total = weights.reduce((a, b) => a + b, 0);
+  let pick = rand() * total;
+  let i = 0;
+  while (i < weights.length - 1 && pick >= weights[i]!) {
+    pick -= weights[i]!;
+    i++;
+  }
+  return z[i]! + rand() * (z[i + 1]! - z[i]!);
+}
+
+/** A 32-bit seed from a hex string (such as an HMAC), for {@link seededRandom}. */
+export const seedFromHex = (hex: string) => parseInt(hex.slice(0, 8), 16) >>> 0;
+
+function seeded(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export interface BenchmarkNoise {
+  /** Budget per published figure; 0 or absent means exact figures. */
+  epsilon: number;
+  /** A seed for this pool: the same participants and values give the same seed. */
+  seed: number;
 }
 
 /** Median and quartiles of peers' values, or null when there are too few to show anything. */
-export function aggregatePeers(key: BenchmarkMetricKey, values: readonly string[]): PeerAggregate | null {
+export function aggregatePeers(key: BenchmarkMetricKey, values: readonly string[], noise?: BenchmarkNoise): PeerAggregate | null {
   if (values.length < MIN_PEERS) return null;
   const unit = unitOf(key);
   const sorted = values.map((x) => new D(x)).sort((a, b) => a.comparedTo(b));
   const quartiles = values.length >= MIN_PEERS_FOR_QUARTILES;
-  return {
-    peers: values.length >= 25 ? '25 or more' : values.length >= 10 ? '10 to 24' : '5 to 9',
-    median: round(percentile(sorted, 0.5), unit),
-    lowerQuartile: quartiles ? round(percentile(sorted, 0.25), unit) : null,
-    upperQuartile: quartiles ? round(percentile(sorted, 0.75), unit) : null,
-  };
+  const peers = values.length >= 25 ? ('25 or more' as const) : values.length >= 10 ? ('10 to 24' as const) : ('5 to 9' as const);
+  if (!noise || !(noise.epsilon > 0)) {
+    return {
+      peers,
+      median: round(percentile(sorted, 0.5), unit),
+      lowerQuartile: quartiles ? round(percentile(sorted, 0.25), unit) : null,
+      upperQuartile: quartiles ? round(percentile(sorted, 0.75), unit) : null,
+    };
+  }
+  const r = METRIC_RANGES[key];
+  const to = (x: number) => (r.log ? Math.log10(1 + Math.max(0, x)) : x);
+  const from = (x: number) => (r.log ? 10 ** x - 1 : x);
+  const xs = sorted.map((x) => to(x.toNumber()));
+  const rand = seeded(noise.seed);
+  const draw = (q: number) => from(privateQuantile(xs, q, noise.epsilon, to(r.lo), to(r.hi), rand));
+  const figures = (quartiles ? [draw(0.25), draw(0.5), draw(0.75)] : [draw(0.5)]).sort((a, b) => a - b);
+  const fmt = (x: number) => round(new D(x.toFixed(6)), unit);
+  return quartiles
+    ? { peers, median: fmt(figures[1]!), lowerQuartile: fmt(figures[0]!), upperQuartile: fmt(figures[2]!), epsilon: noise.epsilon }
+    : { peers, median: fmt(figures[0]!), lowerQuartile: null, upperQuartile: null, epsilon: noise.epsilon };
 }
 
 export type BenchmarkPosition = 'TOP_QUARTER' | 'ABOVE_MEDIAN' | 'AT_MEDIAN' | 'BELOW_MEDIAN' | 'BOTTOM_QUARTER';
@@ -254,7 +337,14 @@ export interface BenchmarkComparison {
  * the narrowest peer group with at least {@link MIN_PEERS} values is used; narrower groups with
  * fewer are suppressed. Money metrics only compare participants in the same currency.
  */
-export function comparePeers(own: PeerProfile, ownValues: readonly BenchmarkMetricValue[], shared: readonly BenchmarkMetricKey[], others: readonly PeerContribution[]): BenchmarkComparison[] {
+export function comparePeers(
+  own: PeerProfile,
+  ownValues: readonly BenchmarkMetricValue[],
+  shared: readonly BenchmarkMetricKey[],
+  others: readonly PeerContribution[],
+  /** Privacy noise: the budget per figure, and a seed for a pool described in words (the caller keys it, e.g. with an HMAC). */
+  noise?: { epsilon: number; seedFor: (pool: string) => number },
+): BenchmarkComparison[] {
   return BENCHMARK_METRICS.map((def) => {
     const value = ownValues.find((x) => x.key === def.key)?.value ?? null;
     if (!shared.includes(def.key)) return { key: def.key, value, group: null, aggregate: null, position: null, note: 'You do not share this metric, so it is not compared.' };
@@ -264,7 +354,8 @@ export function comparePeers(own: PeerProfile, ownValues: readonly BenchmarkMetr
         .filter((o) => level.match(own, o) && (def.unit !== 'MONEY' || o.currency === own.currency))
         .map((o) => o.metrics[def.key])
         .filter((x): x is string => typeof x === 'string');
-      const agg = aggregatePeers(def.key, values);
+      const pool = `${def.key}|${level.key}|${level.label(own)}|${def.unit === 'MONEY' ? own.currency : ''}|${[...values].sort().join(',')}`;
+      const agg = aggregatePeers(def.key, values, noise && noise.epsilon > 0 && values.length >= MIN_PEERS ? { epsilon: noise.epsilon, seed: noise.seedFor(pool) } : undefined);
       if (!agg) {
         suppressed.push(level.label(own));
         continue;

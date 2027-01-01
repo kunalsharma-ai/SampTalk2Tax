@@ -5,6 +5,7 @@ import { Alert, Badge, Button, Card, CardHeader, EmptyState, Field, Input, Selec
 import Link from 'next/link';
 import { useState } from 'react';
 import { ErrorAlert } from '@/components/budgets/error-alert';
+import { BackupWithholdingCard } from '@/components/us-tax/backup-withholding';
 import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
 import { date, money, today } from '@/lib/format';
@@ -18,6 +19,7 @@ interface Profile {
   w9ReceivedOn: string | null;
   formKind: Form1099Kind;
   isAttorney: boolean;
+  irsNoticeOn: string | null;
 }
 interface Overview {
   year: number;
@@ -70,6 +72,7 @@ const blank = () => ({
   w9ReceivedOn: today(),
   formKind: 'NEC' as Form1099Kind,
   isAttorney: false,
+  irsNoticeOn: '',
 });
 
 /** Tax → US 1099s and state returns (TAX-029): the 1099-NEC and 1099-MISC due for a year, vendor W-9 details and the state sales tax returns. */
@@ -85,7 +88,7 @@ export default function UsReportingPage() {
     mutationFn: () =>
       api<Overview>(`/v1/orgs/${orgId}/tax/us-reporting/vendors/${w9.contactId}`, {
         method: 'PUT',
-        body: { classification: w9.classification, tinType: w9.tinType, tinLast4: w9.tinLast4 || null, w9ReceivedOn: w9.w9ReceivedOn || null, formKind: w9.formKind, isAttorney: w9.isAttorney },
+        body: { classification: w9.classification, tinType: w9.tinType, tinLast4: w9.tinLast4 || null, w9ReceivedOn: w9.w9ReceivedOn || null, formKind: w9.formKind, isAttorney: w9.isAttorney, irsNoticeOn: w9.irsNoticeOn || null },
       }),
     onSuccess: () => {
       setW9(blank());
@@ -115,7 +118,7 @@ export default function UsReportingPage() {
     }
   };
   const edit = (v: Overview['vendors'][number]) =>
-    setW9(v.profile ? { contactId: v.contactId, ...v.profile, tinLast4: v.profile.tinLast4 ?? '', w9ReceivedOn: v.profile.w9ReceivedOn ?? '' } : { ...blank(), contactId: v.contactId });
+    setW9(v.profile ? { contactId: v.contactId, ...v.profile, tinLast4: v.profile.tinLast4 ?? '', w9ReceivedOn: v.profile.w9ReceivedOn ?? '', irsNoticeOn: v.profile.irsNoticeOn ?? '' } : { ...blank(), contactId: v.contactId });
   return (
     <>
       <PageHeader
@@ -244,6 +247,7 @@ export default function UsReportingPage() {
                             <span className="block text-xs text-fg-muted">
                               {v.profile.tinLast4 ? `${v.profile.tinType} ending ${v.profile.tinLast4}` : `No ${v.profile.tinType}`}
                               {v.profile.isAttorney ? ', attorney' : ''}
+                              {v.profile.irsNoticeOn ? `, IRS notice ${date(v.profile.irsNoticeOn)}` : ''}
                             </span>
                           </>
                         ) : (
@@ -315,6 +319,7 @@ export default function UsReportingPage() {
                     </Select>
                   )}
                 </Field>
+                <Field label="IRS notice received">{(p) => <Input {...p} type="date" value={w9.irsNoticeOn} onChange={(e) => setW9({ ...w9, irsNoticeOn: e.target.value })} />}</Field>
                 <label className="flex items-center gap-2 pb-2 text-sm">
                   <input type="checkbox" checked={w9.isAttorney} onChange={(e) => setW9({ ...w9, isAttorney: e.target.checked })} />
                   Legal services
@@ -331,6 +336,8 @@ export default function UsReportingPage() {
               <ErrorAlert title="Could not save the W-9" error={save.error ?? remove.error} />
             </div>
           </Card>
+
+          <BackupWithholdingCard orgId={orgId} year={year} canWithhold={can(org.role, 'purchases.manage')} />
 
           <Card className="mt-6" role="region" aria-label="State sales tax returns">
             <CardHeader

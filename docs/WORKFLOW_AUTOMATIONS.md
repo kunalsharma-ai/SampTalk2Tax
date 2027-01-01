@@ -16,7 +16,7 @@
 | Tasks | `apps/api/src/tasks` |
 | Web | **Governance → Automations** (`apps/web/src/app/orgs/[orgId]/automations`) and **Overview → My tasks** (`…/tasks`) |
 | Database | Migrations `20261102120000_workflow_automations`, `20261102150000_workflow_schedules_email` |
-| Tests | `packages/accounting-engine/test/workflows.test.ts`, `apps/api/test/workflows.e2e.test.ts`, `apps/api/test/workflow-schedules.e2e.test.ts`, `apps/api/test/webhook.test.ts`, `apps/web/e2e/automations-flow.test.mjs`, `apps/web/e2e/automations-schedule-email.test.mjs` |
+| Tests | `packages/accounting-engine/test/workflows.test.ts`, `apps/api/test/workflows.e2e.test.ts`, `apps/api/test/workflow-schedules.e2e.test.ts`, `apps/api/test/webhook.test.ts`, `apps/web/e2e/automations-flow.test.mjs`, `apps/web/e2e/automations-schedule-email.test.mjs`, `apps/web/test/workflow-flow.test.ts`, `apps/web/e2e/workflow-visual-builder-flow.test.mjs` |
 | Local SMTP server for tests | `test-support/smtp-stand-in.mjs` |
 
 ## Triggers and their facts
@@ -178,6 +178,26 @@ The runner runs inside the API process. Tests set the interval to 0 and call `ti
 
 ## Building, testing and changing a workflow
 
+### The flow (WFLOW-001)
+
+The editor draws the workflow as a flow while you build it (`apps/web/src/lib/workflow-flow.ts`, `components/workflows/flow-canvas.tsx`). The steps are:
+
+* **the trigger**, in words, such as "Every Monday at 09:00" or "When an invoice is 7 days overdue";
+* **the conditions**, with whether all of them or any one must hold;
+* **two branches**, **When they hold** and **Otherwise**. With no conditions there is a single branch, **Every time**.
+
+Each action shows a line or two about what it does, such as the task title and who it is for, or the email subject and recipient.
+
+* **Click a step** to go to its settings in the form below. The cursor lands in its first field.
+* **Drag an action** to reorder it, or drop it in the other branch. Each action also has **Up**, **Down** and **To otherwise** (or **To when they hold**) buttons, so a mouse is not needed.
+* Some moves are refused, and the reason is shown in words:
+  * moving to **Otherwise** before there is a condition;
+  * moving into a branch that already has the most actions allowed;
+  * moving the last action out of **When they hold**.
+* Nothing is saved until you save. A move between branches changes the actions, so saving makes a new version as usual.
+* A workflow's page draws the same flow, read-only.
+
+
 Workflows can also come from an approved [policy](POLICY_STUDIO.md). They are named after the policy ("POL-0001 · rule name") and should be changed in the policy studio, where the change is tested and approved; the policy's next approval overwrites edits made here.
 
 * **A new workflow starts off.**
@@ -253,6 +273,7 @@ All six tables have row-level security by organisation (forced).
 ## Not supported yet (do not rely on these)
 
 * **No other "became true" triggers.** "Bank balance below X" and similar are not triggers. Alerts cover some of these: use **An alert opens**, or a schedule with a condition on its figures.
+* **The flow is drawn from the form, not free-form.** It cannot place steps anywhere on a canvas or connect them in new ways; it shows and rearranges the one trigger, conditions and two branches.
 * **No nested conditions, loops or waits.** One list of conditions (all or any), then the main actions or the otherwise actions, in order. Tasks side by side are the only parallel step: emails and webhooks run in order, and nothing waits for a task except the task after a set. No reminder sequences (use one workflow per step, such as 3, 10 and 30 days overdue).
 * **Email is plain text only, and not yet checked against a real mail provider.** It has been tested end to end against a local SMTP server. No HTML, attachments (such as the invoice PDF), reply tracking, bounce handling, unsubscribe or per-contact opt-out. No SMS or chat; use a webhook to a chat service.
 * **No actions that change the books.** No posting, approving, sending invoices or AI agent steps; tasks, emails, webhooks, API calls and generated documents only. API calls cannot read the answer into later actions. Generated documents are plain text laid out on A4: no letterhead, logo, tables or the invoice template.

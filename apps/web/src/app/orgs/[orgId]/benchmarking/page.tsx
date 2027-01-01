@@ -203,6 +203,7 @@ export default function BenchmarkingPage() {
                         <div className="text-xs text-fg-muted">{def.better === 'HIGHER' ? 'Higher is better' : 'Lower is better'}</div>
                         {m.value === null ? <div className="text-xs text-fg-muted">{m.reason}</div> : null}
                         {c?.group ? <div className="text-xs text-fg-muted">Peers: {c.group.label} ({a!.peers})</div> : null}
+                        {a?.epsilon ? <div className="text-xs text-fg-muted">Peer figures include privacy noise</div> : null}
                         {c?.note ? <div className="text-xs text-fg-muted">{c.note}</div> : null}
                       </Td>
                       <Td numeric><Value v={m.value} unit={def.unit} currency={d.currency} /></Td>
@@ -230,6 +231,7 @@ export default function BenchmarkingPage() {
                   <li>Each metric is worked out from your posted books and rounded (percentages to one place, days and money to whole units). No amounts, names or records leave your organisation.</li>
                   <li>The pool has no organisation id: each participant is a random key, kept only on its own consent record and replaced if it joins again.</li>
                   <li>No organisation can read the pool. Only aggregates over other participants come back: the median once there are at least {d.methodology.minPeers}, the quartiles once there are at least {d.methodology.minPeersForQuartiles}. Smaller groups are suppressed, and the count is shown only as a band.</li>
+                  {d.methodology.privacyEpsilon ? <li>Peer figures include privacy noise (differential privacy, ε = {d.methodology.privacyEpsilon} for each figure). Each one is drawn near its true rank among the peers, so it says little about any one participant, even someone who joined or left between two looks. Small groups are noisier. Asking again over the same peers gives the same figures.</li> : null}
                   <li>Contributions from the last {d.methodology.freshMonths} months are used. Withdrawing deletes yours at once.</li>
                   <li>Revenue per employee is compared only with participants in the same currency. Demo organisations are compared only with synthetic peers.</li>
                 </ul>

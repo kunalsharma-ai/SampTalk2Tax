@@ -25,11 +25,19 @@ For a calendar year, every vendor paid from a bank or cash account gets a row sa
 
 For each state permit recorded on US sales tax (TAX-028), the returns its filing frequency calls for in the year (monthly, quarterly or annual), with the net sales, tax charged and invoices to customers in that state in each period. Periods before the permit took effect are left out or shortened.
 
+## Federal: backup withholding and Form 945
+
+When a vendor paid for reportable work has given no W-9, gave no taxpayer number, or the IRS has sent a notice that its number is missing or wrong (a "B notice", recorded as the IRS notice date on its W-9 details), 24% of each payment must be withheld (IRC section 3406). Corporations (except for legal services), exempt payees and vendors paid for goods are left out. Vendors with no W-9 details recorded cannot be judged, so record their W-9 (or that none came) first.
+
+The "Backup withholding" card on this page lists the vendors that need it and why, and their posted bills in US dollars that still have money owed and no withholding yet. "Withhold" takes 24% of the bill total: a posted vendor credit moves it from the bill to **2340 Backup withholding payable** (added the first time), so the vendor is paid the rest. One withholding per bill; records are kept as written and audited (`us_backup_withholding.recorded`).
+
+The card adds up Form 945 for the year: the total, each payee's 1099 box 4, the due date (31 January, or 10 February if every deposit was on time) and whether the tax can be paid with the return (under $2,500 for the year) or must be deposited through EFTPS.
+
 ## Not covered
 
-Backup withholding, Form 1042-S, Form 1096, state 1099 filing (Combined Federal/State Filing), state due dates, holidays moving a due date, and filing with the IRS or any state.
+Box 4 in the 1099 CSV export (shown on the card instead), deposit schedules and penalties for Form 945, reversing a withholding, Form 1042-S, Form 1096, state 1099 filing (Combined Federal/State Filing), state due dates, holidays moving a due date, and filing with the IRS or any state.
 
-**The rules above were written from IRS instructions as known on 24 November 2026 and need review by a US tax adviser before anyone relies on them.**
+**The 1099 rules were written from IRS instructions as known on 24 November 2026 and the backup withholding rules as known on 1 January 2027; both need review by a US tax adviser before anyone relies on them.**
 
 ## Evidence
 
@@ -37,3 +45,4 @@ Backup withholding, Form 1042-S, Form 1096, state 1099 filing (Combined Federal/
 - Data: `us_vendor_tax_profiles` (migration `20270312100000_us_vendor_tax_profiles`)
 - API: `GET /v1/orgs/:orgId/tax/us-reporting?year`, `GET .../1099/export?year`, `PUT|DELETE .../vendors/:contactId`; tests `apps/api/test/us-reporting.e2e.test.ts`
 - Web: `apps/web/src/app/orgs/[orgId]/tax/us-reporting/page.tsx`; browser test `apps/web/e2e/us-reporting-flow.test.mjs`
+- Backup withholding: engine `packages/tax-engine/src/us/backup-withholding.ts` (tests `test/us-backup-withholding.test.ts`); data `us_backup_withholdings` (migration `20270807100000_us_backup_withholding`); API `GET .../tax/us-reporting/backup-withholding?year` (reports.read) and `POST .../backup-withholding/bills/:billId {date}` (purchases.manage), tests `apps/api/test/us-backup-withholding.e2e.test.ts`; web `apps/web/src/components/us-tax/backup-withholding.tsx`, browser test `apps/web/e2e/us-backup-withholding-flow.test.mjs`

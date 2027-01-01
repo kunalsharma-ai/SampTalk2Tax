@@ -95,6 +95,7 @@ describe('US 1099 reporting', () => {
       w9ReceivedOn: T,
       formKind: 'MISC_RENT',
       isAttorney: false,
+      irsNoticeOn: null,
     });
     const audit = await ctx.db
       .collection('audit_events')

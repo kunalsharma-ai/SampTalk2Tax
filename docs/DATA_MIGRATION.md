@@ -23,6 +23,23 @@ are carried down. Amounts may use Indian or Western grouping, brackets, a minus 
 Engine: `packages/accounting-engine/src/migration.ts`; the `.xlsx` reader is `apps/api/src/data-migration/xlsx.ts`
 (zip directory + XML, no external library).
 
+### Tally XML (INTG-015)
+
+A file can also be Tally's own XML export (Gateway of Tally, Export, XML), in the UTF-16 Tally writes
+or in UTF-8. It is recognised by its `ENVELOPE` and read by `packages/accounting-engine/src/tally-xml.ts`,
+a linear scanner with no external library:
+
+* **Opening or closing trial balance:** the ledger masters (List of Accounts). Each ledger gives one
+  row from its `OPENINGBALANCE` or `CLOSINGBALANCE`. Tally writes debits as negative amounts.
+  Ledgers with no balance are counted as left out.
+* **Transactions:** the Day Book or any voucher export. Each voucher becomes one entry, named by its
+  type and number (for example `Payment 7`), from its ledger entries and the accounting allocations
+  of its inventory lines. Amounts written in a foreign currency (`-100.00 USD @ ₹ 83/USD = -8300.00`)
+  use the converted figure. Cancelled, deleted and optional (memorandum) vouchers are left out.
+
+The rows then go through the same Tally presets, mapping and checks as a spreadsheet. The file shows as
+*Tally XML*, and what was left out is listed against it (`skipped` on the file in the API).
+
 ## Mapping (MIGR-008/009/010/014)
 
 - **Accounts**: suggested by the same code, then the same name; headings, inactive and control
@@ -61,7 +78,7 @@ draft), journals posted with numbers, and who did what from the audit trail.
 
 ## Limits and review
 
-At most 5,000 lines per file and 6 MB per upload. Open invoices and bills are brought in with
+At most 5,000 lines per file and 6 MB per upload. Tally XML carries no account codes, so accounts map by name, and stock items, cost centres and bill-wise details are not brought in. Open invoices and bills are brought in with
 Import data or entered as documents. The column presets follow the vendors' standard report
 exports; customised exports may need their headings renamed. **An accountant should review the
 mapping and the reconciliation before posting.**

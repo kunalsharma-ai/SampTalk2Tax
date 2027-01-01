@@ -71,7 +71,7 @@ The analysis uses 24 months of posted figures up to the last complete month, tod
 | Question | How it is answered |
 |---|---|
 | Why did profit change last month? | Each revenue and expense account in the last complete month against the month before, by its effect on profit |
-| Which clients are most profitable? | Revenue by client over 12 months, with share, change, overdue amount and days late. Costs per client are not in the books, so the answer says it ranks revenue, not profit (low confidence) |
+| Which clients are most profitable? | Revenue by client over 12 months, with share, change, overdue amount and days late, and, for clients with projects of their own, project costs, contribution and margin. A project is a client's when it is linked to that customer or when at least 80% of its revenue came from them; shared projects count for nobody. Contribution is before overheads. Confidence is high when costs are known for at least 80% of revenue, medium from 50%, otherwise low |
 | Which projects are losing money? | Profit by project over the last 12 months (before overheads) |
 | How much cash will we need next quarter? | Minimum balance minus the lowest point of the 90-day forecast, in the base and late cases, with the twin's three-month trend |
 | What expenses should we investigate? | Expense accounts last month more than 25% above their six-month average, plus duplicate bill, duplicate payment and unusual journal alerts |
@@ -79,6 +79,7 @@ The analysis uses 24 months of posted figures up to the last complete month, tod
 | Which vendors are charging more than expected? | Unit price by vendor and item description: last 90 days against the 9 months before, 5% or more higher, with the extra cost |
 | What is our current tax exposure? | Tax payable account balances, plus filings and payments overdue or due in 45 days |
 | Which invoices are likely to be paid late? | Open invoices: high risk over 30 days overdue or a customer usually more than 30 days late; medium if overdue or usually more than 7 days late |
+| How do we compare with similar businesses? | The benchmarking comparison (VCFO-018): each shared ratio against the peer median of the narrowest group (industry, size, country, then wider) with at least five other organisations, with its position. Before the organisation joins benchmarking, the answer says how to join; when the module is switched off, it says so |
 
 ## Board packs and investor updates
 
@@ -172,8 +173,10 @@ All routes are under `v1/orgs/:orgId/cfo`.
 
 ## Not built yet
 
-* **Benchmarking**: the CFO's verdicts compare only with the organisation's own history. Peer comparison is on the Benchmarking page ([`BENCHMARKING.md`](BENCHMARKING.md)).
+* **Benchmarking**: the health score and area verdicts compare with the organisation's own history. Peers appear in the "How do we compare with similar businesses?" answer and on the Benchmarking page ([`BENCHMARKING.md`](BENCHMARKING.md)), only for organisations that join.
 * **Profit by client** needs costs per client. Today the answer ranks clients by revenue.
+* **Benchmarking**: the CFO's verdicts compare only with the organisation's own history. Peer comparison is on the Benchmarking page ([`BENCHMARKING.md`](BENCHMARKING.md)).
+* **Profit by client** counts only costs tagged with a client's own projects; overheads are not shared out between clients.
 * **Questions** are the nine listed above. For anything else, use the copilot, which can combine these answers with the reports.
 * **Thresholds** are fixed rules of thumb. They cannot be set per organisation yet.
 * **Packs** have no PDF export. Use **Print** to make one.

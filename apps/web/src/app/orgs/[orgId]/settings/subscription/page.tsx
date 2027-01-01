@@ -10,6 +10,7 @@ import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
 import { date, dateTime } from '@/lib/format';
 import { useOrg } from '@/lib/org';
+import { EntitiesCard } from '@/components/billing/entities-card';
 import { can, SubscriptionAccess } from '@/lib/types';
 
 interface Plan {
@@ -117,6 +118,10 @@ const EVENT: Record<string, string> = {
   REMINDER_DUE: 'Payment due reminder',
   REMINDER_FINAL: 'Final reminder',
   REMINDER_LAPSED: 'Read-only notice',
+  ENTITY_ADDED: 'Entity added',
+  ENTITY_REMOVED: 'Entity taken off',
+  COVERED: 'Put on another organisation’s subscription',
+  COVER_ENDED: 'Taken off another organisation’s subscription',
 };
 const KIND: Record<string, string> = { NEW: 'New plan', RENEWAL: 'Renewal', UPGRADE: 'Upgrade', CREDITS: 'Extra AI requests' };
 const INVOICE_TONE = { OPEN: 'warning', PAID: 'positive', VOID: 'neutral' } as const;
@@ -383,6 +388,8 @@ function Subscription() {
             {!manage ? <p className="px-5 pb-5 text-sm text-fg-muted">Owners and admins choose the plan.</p> : null}
           </Card>
           )}
+
+          <EntitiesCard orgId={orgId} manage={manage} onChanged={() => void done()} />
 
           <Card className="mb-6" aria-label="Invoices">
             <CardHeader title="Invoices" description="Payment requests and the tax invoices for what you paid. Prices exclude tax; GST is added for organisations in India." />
