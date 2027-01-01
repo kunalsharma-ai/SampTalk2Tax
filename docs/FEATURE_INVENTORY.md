@@ -590,16 +590,16 @@ Part 17 · M5 · priority P3 · depends on: AIGW, WFLOW
 | AGENT-018 | Finance Agents | capability | Working Capital Agent | Not started |
 | AGENT-019 | Finance Agents | capability | Financial Risk Agent | Not started |
 | AGENT-020 | Finance Agents | capability | Financial Digital Twin Agent | Not started |
-| AGENT-021 | Finance Agents | capability | Revenue Leakage Agent | Not started |
-| AGENT-022 | Operations Agents | capability | Accounts Payable Agent | Not started |
-| AGENT-023 | Operations Agents | capability | Accounts Receivable Agent | Not started |
+| AGENT-021 | Finance Agents | capability | Revenue Leakage Agent | Tested |
+| AGENT-022 | Operations Agents | capability | Accounts Payable Agent | Tested |
+| AGENT-023 | Operations Agents | capability | Accounts Receivable Agent | Tested |
 | AGENT-024 | Operations Agents | capability | Collections Agent | Integration pending |
 | AGENT-025 | Operations Agents | capability | Vendor Management Agent | Not started |
 | AGENT-026 | Operations Agents | capability | Procurement Agent | Not started |
-| AGENT-027 | Operations Agents | capability | Expense Audit Agent | Not started |
+| AGENT-027 | Operations Agents | capability | Expense Audit Agent | Tested |
 | AGENT-028 | Operations Agents | capability | Payroll Agent | Not started |
 | AGENT-029 | Operations Agents | capability | Contract Intelligence Agent | Not started |
-| AGENT-030 | Governance Agents | capability | Fraud Detection Agent | Not started |
+| AGENT-030 | Governance Agents | capability | Fraud Detection Agent | Tested |
 | AGENT-031 | Governance Agents | capability | Internal Audit Agent | Not started |
 | AGENT-032 | Governance Agents | capability | Financial Controls Agent | Not started |
 | AGENT-033 | Governance Agents | capability | Regulatory Intelligence Agent | Not started |
@@ -611,24 +611,24 @@ Part 17 · M5 · priority P3 · depends on: AIGW, WFLOW
 | AGENT-039 | Business Intelligence Agents | capability | Project Profitability Agent | Not started |
 | AGENT-040 | Business Intelligence Agents | capability | Strategic Planning Agent | Not started |
 | AGENT-041 | Business Intelligence Agents | capability | Business Opportunity Agent | Not started |
-| AGENT-042 | Agent Orchestration | capability | Assigns tasks to appropriate agents | Not started |
-| AGENT-043 | Agent Orchestration | capability | Coordinates dependencies | Not started |
-| AGENT-044 | Agent Orchestration | capability | Enforces permissions | Implementing |
-| AGENT-045 | Agent Orchestration | capability | Prevents conflicting actions | Not started |
-| AGENT-046 | Agent Orchestration | capability | Tracks execution status | Implementing |
-| AGENT-047 | Agent Orchestration | capability | Maintains task histories | Not started |
-| AGENT-048 | Agent Orchestration | capability | Handles retries | Not started |
-| AGENT-049 | Agent Orchestration | capability | Escalates exceptions | Not started |
-| AGENT-050 | Agent Orchestration | capability | Requires human approvals | Not started |
-| AGENT-051 | Agent Orchestration | capability | Records AI decisions | Not started |
+| AGENT-042 | Agent Orchestration | capability | Assigns tasks to appropriate agents | Tested |
+| AGENT-043 | Agent Orchestration | capability | Coordinates dependencies | Tested |
+| AGENT-044 | Agent Orchestration | capability | Enforces permissions | Tested |
+| AGENT-045 | Agent Orchestration | capability | Prevents conflicting actions | Tested |
+| AGENT-046 | Agent Orchestration | capability | Tracks execution status | Tested |
+| AGENT-047 | Agent Orchestration | capability | Maintains task histories | Tested |
+| AGENT-048 | Agent Orchestration | capability | Handles retries | Tested |
+| AGENT-049 | Agent Orchestration | capability | Escalates exceptions | Tested |
+| AGENT-050 | Agent Orchestration | capability | Requires human approvals | Tested |
+| AGENT-051 | Agent Orchestration | capability | Records AI decisions | Tested |
 | AGENT-052 | Agent Orchestration | capability | Measures accuracy | Tested |
 | AGENT-053 | Agent Orchestration | capability | Tracks model costs | Tested |
 | AGENT-054 | Agent Action Levels | rule | Level 0: Read-only analysis | Tested |
-| AGENT-055 | Agent Action Levels | rule | Level 1: Draft recommendations | Not started |
+| AGENT-055 | Agent Action Levels | rule | Level 1: Draft recommendations | Tested |
 | AGENT-056 | Agent Action Levels | rule | Level 2: Prepare changes for approval | Tested |
-| AGENT-057 | Agent Action Levels | rule | Level 3: Execute approved low-risk workflows | Not started |
-| AGENT-058 | Agent Action Levels | rule | Level 4: Execute specifically authorized actions within strict limits | Not started |
-| AGENT-059 | Agent Action Levels | rule | High-risk financial activities must require appropriate human authorization regardless of agent confidence | Not started |
+| AGENT-057 | Agent Action Levels | rule | Level 3: Execute approved low-risk workflows | Tested |
+| AGENT-058 | Agent Action Levels | rule | Level 4: Execute specifically authorized actions within strict limits | Tested |
+| AGENT-059 | Agent Action Levels | rule | High-risk financial activities must require appropriate human authorization regardless of agent confidence | Tested |
 | AGENT-060 | Agent Action Levels | rule | Provide an emergency stop and tenant-wide AI disable controls | Tested |
 
 ## Autonomous financial workflows

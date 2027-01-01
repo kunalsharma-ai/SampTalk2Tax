@@ -1,0 +1,579 @@
+/**
+ * The AI finance workforce (AGENT-002..051, AGENT-055..059): specialist agents that read the books
+ * through Talk2Tax's own checks, and the orchestration around them: routing a request to the
+ * right agent, dependencies between tasks, conflicting work, retries, escalation, human approval
+ * and the action levels. Every figure an agent reports comes from a deterministic check; nothing
+ * here calls an AI model.
+ */
+
+import { D } from "./money";
+
+/** What an agent may do on its own, from the product brief. Levels 1, 3 and 4 are settings here. */
+export const WORKFORCE_LEVELS = {
+  1: "Draft recommendations",
+  3: "Execute approved low-risk workflows",
+  4: "Execute authorised actions within strict limits",
+} as const;
+export type WorkforceLevel = keyof typeof WORKFORCE_LEVELS;
+export const WORKFORCE_LEVEL_KEYS = [1, 3, 4] as const;
+
+export type WorkforceSection =
+  | "Accounting"
+  | "Tax"
+  | "Planning and analysis"
+  | "Operations"
+  | "Governance"
+  | "Strategy";
+
+export interface WorkforceAgentDef {
+  name: string;
+  section: WorkforceSection;
+  /** One sentence on what it looks at. */
+  does: string;
+  /** The permission a member needs to give it work; checked again when it runs. */
+  permission: string;
+  /** Words and phrases that route a request to it (AGENT-042). */
+  topics: string[];
+  /** What its work touches; two tasks sharing one never run at the same time (AGENT-045). */
+  resources: string[];
+  /** The screen its findings come from. */
+  link: string;
+}
+
+/**
+ * The specialist agents. Each is backed by checks that already exist in Talk2Tax; an agent is
+ * only listed once its reader is built.
+ */
+export const WORKFORCE_AGENTS = {
+  REVENUE_LEAKAGE: {
+    name: "Revenue leakage agent",
+    section: "Planning and analysis",
+    does: "Finds revenue that was earned but not billed, billed too low or not collected, with the records behind each finding.",
+    permission: "reports.read",
+    topics: [
+      "revenue leakage",
+      "leakage",
+      "unbilled",
+      "underbilled",
+      "under billed",
+      "missed revenue",
+      "pricing",
+      "discount",
+      "leak",
+    ],
+    resources: ["sales"],
+    link: "/sales/revenue-leakage",
+  },
+  EXPENSE_AUDIT: {
+    name: "Expense audit agent",
+    section: "Operations",
+    does: "Reviews expense claims for unusual amounts, possible fraud and missing receipts.",
+    permission: "expenses.read",
+    topics: [
+      "expense",
+      "expenses",
+      "expense claim",
+      "claims",
+      "receipt",
+      "receipts",
+      "reimbursement",
+      "travel",
+      "expense audit",
+    ],
+    resources: ["expenses"],
+    link: "/expenses/risk",
+  },
+  FRAUD_DETECTION: {
+    name: "Fraud detection agent",
+    section: "Governance",
+    does: "Looks for payment fraud signs: new or changed bank details, duplicate payments, round amounts and unusual vendors.",
+    permission: "reports.read",
+    topics: [
+      "fraud",
+      "fraudulent",
+      "suspicious",
+      "duplicate payment",
+      "bank details",
+      "payment fraud",
+      "scam",
+    ],
+    resources: ["purchases"],
+    link: "/purchases/payment-fraud",
+  },
+  ACCOUNTS_PAYABLE: {
+    name: "Accounts payable agent",
+    section: "Operations",
+    does: "Checks bills against orders and receipts, and lists bills that are waiting on someone.",
+    permission: "purchases.read",
+    topics: [
+      "bill",
+      "bills",
+      "payable",
+      "payables",
+      "accounts payable",
+      "vendor bill",
+      "supplier invoice",
+      "three way match",
+      "purchase order",
+    ],
+    resources: ["purchases"],
+    link: "/purchases/bill-exceptions",
+  },
+  ACCOUNTS_RECEIVABLE: {
+    name: "Accounts receivable agent",
+    section: "Operations",
+    does: "Ranks overdue customers by how much and how likely they are to pay late, and suggests who to contact first.",
+    permission: "reports.read",
+    topics: [
+      "receivable",
+      "receivables",
+      "accounts receivable",
+      "overdue",
+      "customer owes",
+      "collect",
+      "collection",
+      "debtors",
+      "outstanding invoices",
+    ],
+    resources: ["sales"],
+    link: "/sales/collection-priorities",
+  },
+} satisfies Record<string, WorkforceAgentDef>;
+export type WorkforceAgentId = keyof typeof WORKFORCE_AGENTS;
+export const WORKFORCE_AGENT_IDS = Object.keys(
+  WORKFORCE_AGENTS,
+) as WorkforceAgentId[];
+
+export function isWorkforceAgent(x: string): x is WorkforceAgentId {
+  return Object.prototype.hasOwnProperty.call(WORKFORCE_AGENTS, x);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Routing (AGENT-042)
+
+export interface RouteResult {
+  agent: WorkforceAgentId | null;
+  /** The topics that matched, for the chosen agent. */
+  matched: string[];
+  /** Other agents that matched, best first. */
+  alternatives: { agent: WorkforceAgentId; matched: string[] }[];
+}
+
+function words(text: string): string {
+  return ` ${text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()} `;
+}
+
+/**
+ * Picks the agent for a request from the words in it: a multi-word topic counts for its number
+ * of words, so "accounts payable" beats "accounts". Ties go to the agent listed first. Only the
+ * agents in `among` are considered (those the member may use and that are switched on).
+ */
+export function routeRequest(
+  text: string,
+  among: readonly WorkforceAgentId[] = WORKFORCE_AGENT_IDS,
+): RouteResult {
+  const t = words(text);
+  const scored = among
+    .map((agent, order) => {
+      const matched = WORKFORCE_AGENTS[agent].topics.filter((topic) =>
+        t.includes(words(topic)),
+      );
+      const score = matched.reduce((s, m) => s + m.split(/\s+/).length, 0);
+      return { agent, matched, score, order };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || a.order - b.order);
+  const [best, ...rest] = scored;
+  return {
+    agent: best?.agent ?? null,
+    matched: best?.matched ?? [],
+    alternatives: rest.map((x) => ({ agent: x.agent, matched: x.matched })),
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Task lifecycle (AGENT-046, AGENT-047)
+
+export const TASK_STATUSES = [
+  "WAITING",
+  "QUEUED",
+  "RUNNING",
+  "RETRYING",
+  "DONE",
+  "ESCALATED",
+  "CANCELLED",
+] as const;
+export type AgentTaskStatus = (typeof TASK_STATUSES)[number];
+
+export const TASK_STATUS_LABEL: Record<AgentTaskStatus, string> = {
+  WAITING: "Waiting on other tasks",
+  QUEUED: "Queued",
+  RUNNING: "Running",
+  RETRYING: "Will try again",
+  DONE: "Done",
+  ESCALATED: "Handed to a person",
+  CANCELLED: "Cancelled",
+};
+
+const TRANSITIONS: Record<AgentTaskStatus, readonly AgentTaskStatus[]> = {
+  WAITING: ["QUEUED", "ESCALATED", "CANCELLED"],
+  QUEUED: ["RUNNING", "ESCALATED", "CANCELLED"],
+  RUNNING: ["DONE", "RETRYING", "ESCALATED"],
+  RETRYING: ["RUNNING", "ESCALATED", "CANCELLED"],
+  DONE: [],
+  ESCALATED: [],
+  CANCELLED: [],
+};
+
+export function canMoveTask(
+  from: AgentTaskStatus,
+  to: AgentTaskStatus,
+): boolean {
+  return TRANSITIONS[from].includes(to);
+}
+
+export function taskFinished(s: AgentTaskStatus): boolean {
+  return TRANSITIONS[s].length === 0;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Dependencies (AGENT-043)
+
+export const MAX_DEPENDENCIES = 5;
+
+export type DependencyState =
+  | { state: "READY" }
+  | { state: "WAITING"; waitingOn: string[] }
+  | { state: "BLOCKED"; blockedBy: string[] };
+
+/** Whether a task may start: every task it depends on is DONE; one that ended otherwise blocks it. */
+export function dependencyState(
+  deps: readonly { id: string; status: AgentTaskStatus }[],
+): DependencyState {
+  const blockedBy = deps
+    .filter((d) => d.status === "ESCALATED" || d.status === "CANCELLED")
+    .map((d) => d.id);
+  if (blockedBy.length) return { state: "BLOCKED", blockedBy };
+  const waitingOn = deps.filter((d) => d.status !== "DONE").map((d) => d.id);
+  return waitingOn.length
+    ? { state: "WAITING", waitingOn }
+    : { state: "READY" };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Conflicts (AGENT-045)
+
+/** Running tasks whose work touches the same thing as the candidate. */
+export function conflictingTasks<
+  T extends { id: string; resources: readonly string[] },
+>(
+  candidate: { id: string; resources: readonly string[] },
+  running: readonly T[],
+): T[] {
+  const mine = new Set(candidate.resources);
+  return running.filter(
+    (r) => r.id !== candidate.id && r.resources.some((x) => mine.has(x)),
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Retries and escalation (AGENT-048, AGENT-049)
+
+export const DEFAULT_MAX_ATTEMPTS = 3;
+export const RETRY_BASE_SECONDS = 30;
+export const RETRY_CAP_SECONDS = 1800;
+
+/** Errors that will not go away by trying again: the task is handed to a person at once. */
+const FINAL_ERRORS = new Set([
+  "PERMISSION_LOST",
+  "AGENT_OFF",
+  "AI_STOPPED",
+  "AI_SHUTDOWN",
+  "MEMBER_REMOVED",
+  "DEPENDENCY_BLOCKED",
+  "BAD_INPUT",
+]);
+
+export function isRetryable(code: string): boolean {
+  return !FINAL_ERRORS.has(code);
+}
+
+export type RetryPlan =
+  | { retry: true; at: Date; waitSeconds: number }
+  | { retry: false; reason: string };
+
+/**
+ * After a failed attempt: try again after 30 s, 60 s, 120 s ... (capped at 30 minutes) while
+ * attempts remain and the error is one that can pass; otherwise hand the task to a person.
+ */
+export function retryPlan(
+  code: string,
+  attempt: number,
+  maxAttempts: number,
+  now: Date,
+): RetryPlan {
+  if (!isRetryable(code))
+    return {
+      retry: false,
+      reason: "This error will not clear by trying again",
+    };
+  if (attempt >= maxAttempts)
+    return { retry: false, reason: `It failed ${attempt} times` };
+  const waitSeconds = Math.min(
+    RETRY_BASE_SECONDS * 2 ** (attempt - 1),
+    RETRY_CAP_SECONDS,
+  );
+  return {
+    retry: true,
+    at: new Date(now.getTime() + waitSeconds * 1000),
+    waitSeconds,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Findings and proposals
+
+export type AgentFindingSeverity = "HIGH" | "MEDIUM" | "LOW";
+export const AGENT_SEVERITY_LABEL: Record<AgentFindingSeverity, string> = {
+  HIGH: "High",
+  MEDIUM: "Medium",
+  LOW: "Low",
+};
+const SEVERITY_RANK: Record<AgentFindingSeverity, number> = {
+  HIGH: 0,
+  MEDIUM: 1,
+  LOW: 2,
+};
+
+/**
+ * What an agent may propose. LOW risk changes nothing in the books or outside Talk2Tax; MEDIUM
+ * contacts a member; HIGH is anything that moves money, posts to the books, files with an
+ * authority or writes to a customer or vendor, and is only ever done by a person (AGENT-059).
+ */
+export const ACTION_KINDS = {
+  FOLLOW_UP_TASK: {
+    label: "Create a follow-up task",
+    risk: "LOW",
+    permission: "tasks.use",
+  },
+  RECEIPT_REQUEST: {
+    label: "Ask the claimant for a receipt",
+    risk: "MEDIUM",
+    permission: "expenses.reimburse",
+  },
+  HUMAN_ACTION: {
+    label: "A person acts on it",
+    risk: "HIGH",
+    permission: null,
+  },
+} as const;
+export type ActionKind = keyof typeof ACTION_KINDS;
+export type ActionRisk = "LOW" | "MEDIUM" | "HIGH";
+export const ACTION_RISK_LABEL: Record<ActionRisk, string> = {
+  LOW: "Low risk",
+  MEDIUM: "Medium risk",
+  HIGH: "High risk",
+};
+
+export interface AgentProposal {
+  kind: ActionKind;
+  /** What it would do, in a sentence. */
+  title: string;
+  /** What it acts on; two open proposals on one target conflict (AGENT-045). */
+  target: string;
+  /** For HUMAN_ACTION: the permission the person approving it must hold. */
+  permission?: string;
+  /** For RECEIPT_REQUEST: the claim. For FOLLOW_UP_TASK: the role it is for. */
+  claimId?: string;
+  role?: "OWNER" | "ADMIN" | "ACCOUNTANT" | "APPROVER";
+  /** Where a person does it. */
+  link?: string;
+  /** The amount at stake, a decimal string, when there is one. */
+  amount?: string | null;
+  /** How sure the check is, 0..1; never lets a high-risk action skip a person. */
+  confidence?: number;
+}
+
+export interface AgentFinding {
+  key: string;
+  severity: AgentFindingSeverity;
+  title: string;
+  detail: string;
+  /** A decimal string in the organisation's currency, when the finding has one. */
+  amount?: string | null;
+  link?: string | null;
+  proposals?: AgentProposal[];
+}
+
+export interface AgentReport {
+  summary: string;
+  findings: AgentFinding[];
+  figures: { label: string; value: string }[];
+  /** The checks it read, by name (AGENT-051). */
+  sources: string[];
+  /** Parts it could not read, and why. */
+  skipped: string[];
+}
+
+export const MAX_FINDINGS = 50;
+
+/** Highest severity first, then the larger amount, then by key; at most MAX_FINDINGS. */
+export function sortFindings(f: readonly AgentFinding[]): AgentFinding[] {
+  const amt = (x: AgentFinding) => new D(x.amount ?? "0");
+  return [...f]
+    .sort(
+      (a, b) =>
+        SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity] ||
+        amt(b).comparedTo(amt(a)) ||
+        a.key.localeCompare(b.key),
+    )
+    .slice(0, MAX_FINDINGS);
+}
+
+export function severityCounts(
+  f: readonly AgentFinding[],
+): Record<AgentFindingSeverity, number> {
+  const c = { HIGH: 0, MEDIUM: 0, LOW: 0 };
+  for (const x of f) c[x.severity]++;
+  return c;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Action levels and human approval (AGENT-050, AGENT-055, AGENT-057, AGENT-058, AGENT-059)
+
+export interface ActionAuthorisation {
+  agent: string;
+  kind: ActionKind;
+  /** At most this many a day (India time). */
+  maxPerDay: number;
+  /** Never for an amount over this, when set. */
+  maxAmount: string | null;
+  expiresOn: string;
+  revoked: boolean;
+}
+
+export type GateDecision =
+  | { decision: "EXECUTE"; rule: string }
+  | { decision: "NEEDS_APPROVAL"; rule: string };
+
+/**
+ * Whether the agent may carry out a proposal itself or a person must approve it.
+ * - High risk: always a person, whatever the level, authorisation or confidence (AGENT-059).
+ * - Level 1: it only drafts; a person approves each proposal (AGENT-055).
+ * - Level 3: low-risk proposals run on their own, because an owner or admin approved that (AGENT-057).
+ * - Level 4: also medium-risk ones that an owner or admin authorised for this agent, within its
+ *   daily count and amount, until it expires (AGENT-058). Outside the limits, a person approves.
+ */
+export function gateProposal(
+  p: Pick<AgentProposal, "kind" | "amount">,
+  ctx: {
+    agent: string;
+    level: WorkforceLevel;
+    authorisations: readonly ActionAuthorisation[];
+    usedToday: number;
+    today: string;
+  },
+): GateDecision {
+  const risk = ACTION_KINDS[p.kind].risk as ActionRisk;
+  if (risk === "HIGH")
+    return {
+      decision: "NEEDS_APPROVAL",
+      rule: "High-risk actions always need a person, whatever the agent's level or confidence",
+    };
+  if (ctx.level === 1)
+    return {
+      decision: "NEEDS_APPROVAL",
+      rule: "Level 1: the agent drafts recommendations for a person to approve",
+    };
+  if (risk === "LOW")
+    return {
+      decision: "EXECUTE",
+      rule: `Level ${ctx.level}: low-risk actions run once an owner or admin has allowed it`,
+    };
+  if (ctx.level < 4)
+    return {
+      decision: "NEEDS_APPROVAL",
+      rule: "Level 3: only low-risk actions run on their own",
+    };
+  const auth = ctx.authorisations.find(
+    (a) =>
+      a.agent === ctx.agent &&
+      a.kind === p.kind &&
+      !a.revoked &&
+      a.expiresOn >= ctx.today,
+  );
+  if (!auth)
+    return {
+      decision: "NEEDS_APPROVAL",
+      rule: "Level 4: no authorisation in force for this action",
+    };
+  if (ctx.usedToday >= auth.maxPerDay)
+    return {
+      decision: "NEEDS_APPROVAL",
+      rule: `Level 4: today's limit of ${auth.maxPerDay} is used up`,
+    };
+  if (
+    auth.maxAmount != null &&
+    p.amount != null &&
+    new D(p.amount).gt(auth.maxAmount)
+  ) {
+    return {
+      decision: "NEEDS_APPROVAL",
+      rule: `Level 4: the amount is over the authorised ${auth.maxAmount}`,
+    };
+  }
+  return {
+    decision: "EXECUTE",
+    rule: `Level 4: authorised up to ${auth.maxPerDay} a day until ${auth.expiresOn}`,
+  };
+}
+
+/** Problems with an authorisation an owner or admin is about to give; high-risk actions can never be authorised. */
+export function authorisationIssues(
+  a: {
+    kind: string;
+    maxPerDay: number;
+    maxAmount: string | null;
+    expiresOn: string;
+  },
+  today: string,
+): string[] {
+  const issues: string[] = [];
+  const k = (ACTION_KINDS as Record<string, { risk: string }>)[a.kind];
+  if (!k) issues.push("Unknown action");
+  else if (k.risk === "HIGH")
+    issues.push(
+      "High-risk actions cannot be authorised: a person always does them",
+    );
+  else if (k.risk === "LOW")
+    issues.push(
+      "Low-risk actions need no authorisation: set the agent to level 3",
+    );
+  if (!Number.isInteger(a.maxPerDay) || a.maxPerDay < 1 || a.maxPerDay > 100)
+    issues.push("A daily limit between 1 and 100");
+  if (a.maxAmount != null && !/^\d{1,13}(\.\d{1,2})?$/.test(a.maxAmount))
+    issues.push("A maximum amount as a number");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(a.expiresOn) || a.expiresOn < today)
+    issues.push("An expiry date from today on");
+  else {
+    const days =
+      (Date.parse(`${a.expiresOn}T00:00:00Z`) -
+        Date.parse(`${today}T00:00:00Z`)) /
+      86_400_000;
+    if (days > 90)
+      issues.push(
+        "At most 90 days: authorisations are reviewed at least every quarter",
+      );
+  }
+  return issues;
+}
+
+/** Whether a member may approve a proposal: they hold the action's permission (or the one it names). */
+export function approvalPermission(
+  p: Pick<AgentProposal, "kind" | "permission">,
+): string {
+  return ACTION_KINDS[p.kind].permission ?? p.permission ?? "org.manage";
+}
