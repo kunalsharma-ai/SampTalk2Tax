@@ -21,7 +21,7 @@ describe('what payment reminders achieved', () => {
     expect(by.b).toMatchObject({ collected: '0.00', outcome: 'NOT_PAID', daysToFirstPayment: null });
     expect(by.c).toMatchObject({ collected: '0.00', outcome: 'NOT_PAID' });
     expect(results.map((x) => x.id)).toEqual(['c', 'b', 'a']);
-    expect(byCurrency).toEqual([{ currency: 'INR', reminders: 3, overdueThen: '79000.00', collected: '50000.00', collectedShare: '63.3', paid: 1, partPaid: 0, notPaid: 2, waiting: 0, averageDaysToPay: 7 }]);
+    expect(byCurrency).toEqual([{ currency: 'INR', reminders: 3, overdueThen: '79000.00', collected: '50000.00', collectedShare: '63.3', paid: 1, partPaid: 0, notPaid: 2, waiting: 0, averageDaysToPay: 7, replied: 0, promisesKept: 0, promisesBroken: 0 }]);
   });
 
   it('gives a receipt to the latest reminder before it, never to two', () => {
@@ -41,9 +41,31 @@ describe('what payment reminders achieved', () => {
   it('waits while the window is open, and summarises each currency apart', () => {
     const { byCurrency } = reminderResults([r('x', 'c1', '2026-11-15', '100.00', 'USD'), r('y', 'c2', '2026-11-15', '0.00')], [], '2026-11-19', 14);
     expect(byCurrency).toEqual([
-      { currency: 'INR', reminders: 1, overdueThen: '0.00', collected: '0.00', collectedShare: null, paid: 0, partPaid: 0, notPaid: 0, waiting: 1, averageDaysToPay: null },
-      { currency: 'USD', reminders: 1, overdueThen: '100.00', collected: '0.00', collectedShare: '0.0', paid: 0, partPaid: 0, notPaid: 0, waiting: 1, averageDaysToPay: null },
+      { currency: 'INR', reminders: 1, overdueThen: '0.00', collected: '0.00', collectedShare: null, paid: 0, partPaid: 0, notPaid: 0, waiting: 1, averageDaysToPay: null, replied: 0, promisesKept: 0, promisesBroken: 0 },
+      { currency: 'USD', reminders: 1, overdueThen: '100.00', collected: '0.00', collectedShare: '0.0', paid: 0, partPaid: 0, notPaid: 0, waiting: 1, averageDaysToPay: null, replied: 0, promisesKept: 0, promisesBroken: 0 },
     ]);
     expect(() => reminderResults([], [], '2026-11-19', 0)).toThrow('at least 1');
+  });
+
+  it('ties customer replies to the reminder before them and judges promises', () => {
+    const { results, byCurrency } = reminderResults(
+      [r('kept', 'c1', '2026-11-01', '1000.00'), r('broken', 'c2', '2026-11-01', '500.00'), r('open', 'c3', '2026-11-15', '700.00'), r('none', 'c4', '2026-11-01', '100.00')],
+      [{ contactId: 'c1', date: '2026-11-09', currency: 'INR', amount: '1000.00' }],
+      '2026-11-19',
+      30,
+      [
+        { contactId: 'c1', kind: 'PROMISED_TO_PAY', promisedFor: '2026-11-10', recordedOn: '2026-11-03' },
+        { contactId: 'c2', kind: 'PROMISED_TO_PAY', promisedFor: '2026-11-12', recordedOn: '2026-11-04' },
+        { contactId: 'c3', kind: 'DISPUTED', promisedFor: null, recordedOn: '2026-11-16' },
+        { contactId: 'c3', kind: 'PROMISED_TO_PAY', promisedFor: '2026-11-25', recordedOn: '2026-11-17' },
+        { contactId: 'c4', kind: 'OTHER', promisedFor: null, recordedOn: '2026-10-20' }, // before the reminder
+      ],
+    );
+    const by = Object.fromEntries(results.map((x) => [x.id, x]));
+    expect(by.kept.reply).toEqual({ kind: 'PROMISED_TO_PAY', promisedFor: '2026-11-10', recordedOn: '2026-11-03', promise: 'KEPT' });
+    expect(by.broken.reply).toMatchObject({ promise: 'BROKEN' });
+    expect(by.open.reply).toMatchObject({ kind: 'PROMISED_TO_PAY', promise: 'OPEN' });
+    expect(by.none.reply).toBeNull();
+    expect(byCurrency[0]).toMatchObject({ replied: 3, promisesKept: 1, promisesBroken: 1 });
   });
 });

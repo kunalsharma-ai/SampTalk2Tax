@@ -8,12 +8,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 
 | Status | Count |
 |---|---|
-| Not started | 96 |
+| Not started | 84 |
 | Designed | 0 |
-| Implementing | 34 |
+| Implementing | 33 |
 | Implemented | 24 |
-| Tested | 1147 |
-| Integration pending | 42 |
+| Tested | 1159 |
+| Integration pending | 43 |
 | External approval required | 0 |
 | Blocked | 0 |
 | Production ready | 0 |
@@ -37,12 +37,12 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | Financial digital twin | M7 | 28 | 1 | 27 |
 | AI Virtual CFO | M7 | 35 | 0 | 35 |
 | Multi-agent AI finance workforce | M5 | 60 | 49 | 11 |
-| Autonomous financial workflows | M5 | 22 | 5 | 17 |
+| Autonomous financial workflows | M5 | 22 | 2 | 20 |
 | Enterprise financial management | M6 | 29 | 14 | 15 |
 | Inventory, manufacturing and service finance | M6 | 21 | 0 | 21 |
 | Project financial management | M6 | 33 | 0 | 33 |
-| CRM and finance integration | M6 | 13 | 2 | 11 |
-| Financial fraud and risk intelligence | M4 | 19 | 2 | 17 |
+| CRM and finance integration | M6 | 13 | 0 | 13 |
+| Financial fraud and risk intelligence | M4 | 19 | 0 | 19 |
 | Continuous audit and governance | M6 | 30 | 0 | 30 |
 | Document intelligence | M2 | 27 | 0 | 27 |
 | Advanced financial reporting | M6 | 41 | 0 | 41 |
@@ -58,7 +58,7 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 | User experience and onboarding | M1 | 22 | 0 | 22 |
 | Accounting data migration | M6 | 20 | 0 | 20 |
 | Subscription and monetization engine | M9 | 32 | 2 | 30 |
-| Platform super admin | M9 | 22 | 5 | 17 |
+| Platform super admin | M9 | 22 | 0 | 22 |
 | Mobile experience | M8 | 16 | 14 | 2 |
 | Performance and scalability | M9 | 21 | 0 | 21 |
 | Testing and quality assurance | M1 | 31 | 0 | 31 |
@@ -6496,6 +6496,33 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/automations-schedule-email.test.mjs
   - test-support/smtp-stand-in.mjs
 
+### WFLOW-010 — Document generation
+
+- Module: Autonomous financial workflows
+- Status: **Tested**
+- Notes: Automation action 'Make a document': a PDF from a file name, title and text with {{fact}} placeholders, attached to the invoice, bill, payment, journal or expense claim the event is about, in the run's transaction; previewed in test runs. Not covered: letterhead, logos, tables, templates with loops, or documents for alert and schedule triggers.
+- Evidence:
+  - packages/accounting-engine/src/workflows.ts
+  - packages/accounting-engine/test/workflow-parallel.test.ts
+  - apps/api/src/workflows/document-pdf.ts
+  - apps/api/src/workflows/workflow-runner.service.ts
+  - apps/api/test/workflow-documents.e2e.test.ts
+  - apps/web/e2e/automations-documents.test.mjs
+
+### WFLOW-011 — API calls
+
+- Module: Autonomous financial workflows
+- Status: **Tested**
+- Notes: Automation action 'Call an API': GET/POST/PUT/PATCH/DELETE to a public https address with {{fact}} placeholders URL-encoded in path and query, up to 5 headers, a JSON body with JSON-escaped values, and a per-automation API secret (sealed, last 4 shown, put in only at send time, resealed by key rotation). Same queue, address checks and retries as webhooks, with a stable t2t-delivery id; never sent from test runs. Not covered: OAuth, signing, reading the answer into later actions, per-call secrets.
+- Evidence:
+  - packages/accounting-engine/src/workflows.ts
+  - packages/accounting-engine/test/workflow-parallel.test.ts
+  - apps/api/src/workflows/webhook.ts
+  - apps/api/src/workflows/workflow-runner.service.ts
+  - apps/api/src/db/collections/workflow-api-secrets.ts
+  - apps/api/test/workflow-api-calls.e2e.test.ts
+  - apps/web/e2e/automations-api-calls.test.mjs
+
 ### WFLOW-012 — Webhooks
 
 - Module: Autonomous financial workflows
@@ -6565,17 +6592,30 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### WFLOW-019 — Invoice becomes overdue → AI assesses risk → Drafts reminder → Checks communication policy → Sends approved reminder → Monitors response → Updates collections dashboard
 
 - Module: Autonomous financial workflows
-- Status: **Implementing**
-- Notes: Built: overdue invoices → AI risk assessment → drafted reminder → checks against the books → sent only once a person approves; and what reminders achieved (what each customer paid in the 30 days after a reminder against what was overdue then, from receipts in the books, with totals per currency). Not built: reading or tracking customers' email replies; the AI step is waiting on a live key.
+- Status: **Integration pending**
+- Notes: Overdue invoices → AI risk assessment → drafted reminder → checks against the books → sent only once a person approves → response monitored → collections dashboard updated: what each customer paid in the 30 days after a reminder against what was overdue then, and the customer's reply recorded after it (promise kept, broken or open), with totals per currency. Replies are recorded by members; customers' emails are not read. The AI step is waiting on a live key.
 - Evidence:
   - apps/api/src/collections/collections.service.ts
   - apps/api/test/collections.e2e.test.ts
   - apps/web/src/app/orgs/[orgId]/sales/collections/page.tsx
   - apps/web/src/app/orgs/[orgId]/sales/collections/[reminderId]/page.tsx
   - apps/web/e2e/collections-flow.test.mjs
+  - apps/api/src/reminder-sequences/reminder-sequences.service.ts
   - docs/AI_COLLECTIONS.md
   - packages/accounting-engine/src/collection-results.ts
   - packages/accounting-engine/test/collection-results.test.ts
+
+### WFLOW-020 — Invoice received → Document extracted → Supplier validated → Duplicate check → PO matching → Tax validation → Approval → Ledger posting → Payment scheduling
+
+- Module: Autonomous financial workflows
+- Status: **Tested**
+- Notes: Bill pipeline: each bill from the last 120 days shown step by step (read from a document, supplier checked, duplicate check, PO match, tax check, approval, posting, payment scheduled), standing at the first step that needs someone, with links to the page that does each step. Read only; the steps are the existing features. Not covered: an automatic run of the steps without a person, and bill-level GST findings before the bill is posted.
+- Evidence:
+  - packages/accounting-engine/src/bill-pipeline.ts
+  - packages/accounting-engine/test/bill-pipeline.test.ts
+  - apps/api/src/bill-pipeline/bill-pipeline.service.ts
+  - apps/api/test/bill-pipeline.e2e.test.ts
+  - apps/web/e2e/bill-pipeline-flow.test.mjs
 
 ### WFLOW-021 — Period approaches closing → Reconciliation tasks generated → Missing records identified → Exceptions investigated → Adjustments proposed → Accountant approves → Reports generated → Period locked
 
@@ -7598,6 +7638,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - docs/CRM_PIPELINE.md
   - docs/CRM_EXTERNAL_API.md
 
+### CRM-002 — Customer records
+
+- Module: CRM and finance integration
+- Status: **Tested**
+- Notes: Customer records are the organisation's contacts (customers and vendors, with tax ids, addresses and email consent) plus the customer 360 view (CRM-001/010) on the contact page: lifetime value, 12-month revenue, profitability, payment behaviour and credit risk with the credit limit and hold. No separate CRM customer table.
+- Evidence:
+  - apps/api/src/contacts/contacts.service.ts
+  - apps/api/src/crm/customer-insights.service.ts
+  - apps/api/test/customer-insights.e2e.test.ts
+  - apps/web/e2e/customer-360-flow.test.mjs
+
 ### CRM-003 — Leads
 
 - Module: CRM and finance integration
@@ -7688,6 +7739,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/quotes-orders-flow.test.mjs
   - docs/QUOTES_AND_ORDERS.md
   - apps/api/src/ledgers/documents.service.ts
+
+### CRM-009 — Collections
+
+- Module: CRM and finance integration
+- Status: **Tested**
+- Notes: Collections in the CRM are the existing collections features: overdue reminders drafted and approved before sending, collection priorities, payment predictions, payment plans and the collection forecast (AR-033/034/039/040); payment behaviour and credit risk also show on the customer 360 view.
+- Evidence:
+  - apps/api/src/collections/collections.service.ts
+  - packages/accounting-engine/test/collections.test.ts
+  - apps/api/test/collections.e2e.test.ts
+  - apps/web/e2e/collections-flow.test.mjs
 
 ### CRM-010 — Customer profitability
 
@@ -7909,6 +7971,28 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/kpis.e2e.test.ts
   - apps/web/e2e/kpis-flow.test.mjs
   - apps/web/src/app/orgs/[orgId]/reports/kpis
+
+### RISK-013 — Liquidity risk
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Liquidity risk is covered by Treasury > Liquidity (TRS-003/004/005/006): working capital and current ratio, cash reserve against a policy, a predicted cash shortage with the levers to close it, and bank visibility. No separate risk score.
+- Evidence:
+  - packages/accounting-engine/src/treasury-liquidity.ts
+  - packages/accounting-engine/test/treasury-liquidity.test.ts
+  - apps/api/test/treasury-liquidity.e2e.test.ts
+  - apps/web/e2e/liquidity-flow.test.mjs
+
+### RISK-014 — Currency exposure risk
+
+- Module: Financial fraud and risk intelligence
+- Status: **Tested**
+- Notes: Currency exposure risk is covered by Treasury > Currency risk (TRS-014/022): open foreign-currency receivables, payables and bank balances by currency, the effect of a rate move, and the FX_EXPOSURE alert. Needs multi-currency on. No hedging.
+- Evidence:
+  - packages/accounting-engine/src/fx-risk.ts
+  - packages/accounting-engine/test/fx-risk.test.ts
+  - apps/api/test/fx-risk.e2e.test.ts
+  - apps/web/e2e/currency-risk-flow.test.mjs
 
 ### RISK-015 — Credit risk
 
@@ -14483,6 +14567,18 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/usage-flow.test.mjs
   - docs/USAGE_METERING.md
 
+### ADMIN-009 — AI model configuration
+
+- Module: Platform super admin
+- Status: **Tested**
+- Notes: AI model configuration for the platform is Platform admin > AI (SEC-034): super admins choose the models allowed across Talk2Tax, with a reason and an insert-only audited history, and can stop AI for every organisation at once. Organisations narrow the list and set their own keys under Settings > Integrations. No per-plan model tiers.
+- Evidence:
+  - apps/api/src/ai-control/model-access.ts
+  - apps/api/src/ai-control/platform-ai.controller.ts
+  - apps/web/src/app/admin/ai/page.tsx
+  - apps/api/test/model-access.e2e.test.ts
+  - apps/web/e2e/model-access-flow.test.mjs
+
 ### ADMIN-010 — API usage monitoring
 
 - Module: Platform super admin
@@ -14540,6 +14636,33 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/support-flow.test.mjs
   - docs/SUPPORT.md
 
+### ADMIN-013 — Audit log search
+
+- Module: Platform super admin
+- Status: **Tested**
+- Notes: Platform admin > Audit log search: staff actions (platform.*), support access, security events and security alerts from the audit trail, filtered by kind, action, person, organisation and days, paged by event id. Never an organisation's bookkeeping events; member-caused events show only safe details (IP, reason, roles, counts). No export or saved searches.
+- Evidence:
+  - apps/api/src/platform-audit/platform-audit.service.ts
+  - apps/api/src/platform-audit/platform-audit.controller.ts
+  - apps/web/src/app/admin/audit/page.tsx
+  - apps/api/test/platform-audit.e2e.test.ts
+  - apps/web/e2e/admin-audit-flow.test.mjs
+  - docs/SECURITY.md
+
+### ADMIN-014 — Integration health
+
+- Module: Platform super admin
+- Status: **Tested**
+- Notes: Platform admin > Integration health: AI and email settings by last test, connected apps by status and sync, bank provider keys and bank connections (sync errors, lapsed consent), and automation webhooks and API calls by each organisation's latest delivery in 7 days; counted per integration (healthy, some failing, mostly failing, not used) with a needs-attention list. Measured on request from recorded state; no active probing, history or alerts.
+- Evidence:
+  - packages/accounting-engine/src/platform-integration-health.ts
+  - packages/accounting-engine/test/platform-integration-health.test.ts
+  - apps/api/src/platform-integrations/platform-integrations.service.ts
+  - apps/web/src/app/admin/integrations/page.tsx
+  - apps/api/test/platform-integrations.e2e.test.ts
+  - apps/web/e2e/admin-integration-health-flow.test.mjs
+  - docs/OPERATIONS.md
+
 ### ADMIN-015 — Billing management
 
 - Module: Platform super admin
@@ -14560,6 +14683,20 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/web/e2e/subscription-payments-flow.test.mjs
   - docs/SUBSCRIPTION_PAYMENTS.md
 
+### ADMIN-016 — Product analytics
+
+- Module: Platform super admin
+- Status: **Tested**
+- Notes: Platform admin > Product analytics: active and new organisations, active people (day, 7, 30 days) and sign-ups, and adoption of 14 product areas with change against the period before, for 7, 30 or 90 days, from audit-trail action counts. Counts only, no organisation named. Not covered: page views, funnels, retention cohorts, per-plan breakdowns.
+- Evidence:
+  - packages/accounting-engine/src/product-analytics.ts
+  - packages/accounting-engine/test/product-analytics.test.ts
+  - apps/api/src/product-analytics/product-analytics.service.ts
+  - apps/web/src/app/admin/product-analytics/page.tsx
+  - apps/api/test/product-analytics.e2e.test.ts
+  - apps/web/e2e/admin-product-analytics-flow.test.mjs
+  - docs/OPERATIONS.md
+
 ### ADMIN-017 — Error monitoring
 
 - Module: Platform super admin
@@ -14579,6 +14716,17 @@ A feature counts as **Implemented** only when its business logic, persistence, A
   - apps/api/test/operations.e2e.test.ts
   - apps/web/e2e/operations-flow.test.mjs
   - docs/OPERATIONS.md
+
+### ADMIN-018 — Security alerts
+
+- Module: Platform super admin
+- Status: **Tested**
+- Notes: Security alerts for platform staff are Platform admin > Security monitoring (SEC-023): security events read from the audit trail, six alert rules (lockouts, failed two-step codes and others), filtered by severity and acknowledged with a note. No paging or email to an on-call rota.
+- Evidence:
+  - apps/api/src/security-monitor/security-monitor.service.ts
+  - apps/web/src/app/admin/security/page.tsx
+  - apps/api/test/security-monitor.e2e.test.ts
+  - apps/web/e2e/security-monitoring-flow.test.mjs
 
 ### ADMIN-019 — System announcements
 
