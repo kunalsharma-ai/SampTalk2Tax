@@ -856,6 +856,7 @@ export const SECTION_HELP: Record<string, Help> = {
   'Recovery plans': { what: 'Recovery plans saved earlier.', how: 'Open one to follow its actions.' },
   'Liquidity forecast (hypothetical)': { what: 'Cash by month if the plan\'s actions are carried out.', how: 'Check it stays above your minimum.' },
   'Options not in the plan': { what: 'Options you left out.', how: 'Add one if the plan is not enough.' },
+  'Written recovery brief': { what: 'A summary, next steps and risks written by AI from this plan\'s own figures, actions and the options left. Parts that quoted numbers not in the plan are left out.', how: 'Write a brief once the plan has its actions and read it as advice. When the plan changes, the brief says so; write a new one.' },
   'How each method did': { what: 'How accurately each forecasting method predicted your past months.', how: 'A lower error is better. Use the best method for your planning.' },
   'What each method forecasts next': { what: 'Each method\'s forecast for the coming months.', how: 'Where methods disagree, be cautious.' },
   'The figures behind the chart': { what: 'The numbers plotted above.', how: 'Copy them into your own analysis if needed.' },

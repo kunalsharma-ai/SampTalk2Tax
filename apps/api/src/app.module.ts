@@ -409,6 +409,7 @@ import { ForecastLabController } from './forecast-lab/forecast-lab.controller';
 import { ForecastLabService } from './forecast-lab/forecast-lab.service';
 import { RecoveryController } from './recovery/recovery.controller';
 import { RecoveryService } from './recovery/recovery.service';
+import { RecoveryBriefService } from './recovery/recovery-brief.service';
 import { TwinController } from './twin/twin.controller';
 import { BudgetSimulationController } from './twin/budget-simulation.controller';
 import { BudgetSimulationService } from './twin/budget-simulation.service';
@@ -1017,6 +1018,7 @@ export class AppModule {
         TwinService,
         BudgetSimulationService,
         RecoveryService,
+        RecoveryBriefService,
         CfoService,
         BenchmarkingService,
         GraphService,

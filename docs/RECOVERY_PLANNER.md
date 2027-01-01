@@ -64,6 +64,25 @@ Everything is audited:
 * `recovery_plan.created`, `.updated`, `.activated`, `.closed`, `.returned_to_draft`, `.deleted`
 * `recovery_action.added`, `.updated`, `.removed`
 
+## Written recovery brief (AI)
+
+The plan page has a "Written recovery brief" card (RECOV-001). Someone who can manage scenarios
+asks the AI for a brief on the plan as it stands: a summary of where cash stands with no action and
+with the plan, up to five next steps in order, and up to four risks.
+
+* The AI sees only the plan's own facts: the no-action and with-plan forecast, each action (with a
+  short reference such as A1, not its id) with its status, owner, due date and whether it is late,
+  and the options not yet in the plan with their effects. It is told to quote figures as they
+  appear and never to work out new ones.
+* Each part is checked. A summary, step or risk that quotes a number not in those facts is left
+  out and named under "Left out". Steps that point at an unknown action or option lose the link.
+  If nothing usable is left, the request fails with `BRIEF_UNUSABLE` and nothing is saved.
+* Briefs are kept as written (`recovery_ai_briefs`, no updates). Each records a fingerprint of the
+  actions (status, owner, due date); when the plan changes, the card says the brief is out of date.
+* Advice only: writing a brief never changes the plan. Each brief, and each failed attempt, goes in
+  the audit trail (`recovery_plan.brief_written`, `recovery_plan.brief_failed`).
+* It needs AI to be turned on and set up for the organisation, like the other AI features.
+
 ## Permissions
 
 * Reading options and plans needs `reports.read`.
@@ -85,6 +104,8 @@ All routes are under `v1/orgs/:orgId/recovery`:
 | `PUT plans/:id/actions/:actionId` `{ status?, ownerId?, dueDate?, note? }` | Track it |
 | `DELETE plans/:id/actions/:actionId` | Remove it |
 | `POST plans/:id/scenario` | Copy into a twin scenario; returns `{ scenarioId, name }` |
+| `GET plans/:id/ai-brief` | The latest written brief (or null), whether it is current, and whether AI is available |
+| `POST plans/:id/ai-brief` | Ask the AI for a brief (scenarios.manage); 422 `BRIEF_UNUSABLE` or `REFUSED` when nothing usable came back |
 
 ## Tests
 
@@ -106,11 +127,12 @@ All routes are under `v1/orgs/:orgId/recovery`:
   * tenant isolation;
   * the audit trail;
   * that nothing is posted, paid or borrowed.
+* `apps/api/test/recovery-brief.e2e.test.ts` covers the written brief with a scripted AI model.
 * `apps/web/e2e/recovery-flow.test.mjs` does the whole flow in the browser.
 
 ## Not built yet
 
-* Options and plans are not written or explained by AI. The options are rules measured on the twin (RECOV-001 is "Implementing").
+* The options themselves are rules measured on the twin; the AI writes a brief on the plan but does not invent options.
 * The percentages in the options are fixed (20% cuts, 15 days, 3%, 5%, 10%). To try other figures, open the plan as a twin scenario.
 * No reminders when actions fall due, and no link to the task queue.
 * Supplier spend comes from posted bills only. Purchases booked straight to journals are not attributed to a supplier.

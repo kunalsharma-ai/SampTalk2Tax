@@ -10,9 +10,9 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 |---|---|
 | Not started | 96 |
 | Designed | 0 |
-| Implementing | 35 |
+| Implementing | 34 |
 | Implemented | 24 |
-| Tested | 1146 |
+| Tested | 1147 |
 | Integration pending | 42 |
 | External approval required | 0 |
 | Blocked | 0 |
@@ -11183,17 +11183,23 @@ A feature counts as **Implemented** only when its business logic, persistence, A
 ### RECOV-001 — Create an AI-assisted business financial recovery workspace
 
 - Module: Financial recovery planner
-- Status: **Implementing**
-- Notes: Recovery workspace: options from the books, plans with owners, due dates, status and notes, liquidity forecast, and copying into a twin scenario. Rule-based, not AI-assisted yet.
+- Status: **Tested**
+- Notes: Recovery workspace: options from the books, plans with owners, due dates, status and notes, liquidity forecast, copying into a twin scenario, and an AI-written brief (summary, next steps, risks) checked against the plan's own figures.
 - Evidence:
   - packages/accounting-engine/src/recovery.ts
+  - packages/accounting-engine/src/recovery-brief.ts
   - apps/api/src/db/guards
   - apps/api/src/db/constraints/catalog.json
   - apps/api/src/recovery/recovery.service.ts
+  - apps/api/src/recovery/recovery-brief.service.ts
   - apps/web/src/app/orgs/[orgId]/planning/recovery/[planId]/page.tsx
+  - apps/web/src/components/recovery/recovery-brief.tsx
   - packages/accounting-engine/test/recovery.test.ts
+  - packages/accounting-engine/test/recovery-brief.test.ts
   - apps/api/test/recovery.e2e.test.ts
+  - apps/api/test/recovery-brief.e2e.test.ts
   - apps/web/e2e/recovery-flow.test.mjs
+  - apps/web/e2e/recovery-brief-flow.test.mjs
   - docs/RECOVERY_PLANNER.md
 
 ### RECOV-002 — Cash conservation scenarios
