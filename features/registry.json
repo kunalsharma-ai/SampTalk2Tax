@@ -8207,11 +8207,18 @@
         "security": "Tenant isolation, RBAC permission per action, append-only audit trail, no secrets in code.",
         "tests": "Unit tests for calculations; API integration tests for persistence, permissions and tenant isolation."
       },
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
-        "apps/api/test/expenses.e2e.test.ts"
+        "packages/accounting-engine/src/payroll-reimbursements.ts",
+        "packages/accounting-engine/test/payroll-reimbursements.test.ts",
+        "apps/api/src/payroll/payroll-reimbursements.service.ts",
+        "apps/api/src/payroll/payroll-reimbursements.controller.ts",
+        "apps/api/test/payroll-reimbursements.e2e.test.ts",
+        "apps/web/src/components/payroll/run-reimbursements.tsx",
+        "apps/web/e2e/payroll-reimbursements-flow.test.mjs",
+        "docs/PAYROLL_INDIA.md"
       ],
-      "notes": "Expense reimbursements only; no payroll."
+      "notes": "Approved expense claims of employees are repaid with salary: added to net pay in a draft run, moved from reimbursements payable to net salaries payable when the run posts (one journal per claim), and marked reimbursed when net salaries are paid. Claims in a run cannot be reimbursed or voided on their own; voiding the run gives them back."
     },
     {
       "id": "PAY-010",

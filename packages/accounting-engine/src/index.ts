@@ -224,5 +224,6 @@ export * from './cash-position';
 export * from './multi-entity';
 export * from './product-analytics';
 export * from './platform-integration-health';
+export * from './payroll-reimbursements';
 export * from './recovery-brief';
 export * from './war-room-live';

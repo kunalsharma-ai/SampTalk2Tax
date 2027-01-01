@@ -9,6 +9,7 @@ import { expenseClaims } from '../db/collections/expenses';
 import { users } from '../db/collections/identity';
 import { journalEntries } from '../db/collections/ledger';
 import { organizations } from '../db/collections/tenancy';
+import { payrollReimbursements } from '../db/collections/payroll-reimbursements';
 
 /**
  * Expense reconciliation (EXP-016): the Employee Reimbursements Payable account against the
@@ -27,6 +28,12 @@ export class ExpenseReconciliationService {
       this.store.collection(expenseClaims).find({ status: { $in: ['APPROVED', 'REIMBURSED', 'VOID'] }, postingDate: { $lte: toDbDate(asOf) } }),
       accountId ? this.store.collection(journalEntries).find({ status: 'POSTED', 'lines.accountId': accountId, date: { $lte: toDbDate(asOf) } }) : [],
     ]);
+    // Claims paid with salaries (PAY-009) leave this account when their pay run posts.
+    const viaPayroll = claimDocs.length ? await this.store.collection(payrollReimbursements).find({ claimId: { $in: claimDocs.map((c) => c.id) }, journalEntryId: { $type: 'string' } }) : [];
+    const transferIds = viaPayroll.flatMap((r) => [r.journalEntryId!, r.voidJournalEntryId].filter((x): x is string => !!x));
+    const transferDate = new Map((transferIds.length ? await this.store.collection(journalEntries).find({ id: { $in: transferIds } }, { projection: { id: 1, date: 1 } }) : []).map((e) => [e.id, fromDbDate(e.date)]));
+    const settledByRun = new Map(viaPayroll.filter((r) => r.status === 'POSTED' || r.status === 'PAID').map((r) => [r.claimId, transferDate.get(r.journalEntryId!) ?? null]));
+    const paidByRun = new Set(viaPayroll.filter((r) => r.status === 'PAID').map((r) => r.claimId));
     const people = new Map((await this.store.collection(users).find({ id: { $in: [...new Set(claimDocs.map((c) => c.claimantId))] } })).map((u) => [u.id, u.name]));
     const claims: ExpenseReconClaim[] = claimDocs.map((c) => ({
       id: c.id,
@@ -36,9 +43,9 @@ export class ExpenseReconciliationService {
       title: c.title,
       total: new D(c.total).toFixed(),
       approvedOn: fromDbDate(c.postingDate!),
-      reimbursedOn: c.reimbursedOn ? fromDbDate(c.reimbursedOn) : null,
+      reimbursedOn: settledByRun.get(c.id) ?? (c.reimbursedOn ? fromDbDate(c.reimbursedOn) : null),
       voidDate: c.voidDate ? fromDbDate(c.voidDate) : null,
-      entryIds: [c.journalEntryId, c.reimbursementJournalEntryId, c.voidJournalEntryId].filter((x): x is string => !!x),
+      entryIds: [...new Set([c.journalEntryId, c.reimbursementJournalEntryId, c.voidJournalEntryId, ...viaPayroll.filter((r) => r.claimId === c.id).flatMap((r) => [r.journalEntryId, r.voidJournalEntryId])].filter((x): x is string => !!x))],
     }));
     const ledger = entries.flatMap((e) =>
       e.lines
@@ -48,7 +55,8 @@ export class ExpenseReconciliationService {
 
     // Reimbursements of the last 90 days and their bank lines.
     const since = addDays(asOf, -EXPENSE_RECON_REIMBURSED_DAYS);
-    const paid = claimDocs.filter((c) => c.reimbursementJournalEntryId && c.reimbursedOn && fromDbDate(c.reimbursedOn) > since && fromDbDate(c.reimbursedOn) <= asOf);
+    // Claims paid with salaries reach the bank in the pay run's salary payment, reconciled with payroll.
+    const paid = claimDocs.filter((c) => !paidByRun.has(c.id) && c.reimbursementJournalEntryId && c.reimbursedOn && fromDbDate(c.reimbursedOn) > since && fromDbDate(c.reimbursedOn) <= asOf);
     const payEntries = new Map((paid.length ? await this.store.collection(journalEntries).find({ id: { $in: paid.map((c) => c.reimbursementJournalEntryId!) } }) : []).map((e) => [e.id, e]));
     const bankLine = new Map(paid.map((c) => [c.id, payEntries.get(c.reimbursementJournalEntryId!)?.lines.find((l) => l.accountId === c.bankAccountId) ?? null]));
     const lineIds = [...bankLine.values()].filter((l) => l).map((l) => l!.id);

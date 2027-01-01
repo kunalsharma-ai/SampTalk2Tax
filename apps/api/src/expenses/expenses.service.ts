@@ -3,6 +3,7 @@ import { DocumentStoreService } from '../common/document-store.service';
 import { TaxRateVersionsService } from '../tax-rates/tax-rate-versions.service';
 import { organizations } from '../db/collections/tenancy';
 import { EXPENSE_CLAIMS } from '../db/collections/expenses';
+import { payrollReimbursements } from '../db/collections/payroll-reimbursements';
 import { MovedTables } from '../db/moved-table';
 import { randomUUID } from 'node:crypto';
 import { HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
@@ -281,6 +282,7 @@ export class ExpensesService {
     this.require(org, 'expenses.reimburse', 'reimburse expense claims');
     return this.transition(org, actor, id, 'any', async (tx, c) => {
       if (c.status !== 'APPROVED') throw new DomainError('NOT_APPROVED', c.status === 'REIMBURSED' ? 'This claim was already reimbursed' : 'Only approved claims can be reimbursed', HttpStatus.CONFLICT);
+      await this.assertNotInPayRun(c);
       if (input.date < fromDbDate(c.postingDate!)) throw new DomainError('INVALID_DATE', 'The reimbursement cannot be dated before the claim was approved');
       const bank = await tx.account.findFirst({ where: { id: input.bankAccountId, orgId: org.id } });
       if (!bank || !bank.isActive || !bank.isPostable || (bank.subtype !== 'BANK' && bank.subtype !== 'CASH')) {
@@ -305,6 +307,7 @@ export class ExpensesService {
     this.require(org, 'journals.reverse', 'void expense claims');
     return this.transition(org, actor, id, 'any', async (tx, c) => {
       if (c.status !== 'APPROVED') throw new DomainError('NOT_APPROVED', c.status === 'REIMBURSED' ? 'A reimbursed claim cannot be voided' : 'Only approved claims can be voided', HttpStatus.CONFLICT);
+      await this.assertNotInPayRun(c);
       const rev = await this.journals.reverseSystemEntry(tx, org, actor, c.journalEntryId!, { date: input.date, memo: `Void ${c.number}: ${input.reason}` });
       await this.moved.update(tx, EXPENSE_CLAIMS, org.id, id, { ...{ status: 'VOID', voidJournalEntryId: rev.id, voidDate: toDbDate(input.date), voidReason: input.reason }, updatedAt: new Date() });
       return { action: 'expense_claim.voided', data: { reason: input.reason, reversalEntryId: rev.id } };
@@ -331,6 +334,14 @@ export class ExpensesService {
   }
 
   // ------------------------------------------------------------------ internals
+
+  /** A claim being paid with salaries (PAY-009) is settled by its pay run, not on its own. */
+  private async assertNotInPayRun(c: { id: string; number: string }) {
+    const live = (await this.store.collection(payrollReimbursements).find({ claimId: c.id, status: { $in: ['INCLUDED', 'POSTED'] } }))[0];
+    if (!live) return;
+    const run = await this.prisma.payRun.findFirst({ where: { id: live.payRunId }, select: { number: true } });
+    throw new DomainError('CLAIM_IN_PAY_RUN', `${c.number} is being paid with salaries in ${run?.number ?? 'a pay run'}; take it out of that run first (or void the run if it is posted)`, HttpStatus.CONFLICT);
+  }
 
   private async transition(
     org: OrgContext,

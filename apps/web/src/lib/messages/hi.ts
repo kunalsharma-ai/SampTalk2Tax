@@ -1385,4 +1385,12 @@ export const hi: Record<string, string> = {
   'Pay runs cannot be posted': 'वेतन रन पोस्ट नहीं हो सकते',
   'Demo organisation': 'डेमो संगठन',
   'Posting is blocked until the payroll rules are validated': 'पेरोल नियम सत्यापित होने तक पोस्टिंग रुकी है',
+  // Expense claims paid through payroll
+  'Expense claims paid with salaries': 'वेतन के साथ चुकाए गए व्यय दावे',
+  'In this draft': 'इस ड्राफ़्ट में',
+  'Owed with salary': 'वेतन के साथ देय',
+  'Can be added': 'जोड़ा जा सकता है',
+  'Take out': 'हटाएँ',
+  'Added to net pay': 'शुद्ध वेतन में जोड़ा गया',
+  'Claims paid with salaries': 'वेतन के साथ चुकाए गए दावे',
 };

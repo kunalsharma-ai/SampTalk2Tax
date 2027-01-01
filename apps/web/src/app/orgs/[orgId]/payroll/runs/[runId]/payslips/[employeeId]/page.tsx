@@ -141,6 +141,11 @@ export default function PayslipPage() {
                 Loan and advance recovery {money(p.loanRecovery)} · paid to bank <span className="num font-semibold">{money(p.paidToBank ?? p.net)}</span>
               </p>
             ) : null}
+            {p.reimbursements && !isZero(p.reimbursements) ? (
+              <p className="text-sm" aria-label="Expense claims repaid">
+                Expense claims repaid with this salary {money(p.reimbursements)} · paid to bank <span className="num font-semibold">{money(p.paidToBank ?? p.net)}</span>
+              </p>
+            ) : null}
           </div>
         </Card>
 
