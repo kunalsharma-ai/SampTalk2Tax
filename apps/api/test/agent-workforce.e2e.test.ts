@@ -430,7 +430,7 @@ describe("dependencies and conflicting work (AGENT-043, AGENT-045)", () => {
       .body as Task;
     // Another worker holds A (both read sales).
     await ctx.db
-      .collection("agent_tasks")
+      .collection<{ _id: string }>("agent_tasks")
       .updateOne(
         { _id: a.id },
         {
@@ -448,7 +448,7 @@ describe("dependencies and conflicting work (AGENT-043, AGENT-045)", () => {
     expect(held.history.at(-1)!.message).toContain(a.reference);
     // A's worker stops: its lease runs out, so A is taken again and then B runs.
     await ctx.db
-      .collection("agent_tasks")
+      .collection<{ _id: string }>("agent_tasks")
       .updateOne(
         { _id: a.id },
         { $set: { leaseUntil: new Date(Date.now() - 1000) } },
@@ -483,7 +483,7 @@ describe("retries and escalation (AGENT-048, AGENT-049, AGENT-044)", () => {
       await run(); // not due yet
       expect((await get(id)).attempts).toBe(1);
       await ctx.db
-        .collection("agent_tasks")
+        .collection<{ _id: string }>("agent_tasks")
         .updateOne(
           { _id: id },
           { $set: { nextAttemptAt: new Date(Date.now() - 1000) } },
