@@ -160,6 +160,7 @@ test("a request goes to the right agent, runs in the background and its proposal
   await page.getByRole("link", { name: "All tasks" }).click();
   await page.waitForURL(/\/ai-workforce$/);
   const tasks = page.getByRole("region", { name: "Agent tasks" });
+  await tasks.getByText("Done", { exact: true }).waitFor();
   assert.match(
     await tasks.innerText(),
     /AT-0001[\s\S]*Accounts receivable agent[\s\S]*Done/,

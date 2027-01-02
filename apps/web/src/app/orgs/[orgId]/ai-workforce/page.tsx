@@ -51,6 +51,8 @@ export default function AiWorkforcePage() {
   const tasks = useQuery({
     queryKey: ["agent-workforce-tasks", orgId],
     queryFn: () => api<{ tasks: TaskSummary[] }>(`${base}/tasks?limit=50`),
+    // Tasks change in the background: never show a cached list when coming back to the page.
+    refetchOnMount: "always",
     refetchInterval: (s) =>
       s.state.data?.tasks.some((t) =>
         ["WAITING", "QUEUED", "RUNNING", "RETRYING"].includes(t.status),
