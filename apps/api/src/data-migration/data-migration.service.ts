@@ -4,7 +4,9 @@ import {
   MIGRATION_SOURCE_LABEL,
   OPENING_REFERENCE,
   SOURCE_DATE_ORDER,
+  isTallyXml,
   migrationGrid,
+  tallyXmlGrid,
   migrationPlanHash,
   minorUnits,
   planMigration,
@@ -35,6 +37,18 @@ import { organizations } from "../db/collections/tenancy";
 import { JournalsService } from "../journals/journals.service";
 import { OpeningBalancesService } from "../opening-balances/opening-balances.service";
 import { isXlsx, readXlsx } from "./xlsx";
+
+/** A text file's contents: Tally writes UTF-16 with a byte order mark; everything else is read as UTF-8. */
+function fileText(content: Buffer): string {
+  if (content.length >= 2 && content[0] === 0xff && content[1] === 0xfe)
+    return content.subarray(2).toString("utf16le");
+  if (content.length >= 2 && content[0] === 0xfe && content[1] === 0xff) {
+    const swapped = Buffer.from(content.subarray(2, content.length - (content.length % 2)));
+    swapped.swap16();
+    return swapped.toString("utf16le");
+  }
+  return content.toString("utf8");
+}
 
 type ContactChoice = DataMigrationDoc["contactMap"][number];
 
@@ -156,16 +170,26 @@ export class DataMigrationService {
     if (!input.content.length)
       throw new DomainError("EMPTY_FILE", "The file is empty");
     let grid: string[][];
-    const format = isXlsx(input.content) ? "XLSX" : "CSV";
+    let skipped: string[] | undefined;
+    const text = isXlsx(input.content) ? null : fileText(input.content);
+    const format: MigrationFileDoc["format"] =
+      text === null ? "XLSX" : isTallyXml(text) ? "TALLY_XML" : "CSV";
     try {
-      grid =
-        format === "XLSX"
-          ? readXlsx(input.content)
-          : migrationGrid(input.content.toString("utf8"));
+      if (format === "TALLY_XML") {
+        const tally = tallyXmlGrid(text!, input.kind);
+        grid = tally.grid;
+        skipped = tally.skipped;
+      } else
+        grid =
+          format === "XLSX"
+            ? readXlsx(input.content)
+            : migrationGrid(text!);
     } catch (e) {
       throw new DomainError(
         "UNREADABLE_FILE",
-        `The file could not be read: ${(e as Error).message}. Save it as CSV or .xlsx.`,
+        format === "TALLY_XML"
+          ? `The Tally file could not be read: ${(e as Error).message}.`
+          : `The file could not be read: ${(e as Error).message}. Save it as CSV or .xlsx, or export XML from Tally.`,
         HttpStatus.UNPROCESSABLE_ENTITY,
       );
     }
@@ -181,6 +205,7 @@ export class DataMigrationService {
       ignored: read.ignored,
       issues: read.issues.map((i) => ({ row: i.row, message: i.message })),
       lines: read.lines,
+      ...(skipped ? { skipped } : {}),
       uploadedById: user.id,
       uploadedAt: new Date(),
     };
@@ -319,9 +344,41 @@ export class DataMigrationService {
       add
         ? [...old.filter((o) => !add.some((a) => a[key] === o[key])), ...add]
         : old;
-    await this.prisma.$transaction(async (tx) => {
-      await this.col().updateOne(
-        { id, status: "DRAFT" },
+    // Each save changes only what it names, onto the latest mapping: two quick changes (a contact's
+    // action, then the opening date) must not overwrite each other. Compare and set on updatedAt.
+    let current = m;
+    for (let attempt = 0; ; attempt++) {
+      const saved = await this.saveMapping(org, user, id, current, input, merge);
+      if (saved) break;
+      if (attempt >= 4)
+        throw new DomainError(
+          "MIGRATION_BUSY",
+          "The mapping was changed at the same moment; try again",
+          HttpStatus.CONFLICT,
+        );
+      current = await this.load(id);
+      this.draft(current);
+    }
+    return this.get(org, id);
+  }
+
+  private async saveMapping(
+    org: OrgContext,
+    user: AuthUser,
+    id: string,
+    m: DataMigrationDoc,
+    input: {
+      accounts?: { key: string; accountId: string | null }[];
+      taxes?: { code: string; taxRateId: string | null }[];
+      contacts?: ContactChoice[];
+      openingDate?: string | null;
+      replaceOpening?: boolean;
+    },
+    merge: <T, K extends keyof T>(old: T[], add: T[] | undefined, key: K) => T[],
+  ): Promise<boolean> {
+    return this.prisma.$transaction(async (tx) => {
+      const r = await this.col().updateOne(
+        { id, status: "DRAFT", updatedAt: m.updatedAt },
         {
           $set: {
             accountMap: merge(m.accountMap, input.accounts, "key"),
@@ -344,6 +401,7 @@ export class DataMigrationService {
           },
         },
       );
+      if (!r.matched) return false;
       await this.audit.append(tx, {
         orgId: org.id,
         actorId: user.id,
@@ -358,8 +416,8 @@ export class DataMigrationService {
           replaceOpening: input.replaceOpening,
         },
       });
+      return true;
     });
-    return this.get(org, id);
   }
 
   /** The migration with its files, mapping (suggestions filled in) and the preview of what would be posted. */
@@ -382,6 +440,7 @@ export class DataMigrationService {
         lines: f.lines.length,
         columns: f.columns,
         ignored: f.ignored,
+        skipped: f.skipped ?? [],
         issues: f.issues,
         sample: f.lines.slice(0, 5),
         uploadedAt: f.uploadedAt.toISOString(),

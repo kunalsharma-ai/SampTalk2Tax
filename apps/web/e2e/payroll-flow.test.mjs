@@ -35,7 +35,9 @@ const expected = (paidDays) =>
     pf: { member: true, eps: true, onFullWages: false },
     esiCoveredForPeriod: null,
     pt: { stateCode: '27', category: 'GENERAL' },
-    tax: { incomeBefore: '900000', tdsBefore: '30000', futureMonths: monthsLeftInTaxYear(PERIOD) - 1, hasPan: true },
+    // Large enough that tax is due in every month of the year (late in the year the rest of the
+    // year's salary alone would fall under the rebate).
+    tax: { incomeBefore: '1500000', tdsBefore: '30000', futureMonths: monthsLeftInTaxYear(PERIOD) - 1, hasPan: true },
   });
 
 async function call(p, path, body, method = body ? 'POST' : 'GET') {
@@ -94,6 +96,18 @@ test('an owner sets up payroll and adds an employee', async () => {
   await page.getByRole('button', { name: 'Save settings' }).click();
   await page.getByText('6100 · Salaries and Wages').waitFor();
   await page.getByText('Statutory rules in use').waitFor();
+  // PAY-026: pay runs post only once an owner records the review of the rules.
+  const signOff = page.getByRole('region', { name: 'Validation of the payroll rules' });
+  await signOff.getByText('Not validated', { exact: true }).waitFor();
+  await signOff.getByRole('button', { name: 'Record sign-off' }).click();
+  const sd = page.getByRole('dialog');
+  await sd.getByLabel('Reviewed by').fill('S. Joshi, payroll consultant');
+  await sd.getByLabel('Reviewed on').fill(new Date(Date.now() + 5.5 * 3_600_000).toISOString().slice(0, 10));
+  await sd.getByLabel('What was reviewed').fill('PF, ESI, Maharashtra PT and TDS on salary');
+  await sd.getByRole('button', { name: 'Record sign-off' }).click();
+  await sd.waitFor({ state: 'detached' });
+  await signOff.getByText('Validated', { exact: true }).waitFor();
+  await signOff.getByText(/Validated by S\. Joshi, payroll consultant/).waitFor();
 
   await page.goto(`${base}/payroll/employees`);
   await page.getByRole('button', { name: 'New employee' }).click();
@@ -105,7 +119,7 @@ test('an owner sets up payroll and adds an employee', async () => {
   await d.getByLabel('Work state').selectOption('27');
   await d.getByText('Salary from a previous employer this tax year').click();
   await d.getByLabel('Tax year').fill(taxYearLabel(PERIOD));
-  await d.getByLabel('Taxable salary (₹)').fill('900000');
+  await d.getByLabel('Taxable salary (₹)').fill('1500000');
   await d.getByLabel('TDS deducted (₹)').fill('30000');
   await d.getByLabel('Monthly amount for component 1').fill('60000');
   await d.getByLabel('Monthly amount for component 2').fill('30000');

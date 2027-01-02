@@ -3,10 +3,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Badge, Button, Card, CardHeader, Field, Select, Textarea } from '@talk2tax/ui';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { PageHeader } from '@/components/shell';
+import { BudgetSimulation } from '@/components/twin/budget-simulation';
 import { ScenarioBuilder } from '@/components/twin/scenario-builder';
+import { loadedRoom, ScenarioBrief, WarRoomLive } from '@/components/twin/war-room-live';
 import { api } from '@/lib/api';
 import { dateTime } from '@/lib/format';
 import { useMe, useOrg } from '@/lib/org';
@@ -26,10 +28,12 @@ export default function ScenarioPage() {
   const key = ['twin-scenario', orgId, scenarioId];
   const q = useQuery({ queryKey: key, queryFn: () => api<ScenarioDetail>(`/v1/orgs/${orgId}/twin/scenarios/${scenarioId}`) });
   const [savedAs, setSavedAs] = useState<number | null>(null);
-  const refresh = () => {
-    void qc.invalidateQueries({ queryKey: key });
+  const [dirty, setDirty] = useState(false);
+  const refresh = useCallback(() => {
+    void qc.invalidateQueries({ queryKey: ['twin-scenario', orgId, scenarioId] });
     void qc.invalidateQueries({ queryKey: ['twin-scenarios', orgId] });
-  };
+  }, [qc, orgId, scenarioId]);
+  const loaded = useMemo(() => (q.data ? loadedRoom(q.data) : null), [q.data]);
   const del = useMutation({ mutationFn: () => api(`/v1/orgs/${orgId}/twin/scenarios/${scenarioId}`, { method: 'DELETE' }), onSuccess: () => router.push(`/orgs/${orgId}/planning/twin`) });
   if (!org) return null;
   const manage = can(org.role, 'scenarios.manage');
@@ -52,6 +56,7 @@ export default function ScenarioPage() {
       <ErrorAlert title="Could not load the scenario" error={q.error ?? del.error} />
       {d && s ? (
         <div className="space-y-4">
+          {loaded ? <WarRoomLive orgId={orgId} scenarioId={s.id} loaded={loaded} dirty={dirty} onRefresh={refresh} /> : null}
           <ApprovalBar orgId={orgId} s={s} people={d.people} myId={me.data?.user.id} canManage={manage} canApprove={can(org.role, 'scenarios.approve')} savedAs={savedAs} onDone={() => (setSavedAs(null), refresh())} />
           <ScenarioBuilder
             key={`${s.id}:${s.version}:${s.status}`}
@@ -61,7 +66,10 @@ export default function ScenarioPage() {
             locked={locked}
             initial={s}
             onSaved={(x) => (setSavedAs(x.version), refresh())}
+            onDirtyChange={setDirty}
           />
+          <ScenarioBrief orgId={orgId} scenarioId={s.id} version={s.version} suggestions={d.result.insights?.suggestions ?? []} canAsk={manage || can(org.role, 'scenarios.approve')} />
+          <BudgetSimulation orgId={orgId} scenarioId={s.id} version={s.version} />
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
             <Notes orgId={orgId} d={d} myId={me.data?.user.id} canManage={manage} onDone={refresh} />
             <Versions orgId={orgId} d={d} canRestore={manage && !locked} onDone={refresh} />

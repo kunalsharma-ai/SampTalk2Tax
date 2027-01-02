@@ -279,7 +279,7 @@ Part 9 · M3 · priority P1 · depends on: GL, AR, AP
 | TAX-034 | Global Tax Modules | capability | Canadian GST/HST | Tested |
 | TAX-035 | Global Tax Modules | capability | Australian GST | Tested |
 | TAX-036 | Global Tax Modules | capability | Singapore GST | Tested |
-| TAX-037 | Global Tax Modules | capability | Withholding taxes | Implementing |
+| TAX-037 | Global Tax Modules | capability | Withholding taxes | Tested |
 | TAX-038 | Global Tax Modules | capability | Cross-border tax reporting | Tested |
 | TAX-039 | Global Tax Modules | capability | Country-specific invoice formats | Tested |
 | TAX-040 | Global Tax Modules | capability | Electronic invoicing requirements | Tested |
@@ -329,7 +329,7 @@ Part 10 · M3 · priority P2 · depends on: GL, TAX, WFLOW
 | PAY-023 |  | capability | Contractor payments | Tested |
 | PAY-024 |  | capability | Payroll reporting | Tested |
 | PAY-025 |  | rule | For India, design configurable statutory components covering applicable PF, ESI, professional tax, TDS and other payroll obligations | Implementing |
-| PAY-026 |  | rule | Country-specific payroll calculations must be activated only after appropriate regulatory validation | Implementing |
+| PAY-026 |  | rule | Country-specific payroll calculations must be activated only after appropriate regulatory validation | Tested |
 | PAY-027 | Payroll AI | capability | Payroll anomaly detection | Tested |
 | PAY-028 | Payroll AI | capability | Salary cost forecasting | Tested |
 | PAY-029 | Payroll AI | capability | Overtime prediction | Tested |
@@ -493,7 +493,7 @@ Part 15 · M7 · priority P3 · depends on: FPA, AIGW
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| TWIN-001 |  | rule | This must be a signature differentiator | Not started |
+| TWIN-001 |  | rule | This must be a signature differentiator | Tested |
 | TWIN-002 |  | rule | Create a simulation environment representing an organization's financial structure and operating drivers | Tested |
 | TWIN-003 |  | capability | Revenue simulations | Tested |
 | TWIN-004 |  | capability | Expense simulations | Tested |
@@ -545,9 +545,9 @@ Part 16 · M7 · priority P3 · depends on: RPT, AIGW
 | VCFO-015 |  | capability | Capital allocation analysis | Tested |
 | VCFO-016 |  | capability | Business expansion analysis | Tested |
 | VCFO-017 |  | capability | Debt management analysis | Tested |
-| VCFO-018 |  | capability | Financial benchmarking | Implementing |
+| VCFO-018 |  | capability | Financial benchmarking | Tested |
 | VCFO-019 | Conversational Interface | capability | Why did profit decrease? | Tested |
-| VCFO-020 | Conversational Interface | capability | Which clients are most profitable? | Implementing |
+| VCFO-020 | Conversational Interface | capability | Which clients are most profitable? | Tested |
 | VCFO-021 | Conversational Interface | capability | Which projects are losing money? | Tested |
 | VCFO-022 | Conversational Interface | capability | How much cash will we need next quarter? | Tested |
 | VCFO-023 | Conversational Interface | capability | What expenses should we investigate? | Tested |
@@ -637,17 +637,17 @@ Part 18 · M5 · priority P2 · depends on: SEC
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| WFLOW-001 |  | rule | Create a visual no-code and low-code workflow automation builder | Implementing |
+| WFLOW-001 |  | rule | Create a visual no-code and low-code workflow automation builder | Tested |
 | WFLOW-002 |  | capability | Trigger-based automation | Tested |
 | WFLOW-003 |  | capability | Scheduled automation | Tested |
 | WFLOW-004 |  | capability | Event-based automation | Tested |
 | WFLOW-005 |  | capability | Conditional branching | Tested |
 | WFLOW-006 |  | capability | Approval workflows | Tested |
-| WFLOW-007 |  | capability | Parallel tasks | Not started |
-| WFLOW-008 |  | capability | Escalations | Not started |
+| WFLOW-007 |  | capability | Parallel tasks | Tested |
+| WFLOW-008 |  | capability | Escalations | Tested |
 | WFLOW-009 |  | capability | Notifications | Integration pending |
-| WFLOW-010 |  | capability | Document generation | Not started |
-| WFLOW-011 |  | capability | API calls | Not started |
+| WFLOW-010 |  | capability | Document generation | Tested |
+| WFLOW-011 |  | capability | API calls | Tested |
 | WFLOW-012 |  | capability | Webhooks | Tested |
 | WFLOW-013 |  | capability | AI agent actions | Not started |
 | WFLOW-014 |  | capability | Retry policies | Tested |
@@ -655,8 +655,8 @@ Part 18 · M5 · priority P2 · depends on: SEC
 | WFLOW-016 |  | capability | Workflow versioning | Tested |
 | WFLOW-017 |  | capability | Workflow testing | Tested |
 | WFLOW-018 |  | capability | Execution logs | Tested |
-| WFLOW-019 | Invoice Collection | rule | Invoice becomes overdue → AI assesses risk → Drafts reminder → Checks communication policy → Sends approved reminder → Monitors response → Updates collections dashboard | Implementing |
-| WFLOW-020 | Vendor Invoice Processing | rule | Invoice received → Document extracted → Supplier validated → Duplicate check → PO matching → Tax validation → Approval → Ledger posting → Payment scheduling | Not started |
+| WFLOW-019 | Invoice Collection | rule | Invoice becomes overdue → AI assesses risk → Drafts reminder → Checks communication policy → Sends approved reminder → Monitors response → Updates collections dashboard | Integration pending |
+| WFLOW-020 | Vendor Invoice Processing | rule | Invoice received → Document extracted → Supplier validated → Duplicate check → PO matching → Tax validation → Approval → Ledger posting → Payment scheduling | Tested |
 | WFLOW-021 | Financial Close | rule | Period approaches closing → Reconciliation tasks generated → Missing records identified → Exceptions investigated → Adjustments proposed → Accountant approves → Reports generated → Period locked | Tested |
 | WFLOW-022 | Tax Compliance | rule | Filing deadline approaches → Required records collected → Reconciliation performed → Exceptions highlighted → Tax professional reviews → Filing package prepared → Authorized submission → Confirmation stored | Not started |
 
@@ -771,14 +771,14 @@ Part 22 · M6 · priority P3 · depends on: AR, INTG
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
 | CRM-001 |  | rule | Provide native lightweight CRM functionality and integration APIs for external CRM systems | Tested |
-| CRM-002 |  | capability | Customer records | Not started |
+| CRM-002 |  | capability | Customer records | Tested |
 | CRM-003 |  | capability | Leads | Tested |
 | CRM-004 |  | capability | Opportunities | Tested |
 | CRM-005 |  | capability | Quotations | Tested |
 | CRM-006 |  | capability | Contracts | Tested |
 | CRM-007 |  | capability | Sales orders | Tested |
 | CRM-008 |  | capability | Billing | Tested |
-| CRM-009 |  | capability | Collections | Not started |
+| CRM-009 |  | capability | Collections | Tested |
 | CRM-010 |  | capability | Customer profitability | Tested |
 | CRM-011 |  | capability | Customer lifetime value | Tested |
 | CRM-012 |  | capability | Credit risk | Tested |
@@ -802,8 +802,8 @@ Part 23 · M4 · priority P2 · depends on: GL, AP, BANK
 | RISK-010 |  | capability | Payment approval anomalies | Tested |
 | RISK-011 |  | capability | Supplier concentration risk | Tested |
 | RISK-012 |  | capability | Customer concentration risk | Tested |
-| RISK-013 |  | capability | Liquidity risk | Not started |
-| RISK-014 |  | capability | Currency exposure risk | Not started |
+| RISK-013 |  | capability | Liquidity risk | Tested |
+| RISK-014 |  | capability | Currency exposure risk | Tested |
 | RISK-015 |  | capability | Credit risk | Tested |
 | RISK-016 |  | capability | Operational financial risk | Tested |
 | RISK-017 |  | rule | Use explainable risk scoring | Tested |
@@ -1055,13 +1055,13 @@ Part 29 · M7 · priority P3 · depends on: VCFO
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| WAR-001 |  | rule | Create an immersive collaborative financial planning environment | Implementing |
+| WAR-001 |  | rule | Create an immersive collaborative financial planning environment | Tested |
 | WAR-002 |  | capability | Scenario comparison | Tested |
 | WAR-003 |  | capability | Financial simulations | Tested |
 | WAR-004 |  | capability | Cash-flow projections | Tested |
 | WAR-005 |  | capability | Strategic planning boards | Tested |
 | WAR-006 |  | capability | Risk maps | Tested |
-| WAR-007 |  | capability | Budget simulations | Not started |
+| WAR-007 |  | capability | Budget simulations | Tested |
 | WAR-008 |  | capability | Departmental financial impact | Tested |
 | WAR-009 |  | capability | Investment scenarios | Tested |
 | WAR-010 |  | capability | Business expansion scenarios | Tested |
@@ -1070,7 +1070,7 @@ Part 29 · M7 · priority P3 · depends on: VCFO
 | WAR-013 |  | capability | Scenario version history | Tested |
 | WAR-014 |  | rule | Left: Assumptions and controls | Tested |
 | WAR-015 |  | rule | Center: Interactive financial model | Tested |
-| WAR-016 |  | rule | Right: AI recommendations, risks and explanations | Implementing |
+| WAR-016 |  | rule | Right: AI recommendations, risks and explanations | Tested |
 | WAR-017 |  | rule | Executives should be able to compare multiple scenarios simultaneously | Tested |
 
 ## Revenue leakage and profit optimization
@@ -1101,7 +1101,7 @@ Part 31 · M7 · priority P3 · depends on: FPA, TWIN
 
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
-| RECOV-001 |  | rule | Create an AI-assisted business financial recovery workspace | Implementing |
+| RECOV-001 |  | rule | Create an AI-assisted business financial recovery workspace | Tested |
 | RECOV-002 |  | capability | Cash conservation scenarios | Tested |
 | RECOV-003 |  | capability | Collection acceleration plans | Tested |
 | RECOV-004 |  | capability | Expense reduction options | Tested |
@@ -1135,7 +1135,7 @@ Part 32 · M7 · priority P3 · depends on: RPT, SEC
 | BENCH-014 |  | capability | Aggregation thresholds | Tested |
 | BENCH-015 |  | capability | Suppression of small groups | Tested |
 | BENCH-016 |  | capability | No exposure of competitor-specific financial data | Tested |
-| BENCH-017 |  | capability | Privacy-preserving processing | Implementing |
+| BENCH-017 |  | capability | Privacy-preserving processing | Tested |
 | BENCH-018 |  | capability | Tenant isolation | Tested |
 | BENCH-019 |  | capability | Transparent benchmark methodology | Tested |
 | BENCH-020 |  | rule | Do not fabricate benchmark datasets | Tested |
@@ -1184,7 +1184,7 @@ Part 34 · M6 · priority P2 · depends on: SEC
 | INTG-012 | Accounting | capability | QuickBooks | Integration pending |
 | INTG-013 | Accounting | capability | Xero | Integration pending |
 | INTG-014 | Accounting | capability | Zoho Books | Integration pending |
-| INTG-015 | Accounting | capability | Tally-compatible imports | Not started |
+| INTG-015 | Accounting | capability | Tally-compatible imports | Tested |
 | INTG-016 | Accounting | capability | NetSuite | Integration pending |
 | INTG-017 | Accounting | capability | Dynamics 365 | Integration pending |
 | INTG-018 | Accounting | capability | Other supported financial systems | Integration pending |
@@ -1348,7 +1348,7 @@ Part 38 · M9 · priority P2 · depends on: SEC
 | SUBS-018 | Billing Capabilities | capability | Usage-based AI credits | Tested |
 | SUBS-019 | Billing Capabilities | capability | Document processing quotas | Tested |
 | SUBS-020 | Billing Capabilities | capability | User-based licensing | Tested |
-| SUBS-021 | Billing Capabilities | capability | Multi-entity add-ons | Not started |
+| SUBS-021 | Billing Capabilities | capability | Multi-entity add-ons | Tested |
 | SUBS-022 | Billing Capabilities | capability | API usage plans | Not started |
 | SUBS-023 | Billing Capabilities | capability | Enterprise contracts | Tested |
 | SUBS-024 | Billing Capabilities | capability | Coupons | Tested |
@@ -1375,16 +1375,16 @@ Part 39 · M9 · priority P2 · depends on: SEC
 | ADMIN-006 |  | capability | Plan management | Tested |
 | ADMIN-007 |  | capability | Feature flags | Tested |
 | ADMIN-008 |  | capability | AI usage monitoring | Tested |
-| ADMIN-009 |  | capability | AI model configuration | Not started |
+| ADMIN-009 |  | capability | AI model configuration | Tested |
 | ADMIN-010 |  | capability | API usage monitoring | Tested |
 | ADMIN-011 |  | capability | Infrastructure monitoring | Tested |
 | ADMIN-012 |  | capability | Support ticket management | Tested |
-| ADMIN-013 |  | capability | Audit log search | Not started |
-| ADMIN-014 |  | capability | Integration health | Not started |
+| ADMIN-013 |  | capability | Audit log search | Tested |
+| ADMIN-014 |  | capability | Integration health | Tested |
 | ADMIN-015 |  | capability | Billing management | Tested |
-| ADMIN-016 |  | capability | Product analytics | Not started |
+| ADMIN-016 |  | capability | Product analytics | Tested |
 | ADMIN-017 |  | capability | Error monitoring | Tested |
-| ADMIN-018 |  | capability | Security alerts | Not started |
+| ADMIN-018 |  | capability | Security alerts | Tested |
 | ADMIN-019 |  | capability | System announcements | Tested |
 | ADMIN-020 |  | capability | Maintenance controls | Tested |
 | ADMIN-021 |  | rule | Super Admin access must not automatically grant unrestricted access to tenant financial data | Tested |
@@ -1573,7 +1573,7 @@ Part 45 · M1 · priority P1 · depends on: DS
 | NAV-033 |  | capability | Audit | Tested |
 | NAV-034 |  | capability | Documents | Tested |
 | NAV-035 |  | capability | AI Agent Workforce | Implemented |
-| NAV-036 |  | capability | Automation Studio | Implementing |
+| NAV-036 |  | capability | Automation Studio | Tested |
 | NAV-037 |  | capability | Financial Recovery | Tested |
 | NAV-038 |  | capability | Financial Benchmarking | Tested |
 | NAV-039 |  | capability | Integrations | Tested |

@@ -9,7 +9,9 @@ import { ErrorAlert } from '@/components/budgets/error-alert';
 import { PageHeader } from '@/components/shell';
 import { api } from '@/lib/api';
 import { useOrg } from '@/lib/org';
-import { ACTION_LABEL, ACTION_STATUS, assigneeLabel, dateTime, describeCondition, emailToLabel, RUN_STATUS, runPath, seconds, type Action, type PathState, type Catalogue, type Run, type RunStatus, type Workflow } from '@/lib/workflows';
+import { FlowCanvas } from '@/components/workflows/flow-canvas';
+import { workflowFlow } from '@/lib/workflow-flow';
+import { ACTION_LABEL, ACTION_STATUS, assigneeLabel, dateTime, describeCondition, dueWords, emailToLabel, RUN_STATUS, runPath, seconds, type Action, type PathState, type Catalogue, type Run, type RunStatus, type Workflow } from '@/lib/workflows';
 
 export default function WorkflowPage() {
   const { org, orgId } = useOrg();
@@ -48,6 +50,7 @@ export default function WorkflowPage() {
   const wf = w.data;
   const t = cat.data?.triggers.find((x) => x.key === wf?.trigger);
   const hasWebhook = !!wf?.actions.some((a) => a.type === 'WEBHOOK');
+  const usesApiSecret = !![...(wf?.actions ?? []), ...(wf?.otherwise ?? [])].some((a) => a.type === 'CALL_API');
   const hasEmail = !!wf?.actions.some((a) => a.type === 'SEND_EMAIL');
   const scheduled = wf?.triggerKind === 'schedule';
   const contactWord = t?.facts.find((f) => f.key === 'contactName')?.label.toLowerCase() ?? 'customer or vendor';
@@ -87,6 +90,8 @@ export default function WorkflowPage() {
           {hasEmail && cat.data && !cat.data.email.ready ? (
             <Notice tone="warning" title="Email is not set up yet">Its emails fail, with that reason in the run log, until an owner or admin adds your mail server in <IntegrationsLink />. Tasks and webhooks still work.</Notice>
           ) : null}
+
+          {t && cat.data ? <FlowCanvas flow={workflowFlow({ trigger: wf.trigger, triggerParams: wf.triggerParams ?? {}, conditions: wf.conditions, match: wf.match ?? 'ALL', actions: wf.actions, otherwise: wf.otherwise ?? [] }, t, cat.data)} /> : null}
 
           <Card>
             <CardHeader title="What it does" description={wf.description ?? undefined} />
@@ -164,6 +169,8 @@ export default function WorkflowPage() {
             </Card>
           ) : null}
 
+          {usesApiSecret ? <ApiSecretCard orgId={orgId} workflowId={workflowId} secret={wf.apiSecret} onSaved={(x) => qc.setQueryData(['workflow', orgId, workflowId], x)} /> : null}
+
           <Card>
             <CardHeader title="Versions" description="A change to the trigger, conditions or actions makes a new version. Versions are never changed." />
             <Table aria-label="Versions">
@@ -189,15 +196,52 @@ export default function WorkflowPage() {
   );
 }
 
+/** The API secret (WFLOW-011): written once, kept encrypted, shown by its last four characters. */
+function ApiSecretCard({ orgId, workflowId, secret, onSaved }: { orgId: string; workflowId: string; secret: Workflow['apiSecret']; onSaved: (w: Workflow) => void }) {
+  const [value, setValue] = useState('');
+  const path = `/v1/orgs/${orgId}/workflows/${workflowId}/api-secret`;
+  const save = useMutation({ mutationFn: () => api<Workflow>(path, { method: 'PUT', body: { secret: value } }), onSuccess: (x) => (onSaved(x), setValue('')) });
+  const remove = useMutation({ mutationFn: () => api<Workflow>(path, { method: 'DELETE' }), onSuccess: onSaved });
+  return (
+    <Card>
+      <CardHeader title="API secret" description="Put into API-call headers that say {{secret}}, only when a call is sent. Kept encrypted; never shown again or written into runs." />
+      <div className="flex flex-col gap-3 p-5">
+        <p className="text-sm" aria-label="API secret status">{secret ? <>Set, ending {secret.hint.replace('…', '')} · changed {dateTime(secret.updatedAt)}</> : 'Not set. API calls that use {{secret}} fail until it is.'}</p>
+        <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => (e.preventDefault(), save.mutate())}>
+          <label className="flex min-w-64 flex-1 flex-col gap-1 text-sm">
+            {secret ? 'New API secret' : 'API secret'}
+            <input className="rounded-[var(--t2t-radius-md)] border border-line bg-surface px-3 py-2" type="password" autoComplete="off" value={value} maxLength={2000} onChange={(e) => setValue(e.target.value)} />
+          </label>
+          <Button type="submit" size="sm" loading={save.isPending} disabled={value.trim().length < 8}>Save secret</Button>
+          {secret ? <Button type="button" size="sm" variant="ghost" loading={remove.isPending} onClick={() => remove.mutate()}>Remove secret</Button> : null}
+        </form>
+        <ErrorAlert title="The secret was not saved" error={save.error ?? remove.error} />
+      </div>
+    </Card>
+  );
+}
+
 function ActionList({ actions, cat, contactWord }: { actions: Action[]; cat: Catalogue | undefined; contactWord: string }) {
   return (
     <ol className="flex list-inside list-decimal flex-col gap-1">
       {actions.map((a, i) => (
         <li key={i}>
           {a.type === 'CREATE_TASK' ? (
-            <>Task “{a.title}” for {assigneeLabel(a.assignTo, cat)}{a.dueInDays === null ? '' : `, due ${a.dueInDays === 0 ? 'the same day' : `in ${a.dueInDays} day${a.dueInDays === 1 ? '' : 's'}`}`}</>
+            <>
+              Task “{a.title}” for {assigneeLabel(a.assignTo, cat)}{dueWords(a.dueInDays)}
+              {a.escalate ? `; escalated to ${assigneeLabel(a.escalate.to, cat)} if still open ${a.escalate.afterDays} day${a.escalate.afterDays === 1 ? '' : 's'} after it is due` : ''}
+            </>
+          ) : a.type === 'GENERATE_DOCUMENT' ? (
+            <>Document “{a.title}” as {a.fileName}.pdf, attached to the record</>
+          ) : a.type === 'PARALLEL_TASKS' ? (
+            <>
+              At the same time: {a.tasks.map((t) => `“${t.title}” for ${assigneeLabel(t.assignTo, cat)}`).join(', ')}
+              {a.then ? `; once all are done, “${a.then.title}” for ${assigneeLabel(a.then.assignTo, cat)}` : ''}
+            </>
           ) : a.type === 'SEND_EMAIL' ? (
             <>Email “{a.subject}” to {emailToLabel(a.to, cat, `the ${contactWord}`)}</>
+          ) : a.type === 'CALL_API' ? (
+            <>API call {a.method} <span className="break-all font-mono text-xs">{a.url}</span></>
           ) : (
             <>Webhook to <span className="break-all font-mono text-xs">{a.url}</span></>
           )}
@@ -309,6 +353,21 @@ function RunBody({ run, retry, narrow }: { run: Run; retry?: (position: number) 
                 </div>
                 {a.type === 'CREATE_TASK' ? (
                   <p className="mt-1">“{a.input.title}” for {a.input.assigneeLabel}{a.input.dueDate ? `, due ${a.input.dueDate}` : ''}</p>
+                ) : a.type === 'GENERATE_DOCUMENT' ? (
+                  <div className="mt-1 flex flex-col gap-1" aria-label={`Document ${a.position + 1}`}>
+                    <p>
+                      {a.input.fileName}
+                      {a.input.attachTo ? <span className="text-fg-muted"> on {a.input.attachTo}</span> : null}
+                    </p>
+                    <p className="font-medium">{a.input.title}</p>
+                    <pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded bg-surface-hover p-2 font-sans text-xs">{a.input.body}</pre>
+                    {a.input.problem && !a.error ? <p className="text-xs text-negative">{a.input.problem}</p> : null}
+                  </div>
+                ) : a.type === 'PARALLEL_TASKS' ? (
+                  <ul className="mt-1 flex flex-col gap-0.5" aria-label={`Tasks ${a.position + 1}`}>
+                    {(a.input.tasks ?? []).map((t, i) => <li key={i}>“{t.title}” for {t.assigneeLabel}{t.dueDate ? `, due ${t.dueDate}` : ''}</li>)}
+                    {a.input.then ? <li className="text-fg-muted">Then “{a.input.then.title}” for {a.input.then.assigneeLabel}, once all are done</li> : null}
+                  </ul>
                 ) : a.type === 'SEND_EMAIL' ? (
                   <div className="mt-1 flex flex-col gap-1" aria-label={`Email ${a.position + 1}`}>
                     <p>
@@ -318,6 +377,13 @@ function RunBody({ run, retry, narrow }: { run: Run; retry?: (position: number) 
                     {a.input.testSentTo ? <p className="text-xs text-fg-muted">Test sent to {a.input.testSentTo} only</p> : null}
                     <p className="font-medium">{a.input.subject}</p>
                     <pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded bg-surface-hover p-2 font-sans text-xs">{a.input.body}</pre>
+                    {a.input.problem && !a.error ? <p className="text-xs text-negative">{a.input.problem}</p> : null}
+                  </div>
+                ) : a.type === 'CALL_API' ? (
+                  <div className="mt-1 flex flex-col gap-1" aria-label={`API call ${a.position + 1}`}>
+                    <p className="break-all font-mono text-xs">{a.input.method} {a.input.url}</p>
+                    {(a.input.headers ?? []).map((h, i) => <p key={i} className="break-all font-mono text-xs text-fg-muted">{h.name}: {h.value}</p>)}
+                    {a.input.body ? <pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded bg-surface-hover p-2 text-xs">{a.input.body}</pre> : null}
                     {a.input.problem && !a.error ? <p className="text-xs text-negative">{a.input.problem}</p> : null}
                   </div>
                 ) : (

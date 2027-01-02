@@ -1,5 +1,5 @@
 import { HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
-import { AssignableRole } from '@talk2tax/accounting-engine';
+import { AssignableRole, escalationDate, parallelGroupState } from '@talk2tax/accounting-engine';
 import { Prisma, TaskStatus } from '@talk2tax/database';
 import { hasPermission, RoleName } from '@talk2tax/security';
 import { AuditService } from '../audit/audit.service';
@@ -9,6 +9,8 @@ import { DomainError } from '../common/errors';
 import { PrismaService, Tx } from '../common/prisma.service';
 import type { LinkType } from '../workflows/workflow-facts';
 import { lockRow } from '../db/locks';
+import { DocumentStoreService } from '../common/document-store.service';
+import { taskEscalations, taskGroups, type TaskTemplateDoc } from '../db/collections/task-flows';
 
 type Actor = { id: string };
 export type Assignee = { role: AssignableRole } | { userId: string };
@@ -38,6 +40,7 @@ export class TasksService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
+    private readonly store: DocumentStoreService,
   ) {}
 
   /** Whether a user is a member who can be given tasks. */
@@ -128,8 +131,94 @@ export class TasksService {
       if (!this.mayWork(org, actor, t)) throw new DomainError('FORBIDDEN', 'Only the person the task is for, its creator, or an owner or admin can close it', HttpStatus.FORBIDDEN);
       await tx.task.update({ where: { id }, data: { status: to, closedById: actor.id, closedAt: new Date(), closeNote: note } });
       await this.audit.append(tx, { orgId: org.id, actorId: actor.id, action: to === 'DONE' ? 'task.completed' : 'task.cancelled', entityType: 'task', entityId: id, data: { title: t.title, note } });
+      await this.afterCloseInTx(tx, org.id, id);
     });
     return this.get(org, actor, id);
+  }
+
+  // ------------------------------------------------------------------ workflow task flows (WFLOW-007, WFLOW-008)
+
+  /** Watch a workflow task: if still open on the escalation day, the escalation role gets a task to chase it. */
+  async watchForEscalationInTx(_tx: Tx, taskId: string, runId: string, dueDate: string | null, createdOn: string, esc: { afterDays: number; to: { role: AssignableRole } }) {
+    await this.store.collection(taskEscalations).insertOne({
+      taskId,
+      workflowRunId: runId,
+      escalateOn: escalationDate(dueDate, createdOn, esc.afterDays),
+      toRole: esc.to.role,
+      afterDays: esc.afterDays,
+      status: 'WATCHING',
+      escalationTaskId: null,
+      escalatedAt: null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    } as never);
+  }
+
+  /** Create parallel tasks and remember what follows once all are done. */
+  async createGroupInTx(tx: Tx, orgId: string, runId: string, tasks: NewTask[], then: TaskTemplateDoc | null, link: NewTask['link']) {
+    const created = [];
+    for (const t of tasks) created.push(await this.createInTx(tx, orgId, { ...t, link, workflowRunId: runId }));
+    const group = await this.store.collection(taskGroups).insertOne({ workflowRunId: runId, taskIds: created.map((c) => c.id), then, status: 'OPEN', nextTaskId: null, createdAt: new Date(), updatedAt: new Date() } as never);
+    return { groupId: group.id as string, taskIds: created.map((c) => c.id) };
+  }
+
+  /** After a task closes: stop watching it, and move its parallel group on. */
+  private async afterCloseInTx(tx: Tx, orgId: string, taskId: string) {
+    await this.store.collection(taskEscalations).updateMany({ taskId, status: 'WATCHING' }, { $set: { status: 'CLOSED', updatedAt: new Date() } });
+    const groups = await this.store.collection(taskGroups).find({ taskIds: taskId, status: 'OPEN' });
+    for (const g of groups) {
+      const rows = await tx.task.findMany({ where: { id: { in: g.taskIds } }, select: { id: true, status: true, linkType: true, linkId: true } });
+      const state = parallelGroupState(rows.map((r) => r.status));
+      if (state === 'OPEN') continue;
+      let nextTaskId: string | null = null;
+      if (state === 'ALL_DONE' && g.then) {
+        const first = rows[0];
+        const next = await this.createInTx(tx, orgId, {
+          title: g.then.title,
+          description: g.then.description,
+          assignTo: g.then.assignTo as Assignee,
+          dueDate: g.then.dueInDays === null ? null : addDays(todayIst(), g.then.dueInDays),
+          link: first?.linkType && first.linkId ? { type: first.linkType as LinkType, id: first.linkId } : null,
+          workflowRunId: g.workflowRunId,
+          createdById: null,
+        });
+        nextTaskId = next.id;
+      }
+      await this.store.collection(taskGroups).updateOne({ id: g.id }, { $set: { status: state, nextTaskId, updatedAt: new Date() } });
+      await this.audit.append(tx, { orgId, actorId: null, action: state === 'ALL_DONE' ? 'task.group_completed' : 'task.group_stopped', entityType: 'task', entityId: taskId, data: { groupId: g.id, taskIds: g.taskIds, nextTaskId } });
+    }
+  }
+
+  /** Escalate watched tasks still open on or after their escalation day. Returns how many escalated. */
+  async escalateDueInOrg(orgId: string, today: string): Promise<number> {
+    const due = await this.store.collection(taskEscalations).find({ status: 'WATCHING', escalateOn: { $lte: today } });
+    let n = 0;
+    for (const e of due) {
+      await this.prisma.$transaction(async (tx) => {
+        await lockRow(tx, 'tasks', e.taskId);
+        const fresh = await this.store.collection(taskEscalations).findById(e.id);
+        if (!fresh || fresh.status !== 'WATCHING') return;
+        const t = await tx.task.findFirst({ where: { id: e.taskId, orgId } });
+        if (!t || t.status !== 'OPEN') {
+          await this.store.collection(taskEscalations).updateOne({ id: e.id }, { $set: { status: 'CLOSED', updatedAt: new Date() } });
+          return;
+        }
+        const who = t.assigneeRole ? ROLE_LABELS[t.assigneeRole] ?? t.assigneeRole : ((await tx.user.findFirst({ where: { id: t.assigneeUserId ?? '' }, select: { name: true } }))?.name ?? 'a member');
+        const chase = await this.createInTx(tx, orgId, {
+          title: `Escalated: ${t.title}`.slice(0, 200),
+          description: `Still open ${e.afterDays} day${e.afterDays === 1 ? '' : 's'} after ${t.dueDate ? `it was due (${fromDbDate(t.dueDate)})` : 'it was created'}. It is with ${who}; follow it up or take it over.`,
+          assignTo: { role: e.toRole as AssignableRole },
+          dueDate: today,
+          link: t.linkType && t.linkId ? { type: t.linkType as LinkType, id: t.linkId } : null,
+          workflowRunId: e.workflowRunId,
+          createdById: null,
+        });
+        await this.store.collection(taskEscalations).updateOne({ id: e.id }, { $set: { status: 'ESCALATED', escalationTaskId: chase.id, escalatedAt: new Date(), updatedAt: new Date() } });
+        await this.audit.append(tx, { orgId, actorId: null, action: 'task.escalated', entityType: 'task', entityId: t.id, data: { title: t.title, toRole: e.toRole, escalationTaskId: chase.id } });
+        n++;
+      });
+    }
+    return n;
   }
 
   private mayWork(org: OrgContext, actor: Actor, t: TaskRow) {

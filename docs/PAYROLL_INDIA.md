@@ -2,7 +2,7 @@
 
 Monthly payroll for organisations in India that keep their books in INR. The rules live in `packages/tax-engine/src/india/payroll.ts`. Every figure there carries its source and the date it applies from, and the web app shows them on **Payroll settings → Statutory rules in use**. The API (`apps/api/src/payroll`) stores employees, salaries, pay runs and payments, and posts them to the ledger.
 
-> **Not yet reviewed by a payroll professional.** The rules are taken from the primary sources below. Before an organisation pays real salaries from these figures, a qualified person must check them (feature PAY-026).
+> **Not yet reviewed by a payroll professional.** The rules are taken from the primary sources below. Before an organisation pays real salaries from these figures, a qualified person must check them (feature PAY-026), and Talk2Tax enforces it: see "Validation before posting" below.
 
 ## What it does
 
@@ -70,6 +70,18 @@ Monthly payroll for organisations in India that keep their books in INR. The rul
   * Downloading posts nothing. Record the net pay payment on the run afterwards, with the bank's batch reference.
 * **Payslip page.** A printable payslip with earnings, deductions, employer contributions, the income-tax working and year-to-date figures from posted runs.
 
+## Validation before posting (PAY-026)
+
+Pay runs can be worked out, adjusted and approved at any time, but **posting is refused** (409 `PAYROLL_RULES_NOT_VALIDATED`) until an owner or admin records, under Settings → Payroll → Validation of the payroll rules, who reviewed the current version of the rules (`INDIA_PAYROLL_RULES_VERSION` in `packages/tax-engine/src/india/payroll-validation.ts`), their qualification, the date and what they reviewed.
+
+- `GET /v1/orgs/:orgId/payroll/rules-validation` (payroll.read): the status, what the review covers and what is not built.
+- `POST /v1/orgs/:orgId/payroll/rules-validation` (org.manage): `{action: "VALIDATED", validatedBy, qualification?, validatedOn, note}` or `{action: "WITHDRAWN", note}`.
+- Records go to `payroll_rule_validations`, kept as made, and are audited as `payroll.rules_validated` and `payroll.rules_validation_withdrawn`. The latest record decides.
+- When the rules change, bump `INDIA_PAYROLL_RULES_VERSION`: every organisation then needs a new sign-off before posting again.
+- Demo organisations (synthetic data) post without a sign-off.
+
+Talk2Tax never records this sign-off on an organisation's behalf. Switching to a warning instead of a block is a one-line change in `PayrollService.postRun`.
+
 ## Not supported yet (do not rely on these)
 
 * The old tax regime, and declarations or proofs (HRA exemption, 80C, and so on). Every employee is taxed under the new regime.
@@ -120,6 +132,7 @@ When a rate or ceiling changes:
 
 1. Add a new dated entry with its source next to the old one (as `PF_WAGE_CEILINGS` does).
 2. Add a test for the boundary month.
-3. Update this file.
+3. Bump `INDIA_PAYROLL_RULES_VERSION`, so organisations have the new rules reviewed before posting.
+4. Update this file.
 
 Posted payslips keep the figures they were posted with.

@@ -66,6 +66,7 @@ test('the payroll report shows months, statutory amounts and employees, and down
   for (const fy of new Set([M2, M1, M0].map(fiscalYear))) await call(`${B}/periods/fiscal-years`, { fiscalYear: fy });
   consoleErrors.length = 0; // the refused years log a 409 in the console; only the page's own errors count below
   await must(call(`${B}/payroll/settings`, {}, 'PUT'));
+  await must(call(`${B}/payroll/rules-validation`, { action: "VALIDATED", validatedBy: "Test payroll reviewer", validatedOn: new Date(Date.now() + 5.5 * 3_600_000).toISOString().slice(0, 10), note: "Test organisation" }));
   const structure = (from, amount) => ({ effectiveFrom: `${from}-01`, components: [{ code: 'BASIC', name: 'Basic', kind: 'WAGES', monthlyAmount: amount }] });
   await must(call(`${B}/payroll/employees`, { code: 'E001', name: 'Asha Kulkarni', dateOfJoining: `${M2}-01`, structure: structure(M2, '30000') }));
   await must(call(`${B}/payroll/employees`, { code: 'E002', name: 'Ravi Shetty', dateOfJoining: `${M1}-01`, structure: structure(M1, '15000') }));

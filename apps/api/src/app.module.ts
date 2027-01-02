@@ -100,6 +100,8 @@ import { JournalApprovalsService } from './journal-approvals/journal-approvals.s
 import { FinancialTagsController } from './financial-tags/financial-tags.controller';
 import { FinancialTagsService } from './financial-tags/financial-tags.service';
 import { BillChecksController } from './bill-checks/bill-checks.controller';
+import { BillPipelineController } from './bill-pipeline/bill-pipeline.controller';
+import { BillPipelineService } from './bill-pipeline/bill-pipeline.service';
 import { CommunicationPolicyController } from './communication-policy/communication-policy.controller';
 import { CommunicationPolicyService } from './communication-policy/communication-policy.service';
 import { ContractMatchingController } from './contract-matching/contract-matching.controller';
@@ -164,6 +166,7 @@ import { TaxDocumentsController } from './tax-documents/tax-documents.controller
 import { TaxDocumentsService } from './tax-documents/tax-documents.service';
 import { UsReportingController } from './us-sales-tax/us-reporting.controller';
 import { UsReportingService } from './us-sales-tax/us-reporting.service';
+import { BackupWithholdingService } from './us-sales-tax/backup-withholding.service';
 import { UsSalesTaxController } from './us-sales-tax/us-sales-tax.controller';
 import { UsSalesTaxService } from './us-sales-tax/us-sales-tax.service';
 import { CrossBorderController } from './cross-border/cross-border.controller';
@@ -183,6 +186,12 @@ import { HealthController } from './health/health.controller';
 import { RegionsController } from './regions/regions.controller';
 import { AdminController, AnnouncementsController } from './admin/admin.controller';
 import { AdminService } from './admin/admin.service';
+import { ProductAnalyticsController } from './product-analytics/product-analytics.controller';
+import { ProductAnalyticsService } from './product-analytics/product-analytics.service';
+import { PlatformIntegrationsController } from './platform-integrations/platform-integrations.controller';
+import { PlatformIntegrationsService } from './platform-integrations/platform-integrations.service';
+import { PlatformAuditController } from './platform-audit/platform-audit.controller';
+import { PlatformAuditService } from './platform-audit/platform-audit.service';
 import { ReportStudioController } from './report-studio/report-studio.controller';
 import { ReportStudioService } from './report-studio/report-studio.service';
 import { PlatformDashboardService } from './admin/platform-dashboard.service';
@@ -203,6 +212,8 @@ import { CouponsService } from './billing/payments/coupons.service';
 import { AddOnsService } from './billing/add-ons.service';
 import { AiCreditsService } from './billing/ai-credits.service';
 import { EnterpriseContractsService } from './billing/enterprise-contracts.service';
+import { EntitiesService } from './billing/entities.service';
+import { EntitiesController, EntityPricingController } from './billing/entities.controller';
 import { RenewalsRunnerService } from './billing/payments/renewals-runner.service';
 import { PaymentWebhooksController, PlatformPaymentsController, SubscriptionPaymentsController } from './billing/payments/subscription-payments.controller';
 import { SubscriptionPaymentsService } from './billing/payments/subscription-payments.service';
@@ -246,6 +257,8 @@ import { MissingReceiptsService } from './missing-receipts/missing-receipts.serv
 import { TransactionHistoryController } from './transaction-history/transaction-history.controller';
 import { TransactionHistoryService } from './transaction-history/transaction-history.service';
 import { RiskChecksController } from './risk-checks/risk-checks.controller';
+import { PayrollValidationController } from './payroll/payroll-validation.controller';
+import { PayrollValidationService } from './payroll/payroll-validation.service';
 import { CashPositionController } from './treasury-cash/cash-position.controller';
 import { CashPositionService } from './treasury-cash/cash-position.service';
 import { RevenueIntelligenceController } from './revenue-intelligence/revenue-intelligence.controller';
@@ -413,8 +426,13 @@ import { ForecastLabController } from './forecast-lab/forecast-lab.controller';
 import { ForecastLabService } from './forecast-lab/forecast-lab.service';
 import { RecoveryController } from './recovery/recovery.controller';
 import { RecoveryService } from './recovery/recovery.service';
+import { RecoveryBriefService } from './recovery/recovery-brief.service';
 import { TwinController } from './twin/twin.controller';
+import { BudgetSimulationController } from './twin/budget-simulation.controller';
+import { BudgetSimulationService } from './twin/budget-simulation.service';
 import { TwinService } from './twin/twin.service';
+import { WarRoomLiveController } from './twin/war-room-live.controller';
+import { WarRoomLiveService } from './twin/war-room-live.service';
 import { ReportExportService } from './report-exports/report-exports.service';
 import { ReportSchedulesController } from './report-schedules/report-schedules.controller';
 import { ReportSchedulesRunnerService } from './report-schedules/report-schedules-runner.service';
@@ -513,6 +531,9 @@ export class AppModule {
         HealthController,
         RegionsController,
         AdminController,
+        ProductAnalyticsController,
+        PlatformIntegrationsController,
+        PlatformAuditController,
         ReportStudioController,
         StatusController,
         OrgFlagsController,
@@ -523,6 +544,8 @@ export class AppModule {
         PlatformUsageController,
         AnnouncementsController,
         BillingController,
+        EntitiesController,
+        EntityPricingController,
         PlatformBillingController,
         SubscriptionPaymentsController,
         PlatformPaymentsController,
@@ -544,7 +567,7 @@ export class AppModule {
         PaymentPredictionsController,
         CollectionPrioritiesController,
         PaymentFraudController,
-        RiskChecksController, RevenueIntelligenceController, CashPositionController,
+        RiskChecksController, RevenueIntelligenceController, CashPositionController, PayrollValidationController,
         PaymentPrioritiesController,
         PredictivePaymentsController,
         PaymentPlansController,
@@ -644,6 +667,7 @@ export class AppModule {
         TaxAuditController,
         JournalApprovalsController,
         BillChecksController,
+        BillPipelineController,
         CommunicationPolicyController,
         ContractMatchingController,
         ExpenseCategorizationController,
@@ -744,6 +768,8 @@ export class AppModule {
         ConsolidationController,
         GroupTreasuryController,
         TwinController,
+        BudgetSimulationController,
+        WarRoomLiveController,
         RecoveryController,
         CfoController,
         BenchmarkingController,
@@ -767,6 +793,9 @@ export class AppModule {
       providers: [
         RegionsService,
         AdminService,
+        ProductAnalyticsService,
+        PlatformIntegrationsService,
+        PlatformAuditService,
         ReportStudioService,
         PlatformDashboardService,
         SupportService,
@@ -781,6 +810,7 @@ export class AppModule {
         CouponsService,
         AddOnsService,
         AiCreditsService,
+        EntitiesService,
         EnterpriseContractsService,
         SubscriptionPaymentsService,
         RenewalsRunnerService,
@@ -813,7 +843,7 @@ export class AppModule {
         PaymentPredictionsService,
         CollectionPrioritiesService,
         PaymentFraudService,
-        RiskChecksService, RevenueIntelligenceService, CashPositionService,
+        RiskChecksService, RevenueIntelligenceService, CashPositionService, PayrollValidationService,
         PaymentPrioritiesService,
         PredictivePaymentsService,
         PaymentPlansService,
@@ -897,6 +927,7 @@ export class AppModule {
         GstPaymentsService,
         JournalApprovalsService,
         BillChecksService,
+        BillPipelineService,
         CommunicationPolicyService,
         ContractMatchingService,
         ExpenseCategorizationService,
@@ -911,6 +942,7 @@ export class AppModule {
         CrossBorderService,
         UsSalesTaxService,
         UsReportingService,
+        BackupWithholdingService,
         TaxDocumentsService,
         ReceiptReadingService,
         RegulatoryChangesService,
@@ -1020,7 +1052,10 @@ export class AppModule {
         IntercompanyService,
         GroupTreasuryService,
         TwinService,
+        BudgetSimulationService,
+        WarRoomLiveService,
         RecoveryService,
+        RecoveryBriefService,
         CfoService,
         BenchmarkingService,
         GraphService,

@@ -110,7 +110,7 @@ describe('assessment', () => {
       expect(f.sources.length).toBeGreaterThan(0);
       expect(['HIGH', 'MEDIUM', 'LOW']).toContain(f.confidence);
     }
-    expect(a.questions).toHaveLength(9);
+    expect(a.questions).toHaveLength(10);
     expect(a.questions.every((q: { allowed: boolean }) => q.allowed)).toBe(true);
   });
 

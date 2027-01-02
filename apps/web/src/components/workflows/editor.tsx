@@ -3,10 +3,12 @@ import { IntegrationsLink } from '@/components/integrations-link';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button, Card, CardHeader, Field, Input, Select, Textarea } from '@talk2tax/ui';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ErrorAlert } from '@/components/budgets/error-alert';
 import { api } from '@/lib/api';
-import type { Action, Catalogue, Condition, ConditionMatch, EmailTo, FactDef, TriggerDef, TriggerParams, Workflow } from '@/lib/workflows';
+import { FlowCanvas, focusSection } from '@/components/workflows/flow-canvas';
+import { nodeId, workflowFlow } from '@/lib/workflow-flow';
+import { API_METHODS, type Action, type ApiMethod, type Catalogue, type Condition, type ConditionMatch, type EmailTo, type FactDef, type TaskTemplate, type TriggerDef, type TriggerParams, type Workflow } from '@/lib/workflows';
 
 /** A condition being edited: the value is kept as typed until saving. */
 interface Draft {
@@ -71,6 +73,7 @@ export function WorkflowEditor({ orgId, catalogue, workflow }: { orgId: string; 
   });
 
   const placeholders = t.facts.map((f) => `{{${f.key}}}`).join(' ');
+  const flow = useMemo(() => workflowFlow(d, t, catalogue), [d, t, catalogue]);
   return (
     <form
       className="flex flex-col gap-4"
@@ -79,6 +82,8 @@ export function WorkflowEditor({ orgId, catalogue, workflow }: { orgId: string; 
         save.mutate();
       }}
     >
+      <FlowCanvas flow={flow} draft={d} limit={catalogue.limits.actions} onChange={(lists) => set(lists)} onSelect={focusSection} />
+
       <Card>
         <CardHeader title="Name" />
         <div className="grid gap-4 p-5 md:grid-cols-2">
@@ -87,7 +92,7 @@ export function WorkflowEditor({ orgId, catalogue, workflow }: { orgId: string; 
         </div>
       </Card>
 
-      <Card>
+      <Card id="wf-trigger">
         <CardHeader title="1. When" description="What starts this workflow: something recorded in the books, a schedule, or a date an invoice or bill reaches." />
         <div className="flex flex-col gap-4 p-5">
           <Field label="Trigger" hint={t.description}>
@@ -125,7 +130,7 @@ export function WorkflowEditor({ orgId, catalogue, workflow }: { orgId: string; 
         </div>
       </Card>
 
-      <Card>
+      <Card id="wf-conditions">
         <CardHeader title="2. Only if" description="All of the conditions, or any one of them. With no conditions, the workflow acts every time." />
         <div className="flex flex-col gap-3 p-5">
           {d.conditions.length > 1 ? (
@@ -158,7 +163,9 @@ export function WorkflowEditor({ orgId, catalogue, workflow }: { orgId: string; 
         <CardHeader title="3. Do" description={`${d.conditions.length ? 'When the conditions hold: up' : 'Up'} to ${catalogue.limits.actions} actions, in order. In tasks and emails, ${placeholders} are replaced by the values when it runs.`} />
         <div className="flex flex-col gap-3 p-5">
           {d.actions.map((a, i) => (
-            <ActionCard key={i} index={i} a={a} t={t} catalogue={catalogue} onChange={(x) => setAction(i, x)} onRemove={() => set({ actions: d.actions.filter((_, j) => j !== i) })} />
+            <div key={i} id={nodeId('THEN', i)}>
+              <ActionCard index={i} a={a} t={t} catalogue={catalogue} onChange={(x) => setAction(i, x)} onRemove={() => set({ actions: d.actions.filter((_, j) => j !== i) })} />
+            </div>
           ))}
           <AddActionButtons t={t} full={d.actions.length >= catalogue.limits.actions} onAdd={(a) => set({ actions: [...d.actions, a] })} />
         </div>
@@ -169,7 +176,9 @@ export function WorkflowEditor({ orgId, catalogue, workflow }: { orgId: string; 
           <CardHeader title="4. Otherwise (optional)" description="Done instead when the conditions do not hold. Leave it empty to do nothing then." />
           <div className="flex flex-col gap-3 p-5">
             {d.otherwise.map((a, i) => (
-              <ActionCard key={i} index={i} label="Otherwise action" a={a} t={t} catalogue={catalogue} onChange={(x) => setOtherwise(i, x)} onRemove={() => set({ otherwise: d.otherwise.filter((_, j) => j !== i) })} />
+              <div key={i} id={nodeId('OTHERWISE', i)}>
+                <ActionCard index={i} label="Otherwise action" a={a} t={t} catalogue={catalogue} onChange={(x) => setOtherwise(i, x)} onRemove={() => set({ otherwise: d.otherwise.filter((_, j) => j !== i) })} />
+              </div>
             ))}
             <AddActionButtons instead t={t} full={d.otherwise.length >= catalogue.limits.actions} onAdd={(a) => set({ otherwise: [...d.otherwise, a] })} />
           </div>
@@ -200,7 +209,10 @@ export function WorkflowEditor({ orgId, catalogue, workflow }: { orgId: string; 
   );
 }
 
-const cleanAction = (a: Action): Action => (a.type === 'CREATE_TASK' ? { ...a, description: a.description || undefined } : a);
+const cleanTask = <T extends TaskTemplate>(t: T): T => ({ ...t, description: t.description || undefined });
+const cleanAction = (a: Action): Action =>
+  a.type === 'CREATE_TASK' ? { ...cleanTask(a), escalate: a.escalate ?? null } : a.type === 'PARALLEL_TASKS' ? { ...a, tasks: a.tasks.map(cleanTask), then: a.then ? cleanTask(a.then) : null } : a;
+const blankTask = (role = 'ACCOUNTANT'): TaskTemplate => ({ title: '', assignTo: { role }, dueInDays: 3 });
 
 /** The add buttons; `instead` names them for the otherwise branch, so the two sets differ. */
 function AddActionButtons({ t, full, onAdd, instead = false }: { t: TriggerDef; full: boolean; onAdd: (a: Action) => void; instead?: boolean }) {
@@ -211,8 +223,19 @@ function AddActionButtons({ t, full, onAdd, instead = false }: { t: TriggerDef; 
       <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'CREATE_TASK', title: '', assignTo: { role: 'ACCOUNTANT' }, dueInDays: 3 })}>
         {label('task', 'a')}
       </Button>
+      <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'PARALLEL_TASKS', tasks: [blankTask('OWNER'), blankTask()], then: null })}>
+        {label('tasks side by side', 'a set of')}
+      </Button>
+      {t.attachesDocuments ? (
+        <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'GENERATE_DOCUMENT', fileName: '', title: '', body: '' })}>
+          {label('document', 'a')}
+        </Button>
+      ) : null}
       <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'WEBHOOK', url: '' })}>
         {label('webhook', 'a')}
+      </Button>
+      <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'CALL_API', method: 'POST', url: '', headers: [], body: '' })}>
+        {label('API call', 'an')}
       </Button>
       <Button type="button" variant="secondary" size="sm" disabled={full} onClick={() => onAdd({ type: 'SEND_EMAIL', to: t.emailsContact ? { contact: true } : { role: 'OWNER' }, subject: '', body: '' })}>
         {label('email', 'an')}
@@ -325,49 +348,189 @@ export function ActionCard({ index, label = 'Action', a, t, catalogue, onChange,
     <fieldset className="rounded-[var(--t2t-radius-md)] border border-line p-4" aria-label={n}>
       <div className="mb-3 flex items-center justify-between">
         <legend className="text-sm font-medium">
-          {n}: {a.type === 'CREATE_TASK' ? 'Create a task' : a.type === 'SEND_EMAIL' ? 'Send an email' : 'Send a webhook'}
+          {n}: {a.type === 'CREATE_TASK' ? 'Create a task' : a.type === 'PARALLEL_TASKS' ? 'Tasks side by side' : a.type === 'GENERATE_DOCUMENT' ? 'Make a document' : a.type === 'SEND_EMAIL' ? 'Send an email' : a.type === 'CALL_API' ? 'Call an API' : 'Send a webhook'}
         </legend>
         <Button type="button" variant="ghost" size="sm" onClick={onRemove}>
           Remove
         </Button>
       </div>
       {a.type === 'CREATE_TASK' ? (
-        <div className="grid gap-3 md:grid-cols-2">
-          <div className="md:col-span-2">
-            <Field label="Task title">{(p) => <Input {...p} value={a.title} maxLength={200} onChange={(e) => onChange({ ...a, title: e.target.value })} placeholder="Check {{number}} for {{contactName}}" />}</Field>
-          </div>
-          <div className="md:col-span-2">
-            <Field label="Details (optional)">{(p) => <Textarea {...p} rows={2} value={a.description ?? ''} maxLength={2000} onChange={(e) => onChange({ ...a, description: e.target.value })} />}</Field>
-          </div>
-          <Field label="For">
-            {(p) => (
-              <Select {...p} value={'role' in a.assignTo ? `role:${a.assignTo.role}` : `user:${a.assignTo.userId}`} onChange={(e) => {
-                  const [kind, v] = e.target.value.split(':');
-                  onChange({ ...a, assignTo: kind === 'role' ? { role: v } : { userId: v } });
-                }}>
-                <optgroup label="Everyone with a role">
-                  {catalogue.roles.map((r) => <option key={r.role} value={`role:${r.role}`}>{r.label}</option>)}
-                </optgroup>
-                {catalogue.members.length ? (
-                  <optgroup label="One person">
-                    {catalogue.members.map((m) => <option key={m.userId} value={`user:${m.userId}`}>{m.name}</option>)}
-                  </optgroup>
-                ) : null}
-              </Select>
-            )}
-          </Field>
-          <Field label="Due" hint="Days after the event, by the organisation's calendar. Empty for no due date.">
-            {(p) => <Input {...p} type="number" min={0} max={365} value={a.dueInDays === null ? '' : String(a.dueInDays)} onChange={(e) => onChange({ ...a, dueInDays: e.target.value === '' ? null : Number(e.target.value) })} />}
-          </Field>
+        <div className="flex flex-col gap-3">
+          <TaskFields t={a} catalogue={catalogue} onChange={(x) => onChange({ ...a, ...x })} />
+          <EscalateFields a={a} catalogue={catalogue} onChange={onChange} />
         </div>
+      ) : a.type === 'GENERATE_DOCUMENT' ? (
+        <div className="grid gap-3">
+          <p className="text-sm text-fg-muted">A PDF made from this text with the event&apos;s values, attached to the record the event is about (the invoice, bill, payment, journal or expense claim).</p>
+          <Field label="File name" hint="Without .pdf. Placeholders such as {{number}} work here too.">{(p) => <Input {...p} value={a.fileName} maxLength={100} onChange={(e) => onChange({ ...a, fileName: e.target.value })} placeholder="Delivery note {{number}}" />}</Field>
+          <Field label="Document title">{(p) => <Input {...p} value={a.title} maxLength={200} onChange={(e) => onChange({ ...a, title: e.target.value })} placeholder="Delivery note for {{number}}" />}</Field>
+          <Field label="Document text" hint="Plain text. A blank line starts a new paragraph. Amounts and dates are written out in full.">{(p) => <Textarea {...p} rows={6} value={a.body} maxLength={8000} onChange={(e) => onChange({ ...a, body: e.target.value })} />}</Field>
+        </div>
+      ) : a.type === 'PARALLEL_TASKS' ? (
+        <ParallelFields a={a} n={n} catalogue={catalogue} onChange={onChange} />
       ) : a.type === 'SEND_EMAIL' ? (
         <EmailFields a={a} t={t} catalogue={catalogue} onChange={onChange} />
+      ) : a.type === 'CALL_API' ? (
+        <ApiCallFields a={a} n={n} catalogue={catalogue} onChange={onChange} />
       ) : (
         <Field label="Address" hint={`A POST with JSON, signed with the workflow's secret. Failed deliveries are tried ${catalogue.limits.webhookAttempts} times in all.${catalogue.webhooksMustBeHttps ? ' Must be a public https:// address.' : ''}`}>
           {(p) => <Input {...p} value={a.url} maxLength={500} onChange={(e) => onChange({ ...a, url: e.target.value })} placeholder="https://hooks.example.com/talk2tax" />}
         </Field>
       )}
     </fieldset>
+  );
+}
+
+/**
+ * An API call (WFLOW-011): method, address, up to five headers and a JSON body. Values go into the
+ * address URL-encoded and into the body JSON-escaped; {{secret}} in a header is the automation's
+ * API secret, set on the automation's page.
+ */
+function ApiCallFields({ a, n, catalogue, onChange }: { a: Extract<Action, { type: 'CALL_API' }>; n: string; catalogue: Catalogue; onChange: (a: Action) => void }) {
+  const hasBody = a.method !== 'GET' && a.method !== 'DELETE';
+  const setHeader = (i: number, h: { name: string; value: string }) => onChange({ ...a, headers: a.headers.map((x, j) => (j === i ? h : x)) });
+  return (
+    <div className="grid gap-3">
+      <p className="text-sm text-fg-muted">A request to another system with the event&apos;s values. It is never sent from a test. Failed calls are tried {catalogue.limits.webhookAttempts} times in all with the same t2t-delivery header, so the other system can ignore a repeat.</p>
+      <div className="grid gap-3 md:grid-cols-[8rem_1fr]">
+        <Field label="Method">
+          {(p) => (
+            <Select {...p} value={a.method} onChange={(e) => {
+                const method = e.target.value as ApiMethod;
+                onChange({ ...a, method, body: method === 'GET' || method === 'DELETE' ? null : (a.body ?? '') });
+              }}>
+              {API_METHODS.map((m) => <option key={m} value={m}>{m}</option>)}
+            </Select>
+          )}
+        </Field>
+        <Field label="API address" hint={`Placeholders such as {{number}} may go in the path or query, not the host.${catalogue.webhooksMustBeHttps ? ' Must be a public https:// address.' : ''}`}>
+          {(p) => <Input {...p} value={a.url} maxLength={500} onChange={(e) => onChange({ ...a, url: e.target.value })} placeholder="https://erp.example.com/api/invoices/{{number}}" />}
+        </Field>
+      </div>
+      <div className="flex flex-col gap-2" role="group" aria-label={`${n} headers`}>
+        {a.headers.map((h, i) => (
+          <div key={i} className="grid items-end gap-2 md:grid-cols-[12rem_1fr_auto]">
+            <Field label={`Header ${i + 1} name`}>{(p) => <Input {...p} value={h.name} maxLength={40} onChange={(e) => setHeader(i, { ...h, name: e.target.value })} placeholder="Authorization" />}</Field>
+            <Field label={`Header ${i + 1} value`}>{(p) => <Input {...p} value={h.value} maxLength={500} onChange={(e) => setHeader(i, { ...h, value: e.target.value })} placeholder="Bearer {{secret}}" />}</Field>
+            <Button type="button" variant="ghost" size="sm" onClick={() => onChange({ ...a, headers: a.headers.filter((_, j) => j !== i) })}>Remove header {i + 1}</Button>
+          </div>
+        ))}
+        <div>
+          <Button type="button" variant="secondary" size="sm" disabled={a.headers.length >= 5} onClick={() => onChange({ ...a, headers: [...a.headers, { name: '', value: '' }] })}>Add a header</Button>
+        </div>
+        <p className="text-xs text-fg-muted">Write {'{{secret}}'} in a header value for the automation&apos;s API secret. It is kept encrypted and never shown in runs.</p>
+      </div>
+      {hasBody ? (
+        <Field label="JSON body" hint="Placeholders go inside strings, for example {&quot;total&quot;: &quot;{{total}}&quot;}. Leave empty to send no body.">
+          {(p) => <Textarea {...p} rows={5} className="font-mono text-xs" value={a.body ?? ''} maxLength={5000} onChange={(e) => onChange({ ...a, body: e.target.value })} />}
+        </Field>
+      ) : null}
+    </div>
+  );
+}
+
+/** The fields of one task: title, details, who and when. `prefix` names them apart when a card holds several. */
+function TaskFields({ t, prefix = '', catalogue, onChange }: { t: TaskTemplate; prefix?: string; catalogue: Catalogue; onChange: (t: TaskTemplate) => void }) {
+  const l = (s: string) => (prefix ? `${prefix} ${s.toLowerCase()}` : s);
+  return (
+    <div className="grid gap-3 md:grid-cols-2">
+      <div className="md:col-span-2">
+        <Field label={l('Task title')}>{(p) => <Input {...p} value={t.title} maxLength={200} onChange={(e) => onChange({ ...t, title: e.target.value })} placeholder="Check {{number}} for {{contactName}}" />}</Field>
+      </div>
+      <div className="md:col-span-2">
+        <Field label={l('Details (optional)')}>{(p) => <Textarea {...p} rows={2} value={t.description ?? ''} maxLength={2000} onChange={(e) => onChange({ ...t, description: e.target.value })} />}</Field>
+      </div>
+      <Field label={l('For')}>
+        {(p) => (
+          <Select {...p} value={'role' in t.assignTo ? `role:${t.assignTo.role}` : `user:${t.assignTo.userId}`} onChange={(e) => {
+              const [kind, v] = e.target.value.split(':');
+              onChange({ ...t, assignTo: kind === 'role' ? { role: v } : { userId: v } });
+            }}>
+            <optgroup label="Everyone with a role">
+              {catalogue.roles.map((r) => <option key={r.role} value={`role:${r.role}`}>{r.label}</option>)}
+            </optgroup>
+            {catalogue.members.length ? (
+              <optgroup label="One person">
+                {catalogue.members.map((m) => <option key={m.userId} value={`user:${m.userId}`}>{m.name}</option>)}
+              </optgroup>
+            ) : null}
+          </Select>
+        )}
+      </Field>
+      <Field label={l('Due')} hint="Days after the event, by the organisation's calendar. Empty for no due date.">
+        {(p) => <Input {...p} type="number" min={0} max={365} value={t.dueInDays === null ? '' : String(t.dueInDays)} onChange={(e) => onChange({ ...t, dueInDays: e.target.value === '' ? null : Number(e.target.value) })} />}
+      </Field>
+    </div>
+  );
+}
+
+/** Escalation (WFLOW-008): a task still open this many days after it is due gives a role a task to chase it. */
+function EscalateFields({ a, catalogue, onChange }: { a: Extract<Action, { type: 'CREATE_TASK' }>; catalogue: Catalogue; onChange: (a: Action) => void }) {
+  const on = !!a.escalate;
+  return (
+    <div className="flex flex-col gap-2 rounded-[var(--t2t-radius-md)] bg-surface-hover p-3">
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" checked={on} onChange={(e) => onChange({ ...a, escalate: e.target.checked ? { afterDays: 2, to: { role: 'OWNER' } } : null })} />
+        Escalate if it is still open
+      </label>
+      {a.escalate ? (
+        <div className="grid gap-3 md:grid-cols-2">
+          <Field label="Days after it is due" hint="Counted from the day it was created when it has no due date. 1 to 90.">
+            {(p) => <Input {...p} type="number" min={1} max={90} value={String(a.escalate!.afterDays)} onChange={(e) => onChange({ ...a, escalate: { ...a.escalate!, afterDays: Number(e.target.value) } })} />}
+          </Field>
+          <Field label="Escalate to">
+            {(p) => (
+              <Select {...p} value={a.escalate!.to.role} onChange={(e) => onChange({ ...a, escalate: { ...a.escalate!, to: { role: e.target.value } } })}>
+                {catalogue.roles.map((r) => <option key={r.role} value={r.role}>{r.label}</option>)}
+              </Select>
+            )}
+          </Field>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** Parallel tasks (WFLOW-007): two to five tasks at once; an optional task once every one is done. */
+function ParallelFields({ a, n, catalogue, onChange }: { a: Extract<Action, { type: 'PARALLEL_TASKS' }>; n: string; catalogue: Catalogue; onChange: (a: Action) => void }) {
+  const max = catalogue.limits.parallelTasks ?? 5;
+  const set = (i: number, t: TaskTemplate) => onChange({ ...a, tasks: a.tasks.map((x, j) => (j === i ? t : x)) });
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-sm text-fg-muted">Everyone gets their task at the same time. If one is cancelled, the task after is not created.</p>
+      {a.tasks.map((t, i) => (
+        <div key={i} className="rounded-[var(--t2t-radius-md)] border border-line p-3" role="group" aria-label={`${n} task ${i + 1}`}>
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-sm font-medium">Task {i + 1}</span>
+            <Button type="button" variant="ghost" size="sm" disabled={a.tasks.length <= 2} onClick={() => onChange({ ...a, tasks: a.tasks.filter((_, j) => j !== i) })}>
+              Remove task {i + 1}
+            </Button>
+          </div>
+          <TaskFields t={t} prefix={`Task ${i + 1}`} catalogue={catalogue} onChange={(x) => set(i, x)} />
+        </div>
+      ))}
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="secondary" size="sm" disabled={a.tasks.length >= max} onClick={() => onChange({ ...a, tasks: [...a.tasks, blankTask()] })}>
+          Add another task
+        </Button>
+        {a.then ? null : (
+          <Button type="button" variant="secondary" size="sm" onClick={() => onChange({ ...a, then: blankTask('OWNER') })}>
+            Add a task for when all are done
+          </Button>
+        )}
+      </div>
+      {a.then ? (
+        <div className="rounded-[var(--t2t-radius-md)] border border-line p-3" role="group" aria-label={`${n} then`}>
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-sm font-medium">When all are done</span>
+            <Button type="button" variant="ghost" size="sm" onClick={() => onChange({ ...a, then: null })}>
+              Remove the task after
+            </Button>
+          </div>
+          <TaskFields t={a.then} prefix="After" catalogue={catalogue} onChange={(x) => onChange({ ...a, then: x })} />
+        </div>
+      ) : null}
+    </div>
   );
 }
 

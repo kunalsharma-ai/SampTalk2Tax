@@ -16,7 +16,7 @@
 | Tasks | `apps/api/src/tasks` |
 | Web | **Governance → Automations** (`apps/web/src/app/orgs/[orgId]/automations`) and **Overview → My tasks** (`…/tasks`) |
 | Database | Migrations `20261102120000_workflow_automations`, `20261102150000_workflow_schedules_email` |
-| Tests | `packages/accounting-engine/test/workflows.test.ts`, `apps/api/test/workflows.e2e.test.ts`, `apps/api/test/workflow-schedules.e2e.test.ts`, `apps/api/test/webhook.test.ts`, `apps/web/e2e/automations-flow.test.mjs`, `apps/web/e2e/automations-schedule-email.test.mjs` |
+| Tests | `packages/accounting-engine/test/workflows.test.ts`, `apps/api/test/workflows.e2e.test.ts`, `apps/api/test/workflow-schedules.e2e.test.ts`, `apps/api/test/webhook.test.ts`, `apps/web/e2e/automations-flow.test.mjs`, `apps/web/e2e/automations-schedule-email.test.mjs`, `apps/web/test/workflow-flow.test.ts`, `apps/web/e2e/workflow-visual-builder-flow.test.mjs` |
 | Local SMTP server for tests | `test-support/smtp-stand-in.mjs` |
 
 ## Triggers and their facts
@@ -82,7 +82,17 @@ A workflow has one to five actions, carried out in order.
   * Optionally **due** 0–365 days after the event, in India time.
   * The task is created in the same transaction as the run.
   * If the member has left the organisation, that action fails with a reason. The rest of the run still happens.
+  * Optionally **escalated** (WFLOW-008): if the task is still open a set number of days (1–90) after it is due (after it was created, when it has no due date), everyone with the chosen role gets a task "Escalated: <title>" with a link to the same record. It escalates once. Closing the task in time stops the watch. The runner checks every pass, in India time, and `task.escalated` goes to the audit trail.
+* **Create tasks side by side** (WFLOW-007): two to five tasks, each with its own title, assignee and due date, all created at once. Optionally a task **for when all are done**: it is created, due the set number of days after the last one closes, as soon as every task in the set is done. If any task in the set is cancelled, the set stops and the task after is not created. `task.group_completed` or `task.group_stopped` goes to the audit trail.
+* **Make a document** (WFLOW-010): a PDF made from a file name, title and text with `{{fact}}` placeholders (amounts and dates written out in full), attached to the record the event is about: the invoice, bill, credit note, payment, journal or expense claim. Only on triggers with such a record (not alerts or plain schedules); the editor offers it only there and the API refuses it elsewhere. It is made in the run's transaction, counts toward the plan's uploads, and shows on the record's files like any other. The file is saved as uploaded by the member who wrote that version of the workflow; the audit entry `attachment.added` has no actor and names the workflow and run. The same document twice on one record, or a record already holding 20 files, is a failed action with the reason. A test run shows the document's text without making it. Standard PDF fonts: characters outside Western European ones print as "?".
 * **Send a webhook** to an address. The webhook is queued and sent straight after (see below).
+* **Call an API** (WFLOW-011): a GET, POST, PUT, PATCH or DELETE request to another system.
+  * The address may hold `{{fact}}` placeholders in its path or query (never its host); values are URL-encoded.
+  * Up to five headers. Names are letters, digits and dashes; Talk2Tax sets `host`, `content-type`, `content-length`, `cookie`, `user-agent`, connection headers and every `t2t-*` header itself, so they cannot be given.
+  * A header value may say `{{secret}}`: the automation's **API secret**, set on its page (PUT/DELETE `/workflows/:id/api-secret`, needs `workflows.manage`). It is sealed with the server's key like other integration secrets, shown only by its last four characters, put into the header only when the request is sent, and never written into the run. The key rotation job reseals it. `workflow.api_secret_set` and `workflow.api_secret_removed` go to the audit trail.
+  * POST, PUT and PATCH may carry a JSON body. Placeholders go inside JSON strings and their values are JSON-escaped; the body is checked as JSON when the workflow is saved. The secret cannot go in the body.
+  * Calls go through the same queue, address checks (public addresses only, no redirects) and retry schedule as webhooks. Every attempt carries `t2t-delivery` (the same on every attempt), `t2t-attempt` and `t2t-workflow`, so the other system can ignore repeats. The answer's status and first 500 characters are kept in the run log. A failed call can be sent again from the run.
+  * A test run shows the request but never sends it. A call that needs the secret when none is set fails at once with the reason.
 * **Send an email** (see below) to everyone with a role, one member, or the customer or vendor (on triggers that have one). Subject and message use `{{fact}}` placeholders. The email is queued and sent straight after the run commits.
 
 A definition is checked when it is saved, and every problem is listed:
@@ -91,7 +101,7 @@ A definition is checked when it is saved, and every problem is listed:
 * the wrong test for a fact;
 * an amount or date that is not valid;
 * a member who cannot take tasks, or an email to someone who is not a member;
-* a webhook address that is not public https;
+* a webhook or API address that is not public https, or an API call with a placeholder in its host, a reserved header, or a body that is not JSON;
 * schedule settings that are missing or out of range, and settings given to a trigger that takes none (dropped; the database refuses them too);
 * an email with no subject or message, a subject on more than one line, or an email to "the customer or vendor" on a trigger without one.
 
@@ -168,6 +178,26 @@ The runner runs inside the API process. Tests set the interval to 0 and call `ti
 
 ## Building, testing and changing a workflow
 
+### The flow (WFLOW-001)
+
+The editor draws the workflow as a flow while you build it (`apps/web/src/lib/workflow-flow.ts`, `components/workflows/flow-canvas.tsx`). The steps are:
+
+* **the trigger**, in words, such as "Every Monday at 09:00" or "When an invoice is 7 days overdue";
+* **the conditions**, with whether all of them or any one must hold;
+* **two branches**, **When they hold** and **Otherwise**. With no conditions there is a single branch, **Every time**.
+
+Each action shows a line or two about what it does, such as the task title and who it is for, or the email subject and recipient.
+
+* **Click a step** to go to its settings in the form below. The cursor lands in its first field.
+* **Drag an action** to reorder it, or drop it in the other branch. Each action also has **Up**, **Down** and **To otherwise** (or **To when they hold**) buttons, so a mouse is not needed.
+* Some moves are refused, and the reason is shown in words:
+  * moving to **Otherwise** before there is a condition;
+  * moving into a branch that already has the most actions allowed;
+  * moving the last action out of **When they hold**.
+* Nothing is saved until you save. A move between branches changes the actions, so saving makes a new version as usual.
+* A workflow's page draws the same flow, read-only.
+
+
 Workflows can also come from an approved [policy](POLICY_STUDIO.md). They are named after the policy ("POL-0001 · rule name") and should be changed in the policy studio, where the change is tested and approved; the policy's next approval overwrites edits made here.
 
 * **A new workflow starts off.**
@@ -197,6 +227,7 @@ Workflows can also come from an approved [policy](POLICY_STUDIO.md). They are na
   * **Overdue**, in India time;
   * a link to the record (invoice, bill, receipt, payment, journal, expense claim or alert);
   * the automation that made them, if any.
+* Escalations are kept in `task_escalations` (watching, escalated or closed) and sets in `task_groups` (open, all done or stopped).
 * A closed task is never changed, and tasks are never deleted. Both are enforced by a database trigger.
 * `task.created` (actor empty when an automation made it), `task.completed` and `task.cancelled` go to the audit trail.
 
@@ -242,10 +273,11 @@ All six tables have row-level security by organisation (forced).
 ## Not supported yet (do not rely on these)
 
 * **No other "became true" triggers.** "Bank balance below X" and similar are not triggers. Alerts cover some of these: use **An alert opens**, or a schedule with a condition on its figures.
-* **No nested conditions, loops, waits or parallel paths.** One list of conditions (all or any), then the main actions or the otherwise actions, in order. No reminder sequences (use one workflow per step, such as 3, 10 and 30 days overdue).
+* **The flow is drawn from the form, not free-form.** It cannot place steps anywhere on a canvas or connect them in new ways; it shows and rearranges the one trigger, conditions and two branches.
+* **No nested conditions, loops or waits.** One list of conditions (all or any), then the main actions or the otherwise actions, in order. Tasks side by side are the only parallel step: emails and webhooks run in order, and nothing waits for a task except the task after a set. No reminder sequences (use one workflow per step, such as 3, 10 and 30 days overdue).
 * **Email is plain text only, and not yet checked against a real mail provider.** It has been tested end to end against a local SMTP server. No HTML, attachments (such as the invoice PDF), reply tracking, bounce handling, unsubscribe or per-contact opt-out. No SMS or chat; use a webhook to a chat service.
-* **No actions that change the books.** No posting, approving, sending invoices, AI agent steps or general API calls; tasks, emails and webhooks only.
-* **No custom webhook headers or bodies, and no signing secrets per address.** The body and headers are fixed.
+* **No actions that change the books.** No posting, approving, sending invoices or AI agent steps; tasks, emails, webhooks, API calls and generated documents only. API calls cannot read the answer into later actions. Generated documents are plain text laid out on A4: no letterhead, logo, tables or the invoice template.
+* **No custom webhook headers or bodies, and no signing secrets per address.** The body and headers are fixed; use **Call an API** for your own headers and body. API calls are not signed and take one secret per automation; no OAuth.
 * **The runner is in the API process.** It needs a running API. There is no separate worker, queue or dead-letter view beyond the run log. A schedule missed while the API was down acts once, at the next pass.
 * **Not tested at volume.** The runner reads 200 events per organisation per pass, starts up to 200 date-trigger runs per workflow per pass, and sends 20 deliveries per pass. It has not been load-tested.
 * **No notifications for tasks.** Tasks have no email reminders of their own, comments, attachments, reassignment or count in the navigation yet. An automation can email the people a task is for.

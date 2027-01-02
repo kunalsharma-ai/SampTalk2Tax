@@ -22,6 +22,12 @@ const schema = z.object({
   JWT_TTL_SECONDS: z.coerce.number().int().positive().max(86400).default(900),
   /** Hard lifetime of a signed-in session (refresh token), in days. */
   SESSION_TTL_DAYS: z.coerce.number().int().positive().max(365).default(30),
+  /**
+   * Benchmarking privacy noise (BENCH-017): the differential-privacy budget spent on each peer
+   * figure shown (median, quartiles). Smaller is more private and noisier. 0 shows exact figures
+   * and is refused in production.
+   */
+  BENCHMARK_PRIVACY_EPSILON: z.coerce.number().min(0).max(10).default(2),
   /** A session not refreshed for this many days ends. */
   SESSION_IDLE_DAYS: z.coerce.number().int().positive().max(365).default(7),
   /** Failed sign-ins for one email before it is locked, and for how long. */
@@ -369,6 +375,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): LoadedConfig {
     const c = parsed.data;
     const jwt = weakSecret(c.JWT_SECRET);
     if (jwt) issues.push(`JWT_SECRET ${jwt}: generate one with openssl rand -hex 32`);
+    if (c.BENCHMARK_PRIVACY_EPSILON === 0) issues.push('BENCHMARK_PRIVACY_EPSILON must be above 0 in production: 0 shows benchmark peers exact figures without privacy noise');
     if (c.INTEGRATIONS_ENCRYPTION_KEY) {
       const k = weakSecret(c.INTEGRATIONS_ENCRYPTION_KEY);
       if (k) issues.push(`INTEGRATIONS_ENCRYPTION_KEY ${k}: generate one with openssl rand -hex 32`);
