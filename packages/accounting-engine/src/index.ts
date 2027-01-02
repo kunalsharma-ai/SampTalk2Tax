@@ -221,6 +221,7 @@ export * from './migration';
 export * from './tally-xml';
 export * from './revenue-intelligence';
 export * from './cash-position';
+export * from './agent-workforce';
 export * from './multi-entity';
 export * from './product-analytics';
 export * from './platform-integration-health';

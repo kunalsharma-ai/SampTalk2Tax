@@ -2603,20 +2603,7 @@
       "notes": "Collections, bank reconciliation and month-end close agents are level 2: they prepare reminders, matches and entries that only take effect when a person approves them. The level is fixed in code, not a setting."
     },
     "AGENT-044": {
-      "status": "Implementing",
-      "evidence": [
-        "apps/api/src/ai-control/ai-control.service.ts",
-        "apps/api/test/ai-control.e2e.test.ts",
-        "apps/web/src/app/orgs/[orgId]/ai-control/page.tsx",
-        "apps/web/e2e/ai-control-flow.test.mjs",
-        "apps/api/src/db/guards",
-        "apps/api/src/db/constraints/catalog.json",
-        "docs/AI_CONTROL_CENTER.md"
-      ],
-      "notes": "Each agent run needs the starting member's permission for that feature, the organisation's AI switch, the agent's own switch and its budget, checked again before every model call. Not built: an orchestrator assigning work between agents."
-    },
-    "AGENT-046": {
-      "status": "Implementing",
+      "status": "Tested",
       "evidence": [
         "apps/api/src/ai-control/ai-control.service.ts",
         "apps/api/test/ai-control.e2e.test.ts",
@@ -2625,9 +2612,42 @@
         "apps/api/src/db/guards",
         "apps/api/src/db/constraints/catalog.json",
         "docs/AI_CONTROL_CENTER.md",
-        "apps/web/src/app/orgs/[orgId]/ai-activity/page.tsx"
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
       ],
-      "notes": "Running and failed work per agent in the control center; every call in AI activity. Not built: a single cross-agent task model."
+      "notes": "AI workforce: creating a task needs the agent's permission; the runner reads the requester's membership again when the task runs and fails it without retry if they left or lost the permission. Approving a proposal needs its action's permission. The platform shutdown and the organisation's emergency stop block workforce tasks. The model-based agents keep their checks in the AI control center."
+    },
+    "AGENT-046": {
+      "status": "Tested",
+      "evidence": [
+        "apps/api/src/ai-control/ai-control.service.ts",
+        "apps/api/test/ai-control.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-control/page.tsx",
+        "apps/web/e2e/ai-control-flow.test.mjs",
+        "apps/api/src/db/guards",
+        "apps/api/src/db/constraints/catalog.json",
+        "docs/AI_CONTROL_CENTER.md",
+        "apps/web/src/app/orgs/[orgId]/ai-activity/page.tsx",
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "One task model across the workforce: waiting, queued, running, will try again, done, handed to a person, cancelled, with attempts, lease, last error and escalation; taken with a lease in one conditional write so two servers never run the same task; runner 'AI workforce' in System health. The model-based agents' running and failed work stays in the control center."
     },
     "ENT-019": {
       "status": "Tested",
@@ -15854,6 +15874,662 @@
         "apps/web/e2e/war-room-live-flow.test.mjs"
       ],
       "notes": "Umbrella: the financial digital twin is covered by TWIN-002..028, all tested: a driver model built from the organisation's own posted figures, revenue, cost, hiring, expansion, pricing, tax, debt, investment, supplier, churn, currency, downturn, inflation and working-capital scenarios, missing inputs, surfaces and comparisons, and the war room (WAR-*) where a team works a scenario live to an approved decision with AI-written briefs."
+    },
+    "AGENT-021": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Revenue leakage agent in the AI workforce: reads the revenue leakage checks (LEAK-001..015) as the member who asked, reports each open finding with its recoverable value and assumptions, proposes a follow-up task for every finding and, for high-confidence recoverable ones, a high-risk 'bill or credit the customer' action that only a person with sales.manage can take on."
+    },
+    "AGENT-027": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Expense audit agent in the AI workforce: reads unusual expenses and fraud risk (EXP-023/024) over 90 days, reports each flagged claim with its indicators, proposes a receipt request for claims of 5,000 or more without one (medium risk: level 4 with an authorisation, else a person) and a review task for high-risk claims."
+    },
+    "AGENT-030": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Fraud detection agent in the AI workforce: reads the payment fraud checks (AP-028), reports each flagged payment with its signs, proposes a high-risk hold-and-call-back action for high ones (a person with purchases.manage) and a check task for the rest."
+    },
+    "AGENT-022": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Accounts payable agent in the AI workforce: reads bill exceptions against purchase orders (AP-035), reports each held bill with its next action and amount at stake, proposes a high-risk action (void duplicate, ask for a credit note) for a person with purchases.manage and follow-up tasks for the rest."
+    },
+    "AGENT-023": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Accounts receivable agent in the AI workforce: reads collection priorities (AR-034), reports each customer to chase with the amount, days late and disputes, proposes a follow-up task and, for customers over 60 days late, a high-risk credit-hold decision for a person with sales.manage."
+    },
+    "AGENT-042": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "AI workforce tasks go to the agent the request's words point to (multi-word topics count per word, ties to the first listed), among agents the member may use and that are on; no match is refused with a prompt to pick one. The routing event keeps the topics matched and the other candidates."
+    },
+    "AGENT-043": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "A task may wait on up to five others: queued when all are done, handed to a person when one was cancelled or handed to a person; new tasks cannot depend on such a task."
+    },
+    "AGENT-045": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Each workforce agent declares what it works on; the runner never starts a task while a running task with a live lease shares it, and records the hold once. A proposal whose target another pending proposal, or one carried out in the last 7 days, already covers is recorded as a conflict, not proposed again."
+    },
+    "AGENT-047": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Every workforce task keeps an insert-only history (agent_task_events): created, routed, waiting, queued, held for a conflict, started, failed, retry scheduled, finished, proposed, carried out, approved, rejected, conflicting proposal, handed to a person, cancelled, with who and the rule."
+    },
+    "AGENT-048": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Failed workforce reads are tried again after 30 s, 60 s, 120 s ... (capped at 30 minutes) up to the task's 1-5 attempts (default 3); permission lost, member removed, agent off, AI stopped and blocked dependencies are not retried."
+    },
+    "AGENT-049": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "A workforce task that cannot finish (attempts used up, an error that will not pass, a dependency that did not finish) is marked handed to a person and owners and admins get a task (source AI agent) naming it and why."
+    },
+    "AGENT-050": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Workforce proposals that the agent's level does not allow it to carry out wait for a member with the action's permission to approve (carried out at once, as them) or reject with a reason; both are audited."
+    },
+    "AGENT-051": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Every workforce proposal stores the gate decision, rule and level in force; every run stores the checks read and parts skipped; approvals, rejections, automatic executions, escalations, level changes and authorisations are audit events. Model calls stay in the AI decision records (AUDIT-018)."
+    },
+    "AGENT-055": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Level 1 (default for every workforce agent): the agent only drafts; each proposal waits for a person, tested both ways against level 3."
+    },
+    "AGENT-057": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Level 3: an owner or admin setting an agent to level 3 approves it carrying out low-risk proposals (follow-up tasks) on its own; medium and high-risk ones still wait. Tested both ways."
+    },
+    "AGENT-058": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Level 4: medium-risk actions (receipt requests) run on their own only under an owner or admin's authorisation for that agent with a daily count, optional amount cap and an end date at most 90 days away, acting for the person who authorised it; over the limits, expired, revoked or without one it waits for a person. Limits are fixed: revoke and give again."
+    },
+    "AGENT-059": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/page.tsx",
+        "apps/web/src/app/orgs/[orgId]/ai-workforce/[taskId]/page.tsx",
+        "apps/web/e2e/ai-workforce-flow.test.mjs",
+        "apps/api/src/db/migrations/20270501100000_agent_workforce.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "High-risk workforce actions (pay, hold, bill, credit, void) always wait for a person whatever the level, authorisation or confidence: they cannot be authorised (API refuses) and the agent_proposals guard refuses marking one carried out without a person. Approving gives the approver a task to do it themselves."
+    },
+    "AGENT-002": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "General ledger agent in the AI workforce: reads account reconciliations at the last month end, reports balance sheet accounts with a balance that are not reconciled, in draft or changed since, and sub-ledger differences, and proposes a reconcile follow-up task for each."
+    },
+    "AGENT-003": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Journal entry agent in the AI workforce: reads journal suggestions for the month (GL-036, repeat journals and accruals) and proposes each as a high-risk 'review and post' action for a person with journals.create; it never posts a journal itself."
+    },
+    "AGENT-006": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Accounting policy agent in the AI workforce: reads the policy studio and reports policies whose tests fail, versions waiting for approval and active policies with no tests, with a follow-up task for an admin."
+    },
+    "AGENT-007": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Financial statement agent in the AI workforce: checks today's trial balance and balance sheet balance and flags asset or liability accounts on the wrong side, with a follow-up task to check the postings."
+    },
+    "AGENT-008": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "GST agent in the AI workforce: reads last month's GST reconciliation (TAX-044/045) and reports each discrepancy with a link to the invoice or bill and a fix follow-up task; orgs without GST registration are reported as not checked."
+    },
+    "AGENT-009": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Income tax agent in the AI workforce: reads the income tax computation (TAX-019/020), reports warnings, a finalised computation that no longer matches the books, and tax still payable (high-risk payment action for a person); non-India orgs are reported as not checked."
+    },
+    "AGENT-010": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "TDS agent in the AI workforce: reads the TDS register for the financial year, reports TDS overdue for deposit (high-risk deposit action for a person), deductees without a PAN and a TDS payable account that differs from the register; orgs without TDS set up are reported as not checked."
+    },
+    "AGENT-011": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Global tax agent in the AI workforce: reads the cross-border report (TAX-038) and reports documents whose tax treatment needs checking and contacts without a country."
+    },
+    "AGENT-012": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Compliance monitoring agent in the AI workforce: reads compliance deadline predictions (TAX-047) and reports each upcoming deadline by risk of being missed, with a prepare follow-up task for medium and high risk ones."
+    },
+    "AGENT-013": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Tax audit agent in the AI workforce: reads tax audit preparation (TAX-051) for the year and reports missing items (with a follow-up task) and items needing attention."
+    },
+    "AGENT-014": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Virtual CFO agent in the AI workforce: runs the Virtual CFO assessment over 24 months, reports the health score and every area to act on or watch, and turns the CFO's recommendations into follow-up tasks for an admin."
+    },
+    "AGENT-015": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Cash-flow forecasting agent in the AI workforce: answers 'how much cash will we need next quarter' from the cash-flow forecast and reads the liquidity check, with follow-up tasks when cash falls below the minimum."
+    },
+    "AGENT-016": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Budget planning agent in the AI workforce: flags a year with no approved budget, a coming year without one in its last 60 days, and the Virtual CFO's budget-versus-actual check."
+    },
+    "AGENT-017": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Profitability agent in the AI workforce: explains why profit moved last month account by account and reads the profitability, cost and growth checks."
+    },
+    "AGENT-018": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Working capital agent in the AI workforce: reads the Virtual CFO working capital check (days to collect and pay, cash tied up)."
+    },
+    "AGENT-019": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Financial risk agent in the AI workforce: reads the risk, debt, capital and liquidity checks of the Virtual CFO assessment."
+    },
+    "AGENT-020": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Financial digital twin agent in the AI workforce: projects 12 months from the last six with the digital twin and reports its risks (follow-up task for high ones) and the facts it is missing."
+    },
+    "AGENT-038": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Customer profitability agent in the AI workforce (sales.read): ranks customers over 12 months and flags revenue concentration, customers paying over 30 days late and revenue drops of 25% or more."
+    },
+    "AGENT-039": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Project profitability agent in the AI workforce: reports each project that lost money over 12 months with its margin and a follow-up task to review pricing and costs."
+    },
+    "AGENT-025": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Vendor management agent in the AI workforce (purchases.read): reads vendor risk and vendor performance, reports high or medium risk vendors due a review or with new risk signs, stopped vendors still owed money (high-risk pay decision for a person) and vendors graded D."
+    },
+    "AGENT-026": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Procurement agent in the AI workforce (purchases.read): reads procurement savings and purchase commitments, reports accounts over or near budget once orders and requisitions count, cheaper vendors for items bought before and repeat purchases that are due."
+    },
+    "AGENT-028": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Payroll agent in the AI workforce (payroll.read): reads the payroll report for the year and reports months where gross pay jumped and pay runs left in draft."
+    },
+    "AGENT-029": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Contract intelligence agent in the AI workforce (purchases.read): reads vendor contract renewals and reports contracts due for renewal and lapsed ones, with a renew-or-end follow-up task."
+    },
+    "AGENT-031": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Internal audit agent in the AI workforce (audit.read): reads audit findings as the member who asked and reports those overdue, high or ready for review, chasing the owner of overdue ones."
+    },
+    "AGENT-032": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Financial controls agent in the AI workforce (audit.read): reads the internal controls register and segregation of duties, reporting failed and overdue controls and unreviewed duties exceptions (reviewed by a person with approvals.decide)."
+    },
+    "AGENT-033": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Regulatory intelligence agent in the AI workforce: reads regulatory changes (TAX-046) for the organisation's country and reports changes to review by how soon they take effect, rule sets not rechecked lately, with a review follow-up task."
+    },
+    "AGENT-034": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Security monitoring agent in the AI workforce (members.read): reports owners and admins without two-step sign-in and an organisation that does not require it (a high-risk change only a person with org.manage makes)."
+    },
+    "AGENT-035": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "AI quality assurance agent in the AI workforce (audit.read): reads 30 days of AI decision records (PERF-020) and reports assistants failing 10% or more of calls, with their errors, and answers cut short at the length limit."
+    },
+    "AGENT-036": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Executive reporting agent in the AI workforce: reports executive and investor reports missing or still in draft for periods that have ended (RPT-022/023), with a write or finalise follow-up task."
+    },
+    "AGENT-037": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Financial benchmarking agent in the AI workforce: reads benchmarking and reports metrics below the median or in the bottom quarter of the peer group; an organisation not in the pool is told so."
+    },
+    "AGENT-040": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Strategic planning agent in the AI workforce: reads the Virtual CFO growth, capital allocation and planning checks, including free cash for expansion."
+    },
+    "AGENT-041": {
+      "status": "Tested",
+      "evidence": [
+        "packages/accounting-engine/src/agent-workforce.ts",
+        "packages/accounting-engine/test/agent-workforce.test.ts",
+        "apps/api/src/agent-workforce/agent-workforce.service.ts",
+        "apps/api/src/agent-workforce/agent-readers.ts",
+        "apps/api/test/agent-workforce.e2e.test.ts",
+        "docs/AI_WORKFORCE.md"
+      ],
+      "notes": "Business opportunity agent in the AI workforce: reads growth opportunities (win back, cross-sell, segment growth, margin recovery) with their 12-month effect and proposes assessing each."
     }
   }
 }

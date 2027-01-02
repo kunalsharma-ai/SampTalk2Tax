@@ -149,6 +149,14 @@ describe('virtual CFO assessment', () => {
     expect(r.findings.find((f) => f.key === 'PROFITABILITY')!.verdict).toBe('NO_DATA');
     for (const f of r.findings) expect(f.summary).not.toMatch(/undefined|NaN/);
   });
+
+  it('handles cash in the bank with no costs posted yet', () => {
+    const salesOnly = Array.from({ length: 24 }, (_, i) => month(i, { costOfSales: '0', operatingExpenses: '0', payroll: '0', interest: '0', cash: '150000' }));
+    const r = cfoAssessment({ ...base, months: salesOnly, accounts: [], customers: [], forecast: null, borrowings: null, budget: null });
+    const cap = r.findings.find((f) => f.key === 'CAPITAL')!;
+    expect(cap.summary).toMatch(/free to invest/);
+    expect(cap.summary).not.toMatch(/expansion/);
+  });
 });
 
 describe('virtual CFO questions', () => {

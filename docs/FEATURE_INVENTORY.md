@@ -571,64 +571,64 @@ Part 17 · M5 · priority P3 · depends on: AIGW, WFLOW
 | ID | Section | Kind | Requirement | Status |
 |---|---|---|---|---|
 | AGENT-001 |  | rule | Create a dedicated AI Agent Control Center | Tested |
-| AGENT-002 | Accounting Agents | capability | General Ledger Agent | Not started |
-| AGENT-003 | Accounting Agents | capability | Journal Entry Agent | Not started |
+| AGENT-002 | Accounting Agents | capability | General Ledger Agent | Tested |
+| AGENT-003 | Accounting Agents | capability | Journal Entry Agent | Tested |
 | AGENT-004 | Accounting Agents | capability | Bank Reconciliation Agent | Integration pending |
 | AGENT-005 | Accounting Agents | capability | Month-End Closing Agent | Integration pending |
-| AGENT-006 | Accounting Agents | capability | Accounting Policy Agent | Not started |
-| AGENT-007 | Accounting Agents | capability | Financial Statement Agent | Not started |
-| AGENT-008 | Tax Agents | capability | GST Agent | Not started |
-| AGENT-009 | Tax Agents | capability | Income Tax Agent | Not started |
-| AGENT-010 | Tax Agents | capability | TDS Agent | Not started |
-| AGENT-011 | Tax Agents | capability | Global Tax Agent | Not started |
-| AGENT-012 | Tax Agents | capability | Compliance Monitoring Agent | Not started |
-| AGENT-013 | Tax Agents | capability | Tax Audit Agent | Not started |
-| AGENT-014 | Finance Agents | capability | Virtual CFO Agent | Not started |
-| AGENT-015 | Finance Agents | capability | Cash-Flow Forecasting Agent | Not started |
-| AGENT-016 | Finance Agents | capability | Budget Planning Agent | Not started |
-| AGENT-017 | Finance Agents | capability | Profitability Agent | Not started |
-| AGENT-018 | Finance Agents | capability | Working Capital Agent | Not started |
-| AGENT-019 | Finance Agents | capability | Financial Risk Agent | Not started |
-| AGENT-020 | Finance Agents | capability | Financial Digital Twin Agent | Not started |
-| AGENT-021 | Finance Agents | capability | Revenue Leakage Agent | Not started |
-| AGENT-022 | Operations Agents | capability | Accounts Payable Agent | Not started |
-| AGENT-023 | Operations Agents | capability | Accounts Receivable Agent | Not started |
+| AGENT-006 | Accounting Agents | capability | Accounting Policy Agent | Tested |
+| AGENT-007 | Accounting Agents | capability | Financial Statement Agent | Tested |
+| AGENT-008 | Tax Agents | capability | GST Agent | Tested |
+| AGENT-009 | Tax Agents | capability | Income Tax Agent | Tested |
+| AGENT-010 | Tax Agents | capability | TDS Agent | Tested |
+| AGENT-011 | Tax Agents | capability | Global Tax Agent | Tested |
+| AGENT-012 | Tax Agents | capability | Compliance Monitoring Agent | Tested |
+| AGENT-013 | Tax Agents | capability | Tax Audit Agent | Tested |
+| AGENT-014 | Finance Agents | capability | Virtual CFO Agent | Tested |
+| AGENT-015 | Finance Agents | capability | Cash-Flow Forecasting Agent | Tested |
+| AGENT-016 | Finance Agents | capability | Budget Planning Agent | Tested |
+| AGENT-017 | Finance Agents | capability | Profitability Agent | Tested |
+| AGENT-018 | Finance Agents | capability | Working Capital Agent | Tested |
+| AGENT-019 | Finance Agents | capability | Financial Risk Agent | Tested |
+| AGENT-020 | Finance Agents | capability | Financial Digital Twin Agent | Tested |
+| AGENT-021 | Finance Agents | capability | Revenue Leakage Agent | Tested |
+| AGENT-022 | Operations Agents | capability | Accounts Payable Agent | Tested |
+| AGENT-023 | Operations Agents | capability | Accounts Receivable Agent | Tested |
 | AGENT-024 | Operations Agents | capability | Collections Agent | Integration pending |
-| AGENT-025 | Operations Agents | capability | Vendor Management Agent | Not started |
-| AGENT-026 | Operations Agents | capability | Procurement Agent | Not started |
-| AGENT-027 | Operations Agents | capability | Expense Audit Agent | Not started |
-| AGENT-028 | Operations Agents | capability | Payroll Agent | Not started |
-| AGENT-029 | Operations Agents | capability | Contract Intelligence Agent | Not started |
-| AGENT-030 | Governance Agents | capability | Fraud Detection Agent | Not started |
-| AGENT-031 | Governance Agents | capability | Internal Audit Agent | Not started |
-| AGENT-032 | Governance Agents | capability | Financial Controls Agent | Not started |
-| AGENT-033 | Governance Agents | capability | Regulatory Intelligence Agent | Not started |
-| AGENT-034 | Governance Agents | capability | Security Monitoring Agent | Not started |
-| AGENT-035 | Governance Agents | capability | AI Quality Assurance Agent | Not started |
-| AGENT-036 | Business Intelligence Agents | capability | Executive Reporting Agent | Not started |
-| AGENT-037 | Business Intelligence Agents | capability | Financial Benchmarking Agent | Not started |
-| AGENT-038 | Business Intelligence Agents | capability | Customer Profitability Agent | Not started |
-| AGENT-039 | Business Intelligence Agents | capability | Project Profitability Agent | Not started |
-| AGENT-040 | Business Intelligence Agents | capability | Strategic Planning Agent | Not started |
-| AGENT-041 | Business Intelligence Agents | capability | Business Opportunity Agent | Not started |
-| AGENT-042 | Agent Orchestration | capability | Assigns tasks to appropriate agents | Not started |
-| AGENT-043 | Agent Orchestration | capability | Coordinates dependencies | Not started |
-| AGENT-044 | Agent Orchestration | capability | Enforces permissions | Implementing |
-| AGENT-045 | Agent Orchestration | capability | Prevents conflicting actions | Not started |
-| AGENT-046 | Agent Orchestration | capability | Tracks execution status | Implementing |
-| AGENT-047 | Agent Orchestration | capability | Maintains task histories | Not started |
-| AGENT-048 | Agent Orchestration | capability | Handles retries | Not started |
-| AGENT-049 | Agent Orchestration | capability | Escalates exceptions | Not started |
-| AGENT-050 | Agent Orchestration | capability | Requires human approvals | Not started |
-| AGENT-051 | Agent Orchestration | capability | Records AI decisions | Not started |
+| AGENT-025 | Operations Agents | capability | Vendor Management Agent | Tested |
+| AGENT-026 | Operations Agents | capability | Procurement Agent | Tested |
+| AGENT-027 | Operations Agents | capability | Expense Audit Agent | Tested |
+| AGENT-028 | Operations Agents | capability | Payroll Agent | Tested |
+| AGENT-029 | Operations Agents | capability | Contract Intelligence Agent | Tested |
+| AGENT-030 | Governance Agents | capability | Fraud Detection Agent | Tested |
+| AGENT-031 | Governance Agents | capability | Internal Audit Agent | Tested |
+| AGENT-032 | Governance Agents | capability | Financial Controls Agent | Tested |
+| AGENT-033 | Governance Agents | capability | Regulatory Intelligence Agent | Tested |
+| AGENT-034 | Governance Agents | capability | Security Monitoring Agent | Tested |
+| AGENT-035 | Governance Agents | capability | AI Quality Assurance Agent | Tested |
+| AGENT-036 | Business Intelligence Agents | capability | Executive Reporting Agent | Tested |
+| AGENT-037 | Business Intelligence Agents | capability | Financial Benchmarking Agent | Tested |
+| AGENT-038 | Business Intelligence Agents | capability | Customer Profitability Agent | Tested |
+| AGENT-039 | Business Intelligence Agents | capability | Project Profitability Agent | Tested |
+| AGENT-040 | Business Intelligence Agents | capability | Strategic Planning Agent | Tested |
+| AGENT-041 | Business Intelligence Agents | capability | Business Opportunity Agent | Tested |
+| AGENT-042 | Agent Orchestration | capability | Assigns tasks to appropriate agents | Tested |
+| AGENT-043 | Agent Orchestration | capability | Coordinates dependencies | Tested |
+| AGENT-044 | Agent Orchestration | capability | Enforces permissions | Tested |
+| AGENT-045 | Agent Orchestration | capability | Prevents conflicting actions | Tested |
+| AGENT-046 | Agent Orchestration | capability | Tracks execution status | Tested |
+| AGENT-047 | Agent Orchestration | capability | Maintains task histories | Tested |
+| AGENT-048 | Agent Orchestration | capability | Handles retries | Tested |
+| AGENT-049 | Agent Orchestration | capability | Escalates exceptions | Tested |
+| AGENT-050 | Agent Orchestration | capability | Requires human approvals | Tested |
+| AGENT-051 | Agent Orchestration | capability | Records AI decisions | Tested |
 | AGENT-052 | Agent Orchestration | capability | Measures accuracy | Tested |
 | AGENT-053 | Agent Orchestration | capability | Tracks model costs | Tested |
 | AGENT-054 | Agent Action Levels | rule | Level 0: Read-only analysis | Tested |
-| AGENT-055 | Agent Action Levels | rule | Level 1: Draft recommendations | Not started |
+| AGENT-055 | Agent Action Levels | rule | Level 1: Draft recommendations | Tested |
 | AGENT-056 | Agent Action Levels | rule | Level 2: Prepare changes for approval | Tested |
-| AGENT-057 | Agent Action Levels | rule | Level 3: Execute approved low-risk workflows | Not started |
-| AGENT-058 | Agent Action Levels | rule | Level 4: Execute specifically authorized actions within strict limits | Not started |
-| AGENT-059 | Agent Action Levels | rule | High-risk financial activities must require appropriate human authorization regardless of agent confidence | Not started |
+| AGENT-057 | Agent Action Levels | rule | Level 3: Execute approved low-risk workflows | Tested |
+| AGENT-058 | Agent Action Levels | rule | Level 4: Execute specifically authorized actions within strict limits | Tested |
+| AGENT-059 | Agent Action Levels | rule | High-risk financial activities must require appropriate human authorization regardless of agent confidence | Tested |
 | AGENT-060 | Agent Action Levels | rule | Provide an emergency stop and tenant-wide AI disable controls | Tested |
 
 ## Autonomous financial workflows

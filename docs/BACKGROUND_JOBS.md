@@ -24,6 +24,7 @@ part-way has to be either finished later or left undone, never half done.
 | Data retention | `RETENTION_RUNNER_INTERVAL_SECONDS` | Deleting what is past its period again deletes nothing more | No |
 | Security monitor | `SECURITY_MONITOR_INTERVAL_SECONDS` | Alerts are unique by rule and key. **Fixed in this change**: a second server opening the same alert at the same moment made its whole pass fail; it now leaves the alert to the first server. | Yes |
 | Bill reading | `BILL_READER_RUNNER_INTERVAL_SECONDS` | Each reading is taken with a lease in one conditional write; an expired lease is taken again; three tries, then FAILED (see below) | Yes |
+| AI workforce | `AGENT_WORKFORCE_RUNNER_INTERVAL_SECONDS` | Each task is taken with a lease in one conditional write; an expired lease is taken again; tasks sharing what they work on never run together; retries back off, then the task is handed to a person (see AI_WORKFORCE.md) | Yes |
 
 Runners marked No were reviewed for this, but no test has yet run them on two servers.
 

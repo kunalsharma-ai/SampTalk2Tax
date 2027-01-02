@@ -1486,6 +1486,16 @@ export const PAGE_HELP: Record<string, Help & { where: string }> = {
     how: 'Turn agents on or off, set their limits, and stop all AI at once if needed.',
     where: 'Governance. Applies to the copilot, collections, bank suggestions and other AI features.',
   },
+  'ai-workforce': {
+    what: 'Specialist AI agents that read your books through Talk2Tax\'s own checks (revenue leakage, expense audit, fraud detection, accounts payable and accounts receivable) and report what needs attention, with the records behind each finding. Tasks run in the background as the member who asked, one after another, and can wait on each other.',
+    how: 'Write what you want checked and the request goes to the agent whose topics match best, or pick the agent yourself. Open a task for its findings and proposals, and approve or reject each proposal that waits for a person. Owners and admins set each agent\'s level and give level 4 agents authorisations with a daily limit, an amount limit and an end date.',
+    where: 'Governance. Level 1 only drafts; level 3 also creates follow-up tasks on its own; level 4 also carries out authorised medium-risk actions within their limits. Anything that moves money, posts to the books or writes to a customer or vendor always waits for a person. A task that keeps failing or cannot run is handed to owners and admins as a task. Every step is in the task history and the audit trail.',
+  },
+  'ai-workforce/[id]': {
+    what: 'One AI workforce task: what the agent found, what it proposes and everything that happened to the task, with the rule behind each decision.',
+    how: 'Approve or reject each proposal that waits for you; approving a high-risk one gives you a task to do it yourself. Cancel a task that has not started. A task that failed shows when it will try again.',
+    where: 'Opened from AI workforce. The history cannot be changed; approvals and rejections are also in the audit trail.',
+  },
   'ai-activity': {
     what: 'A log of everything the AI did: questions, drafts, suggestions and who approved them, and below it the decision record of every AI call: the agent, who it acted for, the versions of its instructions and tools, the data it was given, when it ran and its own short explanation.',
     how: 'Filter the calls by feature and the decision records by agent, and open an entry to see what it worked on. The model\'s hidden reasoning is never kept, and copilot answers stay private to the member who asked.',

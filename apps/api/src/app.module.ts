@@ -42,6 +42,10 @@ import { NotificationsService } from './notifications/notifications.service';
 import { SupplierStatementsController } from './supplier-statements/supplier-statements.controller';
 import { SupplierStatementsService } from './supplier-statements/supplier-statements.service';
 import { BillReaderController } from './bill-reader/bill-reader.controller';
+import { AgentWorkforceController } from './agent-workforce/agent-workforce.controller';
+import { AgentWorkforceRunnerService } from './agent-workforce/agent-workforce-runner.service';
+import { AgentWorkforceService } from './agent-workforce/agent-workforce.service';
+import { AgentReadersService } from './agent-workforce/agent-readers';
 import { BillReaderRunnerService } from './bill-reader/bill-reader-runner.service';
 import { BillReaderService } from './bill-reader/bill-reader.service';
 import { CardFeedController, CompanyCardsController } from './company-cards/company-cards.controller';
@@ -609,6 +613,7 @@ export class AppModule {
         TaxExplanationController,
         SupplierStatementsController,
         BillReaderController,
+        AgentWorkforceController,
         CompanyCardsController,
         CardFeedController,
         FinancialVisualsController,
@@ -867,6 +872,9 @@ export class AppModule {
         CountryModulesService,
         BillReaderService,
         BillReaderRunnerService,
+        AgentWorkforceService,
+        AgentWorkforceRunnerService,
+        AgentReadersService,
         CompanyCardsService,
         FinancialVisualsService,
         DepartmentPerformanceService,
